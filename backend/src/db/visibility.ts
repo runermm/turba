@@ -207,12 +207,19 @@ export function groupListed(
     WHERE g.id = ${groupIdColumn}
       AND g.deleted_at IS NULL
       AND g.privacy_level <> 'secret_group'
+      AND g.profile_user_id IS NULL
       AND ${audienceAdmits(sql`g`, viewerId)}
   )`;
 
   if (viewerId == null) return notSecret;
 
-  return sql`(${notSecret} OR ${effectiveMembership(groupIdColumn, viewerId)})`;
+  // TURBA: a person's profile group (`groups.profile_user_id`) is listed to
+  // nobody, its owner included: it is their wall, not a group they are in.
+  const notProfile = sql`NOT EXISTS (
+    SELECT 1 FROM groups pg
+    WHERE pg.id = ${groupIdColumn} AND pg.profile_user_id IS NOT NULL
+  )`;
+  return sql`(${notSecret} OR (${effectiveMembership(groupIdColumn, viewerId)} AND ${notProfile}))`;
 }
 
 /**

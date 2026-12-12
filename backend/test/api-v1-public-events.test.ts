@@ -280,7 +280,8 @@ describe("open sign-up", () => {
     const quiet = await createUser({ name: "Stille" });
     cookies[quiet.id] = await signIn(quiet.id);
     await send("PUT", `/api/v1/events/${id}/rsvp`, quiet, { status: "going" });
-    expect(await admin`SELECT 1 FROM memberships WHERE user_id = ${quiet.id}`).toHaveLength(0);
+    // TURBA: not counting the account's own profile wall (drizzle/0205).
+    expect(await admin`SELECT 1 FROM memberships m JOIN groups g ON g.id = m.group_id WHERE m.user_id = ${quiet.id} AND g.profile_user_id IS NULL`).toHaveLength(0);
   });
 
   it("tells an attendee about the discussion exactly as it tells a member", async () => {

@@ -255,7 +255,8 @@ describe("POST /event-signups/redeem", () => {
     const user = await userByEmail(email);
     expect(await rsvpOf(id, Number(user!.id))).toBe("going");
     const rows = await admin<{ group_id: string; status: string }[]>`
-      SELECT group_id, status FROM memberships WHERE user_id = ${user!.id}`;
+      SELECT group_id, status FROM memberships WHERE user_id = ${user!.id}
+         AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`; // TURBA: not the profile wall
     expect(Object.fromEntries(rows.map((r) => [Number(r.group_id), r.status]))).toEqual({
       [closed.id]: "active",
       [other.id]: "invited",
@@ -358,7 +359,7 @@ describe("POST /event-signups/redeem", () => {
     expect(user!.active).toBe(true);
     expect(await rsvpOf(id, Number(user!.id))).toBe("interested");
     // No join was asked for.
-    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id}`).length).toBe(0);
+    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`).length).toBe(0);
   });
 
   it("signs in and records nothing when open sign-up was switched off", async () => {
@@ -374,7 +375,7 @@ describe("POST /event-signups/redeem", () => {
     const user = await userByEmail(email);
     expect(user!.active).toBe(true);
     expect(await rsvpOf(id, Number(user!.id))).toBeNull();
-    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id}`).length).toBe(0);
+    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`).length).toBe(0);
   });
 
   it("refuses a signup token no event sign-up minted", async () => {
@@ -414,7 +415,7 @@ describe("POST /event-signups/redeem", () => {
     expect((await post("/api/v1/event-signups/redeem", { token })).json().data.outcome).toBe("going");
     const user = await userByEmail(email);
     expect(await rsvpOf(id, Number(user!.id))).toBe("going");
-    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id}`).length).toBe(0);
+    expect((await admin`SELECT 1 FROM memberships WHERE user_id = ${user!.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`).length).toBe(0);
   });
 
   it("is the only door: /registrations/activate refuses an event sign-up's token, which stays spendable", async () => {

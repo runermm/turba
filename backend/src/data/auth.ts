@@ -1252,6 +1252,8 @@ export async function listProfileGroups(
         eq(memberships.userId, userId),
         eq(memberships.status, "active"),
         isNull(groups.deletedAt),
+        // TURBA: the person's own profile wall is not one of their groups.
+        isNull(groups.profileUserId),
         groupVisible(groups.id, ctx.viewer.id),
         viewerIsActiveMember(ctx),
       ),
@@ -1338,6 +1340,8 @@ export async function countProfileGroups(
         eq(memberships.userId, userId),
         eq(memberships.status, "active"),
         isNull(groups.deletedAt),
+        // TURBA: the person's own profile wall is not one of their groups.
+        isNull(groups.profileUserId),
         groupVisible(groups.id, ctx.viewer.id),
         viewerIsActiveMember(ctx),
       ),

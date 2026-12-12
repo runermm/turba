@@ -237,6 +237,7 @@ export function serializeGroup(
     id: row.id,
     slug: String(row.id),
     name: row.name,
+    ...(row.profileUserId != null ? { profileUserId: row.profileUserId } : {}),
     description: row.description,
     ...renderDescription(row.description, render.mentions),
     // On the shell rule, as `description` is (OSO-594): the cards sit under "Om".

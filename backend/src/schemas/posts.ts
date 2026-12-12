@@ -661,6 +661,13 @@ export const PostCardSchema = z
     group: GroupSummarySchema,
     /** OSO-1643: see `DiscussionEvent`. Absent on a group post. */
     discussionEvent: DiscussionEventSchema.optional(),
+    /**
+     * TURBA: `true` when the post is on its author's own profile rather than
+     * in a group (`groups.profile_user_id`). `group` then names the profile's
+     * hidden group: a client shows no group chip and links the author.
+     * Absent on a group post.
+     */
+    onProfile: z.boolean().optional(),
     author: UserSummarySchema.nullable(),
     /** The parent-group chip under the author's name, when they have one. */
     authorAffiliation: GroupSummarySchema.nullable(),

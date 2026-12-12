@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { use, useCallback, useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { isThetaError, type Group } from "@theta/api-client";
 import { useV1Group } from "@/lib/hooks/useGroupPage";
 import { useKnownGroup } from "@/lib/hooks/useKnownGroup";
@@ -110,6 +110,17 @@ export default function GroupLayoutClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canStampFollow, slug]);
 
+  // TURBA: a person's profile wall (`profileUserId`, drizzle/0205) is no
+  // group to visit. Its posts open here (`/opslag/{id}`) and its composer
+  // route works, without the group's card and tabs; any other page of it
+  // goes to the person's profile.
+  const router = useRouter();
+  const profileUserId = group?.profileUserId;
+  const wallPage = !!profileUserId && (pathname.includes("/opslag/") || isComposerRoute(pathname));
+  useEffect(() => {
+    if (profileUserId && !wallPage) router.replace(`/profil/${profileUserId}`);
+  }, [profileUserId, wallPage, router]);
+
   // The group comes in whole — card, tabs and page — and fades in when the
   // reader waited for it.
   const arrival = useLoadGate(!isLoading && !!group, { once: true });
@@ -153,6 +164,10 @@ export default function GroupLayoutClient({
     incoming && (incoming === `/grupper/${group.slug}` || incoming.startsWith(`/grupper/${group.slug}/`))
       ? incoming
       : pathname;
+
+  if (group.profileUserId) {
+    return wallPage ? <>{children}</> : <GroupRouteLoading pathname={pathname} />;
+  }
 
   // The composer routes keep the gate above — they need the group — but not
   // the header: the page is the form and nothing else.

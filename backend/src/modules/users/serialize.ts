@@ -126,6 +126,7 @@ export async function serializeUserProfile(
     verificationBadges: badges,
     postCount: counts.topics,
     commentCount: counts.comments,
+    profileGroupId: profile.profileGroupId,
     groups: shown.map((g) => ({
       ...groupSummary(g),
       role: g.role,

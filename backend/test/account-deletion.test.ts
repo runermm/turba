@@ -272,7 +272,8 @@ describe("DELETE /api/v1/me", () => {
     expect(error.code).toBe("lastAdmin");
     expect(error.message).toContain(name);
     expect(await userExists(user.id)).toBe(true);
-    expect(await admin`SELECT 1 FROM memberships WHERE user_id = ${user.id}`).toHaveLength(1);
+    // TURBA: not counting the person's own profile wall (drizzle/0205).
+    expect(await admin`SELECT 1 FROM memberships m JOIN groups g ON g.id = m.group_id WHERE m.user_id = ${user.id} AND g.profile_user_id IS NULL`).toHaveLength(1);
   });
 
   it("deletes the sole-admin groups the member confirmed, with everything in them", async () => {

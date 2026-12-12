@@ -105,7 +105,9 @@ describe("drizzle/0137: only clean sub-groups become members-only", () => {
 
     // Nothing was removed, refused or un-published.
     const [rows] = await admin<{ n: number }[]>`
-      SELECT count(*)::int AS n FROM memberships WHERE user_id = ${outsider.id} AND status IN ('active', 'pending', 'invited')`;
+      SELECT count(*)::int AS n FROM memberships m JOIN groups g ON g.id = m.group_id
+       WHERE m.user_id = ${outsider.id} AND m.status IN ('active', 'pending', 'invited')
+         AND g.profile_user_id IS NULL`; // TURBA: not the profile wall (drizzle/0205)
     expect(rows!.n).toBe(3);
     const [bots] = await admin<{ n: number }[]>`
       SELECT count(*)::int AS n FROM memberships WHERE user_id = ${bot.id} AND group_id = ${botOnly.id} AND status = 'active'`;

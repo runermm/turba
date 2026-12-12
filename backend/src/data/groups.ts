@@ -111,6 +111,8 @@ export interface GroupRow {
   applicationQuestions: string[];
   sidebarCards: GroupSidebarCard[];
   coverImageId: number | null;
+  /** TURBA: the person whose profile wall this is (drizzle/0205); null for a real group. */
+  profileUserId?: number | null;
   parentId: number | null;
   parentName: string | null;
   /** OSO-1452 (D12): the ancestors LISTED to the viewer, root first, each with its own depth. */
@@ -391,6 +393,7 @@ function columnsFor(ctx: DataContext) {
     applicationQuestions: groups.applicationQuestions,
     sidebarCards: groups.sidebarCards,
     coverImageId: groups.coverImageId,
+    profileUserId: groups.profileUserId,
     parentId: groups.parentId,
     // Only a parent LISTED to the viewer is named (OSO-932). A public
     // sub-group of a Skjult parent must not hand every reader of the explore
@@ -946,6 +949,8 @@ export async function countGroupsCreatedSince(
         eq(memberships.role, "admin"),
         eq(memberships.createdAt, groups.createdAt),
         gte(groups.createdAt, since),
+        // TURBA: the profile wall made with the account is not a group they created.
+        isNull(groups.profileUserId),
       ),
     );
   return { listed: rows[0]?.listed ?? 0, hidden: rows[0]?.hidden ?? 0 };
@@ -3300,6 +3305,8 @@ export async function listMoveTargets(
         ne(groups.id, groupId),
         sql`${groups.id} NOT IN ${descendantIds(sql`${groupId}::bigint`)}`,
         sql`${groups.id} IS DISTINCT FROM (SELECT mg.parent_id FROM groups mg WHERE mg.id = ${groupId})`,
+        // TURBA: nothing moves under a profile wall (drizzle/0205).
+        isNull(groups.profileUserId),
         sql`EXISTS (SELECT 1 FROM effective_memberships tem
                      WHERE tem.group_id = ${groups.id} AND tem.user_id = ${viewerId}
                        AND tem.effective_role = 'admin')`,

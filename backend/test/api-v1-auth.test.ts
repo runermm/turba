@@ -1646,7 +1646,8 @@ describe("POST /api/v1/registrations/activate", () => {
     expect(res.statusCode, res.body).toBe(200);
 
     const rows = await admin<{ group_id: string; status: string }[]>`
-      SELECT group_id, status FROM memberships WHERE user_id = ${user.id}`;
+      SELECT group_id, status FROM memberships WHERE user_id = ${user.id}
+         AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`; // TURBA: not the profile wall
     expect(Object.fromEntries(rows.map((r) => [Number(r.group_id), r.status]))).toEqual({
       [other.id]: "invited",
       [held.id]: "pending",

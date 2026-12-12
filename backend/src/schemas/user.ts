@@ -576,6 +576,13 @@ export const UserProfileSchema = z
      * than the cap is not a screen anybody has. `hasMoreGroups` says so rather
      * than lying by omission.
      */
+    /**
+     * TURBA: the group behind this person's own profile wall, where they post
+     * outside any group (drizzle/0205). Read it with `GET /groups/{id}` and
+     * its posts with `GET /groups/{id}/posts`; following the person is
+     * following it. `null` only for an account the backfill has not reached.
+     */
+    profileGroupId: entityId("group").nullable().optional(),
     groups: z.array(ProfileGroupSchema),
     hasMoreGroups: z.boolean(),
     /**

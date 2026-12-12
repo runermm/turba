@@ -265,6 +265,11 @@ export const GroupSchema = z
      */
     slug: z.string(),
     name: z.string(),
+    /**
+     * TURBA: present when this group is a person's own profile wall
+     * (drizzle/0205): the person's id. A client draws their profile instead.
+     */
+    profileUserId: entityId("user").optional(),
     /** The markdown the group wrote. Never draw it as text: use the two below. */
     description: z.string().nullable(),
     /**

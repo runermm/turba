@@ -420,6 +420,8 @@ export async function findUserSummaryById(
  */
 export interface UserProfileRow {
   id: number;
+  /** TURBA: the person's profile wall (`groups.profile_user_id`); null if it is missing. */
+  profileGroupId: number | null;
   name: string | null;
   /** The stored halves `name` is generated from (OSO-430). */
   firstName: string | null;
@@ -480,6 +482,8 @@ export async function findUserProfileById(
       nameVerified: users.nameVerified,
       verifiedLegalName: verifiedNames.legalName,
       verifiedNameSource: verifiedNames.source,
+      // TURBA: the group behind the person's own profile wall (drizzle/0205).
+      profileGroupId: sql<number | null>`(SELECT pg.id FROM groups pg WHERE pg.profile_user_id = ${users.id} AND pg.deleted_at IS NULL)`.mapWith(Number),
     })
     .from(users)
     .leftJoin(userProfiles, eq(userProfiles.userId, users.id))
@@ -1275,6 +1279,9 @@ export async function accountDeletionPreview(
      WHERE m.user_id = ${userId}
        AND m.role = 'admin' AND m.status = 'active'
        AND g.deleted_at IS NULL
+       -- TURBA: the person's own profile wall goes with the account (its
+       -- profile_user_id cascades when app_delete_account deletes the row).
+       AND g.profile_user_id IS NULL
        AND NOT EXISTS (
          -- OSO-1375 (D6): another admin of the group or of ANY ancestor, asked
          -- REGARDLESS OF THE VIEWER (app_group_admin_ids, drizzle/0013): the

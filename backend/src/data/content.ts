@@ -104,6 +104,8 @@ export interface FeedPostRow {
   id: number;
   groupId: number;
   groupName: string;
+  /** TURBA: set when the post is on a person's profile (`groups.profile_user_id`). */
+  profileUserId?: number | null;
   allowAnonymousPosts: boolean;
   title: string | null;
   bodyHtml: string;
@@ -1980,6 +1982,7 @@ async function hydrateFeed(
       id: posts.id,
       groupId: sql<number>`${posts.groupId}`.mapWith(Number),
       groupName: groups.name,
+      profileUserId: groups.profileUserId,
       allowAnonymousPosts: groups.allowAnonymousPosts,
       title: posts.title,
       bodyHtml: posts.bodyHtml,

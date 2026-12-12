@@ -45,6 +45,7 @@ import roleMessages from "@/lib/i18n/messages/cProfile";
 import { linkDrafts, linkProblem, linksBody, linksDiffer, type ProfileLinkDraft } from "@/lib/profileLinks";
 import { NOTICE_MS } from "@/lib/notice";
 import { CoverButton } from "@/components/CoverButton";
+import { ProfileFollowButton, ProfileWall } from "@/components/turba/ProfileWall";
 
 /**
  * THE PROFILE PAGE, ON /api/v1 AND ADDRESSED BY ID
@@ -797,6 +798,13 @@ export default function ProfileClient({
             </div>
           )}
 
+          {/* TURBA: follow this person's profile posts (other people's profiles only). */}
+          {!isOwn && !editing && profile.profileGroupId != null && (
+            <div className="flex flex-wrap gap-2 mt-4">
+              <ProfileFollowButton groupId={profile.profileGroupId} name={profile.name ?? ""} />
+            </div>
+          )}
+
           {/* Send a direct message (other people's profiles only) — see
               useSendMessageById for where the button goes; `can.message` is
               why it is drawn at all. */}
@@ -885,6 +893,11 @@ export default function ProfileClient({
             </p>
           )}
         </section>
+      )}
+
+      {/* TURBA: the person's own posts, outside any group. */}
+      {!editing && profile.profileGroupId != null && (
+        <ProfileWall groupId={profile.profileGroupId} isOwn={isOwn} name={profile.name ?? ""} />
       )}
 
       {/* Under the card on a phone, full width, one above the other; on a
