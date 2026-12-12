@@ -878,9 +878,11 @@ function forYouScoreSql(): SQL {
  * fixed within the hour (see FOR_YOU), so paging is exact within it.
  */
 export function forYouPageQuery(
+  ctx: DataContext,
   viewerId: number,
   opts: { after: HomeFeedKeyset | null; limit: number },
 ): SQL {
+  void ctx;
   const score = forYouScoreSql();
   const after = opts.after;
   const cursorPredicate =
@@ -970,7 +972,7 @@ async function forYouPage(
       degree: number | null;
       by_friend: boolean;
       boosted: boolean;
-    }>(forYouPageQuery(viewerId, { after: opts.after, limit: opts.limit + 1 }))),
+    }>(forYouPageQuery(ctx, viewerId, { after: opts.after, limit: opts.limit + 1 }))),
   ].map((r) => ({
     id: num(r.id),
     key: timestampKey(r.sort_key),
