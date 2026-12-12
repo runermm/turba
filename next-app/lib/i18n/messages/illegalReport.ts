@@ -9,6 +9,14 @@ const CATEGORY_DA: Record<IllegalContentCategory, string> = {
   fraud: "Svindel",
   other: "Andet ulovligt",
 };
+const CATEGORY_NB: Record<IllegalContentCategory, string> = {
+  threats: "Trusler eller vold",
+  hate_speech: "Hatefulle ytringer",
+  child_sexual_material: "Seksuelt materiale med barn",
+  intimate_images: "Deling av intime bilder uten samtykke",
+  fraud: "Svindel",
+  other: "Annet ulovlig",
+};
 const CATEGORY_EN: Record<IllegalContentCategory, string> = {
   threats: "Threats or violence",
   hate_speech: "Hate speech",
@@ -127,4 +135,33 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["contentIntro"],
+  nb: {
+    routeLegend: "Hva gjelder rapporten?",
+    routeRules: "Bryter gruppens regler",
+    routeRulesHint: "Går til gruppens administratorer.",
+    routeRulesHintDm: "Går til administratorene i en gruppe dere deler.",
+    routeIllegal: "Ulovlig innhold",
+    routeIllegalHint: "Går til Turba. Gruppens administratorer får ikke vite det.",
+    categoryLegend: "Hva slags ulovlig innhold?",
+    category: (category: IllegalContentCategory) => CATEGORY_NB[category],
+    more: "Fortell gjerne mer (valgfritt)",
+    moreRequired: "Skriv kort hva som er ulovlig",
+    thanks: "Takk for rapporten din",
+    receipt: "Turbas team ser på den. Gruppens administratorer får ikke vite det.",
+    already: "Du har allerede rapportert dette til Turba. Teamet ser på det.",
+    failed: "Rapporten ble ikke sendt. Prøv igjen.",
+    onlyIllegal: "Rapporten går til Turba som ulovlig innhold. Gruppens administratorer får ikke vite det.",
+    dmReportedAdmins: "Du har allerede rapportert personen til administratorene i en gruppe. Du kan fortsatt rapportere ulovlig innhold til Turba.",
+    dmReportedStaff: "Du har allerede rapportert personen til Turba. Du kan fortsatt rapportere ulovlig innhold.",
+    dmReportedIllegal: "Du har allerede rapportert ulovlig innhold fra personen til Turba.",
+    contentHeading: "Ulovlig innhold i innlegg og kommentarer",
+    contentIntro:
+      "Innlegg og kommentarer rapportert til Turba som ulovlig innhold. Skjul, slett eller avvis hver enkelt. Forfatteren får beskjed, og gruppens administratorer får beskjed når Turba fjerner noe; ingen får vite hvem som rapporterte. En rapport blir stående selv om innlegget eller gruppen slettes.",
+    noContentReports: "Ingen rapporter om ulovlig innhold ennå",
+    reportedPost: (reporter: string, group: string) => `${reporter} rapporterte et innlegg i ${group}`,
+    reportedComment: (reporter: string, group: string) => `${reporter} rapporterte en kommentar i ${group}`,
+    openPost: "Åpne innlegget",
+    openComment: "Åpne kommentaren",
+    illegalLabel: (category: string) => `Ulovlig innhold: ${category}`,
+  },
 });

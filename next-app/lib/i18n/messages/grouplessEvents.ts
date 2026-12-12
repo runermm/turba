@@ -102,4 +102,33 @@ export default defineMessages({
     "removeTitle", "removedTab", "removing", "showOnTheta", "undo", "undoNamed", "visibility",
     "visibilityNote", "youWereRemoved",
   ],
+  nb: {
+    eventType: "Type arrangement",
+    personal: "Personlig",
+    groupEvent: "Gruppearrangement",
+    eventTypeInfo: "Hva er forskjellen?",
+    personalExplained:
+      "Personlig: Du er selv arrangør, og arrangementet hører ikke til en gruppe. Alle med lenken kan se det og melde seg på, og du velger om det også vises på Turba.",
+    groupEventExplained:
+      "Gruppearrangement: Arrangementet hører til en av gruppene dine, og gruppens medlemmer kan se det og melde seg på.",
+    groupSearch: "Søk etter en gruppe",
+    visibility: "Hvem kan finne det?",
+    linkOnly: "Bare de med lenken",
+    showOnTheta: "Vis på Turba",
+    visibilityNote: "Bare de med lenken kan finne arrangementet, med mindre du viser det på Turba.",
+    removeFromEvent: "Fjern fra arrangementet",
+    removeNamed: (name: string) => `Fjern ${name} fra arrangementet`,
+    removeTitle: (name: string) => `Fjerne ${name} fra arrangementet?`,
+    removeBody: "Personen kan ikke melde seg på igjen eller være med i diskusjonen. Du kan angre det under Fjernet.",
+    removing: "Fjerner...",
+    removedTab: "Fjernet",
+    noneRemoved: "Du har ikke fjernet noen.",
+    undo: "Angre",
+    undoNamed: (name: string) => `Angre at ${name} ble fjernet`,
+    failed: "Det gikk ikke. Prøv igjen.",
+    youWereRemoved: "Arrangørene har fjernet deg fra arrangementet, så du kan ikke melde deg på.",
+    findAttendee: "Finn en deltaker",
+    moveNote:
+      "Det kan ikke angres. Arrangementet og diskusjonen flyttes inn i gruppen. Deltakere som ikke er medlemmer, kan bare fortsette å se det hvis gruppen tillater offentlige innlegg.",
+  },
 });

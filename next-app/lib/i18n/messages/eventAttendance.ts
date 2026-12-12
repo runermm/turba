@@ -144,4 +144,38 @@ export default defineMessages({
       "Pisussamut qaaqqusaasut peqataassapput, e-mailikkullu nalunaarsimanerit allattorsimaffimmi ilaanngilaq. E-maili alla atorlugu qaaqqusaasimaguit aaqqissuisunit akissutisinissat utaqqiuk iml. toqqarlugit attavigikkit. Qinnuteqaatit pisussap quppernerani takusinnaavat.",
     toEvent: "Pisussaq naniuk",
   },
+  nb: {
+    inviteOnly: "Etter invitasjon",
+    youAreInvited: "Du er invitert",
+    requestToAttend: "Be om å delta",
+    requestDialogTitle: "Be om å delta",
+    requestDialogIntro:
+      "Arrangementet er etter invitasjon. Arrangørene får forespørselen din og svarer deg så snart de kan.",
+    noteLabel: "Melding til arrangørene (valgfritt)",
+    questionLabel: (question: string) => `${question} (valgfritt)`,
+    noteCount: (used: number, max: number) => `${used}/${max}`,
+    noteLimit: (max: number) => `Høyst ${max} tegn.`,
+    sendRequest: "Send forespørsel",
+    sending: "Sender…",
+    cancel: "Avbryt",
+    pendingHeading: "Forespørselen din venter på svar fra arrangørene",
+    yourNote: "Meldingen din",
+    withdrawRequest: "Trekk tilbake forespørselen",
+    otherEmailHint:
+      "Er du invitert på en annen e-postadresse enn den du er logget inn med? Da kan ikke Turba se invitasjonen. Vent på svar fra arrangørene, eller kontakt dem direkte.",
+    withdrawing: "Trekker tilbake…",
+    requestWithdrawn: "Forespørselen din er trukket tilbake.",
+    declinedHeading: "Forespørselen din ble avslått",
+    messageFromOrganisers: "Melding fra arrangørene",
+    requestConflict: "Det lot seg ikke gjøre. Siden er oppdatert, så du kan se hvor du står.",
+    approvalRequired: "Arrangementet er etter invitasjon. Du kan be om å delta.",
+    somethingWentWrong: "Noe gikk galt. Prøv igjen.",
+    attendeesForInvited: "Bare arrangørene og de som deltar, kan se hvem som kommer.",
+    signupInviteOnlyIntro:
+      "Arrangementet er etter invitasjon. Står ikke e-posten din på invitasjonslisten, blir påmeldingen din en forespørsel som arrangørene må godkjenne.",
+    requestSentHeading: "Forespørselen din er sendt",
+    requestSentBody:
+      "Arrangementet er etter invitasjon, og e-posten du meldte deg på med, står ikke på listen. Er du invitert på en annen adresse, vent på svar fra arrangørene, eller kontakt dem direkte. Du kan se forespørselen din på siden til arrangementet.",
+    toEvent: "Gå til arrangementet",
+  },
 });

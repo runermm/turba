@@ -2,6 +2,7 @@ import { defineMessages } from "../core";
 import type { CoverFillKey } from "../../coverFill";
 
 const FILL_DA: Record<CoverFillKey, string> = { white: "Hvid", black: "Sort", indigo: "Lilla", lightIndigo: "Lyselilla" };
+const FILL_NB: Record<CoverFillKey, string> = { white: "Hvit", black: "Svart", indigo: "Lilla", lightIndigo: "Lyselilla" };
 const FILL_EN: Record<CoverFillKey, string> = { white: "White", black: "Black", indigo: "Violet", lightIndigo: "Light violet" };
 // The krea karton's colour words (cKrea's KARTON_KL), unreviewed like them.
 const FILL_KL: Record<CoverFillKey, string> = { white: "Qaqortoq", black: "Qernertoq", indigo: "Tungujortaarnartoq", lightIndigo: "Tungujortaarnartoq qaamasoq" };
@@ -152,4 +153,44 @@ export default defineMessages({
   klPending: [
     "fillName", "loadFailed", "loadingImage",
   ],
+  nb: {
+    adjustAvatar: "Juster profilbilde",
+    adjustCover: "Juster forsidebilde",
+    cropHint: "Dra for å flytte. Rull eller bruk glidebryteren for å zoome.",
+    lowRes: "Bildet har lav oppløsning og kan bli utydelig. Velg gjerne et større bilde.",
+    loadFailed: "Bildet kan ikke åpnes. Prøv et annet bilde, f.eks. et JPG.",
+    loadingImage: "Laster bilde…",
+    squareHint: "Dra firkanten over det som skal vises som lite bilde.",
+    squareLabel: "Det lille bildet",
+    panLabel: "Bildet. Flytt det med piltastene",
+    zoom: "Zoom",
+    zoomIn: "Zoom inn",
+    zoomOut: "Zoom ut",
+    moveUp: "Flytt bildet opp",
+    moveDown: "Flytt bildet ned",
+    moveLeft: "Flytt bildet til venstre",
+    moveRight: "Flytt bildet til høyre",
+    squareLeft: "Flytt firkanten til venstre",
+    squareRight: "Flytt firkanten til høyre",
+    squareUp: "Flytt firkanten opp",
+    squareDown: "Flytt firkanten ned",
+    pauseGif: "Sett GIF på pause",
+    playGif: "Spill av GIF",
+    squarePreview: "Slik ser det ut i listen",
+    untitled: "Uten navn",
+    fill: "Bakgrunnsfarge",
+    fillName: (key: CoverFillKey) => FILL_NB[key],
+    stepCover: "Trinn 1 av 2: Forsidebilde",
+    stepSquare: "Trinn 2 av 2: Bilde i listen",
+    nextStep: "Neste",
+    viewer: "Bildevisning",
+    closeViewer: "Lukk bildevisning",
+    previous: "Forrige bilde",
+    next: "Neste bilde",
+    showImage: (n: number, total: number) => `Vis bilde ${n} av ${total}`,
+    playVideo: (n: number, total: number) => `Spill av video ${n} av ${total}`,
+    position: (n: number, total: number) => `Bilde ${n} av ${total}`,
+    anonymous: "Anonym",
+    comments: (n: number) => `${n} kommentar${n !== 1 ? "er" : ""}`,
+  },
 });
