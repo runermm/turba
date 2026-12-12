@@ -20,9 +20,9 @@ function Check({ size = 12 }: { size?: number }) {
 
 /**
  * THE BADGE A VERIFIED PERSON WEARS (tier 1): one green "Bekræftet person"
- * for MitID and for Theta's own verification alike (OSO-1577 had a separate
- * "Verificeret af Theta"). Where it came from is in its tooltip and its
- * popover: "Verificeret med MitID", or "Verificeret af Theta" for somebody
+ * for MitID and for Turba's own verification alike (OSO-1577 had a separate
+ * "Verificeret af Turba"). Where it came from is in its tooltip and its
+ * popover: "Verificeret med MitID", or "Verificeret af Turba" for somebody
  * verified in a meeting. MitID wins when a person has both. Nothing for
  * somebody with neither.
  *

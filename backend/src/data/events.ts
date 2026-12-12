@@ -182,7 +182,7 @@ export interface EventRow<A extends CommentAudience = CommentAudience> {
   series: EventSeriesRow | null;
   /** OSO-1643: in no group; see `eventListed`. */
   groupless: boolean;
-  /** OSO-1643 "Vis på Theta": a groupless event listed where public events are. */
+  /** OSO-1643 "Vis på Turba": a groupless event listed where public events are. */
   listed: boolean;
 }
 
@@ -1417,7 +1417,7 @@ export interface EventPatch {
   hostGroupId?: number | null;
   inviteOnly?: boolean;
   requestQuestion?: string | null;
-  /** OSO-1643: a groupless event's "Vis på Theta". */
+  /** OSO-1643: a groupless event's "Vis på Turba". */
   listed?: boolean;
   /** Only ever `false`: a groupless event moved into a group, for good (`PATCH groupIds`). */
   groupless?: false;
@@ -2521,11 +2521,11 @@ export interface EventPageOptions {
  * carry it; test/api-v1-events.test.ts has the staff-vs-secret-group case.
  *
  * What is gone: `?year=&month=` — the month window was resolved in the DATABASE
- * in Europe/Copenhagen because `starts_at` is a `timestamptz` and "August
+ * in Europe/Oslo because `starts_at` is a `timestamptz` and "August
  * 2026" is a local-calendar question. `?from=&to=` are INSTANTS, so the
  * calendar sends the window it wants and a week view is free — but whoever
  * builds those instants owns the timezone question the deleted `?year=&month=`
- * reader resolved in Europe/Copenhagen. `publicOnly` is gone too: an anonymous
+ * reader resolved in Europe/Oslo. `publicOnly` is gone too: an anonymous
  * viewer already gets exactly the non-private events through `eventListed`,
  * which was the whole of `/theta/events/public`.
  *
@@ -2540,7 +2540,7 @@ export async function listEventsPage(
 ): Promise<EventsPage> {
   const conditions: SQL[] = [
     sql`${events.deletedAt} IS NULL`,
-    // OSO-1643: plus a groupless event its organizer put on Theta.
+    // OSO-1643: plus a groupless event its organizer put on Turba.
     eventFindable(events.id, events.isPrivate, ctx.viewer.id, EVENT_ROW),
   ];
 

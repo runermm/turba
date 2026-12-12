@@ -52,7 +52,7 @@ export type { RsvpStatus } from "./event-card.ts";
  *
  * THE TIMEZONE MOVED, AND WHOEVER BUILDS THE WINDOW OWNS IT NOW.
  * `data/events.ts#timeCondition` used to resolve "August 2026" inside Postgres
- * in Europe/Copenhagen, precisely because `starts_at` is a `timestamptz` and a
+ * in Europe/Oslo, precisely because `starts_at` is a `timestamptz` and a
  * month is a LOCAL-CALENDAR question — that is how an event drifted an hour
  * across a DST boundary in Rails. `?from=&to=` are instants, so the calendar
  * decides where a month begins. It must build those bounds as real instants
@@ -458,7 +458,7 @@ export const EventSchema = z
      */
     groupless: z.boolean(),
     /**
-     * OSO-1643 "Vis på Theta": a groupless event listed wherever public events
+     * OSO-1643 "Vis på Turba": a groupless event listed wherever public events
      * are (the lists, the map, search). `false` is link only: listed to its
      * organizers and the people who answered. Always `false` on a group event.
      */
@@ -578,7 +578,7 @@ export const CreateEventBodySchema = z
      * open sign-up.
      */
     groupless: z.boolean().optional(),
-    /** OSO-1643 "Vis på Theta". `true` only with `groupless` (422). Default `false`. */
+    /** OSO-1643 "Vis på Turba". `true` only with `groupless` (422). Default `false`. */
     listed: z.boolean().optional(),
     /**
      * OSO-1283 "Gentag": one event per date, `every` week / 2nd / 3rd week or
@@ -699,7 +699,7 @@ export const UpdateEventBodySchema = z
      */
     groupIds: z.array(entityId("group")).min(1).max(20).optional(),
     /**
-     * OSO-1643 "Vis på Theta", on a GROUPLESS event. Switching it on takes a
+     * OSO-1643 "Vis på Turba", on a GROUPLESS event. Switching it on takes a
      * verified account (403 `identityVerificationRequired`). On a group event
      * `true` is refused (422) and `false`, the value it has, is a no-op.
      *
@@ -848,7 +848,7 @@ export const AttendanceRequestSchema = z
      */
     /** As `UserProfile.mitIdVerifiedAt`; `null` = not verified. */
     mitIdVerifiedAt: timestamp().nullable(),
-    /** As `UserProfile.thetaVerifiedAt` (OSO-1577); `null` = no "Verificeret af Theta". */
+    /** As `UserProfile.thetaVerifiedAt` (OSO-1577); `null` = no "Verificeret af Turba". */
     thetaVerifiedAt: timestamp().nullable(),
     /** When the requester's account was made — `UserProfile.createdAt`. */
     memberSince: timestamp(),

@@ -17,7 +17,7 @@ import { posts } from "./posts.ts";
 import { users } from "./users.ts";
 
 /**
- * A notification. Was Discourse core's `notifications`, whose shape Theta had
+ * A notification. Was Discourse core's `notifications`, whose shape Turba had
  * to bend around: `topic_id` + `post_number` as the only structured columns,
  * everything else stuffed into a JSON string in `data`.
  *
@@ -131,7 +131,7 @@ export const notificationPreferences = pgTable(
      */
     pushPosts: boolean().notNull().default(false),
     /**
-     * "<name> kom på Theta via dit link" (OSO-454, drizzle/0087) — its own
+     * "<name> kom på Turba via dit link" (OSO-454, drizzle/0087) — its own
      * switch, as the spec asks. Push on, email off by default.
      */
     pushInvites: boolean().notNull().default(true),
@@ -174,7 +174,7 @@ export const notificationPreferences = pgTable(
     emailPosts: boolean().notNull().default(false),
     emailInvites: boolean().notNull().default(false),
     /**
-     * "Nyheder om Theta på e-mail" — new versions and changes to the project,
+     * "Nyheder om Turba på e-mail" — new versions and changes to the project,
      * not a notification about anything in it (drizzle/0170). A timestamp, not
      * a boolean, because it is consent: NULL is off, and the time is when the
      * member ticked it. Off by default; the wire calls it `emailNews`.
@@ -192,7 +192,7 @@ export const notificationPreferences = pgTable(
 
     /**
      * THE ZONE `digestHour` AND THE QUIET HOURS ARE EXPRESSED IN — spec §1.13,
-     * quirk QN3. An IANA name; `Europe/Copenhagen` for everybody who has not
+     * quirk QN3. An IANA name; `Europe/Oslo` for everybody who has not
      * said otherwise.
      *
      * NOT NULL with a real default rather than nullable-means-inherit: see
@@ -207,7 +207,7 @@ export const notificationPreferences = pgTable(
      * write path, and it is the reason this column is validated against the
      * DATABASE's zone set rather than against Node's `Intl`.
      */
-    timezone: text().notNull().default("Europe/Copenhagen"),
+    timezone: text().notNull().default("Europe/Oslo"),
 
     ...timestamps,
   },

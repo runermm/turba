@@ -341,7 +341,7 @@ export async function inviteRoutes(app: FastifyInstance): Promise<void> {
             if (existingUser) {
               /**
                * INVITED BY ADDRESS, THE ACCOUNT ALSO GETS A MAIL — the one
-               * that says the address already has a Theta account, so it is
+               * that says the address already has a Turba account, so it is
                * not the stranger's "create an account" mail OSO-467 removed.
                * The admin typed an address, so the address is how they expect
                * the invitation to arrive; a bell nobody opens is not a

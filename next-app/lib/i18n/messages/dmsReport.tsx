@@ -18,8 +18,8 @@ export default defineMessages({
     thePerson: "personen",
     sendTo: "Send anmeldelsen til administratorerne i",
     chooseGroup: "Vælg en gruppe",
-    sendToStaff: "Anmeldelsen går til Theta",
-    staffNote: "I deler ingen grupper, så Thetas medarbejdere ser på den i stedet for en gruppes administratorer.",
+    sendToStaff: "Anmeldelsen går til Turba",
+    staffNote: "I deler ingen grupper, så Turbas medarbejdere ser på den i stedet for en gruppes administratorer.",
     reason: "Begrundelse",
     reasonPlaceholder: "Valgfri begrundelse...",
     blockAndHide: "Blokér afsenderen og skjul samtalen",
@@ -31,7 +31,7 @@ export default defineMessages({
     nothingToReport: (name: string | null) =>
       `${name ?? "Personen"} har ikke skrevet noget til dig, så der er intet at anmelde.`,
     staffSee: (name: string | null) =>
-      `Theta ser kun de beskeder, ${name ?? "personen"} har sendt dig. Resten af samtalen er privat.`,
+      `Turba ser kun de beskeder, ${name ?? "personen"} har sendt dig. Resten af samtalen er privat.`,
   },
   en: {
     title: "Report",
@@ -45,8 +45,8 @@ export default defineMessages({
     thePerson: "this person",
     sendTo: "Send the report to the admins of",
     chooseGroup: "Choose a group",
-    sendToStaff: "The report goes to Theta",
-    staffNote: "You share no groups, so Theta's staff will look at it instead of a group's admins.",
+    sendToStaff: "The report goes to Turba",
+    staffNote: "You share no groups, so Turba's staff will look at it instead of a group's admins.",
     reason: "Reason",
     reasonPlaceholder: "Optional reason...",
     blockAndHide: "Block the sender and hide the conversation",
@@ -56,7 +56,7 @@ export default defineMessages({
     send: "Send report",
     nothingToReport: (name) => `${name ?? "This person"} hasn't written anything to you, so there is nothing to report.`,
     staffSee: (name) =>
-      `Theta only sees the messages ${name ?? "this person"} has sent you. The rest of the conversation is private.`,
+      `Turba only sees the messages ${name ?? "this person"} has sent you. The rest of the conversation is private.`,
   },
   kl: {
     title: "Nalunaarutigiuk",

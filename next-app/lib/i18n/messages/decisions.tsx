@@ -34,12 +34,12 @@ export default defineMessages({
     seeInThread: (isComment: boolean) => `Se ${isComment ? "kommentaren" : "opslaget"} i tråden`,
     gone: (isComment: boolean, deleted: boolean) =>
       `${isComment ? "Kommentaren" : "Opslaget"} ${deleted ? "er slettet og kan ikke længere ses." : "kan ikke længere åbnes."}`,
-    // OSO-1595: removed by Theta's team, after a report of illegal content.
+    // OSO-1595: removed by Turba's team, after a report of illegal content.
     thetaHeading: (isComment: boolean, deleted: boolean) =>
-      `Theta har ${deleted ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}`,
-    thetaReason: (category: string) => `Anmeldt til Theta som ulovligt indhold: ${category}`,
-    thetaNote: (note: string) => `Note fra Theta: ${note}`,
-    thetaWayForward: "Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.",
+      `Turba har ${deleted ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}`,
+    thetaReason: (category: string) => `Anmeldt til Turba som ulovligt indhold: ${category}`,
+    thetaNote: (note: string) => `Note fra Turba: ${note}`,
+    thetaWayForward: "Er det en fejl, så svar på mailen, du fik fra Turba. Vi fortæller aldrig, hvem der har anmeldt.",
   },
   en: {
     title: "Decision",
@@ -69,10 +69,10 @@ export default defineMessages({
     seeInThread: (isComment) => `See the ${isComment ? "comment" : "post"} in the thread`,
     gone: (isComment, deleted) =>
       `The ${isComment ? "comment" : "post"} ${deleted ? "has been deleted and can no longer be seen." : "can no longer be opened."}`,
-    thetaHeading: (isComment, deleted) => `Theta has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
-    thetaReason: (category) => `Reported to Theta as illegal content: ${category}`,
-    thetaNote: (note) => `Note from Theta: ${note}`,
-    thetaWayForward: "If this is a mistake, reply to the email Theta sent you. We never say who reported it.",
+    thetaHeading: (isComment, deleted) => `Turba has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
+    thetaReason: (category) => `Reported to Turba as illegal content: ${category}`,
+    thetaNote: (note) => `Note from Turba: ${note}`,
+    thetaWayForward: "If this is a mistake, reply to the email Turba sent you. We never say who reported it.",
   },
   kl: {
     loadingDecision: "Aalajangiineq aaneqarpoq",
@@ -102,10 +102,10 @@ export default defineMessages({
     seeInThread: (isComment) => `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} inissisimaffiani takuuk`,
     gone: (isComment, deleted) =>
       `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} ${deleted ? "peerneqarpoq takuneqarsinnaajunnaarlunilu." : "ammarneqarsinnaajunnaarpoq."}`,
-    thetaHeading: (isComment, deleted) => `Theta has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
-    thetaReason: (category) => `Reported to Theta as illegal content: ${category}`,
-    thetaNote: (note) => `Note from Theta: ${note}`,
-    thetaWayForward: "If this is a mistake, reply to the email Theta sent you. We never say who reported it.",
+    thetaHeading: (isComment, deleted) => `Turba has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
+    thetaReason: (category) => `Reported to Turba as illegal content: ${category}`,
+    thetaNote: (note) => `Note from Turba: ${note}`,
+    thetaWayForward: "If this is a mistake, reply to the email Turba sent you. We never say who reported it.",
   },
   // OSO-1595's lines are not translated yet: Danish to Greenlandic readers.
   klPending: ["thetaHeading", "thetaNote", "thetaReason", "thetaWayForward"],

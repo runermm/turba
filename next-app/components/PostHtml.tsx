@@ -112,7 +112,7 @@ export function retargetMentionHrefs(html: string): string {
 }
 
 /**
- * A hashtag from a post brought over from Discourse is plain text: Theta has
+ * A hashtag from a post brought over from Discourse is plain text: Turba has
  * no page for a tag, so its href led nowhere. Without the href the `<a>` is
  * no link — not a Tab stop, not called "link" by a screen reader — and
  * globals.css draws it as the words around it.

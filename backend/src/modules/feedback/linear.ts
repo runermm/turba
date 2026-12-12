@@ -7,8 +7,8 @@ import { config } from "../../config.ts";
  * one GraphQL endpoint: create an issue, upload an attachment to Linear so it
  * lives on the issue, and read an issue's workflow state back for the sync.
  *
- * WHY ATTACHMENTS ARE RE-UPLOADED RATHER THAN LINKED. A Theta upload URL is
- * only reachable to someone with a Theta session, and protected media is not
+ * WHY ATTACHMENTS ARE RE-UPLOADED RATHER THAN LINKED. A Turba upload URL is
+ * only reachable to someone with a Turba session, and protected media is not
  * reachable at all without one. An issue whose screenshots 403 for whoever
  * picks it up is an issue without screenshots, so the bytes are copied to
  * Linear's own asset store and the markdown points there.

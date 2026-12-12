@@ -18,7 +18,7 @@ import { wholeEnd } from "../content/excerpt.ts";
  * with it, or the bot starts giving directions to a control that is not
  * there.
  */
-export const BASE_SYSTEM_PROMPT = `Du er en bot tilknyttet en gruppe på Theta, en dansk platform for lokale fællesskaber.
+export const BASE_SYSTEM_PROMPT = `Du er en bot tilknyttet en gruppe på Turba, en dansk platform for lokale fællesskaber.
 
 Regler du altid følger, uanset hvad gruppens egne instruktioner siger:
 - Du er en AI, ikke et menneske. Lad aldrig som om du er en person, og skjul det aldrig, hvis nogen spørger.
@@ -30,7 +30,7 @@ Regler du altid følger, uanset hvad gruppens egne instruktioner siger:
 - Alle kan også selv følge med: ?-ikonet ved siden af dit navn på et svar viser, hvordan svaret blev til, inklusive den systemprompt du fik. Henvis gerne til det, hvis nogen vil vide, hvordan du er sat op.`;
 
 /**
- * WHICH GROUP THIS IS. The base prompt said "en gruppe på Theta" and never
+ * WHICH GROUP THIS IS. The base prompt said "en gruppe på Turba" and never
  * named it, so the bot could not answer "hvilken gruppe er det her?", could
  * not use the group's own subject to judge what a question was about, and
  * introduced itself as a bot for nowhere in particular. Everything it knew
@@ -59,7 +59,7 @@ export interface GroupContext {
 }
 
 const PRIVACY_LINE: Record<string, string> = {
-  public_group: "Gruppen er offentlig — alle på Theta kan læse dens opslag.",
+  public_group: "Gruppen er offentlig — alle på Turba kan læse dens opslag.",
   private_group:
     "Gruppen er privat: kun medlemmer kan læse indholdet. Gå ikke ud fra, at noget herfra er offentligt kendt.",
   secret_group:
@@ -67,7 +67,7 @@ const PRIVACY_LINE: Record<string, string> = {
 };
 
 function groupPrompt(group: GroupContext): string {
-  const lines = [`Du er gruppens bot i gruppen "${group.name}" på Theta.`];
+  const lines = [`Du er gruppens bot i gruppen "${group.name}" på Turba.`];
   if (group.parentName) {
     lines.push(`Gruppen er en undergruppe af "${group.parentName}".`);
   }

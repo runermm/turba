@@ -249,7 +249,7 @@ export async function findGroupIdsByRefs(
 //
 // What `modules/interop/admin.ts` runs for the operator, on the owner
 // connection. The principles (the module's README): a DISABLED app or provider
-// stops talking to the world and Theta keeps everything it knows; REMOVING
+// stops talking to the world and Turba keeps everything it knows; REMOVING
 // configuration never removes a person from a group.
 
 /**

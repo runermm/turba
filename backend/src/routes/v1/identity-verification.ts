@@ -38,7 +38,7 @@ import { defaultPick, legalNameWords } from "../../modules/users/legal-name.ts";
 
 /**
  * MANDATORY VERIFICATION (OSO-1577): a person's own standing, the request for
- * the meeting, and the admin's side of "Verificeret af Theta".
+ * the meeting, and the admin's side of "Verificeret af Turba".
  *
  * THE FALLBACK FOR PEOPLE WITHOUT MITID is a video meeting with us. The person
  * asks here (`POST /me/verification-request`: a reason, and their consent to
@@ -216,10 +216,10 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Bed om et videomøde for at blive verificeret af Theta.",
+    summary: "Bed om et videomøde for at blive verificeret af Turba.",
     description:
       "OSO-1577: for somebody without MitID. `reason` says why; `consent` " +
-      "must be `true` (Theta sees the CPR number in the meeting and stores " +
+      "must be `true` (Turba sees the CPR number in the meeting and stores " +
       "only a one-way code of it) and its time is recorded. The operator is " +
       "told in the weekday morning mail and arranges the meeting by e-mail. One open request per " +
       "account: a second is `409 conflict`, as is asking when already verified.",
@@ -399,14 +399,14 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     unverified: "allowed",
     visibility: STAFF,
     tier: "internal",
-    summary: "Giv en bruger \"Verificeret af Theta\".",
+    summary: "Giv en bruger \"Verificeret af Turba\".",
     description:
       "Site admins only (OSO-1577). `cpr`: the CPR number read off the " +
       "person's photo ID in the meeting; an HMAC of it is stored, never the " +
       "number, and a number that already verifies ANOTHER account is `409 " +
       "cprAlreadyBound`, naming that account. Without `cpr`, a `note` is " +
       "required and says why (a test account, an App Store review account, " +
-      "somebody with no Danish CPR). Theta is 18+: an under-18 CPR is `422`, and " +
+      "somebody with no Danish CPR). Turba is 18+: an under-18 CPR is `422`, and " +
       "without a CPR that holds a birthdate `confirmedAdult` must be true. " +
       "Either way the grant records who gave " +
       "it and when, never expires, and closes the person's open request. " +
@@ -439,7 +439,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
             ],
           });
         }
-        // Theta is 18+ (vilkår for brug): read from the CPR's birthdate.
+        // Turba is 18+ (vilkår for brug): read from the CPR's birthdate.
         adultByCpr = isAdultByCpr(cpr);
         if (adultByCpr === false) {
           throw new Problem("validationFailed", {
@@ -482,7 +482,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
         if (await identityVerificationRepo.findLiveGrant(ctx, userId)) {
           throw new Problem("conflict", { message: t(adminMessages).verificationAlreadyGranted });
         }
-        // A person Theta's staff suspended or deleted (drizzle/0187). Staff
+        // A person Turba's staff suspended or deleted (drizzle/0187). Staff
         // are told why; the person is not in the room to read it.
         if (hash != null && (await bannedIdentitiesRepo.isIdentityBanned(ctx, "cpr", hash))) {
           throw new Problem("conflict", { message: t(adminMessages).verificationCprBanned });
@@ -564,7 +564,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
       "identity's binding is deleted, so it may verify another account at " +
       "once. `note` (optional) is kept with who did it, in the person card's " +
       "`supportLog`. `404` when the account holds no MitID; `409 conflict` " +
-      "for an identity Theta's staff barred by suspending or deleting the " +
+      "for an identity Turba's staff barred by suspending or deleting the " +
       "person. Answers the person's verification as `GET /admin/users/lookup` " +
       "shows it.",
     schema: { params: AdminUserIdParams, body: SupportActionBodySchema },
@@ -598,9 +598,9 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     url: "/admin/users/:id/verified-name",
     visibility: STAFF,
     tier: "internal",
-    summary: "Bekræft navnet på en person, Theta har verificeret.",
+    summary: "Bekræft navnet på en person, Turba har verificeret.",
     description:
-      "Site admins only (drizzle/0199). For a person verified by Theta in a " +
+      "Site admins only (drizzle/0199). For a person verified by Turba in a " +
       "meeting who asked for a confirmed name: `legalName` as it is on the " +
       "ID shown, at least two words. Turns the confirmed name on at once, " +
       "showing the first and the last word; the person can pick other words " +
@@ -645,7 +645,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     unverified: "allowed",
     visibility: STAFF,
     tier: "internal",
-    summary: "Tilbagekald en brugers \"Verificeret af Theta\".",
+    summary: "Tilbagekald en brugers \"Verificeret af Turba\".",
     description:
       "Site admins only (OSO-1577). The grant is kept as revoked, with who " +
       "revoked it and when, but WITHOUT its CPR hash, which is erased; the " +

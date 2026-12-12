@@ -33,7 +33,7 @@ export const VerificationSlugParams = z.object({
 });
 
 export const StartVerificationQuery = z.strictObject({
-  /** A path on this Theta to come back to; anything else becomes `/`. */
+  /** A path on this Turba to come back to; anything else becomes `/`. */
   returnTo: z.string().max(1000).optional(),
   /** `1`: open the provider's sign-up form rather than its login. */
   signup: z.enum(["1", "0", "true", "false"]).optional(),

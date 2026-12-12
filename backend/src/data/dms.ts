@@ -2623,7 +2623,7 @@ export async function evidenceMessages(
 
 /**
  * Which of the two routes this person has already used here (OSO-1594): a
- * report with no category (a group's admins, or plain spam to Theta) and a
+ * report with no category (a group's admins, or plain spam to Turba) and a
  * report of illegal content are one each, `dm_reports_unique` and
  * `dm_reports_illegal_unique`.
  */
@@ -2652,7 +2652,7 @@ export async function createReport(
     conversationId: number;
     reportedUserId: number;
     reportedById: number;
-    /** `null` is Theta's staff (OSO-1341). */
+    /** `null` is Turba's staff (OSO-1341). */
     groupId: number | null;
     reason: string | null;
     /** Set on an illegal-content report, which is always the staff's (OSO-1594). */
@@ -2718,7 +2718,7 @@ function reportGroupGate(ctx: DataContext) {
 }
 
 /**
- * One queue: a group's (`groupId`), or Theta's staff's (`null`, OSO-1341 — a
+ * One queue: a group's (`groupId`), or Turba's staff's (`null`, OSO-1341 — a
  * report filed where the two share no group). The staff queue's caller has
  * passed `requireSiteAdmin`, and `reportGroupGate` admits only staff to a
  * row with no group.
@@ -2735,7 +2735,7 @@ function notAboutViewer(viewer: number) {
   return sql`${dmReports.reportedUserId} IS DISTINCT FROM ${viewer}`;
 }
 
-/** Pending reports in Theta's staff queue, never one about the viewer. */
+/** Pending reports in Turba's staff queue, never one about the viewer. */
 export async function staffPendingReportCount(ctx: DataContext): Promise<number> {
   const viewer = ctx.viewer.id;
   if (viewer == null) return 0;
@@ -4171,7 +4171,7 @@ export interface ConversationV1View {
  */
 export interface SenderContext {
   mitIdVerified: boolean;
-  /** OSO-1577: a live "Verificeret af Theta" grant. */
+  /** OSO-1577: a live "Verificeret af Turba" grant. */
   thetaVerified: boolean;
   memberSince: Date;
   /**

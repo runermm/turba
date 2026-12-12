@@ -1,5 +1,5 @@
 /**
- * THE ROWS IN ENGLISH, for the statement when Theta is in English: each
+ * THE ROWS IN ENGLISH, for the statement when Turba is in English: each
  * criterion's name as WCAG 2.1 itself gives it (w3.org/TR/WCAG21), and the
  * plain sentence of wcagStatus.ts translated. The status lives only in
  * wcagStatus.ts; a row added there needs its English here

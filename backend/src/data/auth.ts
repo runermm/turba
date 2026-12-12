@@ -1108,7 +1108,7 @@ export async function setInviteAccepted(
 }
 
 /**
- * The invitee says no from inside Theta (OSO-1505): every open invitation of
+ * The invitee says no from inside Turba (OSO-1505): every open invitation of
  * theirs to the group is declined, as the e-mail link's decline does.
  */
 export async function declinePendingInvitesForUser(

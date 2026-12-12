@@ -9,7 +9,7 @@
  *
  * THIS USED TO BE SPELLED THREE WAYS. Six call sites read
  * `NEXT_PUBLIC_DISCOURSE_URL` directly and disagreed about the fallback —
- * `https://discourse.theta.dk` in four of them, `http://localhost:4200` in two,
+ * `https://discourse.turba.no` in four of them, `http://localhost:4200` in two,
  * against a backend whose actual dev default is 4000. All three were wrong
  * somewhere, and the only reason it never showed is that every deployed
  * environment sets the variable. One constant, one default.

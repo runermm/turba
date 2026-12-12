@@ -4,7 +4,7 @@ import { groupsRepo } from "../../data/index.ts";
 /**
  * LEAVING A GROUP — what `DELETE /groups/{ref}/membership` does, and what the
  * verification rules do when a membership they made stops matching
- * (contracts §6: "according to Theta's convention for leave"). One function,
+ * (contracts §6: "according to Turba's convention for leave"). One function,
  * so the rules cannot drift from the button.
  *
  *  - The LAST ADMIN cannot leave (G11), unless a parent-group admin still

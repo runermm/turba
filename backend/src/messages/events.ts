@@ -21,7 +21,7 @@ export default defineMessages({
       "En fil, der kun er nævnt i teksten, vedhæftes ikke. " +
       "Send den i feltet `attachments`.",
     externalImage:
-      "Adressen peger uden for Theta. Læg billedet op som " +
+      "Adressen peger uden for Turba. Læg billedet op som " +
       "en fil, og send dens `uploadId` i feltet `attachments`.",
     cannotEdit: "Du kan ikke redigere denne begivenhed.",
     groupsNotFound: "En eller flere grupper findes ikke.",
@@ -31,7 +31,7 @@ export default defineMessages({
     groupsRequired: "Vælg mindst én gruppe, eller opret begivenheden uden gruppe.",
     grouplessShape:
       "En begivenhed uden gruppe er åben for alle med linket. Den kan ikke være privat, gentages eller have en arrangerende gruppe eller en tilmeldingsgruppe.",
-    listedNeedsGroupless: "Kun en begivenhed uden gruppe kan vises på Theta.",
+    listedNeedsGroupless: "Kun en begivenhed uden gruppe kan vises på Turba.",
     cannotRemoveAttendees: "Du kan ikke fjerne deltagere fra denne begivenhed.",
     cannotRemoveAuthor: "Den, der oprettede begivenheden, kan ikke fjernes.",
     removedFromEvent: "Arrangørerne har fjernet dig fra begivenheden.",
@@ -80,7 +80,7 @@ export default defineMessages({
       "A file that is only mentioned in the text isn't attached. " +
       "Send it in the `attachments` field.",
     externalImage:
-      "The address points outside Theta. Upload the image as " +
+      "The address points outside Turba. Upload the image as " +
       "a file, and send its `uploadId` in the `attachments` field.",
     cannotEdit: "You can't edit this event.",
     groupsNotFound: "One or more groups don't exist.",
@@ -90,7 +90,7 @@ export default defineMessages({
     groupsRequired: "Pick at least one group, or create the event without a group.",
     grouplessShape:
       "An event without a group is open to anyone with the link. It can't be private, repeat, or have an organizing group or a sign-up group.",
-    listedNeedsGroupless: "Only an event without a group can be shown on Theta.",
+    listedNeedsGroupless: "Only an event without a group can be shown on Turba.",
     cannotRemoveAttendees: "You can't remove people from this event.",
     cannotRemoveAuthor: "The person who created the event can't be removed.",
     removedFromEvent: "The organizers have removed you from this event.",

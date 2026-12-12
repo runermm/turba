@@ -243,7 +243,7 @@ export async function dmReportRoutes(app: FastifyInstance): Promise<void> {
     },
   });
 
-  /* ------------------------------------------ Theta's staff queue (OSO-1341) */
+  /* ------------------------------------------ Turba's staff queue (OSO-1341) */
 
   /**
    * THE STAFF QUEUE: reports filed where the reporter and the reported person
@@ -258,7 +258,7 @@ export async function dmReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/dm-reports",
     visibility: STAFF,
     tier: "internal",
-    summary: "Thetas kø af anmeldte beskeder fra folk uden fælles gruppe.",
+    summary: "Turbas kø af anmeldte beskeder fra folk uden fælles gruppe.",
     description:
       "Site admins only (OSO-1341). Reports filed where the two share no " +
       "group, and every report filed as illegal content (`category`, " +
@@ -291,7 +291,7 @@ export async function dmReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/dm-reports/counts",
     visibility: STAFF,
     tier: "internal",
-    summary: "Hvor mange anmeldelser venter i Thetas kø.",
+    summary: "Hvor mange anmeldelser venter i Turbas kø.",
     description:
       "Site admins only (OSO-1341). The number beside the queue in the " +
       "admin menu: a resource of its own, as `/admin/feedbacks/counts` is, " +
@@ -308,7 +308,7 @@ export async function dmReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/dm-reports/:id",
     visibility: STAFF,
     tier: "internal",
-    summary: "Afslut en anmeldelse i Thetas kø: behandlet eller afvist.",
+    summary: "Afslut en anmeldelse i Turbas kø: behandlet eller afvist.",
     description:
       "Site admins only (OSO-1341). The group queue's PATCH for the staff " +
       "queue: `pending` is not accepted, a closed report is `409 conflict`, " +

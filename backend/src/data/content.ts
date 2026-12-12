@@ -373,7 +373,7 @@ export interface PostForWrite {
   createdAt: Date;
   deletedAt: Date | null;
   hiddenAt: Date | null;
-  /** OSO-1595: a hide by Theta's staff, which the group's moderators no longer read. */
+  /** OSO-1595: a hide by Turba's staff, which the group's moderators no longer read. */
   staffHiddenAt: Date | null;
   /** OSO-876 — read by the pin routes and by the flag route's `can` block. */
   pinnedAt: Date | null;
@@ -385,7 +385,7 @@ export interface PostForWrite {
   moderationMode: "flag_mode" | "approval_mode";
   viewerRole: "member" | "moderator" | "admin" | null;
   viewerStatus: "active" | "pending" | "banned" | "invited" | "expelled" | null;
-  /** The viewer admins this group's PARENT group (Theta::GroupAccess). */
+  /** The viewer admins this group's PARENT group (Turba::GroupAccess). */
   viewerParentAdmin: boolean;
 }
 
@@ -581,7 +581,7 @@ function feedSortKeySql(sort: FeedSort, alias: SqlAlias): SQL {
       /**
        * The old formula was `(views + posts_count * 3) / (age_days + 2)^1.5`.
        * There is no `views` column here: it counted Discourse topic
-       * impressions, a number no Theta surface ever displayed and no product
+       * impressions, a number no Turba surface ever displayed and no product
        * decision used. Engagement is replies and reactions, both of which are
        * real rows. Reactors, not reactions: one person may hold up to 20
        * emojis on a post since OSO-1242, and that is not 20 people's interest.
@@ -2663,7 +2663,7 @@ export async function pollsFor(
 /**
  * The ancestor-group affiliation chip: an author who actively ADMINS an
  * ancestor of the group the content sits in gets a chip naming it
- * (`Theta::Affiliations.context_for_category`). Since OSO-1375 the tree is
+ * (`Turba::Affiliations.context_for_category`). Since OSO-1375 the tree is
  * three deep, so it names the NEAREST such ancestor the viewer may list (D6).
  * One query for a whole page.
  *
@@ -3089,7 +3089,7 @@ export async function updatePostBody(
  *
  * SOFT, and immediate. Discourse's grace-period branch left the post fully
  * visible for 24 hours with its body rewritten to "(emne slettet af
- * forfatteren)", and for a Theta group moderator deleting somebody else's post
+ * forfatteren)", and for a Turba group moderator deleting somebody else's post
  * it matched no branch at all — the post silently survived while the API
  * answered success (OSO-305). Here `deleted_at` is set now, and every read
  * predicate in this file already filters on it.
@@ -3480,7 +3480,7 @@ export async function unpublishedWithNothingPendingForJob(
 
 /**
  * The group's own moderation policy, applied at write time
- * (`Theta::ModerationChecker`). Returns true when the new post must be held.
+ * (`Turba::ModerationChecker`). Returns true when the new post must be held.
  *
  * Admins and moderators of the group are trusted and skip both checks, exactly
  * as the plugin did.
@@ -4071,7 +4071,7 @@ export async function replacePolls(
         votersVisible: definition.votersVisible,
         // `results` and `closeAt` were columns nothing wrote until OSO-548, so
         // every poll took `always`/`null` and the withheld-result branch of
-        // `pollResultsVisibleTo` was unreachable for anything Theta created.
+        // `pollResultsVisibleTo` was unreachable for anything Turba created.
         results: definition.results,
         closeAt: definition.closeAt,
         // Not `now()`, which is one instant for the whole transaction: the
@@ -4892,7 +4892,7 @@ export async function threadPage(
 ): Promise<ThreadPage> {
   // `limit + 1` is how `hasMore` is answered without a second COUNT (§1.3).
   const fetch = params.limit + 1;
-  // OSO-1595: a comment Theta's staff hid stays out of a moderator's thread;
+  // OSO-1595: a comment Turba's staff hid stays out of a moderator's thread;
   // only its author still reads it.
   const hiddenFilter = params.includeHidden && !params.visibleOnly
     ? sql`AND (c.staff_hidden_at IS NULL OR c.author_id = ${ctx.viewer.id ?? 0})`

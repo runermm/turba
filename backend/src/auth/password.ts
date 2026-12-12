@@ -123,7 +123,7 @@ async function verifyLegacyPbkdf2(
   return timingSafeEqual(derived, expected);
 }
 
-/** The only PBKDF2 shape any Theta account has ever used. */
+/** The only PBKDF2 shape any Turba account has ever used. */
 export const LEGACY_DIGEST = "sha256";
 export const LEGACY_KEY_LENGTH = 32;
 

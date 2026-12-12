@@ -3,7 +3,7 @@ import { defineMessages, klCase } from "../core";
 /**
  * Mandatory verification (OSO-1577): the sheet an unverified person meets, the
  * request for a meeting, the nudge that names the date, the "Verificeret af
- * Theta" badge and what is kept for them until they are verified.
+ * Turba" badge and what is kept for them until they are verified.
  *
  * THE SAME SENTENCES AS THE APP'S (`mobile/src/i18n/messages/verification.ts`):
  * reword one, reword the other.
@@ -18,7 +18,7 @@ export default defineMessages({
     // The sheet
     sheetTitle: "Bekræft, at du er dig",
     sheetWhyAnnounced: (date: string) =>
-      `På Theta møder du rigtige mennesker. Fra den ${date} skal du være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder.`,
+      `På Turba møder du rigtige mennesker. Fra den ${date} skal du være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder.`,
     noMitid: "Har du ikke MitID?",
     whyLink: "Hvorfor skal jeg verificere mig?",
     mitidPromise:
@@ -28,12 +28,12 @@ export default defineMessages({
     heldBody:
       "Vi husker det for dig. Så snart du er verificeret, bliver du medlem, eller din anmodning bliver sendt til gruppens administratorer.",
     // The meeting request
-    requestTitle: "Bliv verificeret af Theta",
+    requestTitle: "Bliv verificeret af Turba",
     requestIntro:
       "Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Du viser et pas eller kørekort med dit CPR-nummer til kameraet. Du sender os ikke noget. Det kan tage op til 7 dage, før vi vender tilbage, men vi prøver at komme igennem anmodningerne så hurtigt som muligt.",
     reasonLabel: "Hvorfor kan du ikke bruge MitID?",
     consentLabel:
-      "Jeg giver samtykke til, at Theta ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.",
+      "Jeg giver samtykke til, at Turba ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.",
     send: "Send anmodning",
     sending: "Sender…",
     back: "Tilbage til MitID",
@@ -49,9 +49,9 @@ export default defineMessages({
     enforcedBody:
       "Du skal være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.",
     // Badge and status
-    verifiedByTheta: "Verificeret af Theta",
-    confirmedByTheta: (date: string) => `Bekræftet af Theta den ${date}`,
-    byThetaExplained: "Theta har bekræftet din identitet. Du kan også tilføje MitID; så står der MitID på dit mærke.",
+    verifiedByTheta: "Verificeret af Turba",
+    confirmedByTheta: (date: string) => `Bekræftet af Turba den ${date}`,
+    byThetaExplained: "Turba har bekræftet din identitet. Du kan også tilføje MitID; så står der MitID på dit mærke.",
     // What is kept until then
     heldHeading: "Venter på, at du bliver verificeret",
     heldJoinsIntro: "Du bliver medlem af disse grupper, eller din anmodning bliver sendt, så snart du er verificeret:",
@@ -76,7 +76,7 @@ export default defineMessages({
     launchBody: (name: string) =>
       `Vi har gemt ${name}. Fællesskabet bliver oprettet, så snart du er verificeret. Det tager under et minut med MitID.`,
     launchMeeting:
-      "Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Theta har verificeret dig.",
+      "Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Turba har verificeret dig.",
     launchHint: "Før fællesskabet bliver oprettet, skal du bekræfte, at du er dig, med MitID.",
     launchCreated: (name: string) => `Du er verificeret, og ${name} er oprettet.`,
     launchCreating: (name: string) => `Du er verificeret. ${name} bliver oprettet…`,
@@ -91,7 +91,7 @@ export default defineMessages({
     // The sheet
     sheetTitle: "Confirm it's really you",
     sheetWhyAnnounced: (date) =>
-      `On Theta you meet real people. From ${date} you need to be verified to post, comment, react, join groups and send messages.`,
+      `On Turba you meet real people. From ${date} you need to be verified to post, comment, react, join groups and send messages.`,
     noMitid: "Don't have MitID?",
     whyLink: "Why do I have to verify?",
     mitidPromise:
@@ -100,12 +100,12 @@ export default defineMessages({
     heldBody:
       "We'll remember it for you. As soon as you're verified you become a member, or your request is sent to the group's admins.",
     // The meeting request
-    requestTitle: "Get verified by Theta",
+    requestTitle: "Get verified by Turba",
     requestIntro:
       "If you can't use MitID, we can verify you in a short video meeting. You show a passport or driving licence with your CPR number to the camera. You don't send us anything. It can take up to 7 days before you hear from us, but we try to get through the requests as quickly as we can.",
     reasonLabel: "Why can't you use MitID?",
     consentLabel:
-      "I consent to Theta seeing my CPR number in the meeting and storing only a one-way code of it, so the same number can't verify two accounts.",
+      "I consent to Turba seeing my CPR number in the meeting and storing only a one-way code of it, so the same number can't verify two accounts.",
     send: "Send request",
     sending: "Sending…",
     back: "Back to MitID",
@@ -121,9 +121,9 @@ export default defineMessages({
     enforcedBody:
       "You need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with MitID.",
     // Badge and status
-    verifiedByTheta: "Verified by Theta",
-    confirmedByTheta: (date) => `Confirmed by Theta on ${date}`,
-    byThetaExplained: "Theta has confirmed your identity. You can add MitID as well; your badge then says MitID.",
+    verifiedByTheta: "Verified by Turba",
+    confirmedByTheta: (date) => `Confirmed by Turba on ${date}`,
+    byThetaExplained: "Turba has confirmed your identity. You can add MitID as well; your badge then says MitID.",
     // What is kept until then
     heldHeading: "Waiting for you to be verified",
     heldJoinsIntro: "You become a member of these groups, or your request is sent, as soon as you're verified:",
@@ -147,7 +147,7 @@ export default defineMessages({
     launchBody: (name) =>
       `We have saved ${name}. The community is created as soon as you're verified. It takes less than a minute with MitID.`,
     launchMeeting:
-      "If you can't use MitID, we can verify you in a short video meeting. Your community is created as soon as Theta has verified you.",
+      "If you can't use MitID, we can verify you in a short video meeting. Your community is created as soon as Turba has verified you.",
     launchHint: "Before the community is created, you confirm it's really you with MitID.",
     launchCreated: (name) => `You're verified, and ${name} has been created.`,
     launchCreating: (name) => `You're verified. ${name} is being created…`,

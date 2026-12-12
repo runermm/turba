@@ -27,7 +27,7 @@ export default defineMessages({
     loadingSettings: "Henter indstillinger …",
   },
   en: {
-    whenQuestion: "When do you want Theta notifications?",
+    whenQuestion: "When do you want Turba notifications?",
     togglePostsLabel: "For every new post",
     togglePostsHint: "When someone writes a new post",
     toggleCommentsLabel: "For every new comment",

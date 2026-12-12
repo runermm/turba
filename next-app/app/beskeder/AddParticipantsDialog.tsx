@@ -41,7 +41,7 @@ export function canAddAnyone(conversation: Conversation): boolean {
 /**
  * "TILFØJ DELTAGERE": ONE WAY IN FOR BOTH (Niels, 2026-12-06). The link and
  * its QR code on top, where the viewer `can.inviteLink` (a group
- * conversation), then the search for people on Theta, where they
+ * conversation), then the search for people on Turba, where they
  * `can.addParticipants`. A full conversation has the link part alone (there
  * to see and replace, never to make), a 1:1 the search, and a link part that starts
  * a NEW group conversation with the two of them (`StartGroupWithLink`).

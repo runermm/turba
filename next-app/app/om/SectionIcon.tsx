@@ -2,12 +2,12 @@ import { FAQ_GLYPH } from "@/components/HeaderIcons";
 
 /**
  * THE MARK BEFORE A BOX'S HEADING on /om (OSO-1684), each in the same green
- * square: Theta's mark for the platform, Os & Data's dandelion for the
+ * square: Turba's mark for the platform, Os & Data's dandelion for the
  * project, an open book for the questions, a question mark for Ofte stillede spørgsmål.
  * In Windows high contrast the square is an outline and the mark the text
  * colour.
  *
- * Theta's mark is its favicon used as a MASK over the text colour; the other
+ * Turba's mark is its favicon used as a MASK over the text colour; the other
  * two are lines in `currentColor`. So all three take the square's colour in
  * every theme. Decoration: the heading beside it says what the box is.
  */

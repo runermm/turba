@@ -9,7 +9,7 @@ export type GroupReportReason = Schemas["GroupReportReason"];
 export const GROUP_REPORT_REASONS: readonly GroupReportReason[] = ["spam", "hateful", "impersonation", "other"];
 
 /**
- * Report a group to Theta's own team (OSO-1527), never to its admins. A
+ * Report a group to Turba's own team (OSO-1527), never to its admins. A
  * second while the first is open is `409 conflict`.
  */
 export async function reportGroup(
@@ -21,7 +21,7 @@ export async function reportGroup(
   );
 }
 
-/** A report in Theta's staff queue on `/admin/reports`. Site admins only. */
+/** A report in Turba's staff queue on `/admin/reports`. Site admins only. */
 export type AdminGroupReport = Schemas["AdminGroupReport"];
 
 export async function getStaffGroupReports(

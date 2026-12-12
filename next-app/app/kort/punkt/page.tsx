@@ -3,7 +3,7 @@ import { EventMap } from "@/components/EventMap";
 import { getT } from "@/lib/i18n/server";
 import mg from "@/lib/i18n/messages/groups";
 
-/** A title, though only the app's WebView opens it (WCAG 2.4.2): "Kort | Theta". */
+/** A title, though only the app's WebView opens it (WCAG 2.4.2): "Kort | Turba". */
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT(mg)).map };
 }

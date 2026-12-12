@@ -3,8 +3,8 @@ import { notifyBatch } from "./service.ts";
 import { NOTIFICATION_TYPES } from "./types.ts";
 
 /**
- * A MESSAGE FROM THETA (`thetaMessage`): one sentence from Theta's staff and a
- * path on Theta, to a list of people. Run from `tools/theta-message.ts`, on
+ * A MESSAGE FROM THETA (`thetaMessage`): one sentence from Turba's staff and a
+ * path on Turba, to a list of people. Run from `tools/theta-message.ts`, on
  * the system context; there is no route.
  *
  * One `notifyBatch`, so a list of a few thousand is a handful of statements
@@ -18,7 +18,7 @@ export const THETA_MESSAGE_TEXT_MAX = 200;
 export interface ThetaMessageInput {
   userIds: readonly number[];
   text: string;
-  /** A path on Theta, e.g. `/grupper/367066345690148`. Never another site. */
+  /** A path on Turba, e.g. `/grupper/367066345690148`. Never another site. */
   href: string;
 }
 
@@ -31,7 +31,7 @@ export function thetaMessageProblem(input: ThetaMessageInput): string | null {
   }
   const href = input.href;
   if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/\\")) {
-    return "the link must be a path on Theta, starting with a single /";
+    return "the link must be a path on Turba, starting with a single /";
   }
   if (input.userIds.length === 0) return "there is nobody to send it to";
   return null;

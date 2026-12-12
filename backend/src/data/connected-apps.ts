@@ -485,7 +485,7 @@ export async function liveUsers(
 /**
  * Of `ids`, the live non-bot accounts an app may NOTIFY: those with a live
  * consent to the app, or an active membership in a group the app is installed
- * in (contracts §4 — an app reaches its own people, not everyone on Theta).
+ * in (contracts §4 — an app reaches its own people, not everyone on Turba).
  * Read as the app's bot: the consent arm is `connected_app_consents_app_select`,
  * the membership arm `memberships_select` for a member of those groups.
  */

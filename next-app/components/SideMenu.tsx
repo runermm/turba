@@ -1086,7 +1086,7 @@ export function SideMenu({
    * NEVER PAST THE BOTTOM OF THE WINDOW. The column pins the menu at
    * `top-[4.5625rem]`, but anything above it — the MitID banner — pushes it
    * lower until the page scrolls, and a fixed height then ran Feedback and
-   * Om Theta off the bottom. So its height is what is left below its own top,
+   * Om Turba off the bottom. So its height is what is left below its own top,
    * measured on load, scroll and resize: a banner squeezes it, and scrolling the
    * banner away gives the room back. The CSS height is only the first guess
    * before this runs.

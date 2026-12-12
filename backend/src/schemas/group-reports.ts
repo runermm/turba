@@ -26,7 +26,7 @@ export const GroupReportReceiptSchema = z
   })
   .meta({ id: "GroupReportReceipt" });
 
-/** A report in Theta's staff queue (`/admin/reports`). */
+/** A report in Turba's staff queue (`/admin/reports`). */
 export const AdminGroupReportSchema = z
   .object({
     id: entityId("groupReport"),

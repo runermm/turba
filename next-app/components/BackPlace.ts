@@ -38,7 +38,7 @@ export interface Place {
  * back link names where it goes ("‹ Albumklubben", never "‹ Tilbage";
  * CONVENTIONS.md, "One back arrow"), and a task page is opened from many places:
  * a post in the feed or in a group, a conversation, a profile, Inviter til
- * Theta.
+ * Turba.
  *
  * WHEN THERE IS A PAGE BEHIND, THE LINK IS ALWAYS THAT PAGE, so `BackLink`
  * steps back to it with its "‹" and the task's own "done" (`router.back()`)

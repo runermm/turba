@@ -6,7 +6,7 @@
  * link saved before it did.
  *
  * A bare host ("albumklubben.dk") gets `https://`: as typed, an `href` made it
- * a path on Theta. `host:8080` is a port, not a scheme. Anything that is not
+ * a path on Turba. `host:8080` is a port, not a scheme. Anything that is not
  * http(s) is no link, and neither is an e-mail address, which `https://` would
  * turn into a login name for the host. `URL` encodes what the browser would
  * have (spaces in a maps search).

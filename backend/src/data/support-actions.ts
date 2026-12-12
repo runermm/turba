@@ -5,7 +5,7 @@ import type { DataContext } from "./context.ts";
 
 /**
  * ONE MITID, ONE ACCOUNT; ONE FREE NAME CHANGE (drizzle/0201), and what
- * Theta's support may do about either on /admin.
+ * Turba's support may do about either on /admin.
  *
  * A MitID identity never moves between accounts: the trigger on
  * `user_profiles` refuses to bind an identity whose `mitid_bindings` row

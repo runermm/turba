@@ -2,7 +2,7 @@ import { defineMessages } from "../core";
 
 /**
  * `/admin/verificering` (OSO-1577): the requests for a meeting, granting and
- * revoking "Verificeret af Theta", and the announcement of the date.
+ * revoking "Verificeret af Turba", and the announcement of the date.
  * Every side is written out key by key, as `verificationGate.ts` says why.
  * The Greenlandic review leaves the site admins' own pages out; should this
  * one be listed there, its texts are ready to be read.
@@ -11,7 +11,7 @@ export default defineMessages({
   da: {
     nav: "Verificering",
     pageTitle: "Verificering – Admin",
-    intro: "Mødeanmodninger fra folk uden MitID, og hvem Theta selv har verificeret.",
+    intro: "Mødeanmodninger fra folk uden MitID, og hvem Turba selv har verificeret.",
 
     statusTitle: "Reglen",
     noDate: "Der er ikke sat en dato. Verificering er frivillig.",
@@ -46,7 +46,7 @@ export default defineMessages({
     lookupTitle: "Verificér en konto uden anmodning",
     lookupIntro: "Til testkonti, App Store-reviewkonti og andre, der ikke har sendt en anmodning. Slå personen op på e-mail eller id.",
     statusMitid: (when: string) => `Verificeret med MitID ${when}.`,
-    statusTheta: (when: string, by: string | null) => (by ? `Verificeret af Theta ${when} af ${by}.` : `Verificeret af Theta ${when}.`),
+    statusTheta: (when: string, by: string | null) => (by ? `Verificeret af Turba ${when} af ${by}.` : `Verificeret af Turba ${when}.`),
     statusThetaCpr: "Med CPR-nummer.",
     statusThetaNote: (note: string) => `Note: ${note}`,
     statusNone: "Ikke verificeret.",
@@ -55,7 +55,7 @@ export default defineMessages({
     revoking: "Tilbagekalder…",
     revokeConfirmTitle: "Tilbagekald verificeringen?",
     revokeConfirmBody: (name: string) =>
-      `${name} er ikke længere verificeret af Theta og kan kun læse med, når verificering er obligatorisk. Medlemskaber bliver stående.`,
+      `${name} er ikke længere verificeret af Turba og kan kun læse med, når verificering er obligatorisk. Medlemskaber bliver stående.`,
 
     grantHeading: (name: string) => `Verificér ${name}`,
     cprLabel: "CPR-nummer",
@@ -74,12 +74,12 @@ export default defineMessages({
     releasingMitid: "Frigiver …",
     releaseMitidTitle: "Frigiv MitID?",
     releaseMitidBody: "Kontoen mister sin verificering og sit bekræftede navn. MitID kan derefter bruges på en anden konto.",
-    releaseMitidBanned: "MitID kan ikke frigives: personen er suspenderet eller slettet af Theta.",
+    releaseMitidBanned: "MitID kan ikke frigives: personen er suspenderet eller slettet af Turba.",
     supportLogEntry: (kind: "name_change" | "mitid_release", who: string | null, at: string, note: string | null) =>
       `${kind === "name_change" ? "Ekstra navneskift" : "MitID frigivet"} ${at}${who ? ` af ${who}` : ""}${note ? `: ${note}` : ""}`,
     grant: "Verificér",
     granting: "Verificerer…",
-    granted: (name: string) => `${name} er nu verificeret af Theta.`,
+    granted: (name: string) => `${name} er nu verificeret af Turba.`,
     cancel: "Annullér",
     nameHeading: (name: string) => `Bekræft navnet på ${name}`,
     nameLabel: "Fulde navn (som på legitimationen)",
@@ -89,12 +89,12 @@ export default defineMessages({
     nameConfirmed: (name: string) => `${name} har nu et bekræftet navn.`,
     nameNeedsTwo: "Skriv mindst to navne.",
     verifiedName: (legalName: string, source: "mitid" | "theta") =>
-      `Navn bekræftet ${source === "mitid" ? "med MitID" : "af Theta ud fra legitimation"}: ${legalName}`,
+      `Navn bekræftet ${source === "mitid" ? "med MitID" : "af Turba ud fra legitimation"}: ${legalName}`,
   },
   en: {
     nav: "Verification",
     pageTitle: "Verification – Admin",
-    intro: "Meeting requests from people without MitID, and who Theta has verified itself.",
+    intro: "Meeting requests from people without MitID, and who Turba has verified itself.",
 
     statusTitle: "The rule",
     noDate: "No date is set. Verification is optional.",
@@ -129,7 +129,7 @@ export default defineMessages({
     lookupTitle: "Verify an account without a request",
     lookupIntro: "For test accounts, App Store review accounts and others who have not sent a request. Look the person up by email or id.",
     statusMitid: (when) => `Verified with MitID ${when}.`,
-    statusTheta: (when, by) => (by ? `Verified by Theta ${when} by ${by}.` : `Verified by Theta ${when}.`),
+    statusTheta: (when, by) => (by ? `Verified by Turba ${when} by ${by}.` : `Verified by Turba ${when}.`),
     statusThetaCpr: "With a CPR number.",
     statusThetaNote: (note) => `Note: ${note}`,
     statusNone: "Not verified.",
@@ -138,7 +138,7 @@ export default defineMessages({
     revoking: "Revoking…",
     revokeConfirmTitle: "Revoke the verification?",
     revokeConfirmBody: (name) =>
-      `${name} is no longer verified by Theta and can only read along once verification is mandatory. Memberships stay.`,
+      `${name} is no longer verified by Turba and can only read along once verification is mandatory. Memberships stay.`,
 
     grantHeading: (name) => `Verify ${name}`,
     cprLabel: "CPR number",
@@ -157,12 +157,12 @@ export default defineMessages({
     releasingMitid: "Releasing …",
     releaseMitidTitle: "Release MitID?",
     releaseMitidBody: "The account loses its verification and its confirmed name. The MitID can then be used on another account.",
-    releaseMitidBanned: "The MitID can't be released: Theta has suspended or deleted the person.",
+    releaseMitidBanned: "The MitID can't be released: Turba has suspended or deleted the person.",
     supportLogEntry: (kind, who, at, note) =>
       `${kind === "name_change" ? "Extra name change" : "MitID released"} ${at}${who ? ` by ${who}` : ""}${note ? `: ${note}` : ""}`,
     grant: "Verify",
     granting: "Verifying…",
-    granted: (name) => `${name} is now verified by Theta.`,
+    granted: (name) => `${name} is now verified by Turba.`,
     cancel: "Cancel",
     nameHeading: (name) => `Confirm the name of ${name}`,
     nameLabel: "Full name (as on the ID)",
@@ -172,13 +172,13 @@ export default defineMessages({
     nameConfirmed: (name) => `${name} now has a confirmed name.`,
     nameNeedsTwo: "Enter at least two names.",
     verifiedName: (legalName, source) =>
-      `Name confirmed ${source === "mitid" ? "with MitID" : "by Theta from an ID"}: ${legalName}`,
+      `Name confirmed ${source === "mitid" ? "with MitID" : "by Turba from an ID"}: ${legalName}`,
   },
   // English until translated: no guessed Greenlandic.
   kl: {
     nav: "Verification",
     pageTitle: "Verification – Admin",
-    intro: "Meeting requests from people without MitID, and who Theta has verified itself.",
+    intro: "Meeting requests from people without MitID, and who Turba has verified itself.",
 
     statusTitle: "The rule",
     noDate: "No date is set. Verification is optional.",
@@ -213,7 +213,7 @@ export default defineMessages({
     lookupTitle: "Verify an account without a request",
     lookupIntro: "For test accounts, App Store review accounts and others who have not sent a request. Look the person up by email or id.",
     statusMitid: (when) => `Verified with MitID ${when}.`,
-    statusTheta: (when, by) => (by ? `Verified by Theta ${when} by ${by}.` : `Verified by Theta ${when}.`),
+    statusTheta: (when, by) => (by ? `Verified by Turba ${when} by ${by}.` : `Verified by Turba ${when}.`),
     statusThetaCpr: "With a CPR number.",
     statusThetaNote: (note) => `Note: ${note}`,
     statusNone: "Not verified.",
@@ -222,7 +222,7 @@ export default defineMessages({
     revoking: "Revoking…",
     revokeConfirmTitle: "Revoke the verification?",
     revokeConfirmBody: (name) =>
-      `${name} is no longer verified by Theta and can only read along once verification is mandatory. Memberships stay.`,
+      `${name} is no longer verified by Turba and can only read along once verification is mandatory. Memberships stay.`,
 
     grantHeading: (name) => `Verify ${name}`,
     cprLabel: "CPR number",
@@ -241,12 +241,12 @@ export default defineMessages({
     releasingMitid: "Frigiver …",
     releaseMitidTitle: "Frigiv MitID?",
     releaseMitidBody: "Kontoen mister sin verificering og sit bekræftede navn. MitID kan derefter bruges på en anden konto.",
-    releaseMitidBanned: "MitID kan ikke frigives: personen er suspenderet eller slettet af Theta.",
+    releaseMitidBanned: "MitID kan ikke frigives: personen er suspenderet eller slettet af Turba.",
     supportLogEntry: (kind, who, at, note) =>
       `${kind === "name_change" ? "Ekstra navneskift" : "MitID frigivet"} ${at}${who ? ` af ${who}` : ""}${note ? `: ${note}` : ""}`,
     grant: "Verify",
     granting: "Verifying…",
-    granted: (name) => `${name} is now verified by Theta.`,
+    granted: (name) => `${name} is now verified by Turba.`,
     cancel: "Cancel",
     nameHeading: (name) => `Confirm the name of ${name}`,
     nameLabel: "Full name (as on the ID)",
@@ -256,7 +256,7 @@ export default defineMessages({
     nameConfirmed: (name) => `${name} now has a confirmed name.`,
     nameNeedsTwo: "Enter at least two names.",
     verifiedName: (legalName, source) =>
-      `Name confirmed ${source === "mitid" ? "with MitID" : "by Theta from an ID"}: ${legalName}`,
+      `Name confirmed ${source === "mitid" ? "with MitID" : "by Turba from an ID"}: ${legalName}`,
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: [

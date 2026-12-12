@@ -17,7 +17,7 @@ export default defineMessages({
      */
     fixReplySubject: "Vi har rettet det, du skrev om",
     fixReplyBody:
-      "Tak fordi du sagde til. Det, du skrev om, er nu rettet i Theta.\n\n" +
+      "Tak fordi du sagde til. Det, du skrev om, er nu rettet i Turba.\n\n" +
       "Skriv endelig igen, hvis du støder på noget andet.",
     linearIssueNotFound: "Linear har ingen sag med det nummer.",
     linearIssueAlreadyLinked: "Feedbacken er allerede knyttet til en anden Linear-sag.",
@@ -25,12 +25,12 @@ export default defineMessages({
       "CPR-verificering er ikke sat op i dette miljø. Giv verificeringen med en note i stedet.",
     verificationCprInvalid: "Det ligner ikke et CPR-nummer. Skriv de ti cifre, med eller uden bindestreg.",
     verificationNoteRequired: "Skriv en note, når der ikke er et CPR-nummer.",
-    verificationUnderage: "Personen er ikke fyldt 18 år ifølge CPR-nummeret. Theta er kun for voksne.",
+    verificationUnderage: "Personen er ikke fyldt 18 år ifølge CPR-nummeret. Turba er kun for voksne.",
     verificationConfirmAdult: "Bekræft, at du har set dokumentation for, at personen er fyldt 18 år.",
     mitidNothingToRelease: "Kontoen har intet MitID at frigive.",
-    mitidReleaseBanned: "Dette MitID er spærret, fordi Theta har suspenderet eller slettet personen. Det kan ikke frigives.",
+    mitidReleaseBanned: "Dette MitID er spærret, fordi Turba har suspenderet eller slettet personen. Det kan ikke frigives.",
     verificationNoteHasCpr: "Noten må ikke indeholde et CPR-nummer. Skriv nummeret i CPR-feltet, hvor det ikke bliver gemt.",
-    verificationAlreadyGranted: "Brugeren er allerede verificeret af Theta.",
+    verificationAlreadyGranted: "Brugeren er allerede verificeret af Turba.",
     verificationCprTaken: (who: string) => `CPR-nummeret er allerede brugt til at verificere ${who}.`,
     verificationNoDate: "Der er ikke sat en dato for obligatorisk verificering.",
     verificationAlreadyAnnounced: "Varslingsmailen er allerede sendt for denne dato.",
@@ -40,7 +40,7 @@ export default defineMessages({
     staffCannotDeleteSelf: "Din egen konto sletter du under Indstillinger.",
     staffSoleGroupAdmin: (names: string) =>
       `Personen er den eneste administrator af ${names}. Gør en anden til administrator, før kontoen slettes.`,
-    verificationCprBanned: "Personen med dette CPR-nummer er udelukket fra Theta.",
+    verificationCprBanned: "Personen med dette CPR-nummer er udelukket fra Turba.",
   },
   en: {
     siteAdminsOnly: "Only platform admins have access to this.",
@@ -52,7 +52,7 @@ export default defineMessages({
     reviewAccountCannotInvite: "The app review account cannot invite. Turn App review account off first.",
     fixReplySubject: "We've fixed what you wrote to us about",
     fixReplyBody:
-      "Thanks for letting us know. What you wrote about is now fixed in Theta.\n\n" +
+      "Thanks for letting us know. What you wrote about is now fixed in Turba.\n\n" +
       "Do write again if you run into anything else.",
     linearIssueNotFound: "Linear has no issue with that number.",
     linearIssueAlreadyLinked: "This feedback is already linked to another Linear issue.",
@@ -60,12 +60,12 @@ export default defineMessages({
       "CPR verification isn't set up in this environment. Grant the verification with a note instead.",
     verificationCprInvalid: "That doesn't look like a CPR number. Enter the ten digits, with or without the dash.",
     verificationNoteRequired: "Write a note when there is no CPR number.",
-    verificationUnderage: "According to the CPR number, this person is under 18. Theta is for adults only.",
+    verificationUnderage: "According to the CPR number, this person is under 18. Turba is for adults only.",
     verificationConfirmAdult: "Confirm that you have seen proof that the person is 18 or older.",
     mitidNothingToRelease: "The account has no MitID to release.",
-    mitidReleaseBanned: "This MitID is barred because Theta suspended or deleted the person. It cannot be released.",
+    mitidReleaseBanned: "This MitID is barred because Turba suspended or deleted the person. It cannot be released.",
     verificationNoteHasCpr: "The note must not contain a CPR number. Enter the number in the CPR field, where it is not stored.",
-    verificationAlreadyGranted: "The user is already verified by Theta.",
+    verificationAlreadyGranted: "The user is already verified by Turba.",
     verificationCprTaken: (who) => `The CPR number has already been used to verify ${who}.`,
     verificationNoDate: "No date has been set for mandatory verification.",
     verificationAlreadyAnnounced: "The announcement email has already been sent for this date.",
@@ -75,7 +75,7 @@ export default defineMessages({
     staffCannotDeleteSelf: "You delete your own account under Settings.",
     staffSoleGroupAdmin: (names) =>
       `This person is the only admin of ${names}. Make someone else an admin before the account is deleted.`,
-    verificationCprBanned: "The person with this CPR number is barred from Theta.",
+    verificationCprBanned: "The person with this CPR number is barred from Turba.",
   },
   kl: {
     siteAdminsOnly: "Theta-p aqutsisui kisimik uunga isersinnaatitaapput.",
@@ -89,7 +89,7 @@ export default defineMessages({
     // guessed Greenlandic sentence would be worse than a Danish one.
     fixReplySubject: "Vi har rettet det, du skrev om",
     fixReplyBody:
-      "Tak fordi du sagde til. Det, du skrev om, er nu rettet i Theta.\n\n" +
+      "Tak fordi du sagde til. Det, du skrev om, er nu rettet i Turba.\n\n" +
       "Skriv endelig igen, hvis du støder på noget andet.",
     // English until translated: no guessed Greenlandic.
     linearIssueNotFound: "Linear has no issue with that number.",
@@ -99,12 +99,12 @@ export default defineMessages({
       "CPR verification isn't set up in this environment. Grant the verification with a note instead.",
     verificationCprInvalid: "That doesn't look like a CPR number. Enter the ten digits, with or without the dash.",
     verificationNoteRequired: "Write a note when there is no CPR number.",
-    verificationUnderage: "According to the CPR number, this person is under 18. Theta is for adults only.",
+    verificationUnderage: "According to the CPR number, this person is under 18. Turba is for adults only.",
     verificationConfirmAdult: "Confirm that you have seen proof that the person is 18 or older.",
     mitidNothingToRelease: "The account has no MitID to release.",
-    mitidReleaseBanned: "This MitID is barred because Theta suspended or deleted the person. It cannot be released.",
+    mitidReleaseBanned: "This MitID is barred because Turba suspended or deleted the person. It cannot be released.",
     verificationNoteHasCpr: "The note must not contain a CPR number. Enter the number in the CPR field, where it is not stored.",
-    verificationAlreadyGranted: "The user is already verified by Theta.",
+    verificationAlreadyGranted: "The user is already verified by Turba.",
     verificationCprTaken: (who) => `The CPR number has already been used to verify ${who}.`,
     verificationNoDate: "No date has been set for mandatory verification.",
     verificationAlreadyAnnounced: "The announcement email has already been sent for this date.",
@@ -115,7 +115,7 @@ export default defineMessages({
     staffCannotDeleteSelf: "Din egen konto sletter du under Indstillinger.",
     staffSoleGroupAdmin: (names) =>
       `Personen er den eneste administrator af ${names}. Gør en anden til administrator, før kontoen slettes.`,
-    verificationCprBanned: "Personen med dette CPR-nummer er udelukket fra Theta.",
+    verificationCprBanned: "Personen med dette CPR-nummer er udelukket fra Turba.",
   },
   klPending: [
     "staffCannotSuspendSiteAdmin", "staffCannotSuspendSelf", "staffCannotDeleteSiteAdmin",

@@ -333,7 +333,7 @@ function postNotificationData(post: PostContext, actor: Actor): NotificationData
  * contradict the general rule that they are separate events.
  *
  * A comment HELD FOR MODERATION notifies nobody. The plugin notified anyway —
- * `Jobs::PostAlert` and the Theta hooks both ran on the `post_created` event,
+ * `Jobs::PostAlert` and the Turba hooks both ran on the `post_created` event,
  * before `ModerationChecker` had hidden anything — so a post caught by the
  * wordlist still pushed its text to the thread. Quirk NP5.
  */
@@ -1127,7 +1127,7 @@ export async function notifyMembershipSuspensionEnded(
 }
 
 /**
- * Theta's team closed somebody's report of a group (OSO-1527). The reporter
+ * Turba's team closed somebody's report of a group (OSO-1527). The reporter
  * hears that it was looked at, and nothing else: no actor (which staff member
  * is not theirs to know, as `notifyMembershipSuspended`), no verdict, no note.
  * The name is the report's, read by the staff queue, so a group the closing
@@ -1147,10 +1147,10 @@ export async function notifyGroupReportResolved(
   });
 }
 
-/* Theta's staff on content reported as illegal (OSO-1595) */
+/* Turba's staff on content reported as illegal (OSO-1595) */
 
 /**
- * To the author of a post or comment Theta's staff hid or deleted. No actor
+ * To the author of a post or comment Turba's staff hid or deleted. No actor
  * (which staff member is not theirs to know), never who reported. The row
  * stores what the author was told, as `postRejected`'s does: the decision
  * page (`/afgoerelser/{id}`) reads it. Bell only; the email goes beside it
@@ -1192,7 +1192,7 @@ export async function notifyContentRemovedByTheta(
 
 /**
  * To the group's admins and moderators (parent-group admins too), minus the
- * author: Theta made a decision in their group that they cannot undo. The
+ * author: Turba made a decision in their group that they cannot undo. The
  * author's name, the category and the note. NEVER the content (it may be
  * illegal, so it is not repeated to more people) and never who reported.
  */
@@ -1227,7 +1227,7 @@ export async function notifyGroupContentRemovedByTheta(
   });
 }
 
-/** To a reporter: Theta removed what they reported, or did not. Never the note. */
+/** To a reporter: Turba removed what they reported, or did not. Never the note. */
 export async function notifyContentReportResolved(
   ctx: DataContext,
   input: { userId: number; groupId: number; groupName: string | null; isComment: boolean; removed: boolean },
@@ -1272,7 +1272,7 @@ export async function notifyInviteAccepted(
 }
 
 /**
- * Somebody came onto Theta through a member's personal link (OSO-454): the
+ * Somebody came onto Turba through a member's personal link (OSO-454): the
  * link's creator hears about it. Called once, at ACTIVATION — see
  * `inviteeJoined` in ./types.ts for why not at signup. No group: the link
  * recommends groups but brought them into none.

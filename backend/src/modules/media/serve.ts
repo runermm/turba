@@ -140,7 +140,7 @@ export function hardenedHeaders(reply: FastifyReply): void {
  * `MEDIA_PROTECTED_DELIVERY=presign` — which is the DEFAULT.
  *
  * The consequence is stored XSS on whatever origin the store answers from. In
- * this deployment that is `cdn.theta.dk` against an app on `app.theta.dk`: a
+ * this deployment that is `cdn.turba.no` against an app on `app.turba.no`: a
  * different ORIGIN but the same SITE, so it is contained by the session cookie
  * being host-only (`COOKIE_DOMAIN` unset, config.ts:125) and by `CORS_ORIGINS`
  * not naming the CDN — three separate things all having to stay true for a

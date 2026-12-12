@@ -3,7 +3,7 @@
  *
  * A reaction's `emoji` is either a literal unicode character ("👍") or a
  * lowercase shortcode naming one of the post's own group's custom emoji
- * ("gnf_logo"). The plugin expressed that in `Theta::EmojiReaction`, shared by
+ * ("gnf_logo"). The plugin expressed that in `Turba::EmojiReaction`, shared by
  * its two reaction managers; it is shared here for the same reason — DM
  * message reactions (`src/routes/dms.ts`) validate the same way and differ
  * only in WHICH groups a shortcode may be resolved against.
@@ -61,7 +61,7 @@ export function containsColon(emoji: string): boolean {
 /**
  * Shortcodes reserved because a standard emoji already answers to them.
  *
- * Ported verbatim from `Theta::CustomEmoji::RESERVED_SHORTCODES`. It is a
+ * Ported verbatim from `Turba::CustomEmoji::RESERVED_SHORTCODES`. It is a
  * curated list rather than a complete one, and that is fine: its whole job is
  * to stop a group shadowing the names people actually type, and the frontend
  * shows `reason: "standard_conflict"` when it fires

@@ -1,5 +1,5 @@
 /**
- * THE CONSENT PAGE'S TRANSPORT — `/forbind/[uid]` talking to Theta's OIDC
+ * THE CONSENT PAGE'S TRANSPORT — `/forbind/[uid]` talking to Turba's OIDC
  * provider (backend `src/modules/interop/oidc/interactions.ts`).
  *
  * Not `/api/v1` and so not the generated client: the interaction endpoints

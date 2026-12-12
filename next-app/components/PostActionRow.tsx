@@ -193,7 +193,7 @@ function ShareEntries({
         </ActionMenuItem>
       )}
       {/* The OS share sheet where the browser has one (phones, mostly), LAST of
-          the ways to share — the ones that stay in Theta come first. A
+          the ways to share — the ones that stay in Turba come first. A
           dismissed sheet rejects with AbortError, which is an answer, not a
           failure; any other refusal leaves "Kopiér link" right there. */}
       {typeof navigator.share === "function" && (

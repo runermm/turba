@@ -85,7 +85,7 @@ const ROLE_BADGES: Record<string, { label: "roleAdmin" | "roleModerator"; classN
 };
 
 /** `lib/dates`' `formatMonthYear`, so both "siden" lines read the month in
- *  Theta's zone like `GroupInfoSidebar`'s "Oprettet" does (OSO-783). The
+ *  Turba's zone like `GroupInfoSidebar`'s "Oprettet" does (OSO-783). The
  *  guard stays here: the shared one throws on a value it cannot parse. */
 function monthYearOrNull(iso: string | null, locale: Locale): string | null {
   return iso && !isNaN(Date.parse(iso)) ? formatMonthYear(iso, locale) : null;

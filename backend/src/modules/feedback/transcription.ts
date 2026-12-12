@@ -8,7 +8,7 @@ import { config } from "../../config.ts";
  * `{base}/audio/transcriptions` and read `text` back. The `vocab` field is
  * the reason for the move as much as the hosting: it is a comma-separated
  * list of names the model corrects towards, and without it the model does
- * not know the word "Theta".
+ * not know the word "Turba".
  *
  * The wait is long on purpose: transcribing a minute of speech is not a
  * sub-second operation and 300s is what the plugin allowed. It is the reason

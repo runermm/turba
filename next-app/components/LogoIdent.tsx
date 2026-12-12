@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MARK_HOLE as HOLE, MARK_OUTER as OUTER } from "@/lib/qr/mark";
 
 /**
- * The animated Theta ident — the logo block on the signed-out screens.
+ * The animated Turba ident — the logo block on the signed-out screens.
  *
  * Two phases over `duration` seconds:
  *   0 .. DRAW_END   the contour draws itself from the apex in two heads,
@@ -15,7 +15,7 @@ import { MARK_HOLE as HOLE, MARK_OUTER as OUTER } from "@/lib/qr/mark";
  * card: a ~394u mark over a 76px wordmark — a 5:1 ratio, with most of the
  * frame empty. A page header wants the opposite, so the viewBox is 320x196
  * and MARK_SCALE / WORD_SIZE are set to put a 104px mark over a 40px
- * wordmark, where `favicon.png` (56px) and the gradient "Theta" sat before.
+ * wordmark, where `favicon.png` (56px) and the gradient "Turba" sat before.
  * The drawing, the easing and every timing constant below are the original's,
  * unchanged. `weight` moved 2 -> 6 for the same reason: at this scale the
  * original hairline computes to 0.46px and disappears.
@@ -215,7 +215,7 @@ export function LogoIdent({
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       className={className}
       role="img"
-      aria-label="Theta" // i18n-ignore: the product name
+      aria-label="Turba" // i18n-ignore: the product name
       style={{ isolation: "isolate" }}
     >
       <defs>
@@ -290,7 +290,7 @@ export function LogoIdent({
           transform: `translateY(${(WORD_RISE * (1 - clamp(word))).toFixed(2)}px)`,
         }}
       >
-        Theta{/* i18n-ignore: the product name */}
+        Turba{/* i18n-ignore: the product name */}
       </text>
     </svg>
   );

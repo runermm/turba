@@ -26,17 +26,17 @@ export default defineMessages({
     enableOnThisDevice: "Aktivér på denne enhed",
     /** After `pushInactiveNote`: why push is off here, and how to turn it on. */
     pushBlockedHow: "De er blokeret – tillad dem i din browsers indstillinger for dette websted.",
-    pushUnsupportedHow: "På iPhone og iPad skal du først føje Theta til hjemmeskærmen via Del-menuen i Safari.",
-    pushAppHow: "Tjek, at Theta må sende notifikationer i telefonens indstillinger, og åbn så appen igen.",
+    pushUnsupportedHow: "På iPhone og iPad skal du først føje Turba til hjemmeskærmen via Del-menuen i Safari.",
+    pushAppHow: "Tjek, at Turba må sende notifikationer i telefonens indstillinger, og åbn så appen igen.",
     columnPush: "Push",
     columnEmail: "Email",
     /** OSO-1298: the bell and its badge. */
     columnInApp: "I appen",
     inAppFor: (category: string) => `I appen: ${category}`,
     /** OSO-1686: what each column means, above the table. */
-    pushMeans: "En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Theta ikke er åben.",
+    pushMeans: "En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Turba ikke er åben.",
     emailMeans: "En mail i din indbakke.",
-    inAppMeans: "Klokken i Theta og tallet på den.",
+    inAppMeans: "Klokken i Turba og tallet på den.",
     allOffNote: "Slår du alle tre fra, får du slet ikke den slags notifikation.",
     activity: "Aktivitet på dine opslag",
     activityHint: "Svar og nye kommentarer på opslag, du har kommenteret",
@@ -71,9 +71,9 @@ export default defineMessages({
     moderationHint: "Indrapporteringer og afviste opslag",
     moderationPush: "Push for moderering",
     moderationEmail: "Email for moderering",
-    /** OSO-454: "<name> kom på Theta via dit link". */
+    /** OSO-454: "<name> kom på Turba via dit link". */
     invites: "Invitationer",
-    invitesHint: "Når nogen kommer på Theta via dit link",
+    invitesHint: "Når nogen kommer på Turba via dit link",
     invitesPush: "Push for invitationer",
     invitesEmail: "Email for invitationer",
 
@@ -90,9 +90,9 @@ export default defineMessages({
     digestTime: "Tidspunkt",
     digestHint: "En email med overblik over dagens aktivitet",
 
-    // Not a notification: mail from us about Theta itself, opted into (drizzle/0170).
-    newsHeading: "Nyheder om Theta",
-    newsToggle: "Nyheder om Theta på email",
+    // Not a notification: mail from us about Turba itself, opted into (drizzle/0170).
+    newsHeading: "Nyheder om Turba",
+    newsToggle: "Nyheder om Turba på email",
     newsHint:
       "Få en email, når vi lancerer nye versioner eller ændrer noget vigtigt i projektet. Højst et par gange om måneden. Du kan altid slå det fra igen.",
 
@@ -133,15 +133,15 @@ export default defineMessages({
       "Push isn't active on this device, so the settings in the Push column only apply to your other signed-up devices.",
     enableOnThisDevice: "Turn on for this device",
     pushBlockedHow: "They're blocked – allow them in your browser's settings for this site.",
-    pushUnsupportedHow: "On iPhone and iPad, first add Theta to your home screen from the Share menu in Safari.",
-    pushAppHow: "Check that Theta is allowed to send notifications in your phone's settings, then open the app again.",
+    pushUnsupportedHow: "On iPhone and iPad, first add Turba to your home screen from the Share menu in Safari.",
+    pushAppHow: "Check that Turba is allowed to send notifications in your phone's settings, then open the app again.",
     columnPush: "Push",
     columnEmail: "Email",
     columnInApp: "In app",
     inAppFor: (category) => `In the app: ${category}`,
-    pushMeans: "A message on your screen from your browser or the Theta app on your phone, even when Theta isn't open.",
+    pushMeans: "A message on your screen from your browser or the Turba app on your phone, even when Turba isn't open.",
     emailMeans: "An email in your inbox.",
-    inAppMeans: "The bell in Theta and the number on it.",
+    inAppMeans: "The bell in Turba and the number on it.",
     allOffNote: "Switch all three off and you get none of that kind.",
     activity: "Activity on your posts",
     activityHint: "Replies and new comments on posts you've commented on",
@@ -177,7 +177,7 @@ export default defineMessages({
     moderationPush: "Push for moderation",
     moderationEmail: "Email for moderation",
     invites: "Invitations",
-    invitesHint: "When somebody joins Theta through your link",
+    invitesHint: "When somebody joins Turba through your link",
     invitesPush: "Push for invitations",
     invitesEmail: "Email for invitations",
 
@@ -192,8 +192,8 @@ export default defineMessages({
     digestTime: "Time",
     digestHint: "An email with an overview of the day's activity",
 
-    newsHeading: "News about Theta",
-    newsToggle: "News about Theta by email",
+    newsHeading: "News about Turba",
+    newsToggle: "News about Turba by email",
     newsHint:
       "Get an email when we launch new versions or change something important in the project. At most a couple of times a month. You can always turn it off again.",
 
@@ -232,8 +232,8 @@ export default defineMessages({
       "Push attaveqaammi uani ikissimanngilaq, taamaammat Push-imut attataasani quleriinni attaveqaatinut allanut nalunaarsimanitit kisimik atuupput.",
     enableOnThisDevice: "Uani ikeqqatiguk",
     pushBlockedHow: "Mattussaavutit - nittartakkavit browseriata inissiiffiini akuerissavatit.",
-    pushUnsupportedHow: "iPhone-mi iPad-imilu angerlarsimaffinnit Theta aatsaat ilanngussinnaavat Safarimi Del-menu aqqutigalugu.",
-    pushAppHow: "Theta oqarasuaatip inissiiffiini nalunaarutinik nassiussisinnaatitaanersoq misissoruk, app-ilu ammaqqillugu.",
+    pushUnsupportedHow: "iPhone-mi iPad-imilu angerlarsimaffinnit Turba aatsaat ilanngussinnaavat Safarimi Del-menu aqqutigalugu.",
+    pushAppHow: "Turba oqarasuaatip inissiiffiini nalunaarutinik nassiussisinnaatitaanersoq misissoruk, app-ilu ammaqqillugu.",
     columnPush: "Push",
     columnEmail: "E-mail",
     // Unreviewed Greenlandic (2026-11-11, OSO-1298): *app-imi* as in
@@ -241,7 +241,7 @@ export default defineMessages({
     columnInApp: "App-imi",
     inAppFor: (category) => `App-imi: ${category}`,
     // OSO-1686: unreviewed Greenlandic, in klPending (shown in Danish).
-    pushMeans: "Nalunaarut isiginnaarummi saqqummertartoq, browserinnit imaluunniit oqarasuaatinni Theta-app-imit, Theta ammanngikkaluarpalluunniit.",
+    pushMeans: "Nalunaarut isiginnaarummi saqqummertartoq, browserinnit imaluunniit oqarasuaatinni Theta-app-imit, Turba ammanngikkaluarpalluunniit.",
     emailMeans: "E-mail illit e-mailinnut nassiunneqartoq.",
     inAppMeans: "Theta-mi sianeq kisitsisaalu.",
     allOffNote: "Pingasuusut tamaasa qamikkukkit, nalunaarutit taamaattut pissanngilatit.",
@@ -294,8 +294,8 @@ export default defineMessages({
     digestTime: "Piffissaq",
     digestHint: "E-mail ullup pisuinik tamakkiisumik takutitsisoq",
 
-    newsHeading: "Theta pillugu nutaarsiassat",
-    newsToggle: "Theta pillugu nutaarsiassat e-mailikkut",
+    newsHeading: "Turba pillugu nutaarsiassat",
+    newsToggle: "Turba pillugu nutaarsiassat e-mailikkut",
     newsHint:
       "E-mailimik nassinneqartassaatit, nutaanik saqqummersitsigaangatta imaluunniit suliniummi pingaarutilimmik allannguigaangatta. Qaammammut marloriarluni annerpaamik. Qaqugukkulluunniit qameqqissinnaavat.",
 

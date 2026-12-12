@@ -1,5 +1,5 @@
 /**
- * APP LINKS (OSO-1010): the paths a link to app.theta.dk opens in the native
+ * APP LINKS (OSO-1010): the paths a link to app.turba.no opens in the native
  * app instead of the browser, when the app is installed — a notification
  * email read on the phone. The app claims the domain in `mobile/app.json`
  * (`associatedDomains` on iOS, an `autoVerify` intent filter on Android, with
@@ -36,7 +36,7 @@ export const APP_LINK_PATHS = [
   "/afgoerelser",
   "/indstillinger",
   "/invitationer",
-  // Pages a member shares in a chat (OSO-1055): search, "Inviter til Theta",
+  // Pages a member shares in a chat (OSO-1055): search, "Inviter til Turba",
   // the channel view and the site administration. Not `/kanal`: that is
   // Sentry's tunnel (lib/sentry-shared.ts), a POST route.
   "/soeg",
@@ -65,8 +65,8 @@ const ANDROID_CERT_SHA256 = [
 
 /**
  * WHICH WORLD A HOST BELONGS TO, for sharing saved logins. The real site
- * (app.theta.dk) shares them with the store apps, a dev box (dev-…, e.g.
- * dev-box.theta.dk) with its dev build; any other host (a stage, a preview,
+ * (app.turba.no) shares them with the store apps, a dev box (dev-…, e.g.
+ * dev-box.turba.no) with its dev build; any other host (a stage, a preview,
  * a proxy that hides the host) with no app at all. So a real password is
  * never offered in a dev app and sent to a dev server, nor the other way
  * round.
@@ -75,7 +75,7 @@ export type SiteWorld = "real" | "dev" | "other";
 
 export function siteWorld(host: string | null): SiteWorld {
   const name = (host ?? "").split(":")[0].toLowerCase();
-  if (name === "app.theta.dk") return "real";
+  if (name === "app.turba.no") return "real";
   return name.startsWith("dev-") ? "dev" : "other";
 }
 
@@ -92,7 +92,7 @@ export function appleAppSiteAssociation(world: SiteWorld = "real") {
     // Passwords saved for this site are offered in the app's login, and the
     // other way round. iOS needs both halves: the app claims the site
     // (`webcredentials:` in its associatedDomains) — the store app
-    // app.theta.dk, the dev box's iPhone build (same bundle id) its box
+    // app.turba.no, the dev box's iPhone build (same bundle id) its box
     // (app.config.js) — so the store app never takes a dev box's logins.
     webcredentials: { apps: world === "other" ? [] : [`${APPLE_TEAM_ID}.dk.theta.app`] },
     applinks: {

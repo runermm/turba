@@ -29,7 +29,7 @@ import {
  *
  * The paths drop the prefix and `servers` carries it.
  * D1: the same route table answers at `/api/v1` (same-origin, for web) and at
- * `https://api.theta.dk/v1` (for Expo). One document with `paths: {"/me": …}`
+ * `https://api.turba.no/v1` (for Expo). One document with `paths: {"/me": …}`
  * and two servers says exactly that. The alternative — baking `/api/v1` into
  * every path — would make the Expo base URL a second, contradicting statement.
  */
@@ -42,10 +42,10 @@ export async function installOpenapi(app: FastifyInstance): Promise<void> {
     openapi: {
       openapi: "3.1.0",
       info: {
-        title: "Theta API",
+        title: "Turba API",
         version: DOCUMENT_VERSION,
         description:
-          "The Theta platform API. Every response is enveloped " +
+          "The Turba platform API. Every response is enveloped " +
           "(`{data, page?, meta}`), every collection is cursor-paged, every " +
           "error is `{error: {code, message, fields?}}` with a Danish " +
           "`message` and a machine-readable `code`, and a denied read is a " +
@@ -54,7 +54,7 @@ export async function installOpenapi(app: FastifyInstance): Promise<void> {
       },
       servers: [
         { url: "/api/v1", description: "Same-origin (web)" },
-        { url: "https://api.theta.dk/v1", description: "Expo / native" },
+        { url: "https://api.turba.no/v1", description: "Expo / native" },
       ],
       tags: [
         { name: "meta", description: "Platform constants and session identity" },

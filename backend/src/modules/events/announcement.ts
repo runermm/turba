@@ -21,14 +21,14 @@ import { sharePostInGroupChat } from "../dms/post-cards.ts";
  * are now) and never shows this text. An app installed before the card shows
  * the card as an ordinary post, and this is what it reads: the event's name,
  * when, and a link to it. Danish and stored once, like every post body; the
- * time is the platform's own zone (Europe/Copenhagen), as the event page
+ * time is the platform's own zone (Europe/Oslo), as the event page
  * shows it.
  */
 export function announcementBody(event: AnnouncedEvent) {
   const when = event.startsAt.toLocaleString("da-DK", {
     dateStyle: "full",
     timeStyle: "short",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   });
   /**
    * OSO-1283: a series has one card, on its first remaining date: "Ny serie:

@@ -36,7 +36,7 @@ export type { GroupSidebarCard } from "../../lib/group-sidebar-card.ts";
 /**
  * A group. ONE table.
  *
- * In Discourse a Theta group was three things at once:
+ * In Discourse a Turba group was three things at once:
  *   - a `categories` row (name, slug, description, parent_category_id),
  *   - a `theta_group_profiles` row (privacy, rules, cover, moderation…),
  *   - a scattering of `category_custom_fields` rows
@@ -152,10 +152,10 @@ export const groups = pgTable(
     /**
      * The size the source group had at import. Was a custom field.
      *
-     * NOTHING READS IT since OSO-401: a member count in Theta is rows in
+     * NOTHING READS IT since OSO-401: a member count in Turba is rows in
      * `memberships`, on every surface. The column stays because dropping it is
      * irreversible and the imported figure is a fact somebody may yet want to
-     * show as what it is ("208 i den oprindelige gruppe") rather than as Theta's own
+     * show as what it is ("208 i den oprindelige gruppe") rather than as Turba's own
      * count. Do not reintroduce it into a count without saying which number it
      * is.
      */

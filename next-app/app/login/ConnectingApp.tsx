@@ -11,7 +11,7 @@ export type ConnectingApp = { name: string; description: string | null; logoUrl:
 
 /**
  * The app a sign-in is on its way to, when `/login` was reached from one: a
- * connected app sent the reader to Theta's OIDC provider, which sends a
+ * connected app sent the reader to Turba's OIDC provider, which sends a
  * signed-out reader here with `?redirect=/forbind/<uid>` (backend
  * `src/modules/interop/oidc/interactions.ts`). Null otherwise — and while it
  * loads, or when the sign-in request has expired: the page is then the plain
@@ -30,7 +30,7 @@ export function useConnectingApp(redirect: string | null): ConnectingApp | null 
   return uid ? (query.data?.app ?? null) : null;
 }
 
-/** Above the login form: where the reader is going, and why Theta asks them to sign in. */
+/** Above the login form: where the reader is going, and why Turba asks them to sign in. */
 export function ConnectingAppNotice({ app }: { app: ConnectingApp }) {
   const t = useT(m);
   // An app's logo is its own URL and may not answer; the initial tile stands in.

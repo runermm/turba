@@ -1,7 +1,7 @@
 /**
  * THETA IS FOR PEOPLE AGED 18 AND OVER (vilkår for brug). Checked when an
  * identity is proved: the MitID token's `birthdate` claim, or the birthdate in
- * a CPR number staff type in for "Verificeret af Theta". The birthdate is
+ * a CPR number staff type in for "Verificeret af Turba". The birthdate is
  * used for this comparison and never stored or logged.
  */
 
@@ -12,7 +12,7 @@ type Ymd = { year: number; month: number; day: number };
 /** Today's date as it is in Denmark, which is where a birthday starts. */
 function todayInDenmark(now: Date): Ymd {
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

@@ -38,7 +38,7 @@ export function isLocale(value: unknown): value is Locale {
  * Greenlandic sentence is inflected ("aggustimi 2025-mi") and belongs in the
  * message, not here.
  */
-export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK" };
+export const INTL_TAG: Record<Locale, string> = { da: "nb-NO", en: "en-GB", kl: "da-DK" };
 
 /** A moment, in the current locale, as Denmark's clock has it: "8. januar 2027 kl. 14.00". */
 export function formatWhen(at: Date): string {
@@ -50,7 +50,7 @@ export function formatWhen(at: Date): string {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   }).format(at);
 }
 
@@ -104,8 +104,11 @@ export function defineMessages<T extends MessageShape>(messages: {
   en: NoInfer<T>;
   kl: NoInfer<T>;
   klPending?: readonly NoInfer<keyof T & string>[];
+  /** Turba: bokmål over the Danish side, key by key (see next-app/lib/i18n/core.ts `withNorwegian`). */
+  nb?: NoInfer<Partial<T>>;
 }): Messages<T> {
-  const { klPending, ...sides } = messages;
+  const { klPending, nb, ...rest } = messages;
+  const sides = nb ? { ...rest, da: { ...rest.da, ...nb } as T } : rest;
   if (!klPending?.length) return sides;
   // Greenlandic nobody has reviewed goes out in Danish (OSO-1646); the web's
   // `withKlPending` in next-app/lib/i18n/core.ts explains the rule.

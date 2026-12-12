@@ -12,25 +12,25 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
  * (numbered sections of a few sentences each), in plain Danish.
  *
  * Like /privatlivspolitik and /boernesikkerhed, a sentence here that says what
- * Theta does must stay true: 18+ (as /boernesikkerhed), "Anmeld" with its two
- * routes (the group's rules to its admins, illegal content to Theta, OSO-1594),
+ * Turba does must stay true: 18+ (as /boernesikkerhed), "Anmeld" with its two
+ * routes (the group's rules to its admins, illegal content to Turba, OSO-1594),
  * self-service deletion under Indstillinger → Konto (not as a group's last admin),
  * that member lists answer people outside a group with a short page only
  * and every account with a daily allowance (section 5, backend memberships.ts),
  * and (section 8, the DSA's art. 14/17/20 in short) that a member whose
- * content or account we act on is told why and can complain to admin@theta.dk.
+ * content or account we act on is told why and can complain to admin@turba.no.
  * Change one of those and this page in the same PR, and move UPDATED.
- * Danish only, whatever language Theta is shown in, and exempt from the i18n
+ * Danish only, whatever language Turba is shown in, and exempt from the i18n
  * ratchet like the other legal pages (ratchets.json i18nIgnoreFiles).
  */
 const UPDATED = "12. december 2026";
 
 export const metadata: Metadata = {
   title: "Vilkår for brug",
-  description: "Vilkårene for at bruge Theta.",
+  description: "Vilkårene for at bruge Turba.",
 };
 
-/** Theta's source, offered to everyone who uses it over the network (AGPL § 13). */
+/** Turba's source, offered to everyone who uses it over the network (AGPL § 13). */
 const SOURCE_URL = "https://github.com/osogdata/theta";
 
 /** Underlined: a link inside running text is not told apart by its colour alone (WCAG 1.4.1). */
@@ -38,55 +38,55 @@ const LINK = "text-primary underline underline-offset-2";
 
 export default function VilkaarForBrugPage() {
   return (
-    // Om Theta's ground and column, at a text's reading width, as the privacy policy.
+    // Om Turba's ground and column, at a text's reading width, as the privacy policy.
     <div className="min-h-screen bg-ground">
-      {/* Danish only, whatever language Theta is shown in (WCAG 3.1.1). */}
+      {/* Danish only, whatever language Turba is shown in (WCAG 3.1.1). */}
       <article lang="da" className={cn(ABOUT_COLUMN_CLASS, "max-w-3xl space-y-4")}>
         {/* Back to the form they came from, filled in as they left it (OSO-1923). */}
         <StepBackChip />
         <section className="bg-surface rounded-card border border-border p-6">
-          <h1 className={PAGE_TITLE}>Vilkår for brug af Theta</h1>
+          <h1 className={PAGE_TITLE}>Vilkår for brug af Turba</h1>
           <p className="text-sm text-muted-foreground mt-2">Senest opdateret {UPDATED}</p>
-          <h2 className="mt-5 text-lg font-bold text-foreground">1. Når du bruger Theta</h2>
+          <h2 className="mt-5 text-lg font-bold text-foreground">1. Når du bruger Turba</h2>
           <div className="mt-3 space-y-3 text-sm text-foreground leading-relaxed">
             <p>
-              Theta drives af Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2., 2400
+              Turba drives af Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2., 2400
               København NV. Når der står &quot;vi&quot; og &quot;os&quot;, er det os.
             </p>
             <p>
-              Når du opretter en konto eller bruger Theta på hjemmesiden eller i appen,
+              Når du opretter en konto eller bruger Turba på hjemmesiden eller i appen,
               accepterer du disse vilkår. Er du ikke enig i dem, skal du lade være med at
-              bruge Theta.
+              bruge Turba.
             </p>
           </div>
         </section>
 
-        <Section title="2. Hvad Theta er">
+        <Section title="2. Hvad Turba er">
           <p>
-            Theta er et socialt netværk for fællesskaber. Man mødes i grupper, hvor man kan
+            Turba er et socialt netværk for fællesskaber. Man mødes i grupper, hvor man kan
             skrive opslag og kommentarer, dele billeder, videoer og filer, lave begivenheder og
             skrive beskeder til hinanden. Hver gruppe bestemmer selv, om alle kan læse med
             eller kun dens medlemmer.
           </p>
           <p>
-            Theta er stadig under udvikling. Funktioner kan derfor komme til, ændre sig eller
+            Turba er stadig under udvikling. Funktioner kan derfor komme til, ændre sig eller
             forsvinde undervejs.
           </p>
         </Section>
 
         <Section title="3. Din konto">
           <p>
-            Du skal være fyldt 18 år for at have en konto på Theta, og du må kun have én
+            Du skal være fyldt 18 år for at have en konto på Turba, og du må kun have én
             konto. Når du verificerer dig, tjekker vi, at du er fyldt 18 år.
           </p>
           <p>
             Du kan skifte dit navn én gang. Din MitID-verificering hører til den konto, du
             verificerede, og kan kun flyttes til en anden konto, hvis du skriver til
-            support@theta.dk.
+            support@turba.no.
           </p>
           <p>
             Du må ikke udgive dig for at være nogen, du ikke er. Brud kan medføre blokering
-            fra Theta.
+            fra Turba.
           </p>
           <p>
             Vi kan bede dig om at verificere dig, for eksempel med MitID, før du kan skrive,
@@ -104,8 +104,8 @@ export default function VilkaarForBrugPage() {
           <p>
             Med &quot;Anmeld&quot; kan du anmelde et opslag, en kommentar eller en besked.
             Bryder det gruppens regler, går anmeldelsen til gruppens administratorer og
-            moderatorer. Er det ulovligt, går den til Theta, og gruppens administratorer får det
-            ikke at vide. En hel gruppe kan du anmelde til Theta.
+            moderatorer. Er det ulovligt, går den til Turba, og gruppens administratorer får det
+            ikke at vide. En hel gruppe kan du anmelde til Turba.
           </p>
         </Section>
 
@@ -125,13 +125,13 @@ export default function VilkaarForBrugPage() {
               eksempel ved at hente medlemslister, profiler eller opslag med et program,
             </li>
             <li>
-              forsøge at forstyrre Theta eller få adgang til noget, du ikke har adgang til.
+              forsøge at forstyrre Turba eller få adgang til noget, du ikke har adgang til.
             </li>
           </ul>
           <p>
             Vi har nultolerance over for seksuelt misbrug og udnyttelse af børn. Læs mere om{" "}
             <Link href="/boernesikkerhed" className={LINK}>
-              Thetas standarder for børnesikkerhed
+              Turbas standarder for børnesikkerhed
             </Link>
             .
           </p>
@@ -139,9 +139,9 @@ export default function VilkaarForBrugPage() {
 
         <Section title="6. Dit indhold">
           <p>
-            Det, du skriver og deler på Theta, er stadig dit. Du giver os en ikke-eksklusiv og
+            Det, du skriver og deler på Turba, er stadig dit. Du giver os en ikke-eksklusiv og
             gratis ret til at gemme, vise, kopiere og sende det videre, så dem, du deler det
-            med, kan se det på Theta og i de mails og notifikationer, vi sender. Sletter du det,
+            med, kan se det på Turba og i de mails og notifikationer, vi sender. Sletter du det,
             fjerner vi det. Hvad vi gemmer længere, for eksempel i sikkerhedskopier, står i
             privatlivspolitikken.
           </p>
@@ -153,7 +153,7 @@ export default function VilkaarForBrugPage() {
         <Section title="7. Når regler bliver brudt">
           <p>
             Bryder du disse vilkår eller loven, kan vi fjerne dit indhold, begrænse din
-            adgang til Theta eller lukke din konto. Er det alvorligt, kan vi gøre det uden
+            adgang til Turba eller lukke din konto. Er det alvorligt, kan vi gøre det uden
             varsel, og er det potentielt strafbart, vil vi anmelde det til politiet.
           </p>
           <p>
@@ -188,7 +188,7 @@ export default function VilkaarForBrugPage() {
           <p>
             Hvordan vi behandler dine oplysninger, står i{" "}
             <Link href={PRIVACY_POLICY_PATH} className={LINK}>
-              Thetas privatlivspolitik
+              Turbas privatlivspolitik
             </Link>
             .
           </p>
@@ -196,12 +196,12 @@ export default function VilkaarForBrugPage() {
 
         <Section title="10. Navn og kildekode">
           <p>
-            Thetas kildekode er fri software under licensen AGPL-3.0 eller nyere, og du kan
+            Turbas kildekode er fri software under licensen AGPL-3.0 eller nyere, og du kan
             finde den på{" "}
             <a href={SOURCE_URL} rel="noopener noreferrer" className={LINK}>
               github.com/osogdata/theta
             </a>
-            . Navnet Theta og Thetas logo tilhører Os &amp; Data FMBA og må ikke bruges uden
+            . Navnet Turba og Turbas logo tilhører Os &amp; Data FMBA og må ikke bruges uden
             vores tilladelse.
           </p>
         </Section>
@@ -210,20 +210,20 @@ export default function VilkaarForBrugPage() {
           <p>
             Vi kan ændre disse vilkår. Den nyeste udgave står altid på denne side med
             datoen for, hvornår den sidst blev ændret. Er ændringerne væsentlige, giver vi
-            besked i Theta, før de træder i kraft. Bruger du Theta, efter at ændringerne er
+            besked i Turba, før de træder i kraft. Bruger du Turba, efter at ændringerne er
             trådt i kraft, accepterer du de nye vilkår.
           </p>
         </Section>
 
         <Section title="12. Ansvar">
           <p>
-            Vi gør vores bedste for, at Theta virker og er sikker, men vi kan ikke love, at
-            Theta altid er tilgængelig og uden fejl. Theta stilles til rådighed, som den er.
+            Vi gør vores bedste for, at Turba virker og er sikker, men vi kan ikke love, at
+            Turba altid er tilgængelig og uden fejl. Turba stilles til rådighed, som den er.
           </p>
           <p>
             Vi er ikke ansvarlige for det, andre brugere skriver og deler, og i det omfang loven
             tillader det, er vi ikke ansvarlige for indirekte tab eller følgeskader ved brug af
-            Theta. Det begrænser ikke de rettigheder, du har efter ufravigelig lovgivning.
+            Turba. Det begrænser ikke de rettigheder, du har efter ufravigelig lovgivning.
           </p>
         </Section>
 
@@ -237,7 +237,7 @@ export default function VilkaarForBrugPage() {
 
         <Section title="14. Kontakt">
           <p>
-            Har du spørgsmål til vilkårene eller til Theta, så skriv til <Mail />.
+            Har du spørgsmål til vilkårene eller til Turba, så skriv til <Mail />.
           </p>
         </Section>
       </article>

@@ -49,7 +49,7 @@ function startingPick(words: string[], current: { firstName?: string | null; las
  *  - off, verified with MitID: "Vis bekræftet navn" runs MitID for the name
  *    (`/verificer?formaal=navn`), which comes back with an offer of the name's
  *    words, and the picker;
- *  - off, verified by Theta: Theta confirms the name from an ID, so text only;
+ *  - off, verified by Turba: Turba confirms the name from an ID, so text only;
  *  - on: the legal name and the shown one, "Skift viste navn" (the picker over
  *    the stored name, which spends the one free name change, drizzle/0201),
  *    "Har du skiftet navn?" (MitID again: a NEW legal name is picked from for

@@ -210,7 +210,7 @@ export const proposeEventTool: BotTool = {
     const when = starts.toLocaleString("da-DK", {
       dateStyle: "full",
       timeStyle: "short",
-      timeZone: "Europe/Copenhagen",
+      timeZone: "Europe/Oslo",
     });
 
     return [

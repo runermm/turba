@@ -124,7 +124,7 @@ export function calendarFields(event: IcsEvent, locale: Locale) {
 /**
  * The .ics text for a single event.
  *
- * `UID` IS STABLE ACROSS DOWNLOADS — `event-{id}@theta.dk` — so a reader who
+ * `UID` IS STABLE ACROSS DOWNLOADS — `event-{id}@turba.no` — so a reader who
  * downloads the file twice, or downloads it again after the time changed,
  * UPDATES the entry in their calendar instead of acquiring a second copy of
  * the same evening. A random UID per download is the other common bug.
@@ -135,11 +135,11 @@ export function buildEventIcs(event: IcsEvent, locale: Locale): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Theta//Begivenheder//DA",
+    "PRODID:-//Turba//Begivenheder//DA",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:event-${event.id}@theta.dk`,
+    `UID:event-${event.id}@turba.no`,
     `DTSTAMP:${toIcsUtc(new Date())}`,
     `DTSTART:${toIcsUtc(start)}`,
     `DTEND:${toIcsUtc(end)}`,

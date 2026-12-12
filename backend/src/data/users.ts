@@ -170,7 +170,7 @@ export async function setDmStrangersRevoked(ctx: DataContext, id: number, revoke
   await ctx.tx.update(users).set({ dmStrangersRevoked: revoked }).where(eq(users.id, id));
 }
 
-/* suspension by Theta's staff: /admin/brugere */
+/* suspension by Turba's staff: /admin/brugere */
 
 /**
  * "UNTIL LIFTED" IS A DATE, NOT `'infinity'`. Every reader of `suspended_till`
@@ -203,7 +203,7 @@ export async function liftSuspension(ctx: DataContext, userId: number): Promise<
 }
 
 /**
- * Where a report to Theta's staff is announced (OSO-1341): every live site
+ * Where a report to Turba's staff is announced (OSO-1341): every live site
  * admin (`users.admin`, the `requireSiteAdmin` rule), in their own language.
  */
 export async function siteAdminContacts(
@@ -447,7 +447,7 @@ export interface UserProfileRow {
   /** `[]` for a user with no profile row yet, as the column's own default. */
   links: ProfileLinkRow[];
   mitIdVerifiedAt: Date | null;
-  /** The live "Verificeret af Theta" grant's time (OSO-1577), or null. */
+  /** The live "Verificeret af Turba" grant's time (OSO-1577), or null. */
   thetaVerifiedAt: Date | null;
   isBot: boolean;
   nameVerified: boolean;
@@ -829,7 +829,7 @@ export async function searchUsersPage(
   /**
    * STRANGERS ONLY FOR A TYPED NAME (OSO-1576). Without a term the list is the
    * people one shares a group with, as before: the picker is a way to find a
-   * person by name, not a way to browse everybody on Theta.
+   * person by name, not a way to browse everybody on Turba.
    */
   const strangers =
     opts.messageableByViewer === true && !opts.sharedGroupsOnly && term !== "" && viewer != null;

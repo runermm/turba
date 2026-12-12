@@ -46,7 +46,7 @@ import {
 import { hardenedHeaders } from "../../modules/media/serve.ts";
 
 /**
- * `GET /api/v1/link-previews?url=` — a rich card for a link back into Theta.
+ * `GET /api/v1/link-previews?url=` — a rich card for a link back into Turba.
  *
  * Why this is a server endpoint and not a client parser. Rendering a link to a.
  * post as "«excerpt» — Ida, in Halsnæs Grønne Gårdlaug" publishes the
@@ -182,13 +182,13 @@ type Target =
   | { kind: "profile"; id: number };
 
 /**
- * Which Theta thing a URL points at, or null when it points somewhere else.
+ * Which Turba thing a URL points at, or null when it points somewhere else.
  *
  * Accepts an absolute URL or a bare path so the composer can hand over exactly
  * what the user pasted. The HOST IS NOT CHECKED against a configured origin on
  * purpose: this resolves nothing an unauthorised caller could not already read,
- * and rejecting a paste of `https://theta.dk/...` on a stage whose host is
- * `port.theta.dk` would make the feature look broken in the one environment
+ * and rejecting a paste of `https://turba.no/...` on a stage whose host is
+ * `port.turba.no` would make the feature look broken in the one environment
  * anybody tests it in. What the host must not do is smuggle in a foreign path,
  * which is why only the shapes enumerated below match.
  */
@@ -207,7 +207,7 @@ export function parseInternalTarget(raw: string): Target | null {
      * HTTP(S) ONLY. The HOST is deliberately not checked (above), but the
      * SCHEME has to be: `new URL("javascript:/invitationer/link/x").pathname`
      * is `/invitationer/link/x`, so without this a non-http scheme parses as a
-     * Theta target and is echoed back inside the card.
+     * Turba target and is echoed back inside the card.
      */
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
     path = parsed.pathname;
@@ -313,12 +313,12 @@ export async function linkPreviewRoutes(app: FastifyInstance): Promise<void> {
     // Anonymous is a viewer: a link to a public group previews signed out, and
     // everything else resolves to the 404 that a stranger would get anyway.
     visibility: VIEWER_SCOPED,
-    summary: "Et rigt kort for et link, der peger ind i Theta.",
+    summary: "Et rigt kort for et link, der peger ind i Turba.",
     description:
-      "Resolves an internal Theta URL to a group, post, event, open " +
+      "Resolves an internal Turba URL to a group, post, event, open " +
       "invitation, DOCUMENT or PROFILE card UNDER " +
       "THE CALLER'S OWN VISIBILITY. A target the caller may not see answers " +
-      "404, identically to one that does not exist. A URL that is not a Theta " +
+      "404, identically to one that does not exist. A URL that is not a Turba " +
       "link answers 200 with `data: null` — fetch that one yourself.",
     schema: { querystring: Query },
     response: { data: LinkPreviewSchema.nullable() },

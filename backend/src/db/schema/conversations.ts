@@ -287,7 +287,7 @@ export const messages = pgTable(
     /**
      * THE MESSENGER IMPORT THIS CAME FROM (OSO-1016) — what undo deletes — and
      * the display name it was written under in the export. The name is read when
-     * `author_id` is NULL (somebody not on Theta, or not yet claimed); it is on
+     * `author_id` is NULL (somebody not on Turba, or not yet claimed); it is on
      * the row rather than joined because every participant renders it and the
      * import's own tables are its admins' alone.
      */
@@ -477,7 +477,7 @@ export const dmBlocks = pgTable(
 /**
  * A spam report filed from a private conversation to the admins of ONE group
  * the reporter and the reported user both belong to, or, when they share none,
- * to Theta's staff (`group_id` NULL, OSO-1341). Was `theta_dm_reports`.
+ * to Turba's staff (`group_id` NULL, OSO-1341). Was `theta_dm_reports`.
  *
  * `messages_snapshot` is a FROZEN copy of the reported user's own messages,
  * taken at report time; each line's `text` is sealed (`dm1.…`) under the
@@ -501,7 +501,7 @@ export const dmReports = pgTable(
     reportedUserId: bigint({ mode: "number" }).references(() => users.id, { onDelete: "set null" }),
     reportedById: bigint({ mode: "number" }).references(() => users.id, { onDelete: "set null" }),
     /**
-     * The shared group the reporter routed the report to. NULL is Theta's
+     * The shared group the reporter routed the report to. NULL is Turba's
      * staff (OSO-1341, drizzle/0131): the two share no group, so the report
      * goes to the site /admin queue instead of a group's admins.
      */
@@ -509,7 +509,7 @@ export const dmReports = pgTable(
     reason: text(),
     /**
      * Set when the report says the messages are ILLEGAL (OSO-1594,
-     * drizzle/0155): what kind. Such a report is Theta's whatever groups the
+     * drizzle/0155): what kind. Such a report is Turba's whatever groups the
      * two share, so `group_id` is NULL with it (`dm_reports_category_check`).
      */
     category: text().$type<(typeof ILLEGAL_CONTENT_CATEGORIES)[number]>(),
@@ -532,8 +532,8 @@ export const dmReports = pgTable(
   (t) => [
     /**
      * ONE REPORT PER ROUTE (OSO-1594, drizzle/0155): one to a group's admins
-     * or as plain spam, and one to Theta as illegal content. Somebody who
-     * reported a person to a group's admins can still report them to Theta.
+     * or as plain spam, and one to Turba as illegal content. Somebody who
+     * reported a person to a group's admins can still report them to Turba.
      */
     uniqueIndex("dm_reports_unique")
       .on(t.conversationId, t.reportedById, t.reportedUserId)

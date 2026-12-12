@@ -5,7 +5,7 @@ import { MAX_GROUP_DEPTH } from "./tree.ts";
  * "WHAT MAY THIS VIEWER DO IN THIS GROUP?" — decided once, from one row.
  *
  * The old system answered this question in four places that had drifted apart:
- * `Theta::GroupAccess`, `BaseController#group_admin?`,
+ * `Turba::GroupAccess`, `BaseController#group_admin?`,
  * `BaseController#group_visible?` and the serializer's private
  * `is_moderator_or_admin?`. Each ran its own queries, and each remembered a
  * slightly different part of the rule.
@@ -17,7 +17,7 @@ import { MAX_GROUP_DEPTH } from "./tree.ts";
  * INHERITED ADMIN. An active `admin` of any ANCESTOR of a group (the parent,
  * and since OSO-1375 the grandparent) administers it without holding a
  * membership row on it (D6). That is the rule
- * `Theta::GroupAccess#effective_role` implements, and it is why
+ * `Turba::GroupAccess#effective_role` implements, and it is why
  * `GroupAccessRow.parentAdmin` is loaded alongside the viewer's own membership.
  *
  * PLATFORM STAFF ARE NOT AN ARM OF ANYTHING IN THIS FILE (OSO-517). The

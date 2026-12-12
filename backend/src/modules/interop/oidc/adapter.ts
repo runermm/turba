@@ -17,7 +17,7 @@ import type { ConnectedAppRow } from "../../../data/interop.ts";
  *
  * oidc-provider refuses a `client_secret_basic` client without a non-empty
  * `client_secret` in its metadata, and compares a presented secret against
- * it. Theta stores only a verifier (`connected_apps.client_secret_hash`), so
+ * it. Turba stores only a verifier (`connected_apps.client_secret_hash`), so
  * the metadata carries this per-process random placeholder and
  * `Client.prototype.compareClientSecret` is replaced to check the verifier
  * instead (provider.ts, `useStoredSecretVerifier`). The placeholder is never

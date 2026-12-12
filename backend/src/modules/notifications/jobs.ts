@@ -2152,7 +2152,7 @@ export async function runRepairUnpublishedJob(): Promise<{ published: number }> 
 // Expired data — OSO-697
 
 /**
- * THE PRIVACY POLICY'S NUMBER. Theta's privacy policy promises that a login
+ * THE PRIVACY POLICY'S NUMBER. Turba's privacy policy promises that a login
  * session — the IP address and user agent it was opened from — is deleted 30
  * days after it ends by logout or expiry, and the job below is what makes that
  * true. The emailed links in `email_tokens` hold the address they were sent to

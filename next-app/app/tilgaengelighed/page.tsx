@@ -17,7 +17,7 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
 
 /**
  * THETA'S ACCESSIBILITY STATEMENT (OSO-1339) — every WCAG 2.1 success
- * criterion, level by level, and how far Theta has come with it, in plain
+ * criterion, level by level, and how far Turba has come with it, in plain
  * Danish, and how to say something does not work.
  *
  * The rows live in wcagStatus.ts. A Tilgængelighed PR updates the status of
@@ -29,7 +29,7 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
  * rest of the feedback does. The address is the privacy policy's, for anyone
  * who cannot use the button — the very people this page is for.
  *
- * IN ENGLISH when Theta is in English (`TEXT.en`, the rows' English in
+ * IN ENGLISH when Turba is in English (`TEXT.en`, the rows' English in
  * wcagStatusEn.ts); Danish otherwise, Greenlandic included. A change to the
  * Danish text changes the English with it.
  */
@@ -43,8 +43,8 @@ const TEXT = {
   da: {
     title: "Tilgængelighed",
     description:
-      "Hvordan Theta kan bruges med skærmlæser, tastatur, større tekst og høj kontrast, og hvor langt Theta er med hvert krav i WCAG 2.1.",
-    heading: "Tilgængelighed på Theta",
+      "Hvordan Turba kan bruges med skærmlæser, tastatur, større tekst og høj kontrast, og hvor langt Turba er med hvert krav i WCAG 2.1.",
+    heading: "Tilgængelighed på Turba",
     updated: "Senest opdateret",
     below:
       "Nedenfor kan du se de krav, som de tre niveauer indebærer, og hvorvidt vi er i mål.",
@@ -69,8 +69,8 @@ const TEXT = {
   en: {
     title: "Accessibility",
     description:
-      "How Theta can be used with a screen reader, keyboard, larger text and high contrast, and how far Theta has come with each requirement in WCAG 2.1.",
-    heading: "Accessibility on Theta",
+      "How Turba can be used with a screen reader, keyboard, larger text and high contrast, and how far Turba has come with each requirement in WCAG 2.1.",
+    heading: "Accessibility on Turba",
     updated: "Last updated",
     below:
       "Below you can see the requirements the three levels involve, and whether we have met them.",
@@ -105,15 +105,15 @@ export default async function TilgaengelighedPage() {
   const lang = await langOf();
   const t = TEXT[lang];
   return (
-    // Om Theta's ground, cards on grey: in the app it is the header's colour
+    // Om Turba's ground, cards on grey: in the app it is the header's colour
     // too, so the page and the bar above it are one (Thea, 2026-11-20).
     <div className="min-h-screen bg-ground">
-      {/* Om Theta's column (its padding, the app's closer top), narrowed to a text's reading width. */}
+      {/* Om Turba's column (its padding, the app's closer top), narrowed to a text's reading width. */}
       <article
         lang={lang}
         className={cn(ABOUT_COLUMN_CLASS, "max-w-3xl space-y-4")}
       >
-        {/* As Om Theta: the page's name heads its first card, and in the app it is the
+        {/* As Om Turba: the page's name heads its first card, and in the app it is the
             header's above (mobile WebScreen), so the card drops it there and starts
             with its date and text. */}
         <Card className="p-6">
@@ -126,28 +126,28 @@ export default async function TilgaengelighedPage() {
           <div className="mt-4 space-y-3 text-sm text-foreground leading-relaxed">
             {lang === "en" ? (
               <p>
-                Theta should be usable by everyone. We start from the
+                Turba should be usable by everyone. We start from the
                 international guidelines for accessibility on digital platforms,{" "}
                 <WcagLink />, which describe three levels of success criteria:
                 A, AA (covers A) and AAA (covers A and AA). By law, all public
                 authorities&apos; websites and apps in Denmark must meet level
                 AA, so we have decided that this is the minimum here too. To the
                 best of our ability we have examined ourselves and made
-                corrections, and we now believe Theta meets level AA. So we are
-                now working on the AAA requirements that are relevant to Theta.
+                corrections, and we now believe Turba meets level AA. So we are
+                now working on the AAA requirements that are relevant to Turba.
               </p>
             ) : (
               <p>
-                Theta skal kunne bruges af alle. Vi tager udgangspunkt i de
+                Turba skal kunne bruges af alle. Vi tager udgangspunkt i de
                 internationale retningslinjer for tilgængelighed på digitale
                 platforme, <WcagLink />, som beskriver tre niveauer af
                 succeskriterier: A, AA (dækker A) og AAA (dækker A og AA).
                 Ifølge loven skal alle offentlige myndigheders hjemmesider og
                 apps leve op til niveau AA, så det har vi besluttet også skal
                 være minimumskravet her. Efter bedste evne har vi undersøgt os
-                selv og rettet til, og vi mener nu, at Theta lever op til niveau
+                selv og rettet til, og vi mener nu, at Turba lever op til niveau
                 AA. Derfor arbejder vi nu på at imødekomme de AAA-krav, der er
-                relevante for Theta.
+                relevante for Turba.
               </p>
             )}
             <FeedbackDoor signedIn={signedIn} lang={lang} />
@@ -232,8 +232,8 @@ function LevelTable({
   rows: WcagRow[];
   t: Text;
 }) {
-  // A criterion about something Theta doesn't have (live video, shaking the phone,
-  // Theta's own videos) isn't shown, nor counted (Thea, 2026-11-27).
+  // A criterion about something Turba doesn't have (live video, shaking the phone,
+  // Turba's own videos) isn't shown, nor counted (Thea, 2026-11-27).
   const rows = all.filter(
     (row): row is WcagRow & { status: ShownStatus } => row.status !== "na",
   );

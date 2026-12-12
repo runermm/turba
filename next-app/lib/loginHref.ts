@@ -5,7 +5,7 @@
  * were on. Since open sign-up (2026-12-02) it goes to `/login/log-ind`, the
  * sign-in on its own in the sign-up's layout, with a way back to that page —
  * not to `/login`, which is now the welcome screen for somebody who opens
- * Theta from nothing. `middleware.ts` still bounces a signed-out browser to
+ * Turba from nothing. `middleware.ts` still bounces a signed-out browser to
  * `/login?redirect=`: there is no page behind them to go back to.
  *
  * `redirectTo` is a PATHNAME (`usePathname()`, or a path built from route

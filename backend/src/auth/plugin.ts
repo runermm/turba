@@ -61,7 +61,7 @@ declare module "fastify" {
     authSession: { id: number; carrier: SessionCarrier } | null;
     /**
      * How the account this request arrived as is verified: MitID, "Verificeret
-     * af Theta", a bot, or `null` (OSO-1577). Read by the write gate in
+     * af Turba", a bot, or `null` (OSO-1577). Read by the write gate in
      * `defineRoute`, and by nothing that decides what rows a viewer sees. Left
      * `null` by `adoptSession`: a request that signs somebody in was anonymous
      * when the gate ran, and its handler asks the database (`isHeldBack`).

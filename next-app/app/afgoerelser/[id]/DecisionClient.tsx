@@ -57,7 +57,7 @@ export default function DecisionClient({ id }: { id: string }) {
   const rulePosition = num(templateParams, "rulePosition");
   const ruleTitle = str(templateParams, "ruleTitle");
   const reviewNote = str(templateParams, "reviewNote");
-  /** OSO-1595: removed by Theta's team after a report of illegal content, not by the group. */
+  /** OSO-1595: removed by Turba's team after a report of illegal content, not by the group. */
   const byTheta = templateParams["byTheta"] === true;
   const rawCategory = str(templateParams, "category") as IllegalContentCategory | null;
   const category = ti.category(rawCategory && ILLEGAL_CONTENT_CATEGORIES.includes(rawCategory) ? rawCategory : "other");

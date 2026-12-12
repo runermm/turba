@@ -25,19 +25,19 @@ export default defineMessages({
     tagline: "Find dit fællesskab",
 
     /** The tab title, as the page's heading (OSO-1339). */
-    title: "Om Theta",
+    title: "Om Turba",
     description:
-      "Hvad Theta er, hvem der står bag, og svar på de spørgsmål, vi oftest får.",
-    heading: "Om Theta",
+      "Hvad Turba er, hvem der står bag, og svar på de spørgsmål, vi oftest får.",
+    heading: "Om Turba",
 
     platformHeading: "Theta-platformen",
     lastUpdated: (when: string) => `Senest opdateret ${when}`,
     platformMission:
-      "Theta er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Theta på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.",
-    /** What Theta holds, as sentences after the mission. */
+      "Turba er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Turba på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.",
+    /** What Turba holds, as sentences after the mission. */
     platformFeatures:
-      "På Theta mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Theta sikrer dig, at det er rigtige mennesker, du interagerer med.",
-    beta: "Theta er ikke færdig. Det, du ser her, er den første version. Vi kalder den Theta Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.",
+      "På Turba mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Turba sikrer dig, at det er rigtige mennesker, du interagerer med.",
+    beta: "Turba er ikke færdig. Det, du ser her, er den første version. Vi kalder den Turba Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.",
     guideLink: "Brugervejledning: Sådan kommer du i gang",
     privacyLink: "Læs om, hvordan vi håndterer dine data",
     termsLink: "Læs vilkårene for brug",
@@ -45,11 +45,11 @@ export default defineMessages({
 
     projectHeading: "Theta-projektet",
     projectOwners:
-      "Theta ejes af Foreningen Theta, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.",
+      "Turba ejes af Foreningen Turba, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.",
     projectStart:
-      "Projektet er sat i gang af Os & Data, som leder og udvikler Theta i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.",
+      "Projektet er sat i gang af Os & Data, som leder og udvikler Turba i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.",
     linkDescription: "Læs projektbeskrivelsen",
-    linkTeam: "Se holdet bag Theta",
+    linkTeam: "Se holdet bag Turba",
     linkSupport: "Se hvem der bakker op",
     linkInterop: "Læs om interoperabilitet",
 
@@ -73,7 +73,7 @@ export default defineMessages({
     /** Only in the app: the build this phone runs. */
     yourApp: "Din app",
     updated: (when: string) => `opdateret ${when}`,
-    whatsNew: "Se Thetas nyeste ændringer",
+    whatsNew: "Se Turbas nyeste ændringer",
 
     helpHeading: "Brug for hjælp?",
     /** `bulb` is the header's feedback icon, drawn in the sentence. */
@@ -81,7 +81,7 @@ export default defineMessages({
       <>
         Er der noget, der ikke virker? Tryk på lampen {bulb} øverst til højre,
         og skriv, hvad der gik galt. Så lander det direkte hos holdet, der
-        bygger Theta.
+        bygger Turba.
       </>
     ),
     /** The help box's four ways in, each a bold label before its address. */
@@ -92,7 +92,7 @@ export default defineMessages({
     press: "Presse:",
 
     news: "Nyheder",
-    newsDescription: "Hvad der er lavet om på Theta, dag for dag.",
+    newsDescription: "Hvad der er lavet om på Turba, dag for dag.",
     newsIntro: "Seneste ændringer på platformen",
     /** Shown on the English page only: the lines below it are not translated. */
     changelogInDanish: "",
@@ -112,30 +112,30 @@ export default defineMessages({
   en: {
     tagline: "Find your community",
 
-    title: "About Theta",
+    title: "About Turba",
     description:
-      "What Theta is, who is behind it, and answers to the questions we are asked most.",
-    heading: "About Theta",
+      "What Turba is, who is behind it, and answers to the questions we are asked most.",
+    heading: "About Turba",
 
-    platformHeading: "The Theta platform",
+    platformHeading: "The Turba platform",
     lastUpdated: (when: string) => `Last updated ${when}`,
     platformMission:
-      "Theta is a non-profit, democratically owned platform for digital communities and public debate: a place without fake profiles and addictive algorithms. We hope that in time Theta can replace big tech’s platforms as the main place for Danes to organise.",
+      "Turba is a non-profit, democratically owned platform for digital communities and public debate: a place without fake profiles and addictive algorithms. We hope that in time Turba can replace big tech’s platforms as the main place for Danes to organise.",
     platformFeatures:
-      "On Theta we meet in groups, which can be public, private or secret, and share posts, comments and documents. We create events and meet away from the screen, and we send each other private messages. Your feed keeps you up to date on your groups without profiting off your attention, and profile verification assures you that everyone on Theta is human.",
-    beta: "Theta isn’t finished. What you see here is the first version. We call it Theta Beta. Now we will continue the development along with foundations, associations, digital volunteers and all of you using the platform.",
+      "On Turba we meet in groups, which can be public, private or secret, and share posts, comments and documents. We create events and meet away from the screen, and we send each other private messages. Your feed keeps you up to date on your groups without profiting off your attention, and profile verification assures you that everyone on Turba is human.",
+    beta: "Turba isn’t finished. What you see here is the first version. We call it Turba Beta. Now we will continue the development along with foundations, associations, digital volunteers and all of you using the platform.",
     guideLink: "User guide: Getting started",
     privacyLink: "See how we handle your data",
     termsLink: "Read the terms of use (Danish)",
     accessibilityLink: "Follow our work on accessibility",
 
-    projectHeading: "The Theta project",
+    projectHeading: "The Turba project",
     projectOwners:
-      "Theta is owned by Foreningen Theta (the Theta Association), whose board includes the Danish Red Cross, Save the Children Denmark and DGI. The circle of owners is set to grow to at least 50 organisations in 2028.",
+      "Turba is owned by Foreningen Turba (the Turba Association), whose board includes the Danish Red Cross, Save the Children Denmark and DGI. The circle of owners is set to grow to at least 50 organisations in 2028.",
     projectStart:
-      "The project was started by Os & Data, which leads and develops Theta in its first years, in association with CAISA, the National Centre for Artificial Intelligence in Society at the University of Copenhagen. Danish foundations fund the first phase, from December 2026 to December 2028.",
+      "The project was started by Os & Data, which leads and develops Turba in its first years, in association with CAISA, the National Centre for Artificial Intelligence in Society at the University of Copenhagen. Danish foundations fund the first phase, from December 2026 to December 2028.",
     linkDescription: "Read the project description (Danish)",
-    linkTeam: "See the team behind Theta (Danish)",
+    linkTeam: "See the team behind Turba (Danish)",
     linkSupport: "See the list of supporters (Danish)",
     linkInterop: "Read about interoperability (Danish)",
 
@@ -146,7 +146,7 @@ export default defineMessages({
     questionCount: (n) => `${n} ${n === 1 ? "question" : "questions"}`,
 
     appHeading: "Get the app",
-    appButton: "How to get the Theta app",
+    appButton: "How to get the Turba app",
 
     versionHeading: "Version",
     versionWeb: "Web",
@@ -155,13 +155,13 @@ export default defineMessages({
     versionAndroid: "Android",
     yourApp: "Your app",
     updated: (when) => `updated ${when}`,
-    whatsNew: "See Theta’s latest changes",
+    whatsNew: "See Turba’s latest changes",
 
     helpHeading: "Need help?",
     helpBulb: (bulb) => (
       <>
         Is something not working? Tap the lamp {bulb} in the top right and tell
-        us what went wrong. It goes straight to the team building Theta.
+        us what went wrong. It goes straight to the team building Turba.
       </>
     ),
     mailUs: "Send us an email:",
@@ -171,7 +171,7 @@ export default defineMessages({
     press: "Press:",
 
     news: "News",
-    newsDescription: "What has changed on Theta, day by day.",
+    newsDescription: "What has changed on Turba, day by day.",
     newsIntro: "Latest changes to the platform",
     changelogInDanish: "The changelog is written in Danish.",
     dayHeading: (day, month, year) => `${day} ${month} ${year}`,
@@ -193,20 +193,20 @@ export default defineMessages({
   kl: {
     tagline: "Peqataaffigerusutat nassaariuk",
 
-    title: "Theta pillugu",
+    title: "Turba pillugu",
     // Unreviewed Greenlandic (2026-12-04, OSO-1684): every key from here down to
     // `press` is a new text for the rebuilt page, drafted from existing kl wording.
     description:
-      "Theta suua, kikkut tunuaniinnersut, apeqqutinullu akulikinnerpaamik apeqqutigineqartartunut akissutit.",
-    heading: "Theta pillugu",
+      "Turba suua, kikkut tunuaniinnersut, apeqqutinullu akulikinnerpaamik apeqqutigineqartartunut akissutit.",
+    heading: "Turba pillugu",
 
     platformHeading: "Theta-platformi",
     lastUpdated: (when: string) => `Kingullermik nutarterneqarpoq ${when}`,
     platformMission:
-      "Theta tassaavoq platformi iluanaarniutaanngitsoq demokratiskiusumillu pigineqartoq, peqatigiinnernut digitaliusunut tamanullu ammasumik oqallinnermut atugassaq: sumiiffik profilinik salloqittaatinik algoritminillu atuivallaalersitsisunik peqanngitsoq. Neriuppugut Theta piffissap ingerlanerani big tech-ip platformiinut taartaasinnaassasoq, danskit aaqqissuuffigisartagaattut pingaarnertut.",
+      "Turba tassaavoq platformi iluanaarniutaanngitsoq demokratiskiusumillu pigineqartoq, peqatigiinnernut digitaliusunut tamanullu ammasumik oqallinnermut atugassaq: sumiiffik profilinik salloqittaatinik algoritminillu atuivallaalersitsisunik peqanngitsoq. Neriuppugut Turba piffissap ingerlanerani big tech-ip platformiinut taartaasinnaassasoq, danskit aaqqissuuffigisartagaattut pingaarnertut.",
     platformFeatures:
       "Theta-mi eqimattani naapittarpugut, tamanut ammasuusinnaasuni, matoqqasuusinnaasuni toqqortaasinnaasuniluunniit, allagarsiussanillu, oqaaseqaatinik allakkianillu siammarterisarluta. Pisussanik pilersitsisarpugut isiginnaarutillu avataani naapittarluta, oqariartuutinillu matoqqasunik imminnut allaffigeqatigiittarpugut. Saqqaata eqimattatit pillugit malinnaatittarpaatit, tigummiinnarniarnak, Theta-milu profilit uppernarsarneqartarnerisa qulakkeerpaa inuit piviusut attaveqarfigigitit.",
-    beta: "Theta suli naammassinngilaq. Maani takusat tassaavoq versioni siulleq. Theta Beta-mik taasarparput. Maanna aningaasaateqarfiit, peqatigiiffiit, digitalikkut kajumissutsiminnik sulisut ilissilu platformimik atuisut tamassi peqatigalusi ineriartorteqqissavarput.",
+    beta: "Turba suli naammassinngilaq. Maani takusat tassaavoq versioni siulleq. Turba Beta-mik taasarparput. Maanna aningaasaateqarfiit, peqatigiiffiit, digitalikkut kajumissutsiminnik sulisut ilissilu platformimik atuisut tamassi peqatigalusi ineriartorteqqissavarput.",
     guideLink: "Atuisunut ilitsersuut: Aallartinneq",
     privacyLink: "Paasissutissatit qanoq suliarisarnerivut atuaruk",
     termsLink: "Atuinermut piumasaqaatit atuakkit (qallunaatut)",
@@ -214,9 +214,9 @@ export default defineMessages({
 
     projectHeading: "Theta-suliniut",
     projectOwners:
-      "Theta Foreningen Theta-mit pigineqarpoq, tassanilu Røde Kors, Red Barnet aamma DGI siulersuisuni ilaasortaapput. Piginnittut 2028-mi minnerpaamik kattuffinnut 50-inut amerlisinneqassapput.",
+      "Turba Foreningen Theta-mit pigineqarpoq, tassanilu Røde Kors, Red Barnet aamma DGI siulersuisuni ilaasortaapput. Piginnittut 2028-mi minnerpaamik kattuffinnut 50-inut amerlisinneqassapput.",
     projectStart:
-      "Suliniut Os & Data-mit aallartinneqarpoq, taassumalu ukiuni siullerni Theta aqullugulu ineriartortippaa, CAISA, Det Nationale Center for AI i Samfundet, Københavns Universitet-imiittoq, peqatigalugu. Danmarkimi aningaasaateqarfiit immikkoortoq siulleq, decembari 2026-imit decembari 2028-mut, akilerpaat.",
+      "Suliniut Os & Data-mit aallartinneqarpoq, taassumalu ukiuni siullerni Turba aqullugulu ineriartortippaa, CAISA, Det Nationale Center for AI i Samfundet, Københavns Universitet-imiittoq, peqatigalugu. Danmarkimi aningaasaateqarfiit immikkoortoq siulleq, decembari 2026-imit decembari 2028-mut, akilerpaat.",
     linkDescription: "Suliniutip nassuiaataa atuaruk (qallunaatut)",
     linkTeam: "Theta-p tunuani sulisut takukkit (qallunaatut)",
     linkSupport: "Kikkut tapersersuinersut takuuk (qallunaatut)",

@@ -6,7 +6,7 @@ import m from "@/lib/i18n/messages/groups";
 import { cookedToPlainText } from "@/lib/processCooked";
 import { ChannelModeRedirect } from "@/experiments/channels/ChannelModeRedirect";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.turba.no";
 
 /**
  * ============================================================================
@@ -98,11 +98,11 @@ export async function generateMetadata({
   // The card is Danish whoever asks (docs/i18n/README.md, link previews).
   const t = m.da;
   const fallback: Metadata = {
-    title: { absolute: "Theta" },
+    title: { absolute: "Turba" },
     openGraph: {
-      title: "Theta",
+      title: "Turba",
       description: t.findYourCommunity,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: [{ url: `${BASE_URL}/icon-192.png` }],
     },
@@ -146,7 +146,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: [{ url: image }],
     },

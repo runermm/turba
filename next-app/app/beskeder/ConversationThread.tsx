@@ -66,7 +66,7 @@ function startsRun(prev: Message | undefined, message: Message): boolean {
   return (
     !prev ||
     prev.author?.id !== message.author?.id ||
-    // Two people not on Theta are both authorless: their Messenger names tell them apart (OSO-1016).
+    // Two people not on Turba are both authorless: their Messenger names tell them apart (OSO-1016).
     prev.importedAuthorName !== message.importedAuthorName ||
     prev.kind === "system"
   );

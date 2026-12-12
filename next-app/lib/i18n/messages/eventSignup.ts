@@ -11,7 +11,7 @@ export default defineMessages({
     // The form
     formHeading: "Tilmeld dig",
     formIntro:
-      "Du behøver ikke at have en bruger på Theta i forvejen. Når du har bekræftet din email er du både tilmeldt begivenheden og du har fået oprettet en Theta-bruger.",
+      "Du behøver ikke at have en bruger på Turba i forvejen. Når du har bekræftet din email er du både tilmeldt begivenheden og du har fået oprettet en Theta-bruger.",
     haveThetaUser: "Har du allerede en Theta-bruger?",
     submit: "Tilmeld",
     full: "Begivenheden er fuld",
@@ -27,22 +27,22 @@ export default defineMessages({
 
     // /tilmelding/<token>
     confirmTitle: "Bekræft din tilmelding",
-    confirmIntro: "Tryk på knappen for at bekræfte din tilmelding. Så er du også logget ind på Theta.",
+    confirmIntro: "Tryk på knappen for at bekræfte din tilmelding. Så er du også logget ind på Turba.",
     confirm: "Bekræft tilmelding",
     confirming: "Bekræfter…",
     linkGone: "Linket er udløbet eller allerede brugt. Du kan tilmelde dig igen på begivenhedens side.",
     /** The same, when the link carried no event to point back to. */
     linkGoneNoEvent: "Linket er udløbet eller allerede brugt. Har du allerede en konto, kan du logge ind.",
-    closedSignedIn: "Der er lukket for tilmelding, så du er ikke skrevet op. Du er logget ind på Theta.",
+    closedSignedIn: "Der er lukket for tilmelding, så du er ikke skrevet op. Du er logget ind på Turba.",
     toEvent: "Gå til begivenheden",
     toFeed: "Gå til forsiden",
 
     // The banner on the event page
-    signedUpWelcome: "Du er tilmeldt. Velkommen til Theta!",
+    signedUpWelcome: "Du er tilmeldt. Velkommen til Turba!",
     signedUp: "Du er tilmeldt",
     becameFull: "Begivenheden blev fuld, så du er skrevet op som interesseret",
     closedNotice: "Der er lukket for tilmelding, så du er ikke skrevet op.",
-    welcome: "Velkommen til Theta.",
+    welcome: "Velkommen til Turba.",
     getStarted: "Kom godt i gang",
     dismiss: "Luk",
 
@@ -52,23 +52,23 @@ export default defineMessages({
     youAreInterested: "Du er skrevet op som interesseret",
     signUpInterested: "Skriv mig op som interesseret",
     signingUpAs: "Du er ved at tilmelde dig som",
-    seeEvent: "Se begivenheden på Theta",
+    seeEvent: "Se begivenheden på Turba",
     notFound: "Begivenheden findes ikke, eller den er ikke offentlig.",
-    poweredBy: "Tilmeldingen sker gennem Theta, hvor foreninger og fællesskaber mødes.",
+    poweredBy: "Tilmeldingen sker gennem Turba, hvor foreninger og fællesskaber mødes.",
     /** Only when the page's scripts never ran: an old browser, or JavaScript turned off. */
     browserCannot:
       "Kommer siden ikke frem? Så kan din browser ikke vise den. Prøv at åbne linket i en anden eller nyere browser, eller på din telefon.",
     // For the organizer, on the event page
     pageHeading: "Tilmeldingsside",
-    pageHint: "En side kun med begivenheden og tilmeldingen, til at dele med folk, der ikke er på Theta.",
+    pageHint: "En side kun med begivenheden og tilmeldingen, til at dele med folk, der ikke er på Turba.",
     sharePage: "Del tilmeldingssiden",
     openPage: "Åbn",
   },
   en: {
     formHeading: "Sign up",
     formIntro:
-      "You don't need to have a Theta user already. Once you've confirmed your email, you're both signed up for the event and have a Theta user.",
-    haveThetaUser: "Already a Theta user?",
+      "You don't need to have a Turba user already. Once you've confirmed your email, you're both signed up for the event and have a Turba user.",
+    haveThetaUser: "Already a Turba user?",
     submit: "Sign up",
     full: "The event is full",
     emailSent: (email) =>
@@ -81,20 +81,20 @@ export default defineMessages({
     rateLimited: "Too many sign-ups have come from here. Please try again later.",
 
     confirmTitle: "Confirm your sign-up",
-    confirmIntro: "Press the button to confirm your sign-up. You'll be signed in to Theta too.",
+    confirmIntro: "Press the button to confirm your sign-up. You'll be signed in to Turba too.",
     confirm: "Confirm sign-up",
     confirming: "Confirming…",
     linkGone: "The link has expired or has already been used. You can sign up again on the event's page.",
     linkGoneNoEvent: "The link has expired or has already been used. If you already have an account, you can sign in.",
-    closedSignedIn: "Sign-up is closed, so you haven't been added. You're signed in to Theta.",
+    closedSignedIn: "Sign-up is closed, so you haven't been added. You're signed in to Turba.",
     toEvent: "Go to the event",
     toFeed: "Go to the front page",
 
-    signedUpWelcome: "You're signed up. Welcome to Theta!",
+    signedUpWelcome: "You're signed up. Welcome to Turba!",
     signedUp: "You're signed up",
     becameFull: "The event filled up, so you're down as interested",
     closedNotice: "Sign-up is closed, so you haven't been added.",
-    welcome: "Welcome to Theta.",
+    welcome: "Welcome to Turba.",
     getStarted: "Get started",
     dismiss: "Close",
 
@@ -103,13 +103,13 @@ export default defineMessages({
     youAreInterested: "You're down as interested",
     signUpInterested: "Put me down as interested",
     signingUpAs: "You're signing up as",
-    seeEvent: "See the event on Theta",
+    seeEvent: "See the event on Turba",
     notFound: "The event doesn't exist, or it isn't public.",
-    poweredBy: "Sign-up happens through Theta, where associations and communities meet.",
+    poweredBy: "Sign-up happens through Turba, where associations and communities meet.",
     browserCannot:
       "Is the page not showing? Then your browser can't display it. Try opening the link in another or newer browser, or on your phone.",
     pageHeading: "Sign-up page",
-    pageHint: "A page with just the event and the sign-up, to share with people who aren't on Theta.",
+    pageHint: "A page with just the event and the sign-up, to share with people who aren't on Turba.",
     sharePage: "Share the sign-up page",
     openPage: "Open",
   },
@@ -154,7 +154,7 @@ export default defineMessages({
     signingUpAs: "Ateq una atorlugu nalunaarniarputit:",
     seeEvent: "Pisussaq Theta-mi takuuk",
     notFound: "Pisussaq peqanngilaq, imaluunniit tamanut ammasuunngilaq.",
-    poweredBy: "Nalunaarneq Theta aqqutigalugu pivoq, tassani peqatigiiffiit peqatigiinnerillu naapittarput.",
+    poweredBy: "Nalunaarneq Turba aqqutigalugu pivoq, tassani peqatigiiffiit peqatigiinnerillu naapittarput.",
     browserCannot:
       "Qupperneq takussaanngila? Taava browserippit takutissinnaasimanngilaa. Browseri allat nutaanerluunniit atorlugu linki ammaruk imaluunniit oqarasuaatit atorlugu.",
     pageHeading: "Nalunaarfissaq",

@@ -17,7 +17,7 @@ import { posts } from "./posts.ts";
 import { users } from "./users.ts";
 
 /**
- * INTEROP — connected apps, Theta as an OIDC provider, external verification
+ * INTEROP — connected apps, Turba as an OIDC provider, external verification
  * and native action cards (drizzle/0113). Generic: nothing here knows about any
  * one organisation; which apps and providers exist is configuration, written by
  * `tools/interop-admin.ts`. Behind `THETA_INTEROP` (src/modules/interop/flag.ts).
@@ -29,10 +29,10 @@ import { users } from "./users.ts";
  */
 
 /**
- * A third-party app that may sign people in with Theta (it is an OIDC client),
- * call the App API with a client-credentials token, and receive Theta's
+ * A third-party app that may sign people in with Turba (it is an OIDC client),
+ * call the App API with a client-credentials token, and receive Turba's
  * webhooks. `client_secret_hash` is a verifier only (modules/interop/secrets.ts
- * `verifyClientSecret`); `webhook_secret_enc` is encrypted, because Theta has
+ * `verifyClientSecret`); `webhook_secret_enc` is encrypted, because Turba has
  * to sign with it. `bot_user_id` is the `users.is_bot` account a post "by the
  * app" is written as.
  */
@@ -154,8 +154,8 @@ export const oidcPayloads = pgTable(
 );
 
 /**
- * An external identity provider whose claims can verify a Theta user — "this
- * person is a member of X". Theta is the OIDC CLIENT here, so the client
+ * An external identity provider whose claims can verify a Turba user — "this
+ * person is a member of X". Turba is the OIDC CLIENT here, so the client
  * secret has to come back out (`client_secret_enc`, encrypted). `scopes` is
  * the space-separated OAuth scope string sent to the provider; `badge_claim`
  * names the claim shown as a badge next to a verified person's name.
@@ -179,7 +179,7 @@ export const verificationProviders = pgTable(
     /**
      * Set by `interop-admin disable provider`, cleared by `enable`
      * (drizzle/0117). NULL is enabled. A disabled provider starts no
-     * verification and is not heard from; what Theta already knows through it
+     * verification and is not heard from; what Turba already knows through it
      * stays as it is.
      */
     disabledAt: ts(),
@@ -188,10 +188,10 @@ export const verificationProviders = pgTable(
 );
 
 /**
- * A Theta user's verification with a provider: the provider's subject and the
+ * A Turba user's verification with a provider: the provider's subject and the
  * claims from its latest update (callback or webhook). A revoked verification
  * keeps its row with `revoked_at` set; only rows with `revoked_at IS NULL`
- * count. One external subject maps to at most one Theta user per provider.
+ * count. One external subject maps to at most one Turba user per provider.
  */
 export const userVerifications = pgTable(
   "user_verifications",

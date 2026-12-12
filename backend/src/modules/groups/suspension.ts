@@ -19,7 +19,7 @@ export function formatSuspensionEnd(until: Date, now = new Date()): string {
     ...(until.getUTCFullYear() !== now.getUTCFullYear() && { year: "numeric" }),
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   }).format(until);
 }
 

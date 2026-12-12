@@ -18,7 +18,7 @@ export function groupReportHref(groupId: number): string {
 
 /**
  * ANMELD GRUPPE — OSO-1527. One fixed reason, an optional text, and the
- * receipt once it went: the report goes to Theta's own team, never to the
+ * receipt once it went: the report goes to Turba's own team, never to the
  * group's admins. A second report while the first is open is the server's
  * 409, said as such. `onDone` is the receipt's close.
  */

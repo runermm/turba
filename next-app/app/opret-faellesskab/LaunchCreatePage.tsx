@@ -121,7 +121,7 @@ export function LaunchCreatePage() {
   /**
    * THE COMMUNITY THIS VISIT IS ABOUT, ONCE ONE HAS BEEN KEPT, and it stays
    * that for the rest of the visit: the form never comes back for it. A person
-   * waiting on the step can become verified somewhere else (Theta grants it,
+   * waiting on the step can become verified somewhere else (Turba grants it,
    * or MitID in another tab); the list of what is kept then empties, and a
    * form filled with the same name would make a second community.
    */

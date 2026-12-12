@@ -81,7 +81,7 @@ export const newsItems = pgTable(
      * contacts the publisher and the bytes are held only in the proxy's
      * memory cache (`newsImages`). Nothing lands in `uploads`.
      *
-     * So a publisher who takes an image down takes it out of Theta within the
+     * So a publisher who takes an image down takes it out of Turba within the
      * hour (50 minutes there, ten in the reader's cache), which is the correct behaviour and not a bug to fix with a longer
      * cache. A CDN that refuses our fetch renders as a card with no image, and
      * the card is built to look deliberate without one.

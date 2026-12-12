@@ -58,7 +58,7 @@ import { muteCategoryFor, NOTIFICATION_TYPES, THETA_LOGO_PATH, THETA_NAME, wireN
  *
  * STEP 5 IS BATCHED FOR THE SAME REASON AS THE OTHER FOUR, and skipped
  * entirely when no excerpt on the page names anybody — which is most pages.
- * `Theta::Mentions` made the same split for the same reason, and said so:
+ * `Turba::Mentions` made the same split for the same reason, and said so:
  * this endpoint is polled, so a lookup hidden inside a per-row rewrite is one
  * query per row per poll per viewer.
  *
@@ -461,7 +461,7 @@ function serializeOne(
 
 /**
  * Contracts §4: an `appNotification` names its app (stored with it, see
- * notify.ts). A `thetaMessage` is shown the same way, as Theta with its icon.
+ * notify.ts). A `thetaMessage` is shown the same way, as Turba with its icon.
  */
 function appOf(
   notificationType: number,

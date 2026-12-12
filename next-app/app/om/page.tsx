@@ -32,8 +32,8 @@ import { SectionIcon } from "./SectionIcon";
 
 type T = (typeof m)["da"];
 
-/** om.theta.dk, the project's own site, for what this page only sums up. */
-const PROJECT_SITE = "https://om.theta.dk";
+/** om.turba.no, the project's own site, for what this page only sums up. */
+const PROJECT_SITE = "https://om.turba.no";
 /** The day this page's text last changed: move it with the text, as the privacy policy's. */
 const UPDATED = "2026-12-06";
 
@@ -41,13 +41,13 @@ const UPDATED = "2026-12-06";
 function formatDay(iso: string, locale: Locale): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString(INTL_TAG[locale], {
     dateStyle: "long",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   });
 }
 /** The public group the help box sends people to, by id (prod's; other servers lack it). */
 const WELCOME_GROUP_PATH = "/grupper/316305051440143";
 /** The group's own name, the same in every language. */
-const WELCOME_GROUP_NAME = "Velkommen til Theta"; // i18n-ignore: a group's name
+const WELCOME_GROUP_NAME = "Velkommen til Turba"; // i18n-ignore: a group's name
 /** The user guide (OSO-1719), linked from the platform box and the help box. */
 const PRESS_EMAIL = "tine@osogdata.dk";
 
@@ -89,7 +89,7 @@ export const metadata: Metadata = (() => {
        */
       title: t.heading,
       description: t.description,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: ["/opengraph-image"],
     },
@@ -115,7 +115,7 @@ async function loadMeta(): Promise<Pick<
 }
 
 /**
- * OM THETA (OSO-1684): what Theta is and who is behind it, the questions we
+ * OM THETA (OSO-1684): what Turba is and who is behind it, the questions we
  * are asked most, and on the side the practical things: getting the app, the
  * versions and where to get help. The changelog that used to fill the middle
  * of the page has its own, `/om/nyheder`, linked from the version box.
@@ -226,7 +226,7 @@ function Project({ t }: { t: T }) {
   );
 }
 
-/** A box's closing links, one to a line: Theta's own pages through the router, the project site as plain links. */
+/** A box's closing links, one to a line: Turba's own pages through the router, the project site as plain links. */
 function LinkList({ links }: { links: [string, string][] }) {
   return (
     <ul className="mt-3 space-y-0.5 text-[15px]">
@@ -280,7 +280,7 @@ function Questions({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-/** Every way to get Theta (OSO-1176). Not in the app, which is one already. */
+/** Every way to get Turba (OSO-1176). Not in the app, which is one already. */
 function GetTheApp({ t, locale }: { t: T; locale: Locale }) {
   return (
     <Box className="native:hidden">
@@ -317,7 +317,7 @@ function Versions({
       ? t.updated(
           built.toLocaleDateString(INTL_TAG[locale], {
             dateStyle: "long",
-            timeZone: "Europe/Copenhagen",
+            timeZone: "Europe/Oslo",
           }),
         )
       : undefined;

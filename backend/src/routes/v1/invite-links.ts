@@ -81,7 +81,7 @@ import sharedMessages from "../../messages/shared.ts";
  * account, and its header defends that carefully: reaching the branch takes a
  * token minted FOR that address, so it discloses nothing to anyone who did not
  * already know. An open link is held by anyone, so the same branch would answer
- * "does <address> have a Theta account?" for any address a stranger cares to
+ * "does <address> have a Turba account?" for any address a stranger cares to
  * type.
  *
  * So this route answers `202` and NOTHING ELSE, for a new address and a taken
@@ -403,7 +403,7 @@ export async function inviteLinkRoutes(app: FastifyInstance): Promise<void> {
       "202 AND AN EMPTY BODY, always — for a new address and for one that " +
       "already has an account. See this file's header: returning the `409` " +
       "`POST /registrations` returns would turn a link anybody may hold into " +
-      "an oracle for whether any address has a Theta account. The account is " +
+      "an oracle for whether any address has a Turba account. The account is " +
       "created INACTIVE with an `invited` membership; the activation mail " +
       "turns both on, because an open link proves no address. The password " +
       "is hashed BEFORE the branches, so every outcome costs the same.",

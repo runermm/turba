@@ -53,7 +53,7 @@ const MAX_BYTES = 96 * 1024;
  * one name to match and one address to write to. A crawler that will not say
  * who it is has no answer to give when somebody objects.
  */
-export const CRAWLER_USER_AGENT = "ThetaBot/1.0 (+https://theta.dk; link preview)";
+export const CRAWLER_USER_AGENT = "ThetaBot/1.0 (+https://turba.no; link preview)";
 
 /** Literal addresses we refuse before spending a DNS lookup on them. */
 function isBlockedLiteral(hostname: string): boolean {

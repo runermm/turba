@@ -10,7 +10,7 @@ import m from "./i18n/messages/mitidHandoff";
  * everywhere but Android: on iOS the auth session catches the scheme itself.
  *
  * ANDROID GETS A PAGE (2026-12-03). On a Fairphone with /e/OS the redirect
- * was dropped without a word: the member tapped Idura's "Fortsæt til Theta
+ * was dropped without a word: the member tapped Idura's "Fortsæt til Turba
  * Verifikation", nothing happened, and no `/app-flow/complete` ever arrived.
  * Which Android browsers drop it cannot be told from the user agent (most
  * forks send `Chrome/` like Chrome itself), so every Android browser gets the

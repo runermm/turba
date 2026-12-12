@@ -10,7 +10,7 @@ import { buildStaffDmReportEmail, sendEmails, type MailLogger } from "../mail/in
  * A report filed where the two share no group has no group admins to ring,
  * and the site admins have no bell for it, so each live site admin gets a
  * short mail in their own language: that a report is waiting, and a link to
- * the queue. NO NAMES AND NO MESSAGE TEXT: a mail leaves Theta and sits in
+ * the queue. NO NAMES AND NO MESSAGE TEXT: a mail leaves Turba and sits in
  * somebody's inbox for ever, and the snapshot is DM text sealed at rest. The
  * reporter and the reported person are left out, as `notifyDmReport` leaves
  * them out of a group's moderators, and as the queue never lists a report

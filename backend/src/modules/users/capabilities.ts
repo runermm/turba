@@ -64,7 +64,7 @@ export interface UserRelationship {
   /** Has the VIEWER blocked the SUBJECT? (Never the other direction — see below.) */
   isBlockedByViewer: boolean;
   /**
-   * Did Theta's staff revoke the VIEWER's right to write to people they share
+   * Did Turba's staff revoke the VIEWER's right to write to people they share
    * no group with ("Må ikke skrive til fremmede", OSO-1341)? `users.
    * dm_strangers_revoked`, set from the staff report queue.
    */
@@ -109,7 +109,7 @@ export interface MessagingVerdict {
  * account on either side, whose shared login stays inside its own groups
  * (`modules/users/review-account.ts`): it may not write to a stranger, and a
  * stranger may not write to it (it could accept and answer), and a SENDER
- * whose stranger DMs Theta's staff revoked ("Må ikke skrive til fremmede",
+ * whose stranger DMs Turba's staff revoked ("Må ikke skrive til fremmede",
  * `users.dm_strangers_revoked`, set on /admin).
  *
  * NO STAFF EXEMPTION. An admin is bound by the recipient's setting like anyone

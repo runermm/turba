@@ -23,7 +23,7 @@ import { openDmExcerpts } from "./notifications.ts";
  * to the account — the password hash and legacy salt, session token hashes,
  * push endpoint keys, the Expo push token, and the MitID CPR hash and UUID
  * (`verified_at` is exported; the identifiers are what `data/users.ts`
- * promises never to hand out). The same for "Verificeret af Theta"
+ * promises never to hand out). The same for "Verificeret af Turba"
  * (OSO-1577): that it was given and when, never its CPR hash.
  */
 
@@ -325,7 +325,7 @@ export async function collectDataExportForJob(
       profile: await one(sql`
         SELECT to_jsonb(p) - 'mitid_cpr_hash' - 'mitid_uuid' - 'user_id' AS row
           FROM user_profiles p WHERE p.user_id = ${userId}`),
-      // OSO-1577: "Verificeret af Theta" and a request for the meeting. The
+      // OSO-1577: "Verificeret af Turba" and a request for the meeting. The
       // fact and its times, the person's own reason and consent; never the CPR
       // hash, and not the admin's note, which is ours about them.
       thetaVerifications: await all(sql`

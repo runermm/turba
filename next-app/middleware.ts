@@ -26,11 +26,11 @@ const PUBLIC_PATHS = [
   "/privatlivspolitik",
   /** The terms of use: read before signing up, as the privacy policy. */
   "/vilkaar-for-brug",
-  /** How to use Theta with a screen reader, and how to report what fails: read before signing up too (OSO-1339). */
+  /** How to use Turba with a screen reader, and how to report what fails: read before signing up too (OSO-1339). */
   "/tilgaengelighed",
   /** Linked from Google Play's child safety form, which requires it public (OSO-891). */
   "/boernesikkerhed",
-  /** Every way to get Theta (OSO-1176), passed on to people who are not in yet. */
+  /** Every way to get Turba (OSO-1176), passed on to people who are not in yet. */
   "/hent-appen",
   /**
    * The launch page (OSO-1500), and the page its confirm mail links to
@@ -40,21 +40,21 @@ const PUBLIC_PATHS = [
   "/opret-faellesskab",
   /**
    * The open group invitation link (OSO-409). Signed out is its normal reader:
-   * the link is posted where people who have never heard of Theta are, and the
+   * the link is posted where people who have never heard of Turba are, and the
    * page's own signup form is what they came for. Without this entry the
    * feature redirects its entire audience to /login.
    *
    * And `/invitationer/[token]`, a personal group invitation, since open
    * sign-up (2026-12-02): an emailed invitation to a new address now opens it
    * rather than the sign-up form, and the page has its own signed-out arm
-   * ("Log ind på Theta" / "Ny på Theta? Opret konto").
+   * ("Log ind på Turba" / "Ny på Turba? Opret konto").
    */
   "/invitationer/link",
-  /** A member's personal link onto Theta (OSO-454): the same audience, the same reason. */
+  /** A member's personal link onto Turba (OSO-454): the same audience, the same reason. */
   "/invitationer/personlig",
-  /** A group conversation's invitation link (OSO-1713): sent to friends who are not on Theta yet. */
+  /** A group conversation's invitation link (OSO-1713): sent to friends who are not on Turba yet. */
   "/invitationer/samtale",
-  /** A Messenger name's claim link (OSO-1021): sent to people who are not on Theta yet. */
+  /** A Messenger name's claim link (OSO-1021): sent to people who are not on Turba yet. */
   "/invitationer/messenger",
   /**
    * Group pages (OSO-698, on OSO-695's visibility model). The privacy policy
@@ -124,7 +124,7 @@ const SESSION_ONLY_PATHS = ["/grupper/mine", "/grupper/opret"];
 const API_PREFIXES = [
   "/api/",
   /**
-   * Theta's OIDC provider (connected apps). An app sends a signed-out browser
+   * Turba's OIDC provider (connected apps). An app sends a signed-out browser
    * to `/oidc/auth`; the provider decides where it goes from there (its
    * interaction route: /login, then the consent page `/forbind/[uid]`).
    */
@@ -189,7 +189,7 @@ const CRAWLER_UA_PATTERNS = [
   "flipboard",
   "line-poker",
   "vkshare",
-  // Theta's own link unfurling (Discourse onebox)
+  // Turba's own link unfurling (Discourse onebox)
   "discourse forum onebox",
   // Preview tools
   "iframely",
@@ -210,7 +210,7 @@ function isSocialCrawler(request: NextRequest) {
  * the page for its OG tags (link unfurlers, preview tools, Discourse onebox)?
  *
  * The UA allowlist above can only ever cover crawlers we thought of, and every
- * one it misses gets bounced to /login and unfurls as the generic Theta card.
+ * one it misses gets bounced to /login and unfurls as the generic Turba card.
  * So we invert the test: redirect only when we're confident it's a browser.
  *
  * Browsers send Sec-Fetch-* on every request (Chrome/Edge/Firefox, Safari 16.4+)
@@ -306,7 +306,7 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   // The /posts.json GET guard went with the route it guarded. It existed
   // because `/posts.json` was proxied so the legacy composer could POST, while
   // core's GET on the same path is a site-wide "latest posts" firehose that
-  // ignores Theta's group privacy — so the middleware refused the method the
+  // ignores Turba's group privacy — so the middleware refused the method the
   // app did not use. `next.config.ts` no longer proxies the path at all, which
   // refuses both methods for every caller with no rule to remember. Writing a
   // post is `POST /api/v1/groups/{ref}/posts`.

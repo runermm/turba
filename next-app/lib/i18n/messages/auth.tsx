@@ -35,14 +35,14 @@ export default defineMessages({
     codeInvalid: "Koden er forkert eller udløbet. Bed om en ny kode.",
     sentAgain: "Vi har sendt en ny mail.",
 
-    // /login, as drawn in Figma "Theta — Opslagskort" (Login, 2026-11-27)
-    signInHeading: "Log ind på Theta",
+    // /login, as drawn in Figma "Turba — Opslagskort" (Login, 2026-11-27)
+    signInHeading: "Log ind på Turba",
     sendCode: "Få tilsendt engangskode",
     // The code asked for with no address typed: a step of its own (Figma "Get one time key").
     askCodeHeading: "Få tilsendt engangskode",
     askCodeIntro: "Angiv din email, så sender vi en kode du kan bruge til at logge ind med.",
     sendCodeButton: "Send engangskode",
-    newHere: "Ny på Theta? Opret konto",
+    newHere: "Ny på Turba? Opret konto",
     codeSent: (email: ReactNode): ReactNode => (
       <>
         Hvis der findes en konto med den adresse, har vi sendt en mail til {email} med en seks-cifret kode.
@@ -56,7 +56,7 @@ export default defineMessages({
       </>
     ),
     back: "Tilbage",
-    // The pitch beside the form (the grey half): what Theta is.
+    // The pitch beside the form (the grey half): what Turba is.
     pitchHeadline: (br: ReactNode): ReactNode => (
       <>
         Et demokratisk ejet,{br}non-profit alternativ til eksisterende sociale medier
@@ -64,11 +64,11 @@ export default defineMessages({
     ),
     pitchIntro: "Lad os tilbageerobre vores digitale demokrati",
     pitchOwned:
-      "Theta bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.",
+      "Turba bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.",
     pitchFeatures:
-      "På Theta kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal.",
+      "På Turba kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal.",
     pitchFeedback:
-      "Vi er stadig i gang med at udvikle Theta og vil sætte pris på, at du fortæller os hvad der virker og ikke virker.",
+      "Vi er stadig i gang med at udvikle Turba og vil sætte pris på, at du fortæller os hvad der virker og ikke virker.",
 
     // /adgang/[token], where an old login mail's link lands (the mail is code-only since 2026-12-01)
     linkRetiredTitle: "Dette link virker ikke længere",
@@ -189,7 +189,7 @@ export default defineMessages({
     passwordChanged: "Adgangskode ændret",
     passwordChangedIntro:
       "Din adgangskode er blevet nulstillet, og du er logget ind. Alle dine andre enheder er blevet logget ud.",
-    continueToTheta: "Fortsæt til Theta",
+    continueToTheta: "Fortsæt til Turba",
     newPasswordHeading: "Ny adgangskode",
     newPasswordIntro: "Vælg en ny adgangskode til din konto.",
     newPassword: "Ny adgangskode",
@@ -219,12 +219,12 @@ export default defineMessages({
     codeInvalid: "The code is wrong or has expired. Ask for a new code.",
     sentAgain: "We've sent a new email.",
 
-    signInHeading: "Sign in to Theta",
+    signInHeading: "Sign in to Turba",
     sendCode: "Email me a one-time code",
     askCodeHeading: "Get a one-time code",
     askCodeIntro: "Enter your email and we'll send you a code you can sign in with.",
     sendCodeButton: "Send the code",
-    newHere: "New to Theta? Create an account",
+    newHere: "New to Turba? Create an account",
     codeSent: (email) => <>If there&apos;s an account with that address, we&apos;ve sent an email to {email} with a six-digit code.</>,
     enterCode: "Enter code",
     continueWithCode: "Continue",
@@ -233,10 +233,10 @@ export default defineMessages({
     pitchHeadline: (br) => <>A democratically owned,{br}non-profit alternative to today&apos;s social media</>,
     pitchIntro: "Let's reclaim our digital democracy",
     pitchOwned:
-      "Theta is built by the cooperative Os & Data. It's hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.",
+      "Turba is built by the cooperative Os & Data. It's hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.",
     pitchFeatures:
-      "On Theta we can create groups and events and message each other, just like on Facebook, Messenger, WhatsApp or Signal.",
-    pitchFeedback: "We're still building Theta and would love you to tell us what works and what doesn't.",
+      "On Turba we can create groups and events and message each other, just like on Facebook, Messenger, WhatsApp or Signal.",
+    pitchFeedback: "We're still building Turba and would love you to tell us what works and what doesn't.",
 
     linkRetiredTitle: "This link no longer works",
     linkRetiredIntro: "Sign in with a code from your email instead.",
@@ -334,7 +334,7 @@ export default defineMessages({
     passwordChanged: "Password changed",
     passwordChangedIntro:
       "Your password has been reset and you're signed in. All your other devices have been signed out.",
-    continueToTheta: "Continue to Theta",
+    continueToTheta: "Continue to Turba",
     newPasswordHeading: "New password",
     newPasswordIntro: "Choose a new password for your account.",
     newPassword: "New password",
@@ -480,10 +480,10 @@ export default defineMessages({
     back: "Uterit",
     pitchHeadline: (br) => <>Tamat pigisaat,{br}inuit attaveqatigiittarfiisa atuuttut saniatigut periarfissat iluanaarniutaanngitsut</>,
     pitchIntro: "Oqartussaaqataanerup digitalimi atuunnissaa atuutilerseqqitsigu",
-    pitchOwned: "Theta piginneqatigiinnit Os & Data-mit sananeqarpoq. DTU Computerome-mit ingerlanneqartarpoq, danskit aningaasaateqarfiinit aningaasalersorneqarpoq piginnittuuppullu oqartussaaqataallutik danskit innuttaasut kattuffii.",
+    pitchOwned: "Turba piginneqatigiinnit Os & Data-mit sananeqarpoq. DTU Computerome-mit ingerlanneqartarpoq, danskit aningaasaateqarfiinit aningaasalersorneqarpoq piginnittuuppullu oqartussaaqataallutik danskit innuttaasut kattuffii.",
     pitchFeatures:
       "Theta-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit.",
-    pitchFeedback: "Theta suli ineriartortipparput iluarissaqaarpullu suut atorsinnaaneri suullu atorsinnaannginneri oqaluttuarisinnaasuugukkit.",
+    pitchFeedback: "Turba suli ineriartortipparput iluarissaqaarpullu suut atorsinnaaneri suullu atorsinnaannginneri oqaluttuarisinnaasuugukkit.",
     // Unreviewed Greenlandic (2026-12-01, an old login mail's link).
     linkRetiredTitle: "Linki atorsinnaajunnaarpoq",
     linkRetiredIntro: "Taarsiullugu e-mailimit kodi atorlugu iserit.",

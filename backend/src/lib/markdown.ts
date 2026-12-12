@@ -103,7 +103,7 @@ export interface RenderOptions {
 }
 
 /**
- * `@` + handle. Deliberately matches MORE than Theta ever issued: signup used
+ * `@` + handle. Deliberately matches MORE than Turba ever issued: signup used
  * to generate opaque 16-digit numeric handles, but accounts created before
  * that can contain dots and hyphens, which is why the plugin's own route
  * constraint was `/[%\w.\-]+/`. A trailing dot is excluded so "hej @niels."
@@ -343,7 +343,7 @@ const insPlugin: PluginSimple = (md) => {
  *
  * The old system did this at READ time, with a regex over the already-cooked
  * HTML, in the feed serializer
- * (`Theta::FeedItemSerializer.replace_custom_emojis`). Two consequences we do
+ * (`Turba::FeedItemSerializer.replace_custom_emojis`). Two consequences we do
  * not carry over: it fired inside `<pre>` and `<code>` (a fenced block showing
  * `:brosten:` got an image spliced into it), and it re-rendered every post on
  * every read against the group's CURRENT emoji map.

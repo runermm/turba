@@ -6,7 +6,7 @@ import { applyVerificationRules, type RulesOutcome } from "./rules.ts";
 /**
  * INBOUND PROVIDER EVENTS — `POST /hooks/verification/:slug` (contracts §1, §6)
  *
- * The provider tells Theta that what it said about a person has changed: a
+ * The provider tells Turba that what it said about a person has changed: a
  * CloudEvent whose `subject` is the person's external subject and whose
  * `data` is the full claims object (contracts §2.3). Generic over the
  * provider's event names: any type ending `.created`, `.updated` or
@@ -18,7 +18,7 @@ import { applyVerificationRules, type RulesOutcome } from "./rules.ts";
  *   1. the provider must exist and have a webhook secret (else 404);
  *   2. the signature over the RAW body, constant time, ±300 s (else 401);
  *   3. the body must be a CloudEvent with an id and a source (else 400);
- *   4. the subject → the Theta user with a LIVE verification for it, through
+ *   4. the subject → the Turba user with a LIVE verification for it, through
  *      `app_verification_user_for_sub` (an event has no viewer, and
  *      `user_verifications` is own-rows only). No such user: recorded, 200;
  *   5. as that user, in ONE transaction: record ("verification:<slug>", id)

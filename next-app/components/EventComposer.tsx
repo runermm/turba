@@ -121,7 +121,7 @@ interface FormValues extends EndFields {
    * no organizing or sign-up group, is never members-only and never repeats.
    */
   groupless: boolean;
-  /** "Vis på Theta": a groupless event listed where public events are. */
+  /** "Vis på Turba": a groupless event listed where public events are. */
   listed: boolean;
   coverUrl: string;
   /** "Kun efter invitation" (invite-only events), under "Avanceret". */
@@ -878,7 +878,7 @@ export function EventComposer({
     if (fields.capacity !== editEvent.capacity) patch.capacity = fields.capacity;
     if (coverId !== undefined) patch.coverUploadId = coverId;
     // OSO-1643: a groupless event's only say over where it shows is "Vis på
-    // Theta"; its groups, organizing group, publicity and sign-up are fixed,
+    // Turba"; its groups, organizing group, publicity and sign-up are fixed,
     // and the server answers 422 to any of them, so none is named.
     // A group picked for it in "Redigér begivenhed" moves it in, for good:
     // `listed` goes with the move (true alongside one is a 422).
@@ -1697,7 +1697,7 @@ export function EventComposer({
     <AdvancedSection open={advancedOpen} onToggle={() => setAdvancedChoice(!advancedOpen)} heading={!section}>
       {/* An edit's by the event as saved: one being moved into a group is not public by these switches. */}
       {(editEvent ? editEvent.groupless : form.groupless) ? (
-        // Public with open sign-up, always; in the whole form "Vis på Theta" is under the Arrangør.
+        // Public with open sign-up, always; in the whole form "Vis på Turba" is under the Arrangør.
         <div className="space-y-3">
           {section && listedField}
           {capacityField}
@@ -1996,7 +1996,7 @@ const ADVANCED_FIELDS = new Set(["capacity", "isPublic", "isPrivate", "openSignu
 
 /**
  * OSO-1643: who can find an event with no group. By its link alone unless
- * the organiser shows it on Theta, where public events are listed.
+ * the organiser shows it on Turba, where public events are listed.
  */
 function GrouplessVisibility({ listed, onChange }: { listed: boolean; onChange: (listed: boolean) => void }) {
   const t = useT(grouplessMessages);

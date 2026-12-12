@@ -15,7 +15,7 @@ import { loadEmojiCatalog } from "@/lib/standard-emojis";
  * The page now offers a share button, so the first thing that button does is
  * put this URL somewhere it will be UNFURLED — a Messenger thread, an SMS, a
  * social media group. Every one of those scrapers was falling back to the root
- * layout's metadata and drawing the platform's generic card, "Theta / Find dit
+ * layout's metadata and drawing the platform's generic card, "Turba / Find dit
  * fællesskab": a link to an event named the event nowhere.
  *
  * WHY THIS FILE EXISTS AT ALL. `generateMetadata` runs on the server and the
@@ -61,20 +61,20 @@ const generic = (locale: Locale): Metadata => ({
    * AND A TAB TITLE, which the `openGraph` block below does NOT supply.
    *
    * This route used to call `useTitle("Begivenhed")` on the client, so the tab
-   * said "Begivenhed | Theta" whatever happened; `generateMetadata` replaced
+   * said "Begivenhed | Turba" whatever happened; `generateMetadata` replaced
    * it, and a metadata object with no `title` falls through to the root
-   * layout's default — "Theta" over a fully rendered event page. The SSR read
+   * layout's default — "Turba" over a fully rendered event page. The SSR read
    * fails for reasons the browser's own fetch does not share (the server
    * reaches `BACKEND_URL` directly rather than through the `/api/v1` rewrite,
    * and a cold start or a blip is enough), so this is a live path, not a
    * theoretical one. A bare string, not `{ absolute }`: the root template
-   * appends " | Theta", which is exactly what `useTitle` produced.
+   * appends " | Turba", which is exactly what `useTitle` produced.
    */
   title: m[locale].eventTitle,
   openGraph: {
-    title: "Theta",
+    title: "Turba",
     description: about.da.tagline,
-    siteName: "Theta",
+    siteName: "Turba",
     type: "website",
     images: ["/opengraph-image"],
   },
@@ -132,7 +132,7 @@ export async function eventMetadata(
       openGraph: {
         title,
         description,
-        siteName: "Theta",
+        siteName: "Turba",
         type: "website",
         images: [event.coverUrl ?? "/opengraph-image"],
       },

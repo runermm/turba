@@ -14,7 +14,7 @@ import m from "@/lib/i18n/messages/connectedApps";
 import { NOTICE_MS } from "@/lib/notice";
 import { AppLogo } from "./AppLogo";
 
-/** `theta.card/v1` tones onto Theta's badge tones. */
+/** `theta.card/v1` tones onto Turba's badge tones. */
 const TONE = {
   neutral: "neutral",
   info: "primary",
@@ -23,7 +23,7 @@ const TONE = {
   danger: "destructive",
 } as const;
 
-/** `theta.card/v1` button styles onto Theta's button variants. */
+/** `theta.card/v1` button styles onto Turba's button variants. */
 const VARIANT = {
   primary: "primary",
   secondary: "secondary",
@@ -35,11 +35,11 @@ type Toast = { kind: "success" | "error"; text: string };
 /**
  * A CONNECTED APP'S CARD under a post (contracts §4.1): title, subtitle, a
  * badge, up to six facts in two columns, a short body, up to three buttons and
- * a link into the app — drawn with Theta's own primitives, so an app cannot
+ * a link into the app — drawn with Turba's own primitives, so an app cannot
  * restyle a group's feed.
  *
  * The buttons are only the ones the server says this viewer may press (the
- * audience is enforced there too). Pressing one asks the app through Theta
+ * audience is enforced there too). Pressing one asks the app through Turba
  * (`POST /posts/{id}/card/actions/{actionId}`); while it waits the button
  * spins and the others hold still; the app's answer replaces the card and its
  * message shows below it for a few seconds. A refusal ("Allerede godkendt af

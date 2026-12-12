@@ -1,6 +1,6 @@
 import { defineMessages, klCase } from "../core";
 
-/** `LinkPreviewCard` (Theta's own share cards) and `ComposerLinkPreview`. */
+/** `LinkPreviewCard` (Turba's own share cards) and `ComposerLinkPreview`. */
 export default defineMessages({
   da: {
     publicGroup: "Offentlig gruppe",

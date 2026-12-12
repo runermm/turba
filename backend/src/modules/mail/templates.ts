@@ -24,7 +24,7 @@ import type { ComposedEmail } from "./transport.ts";
  * The port shipped a deliberately plain neutral-zinc document with no logo,
  * near-black buttons and a bare unsubscribe line, on the argument that a
  * simpler document survives Outlook and Gmail clipping. What it stopped
- * surviving was recognition: Theta's mail no longer looked like Theta.
+ * surviving was recognition: Turba's mail no longer looked like Turba.
  *
  * The shell below is the PLUGIN'S, recovered from history —
  * `discourse-plugin/lib/theta/email_styler.rb`, readable at
@@ -69,7 +69,7 @@ const HEADER_W = 156;
 const HEADER_H = 40;
 
 /**
- * The brand palette — the light half of the Theta Design System.
+ * The brand palette — the light half of the Turba Design System.
  *
  * Every value is a token from `next-app/app/globals.css`; the comment on each
  * says which. Change one there and change it here, or web and mail drift.
@@ -151,9 +151,9 @@ export interface LayoutOptions {
 /**
  * Mark + wordmark, above the card, linking home. One image.
  *
- * `alt="Theta"` IS THE WHOLE MITIGATION, NOT A NICETY. Many clients block
+ * `alt="Turba"` IS THE WHOLE MITIGATION, NOT A NICETY. Many clients block
  * remote images by default. When the wordmark was live text beside the mark,
- * a blocked header still said "Theta"; baking both into one picture takes that
+ * a blocked header still said "Turba"; baking both into one picture takes that
  * away, and the alt text is what puts it back. Every style on the `<img>`
  * below the sizing exists for the blocked case — a client that suppresses the
  * image renders the alt string in the element's own font, so the fallback
@@ -167,7 +167,7 @@ export interface LayoutOptions {
 function brandHeader(feed = false): string {
   const home = escapeHtml(appUrl());
   const img = (path: string, extra: string) =>
-    `<img src="${escapeHtml(appUrl(path))}" width="${HEADER_W}" height="${HEADER_H}" alt="Theta"` +
+    `<img src="${escapeHtml(appUrl(path))}" width="${HEADER_W}" height="${HEADER_H}" alt="Turba"` +
     ` style="${extra}width:${HEADER_W}px;height:${HEADER_H}px;border:0;outline:none;` +
     `font-size:32px;font-weight:300;letter-spacing:-0.5px;line-height:${HEADER_H}px;` +
     `color:${BRAND.primary};text-decoration:none;"`;
@@ -489,7 +489,7 @@ export interface FeedCard {
   /** "❤️👍 7", "2 kommentarer", "3 billeder": the line over the link. */
   stats: string[];
   url: string;
-  /** "Åbn i Theta". */
+  /** "Åbn i Turba". */
   link: string;
   comments: FeedComment[];
   more?: { label: string; url: string } | undefined;
@@ -624,7 +624,7 @@ export function chat(lines: string[], head: { title: string; url: string; link: 
 /**
  * The call to action.
  *
- * A SOLID BUTTON, NO GRADIENT: Theta's buttons dropped the brand gradient
+ * A SOLID BUTTON, NO GRADIENT: Turba's buttons dropped the brand gradient
  * (2026-12-01), and the mails follow. `center` puts it in the middle of the
  * card, for a mail whose whole point is the one button.
  *
@@ -925,7 +925,7 @@ export function buildConversationLinkExistingUserEmail(args: {
  * Activation.
  *
  * NEW WORDING, and it has to be: the plugin never sent this mail. Discourse
- * core owned activation, so there is no Theta template to carry over. Note
+ * core owned activation, so there is no Turba template to carry over. Note
  * that nothing MINTS a `signup`-scoped token today either — registration is
  * invite-only and an invited account is created active — so this template is
  * built, tested and previewed but not yet reachable. It exists because
@@ -1030,12 +1030,12 @@ export function buildLoginCodeEmail(args: { to: string; code: string }): Compose
 }
 
 /** Where a member writes for help: the support desk's queue (next-app/lib/support.ts says the same). */
-export const SUPPORT_EMAIL = "support@theta.dk";
+export const SUPPORT_EMAIL = "support@turba.no";
 
 /** The hour and minute of `at` in Danish time, both two digits: a subject's "kl. 14.32". */
 function copenhagenClock(at: Date): [string, string] {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
@@ -1301,7 +1301,7 @@ export function buildNameChangedEmail(args: {
 const ADMIN_DM_REPORTS_PATH = "/admin/reports";
 
 /**
- * "En anmeldelse venter" — to each site admin when a DM report goes to Theta's
+ * "En anmeldelse venter" — to each site admin when a DM report goes to Turba's
  * staff (OSO-1341). No names and no message text (`notifyStaffDmReport`):
  * the queue behind the link is where the case is read.
  */
@@ -1343,7 +1343,7 @@ const ILLEGAL_CATEGORY_DA: Record<IllegalContentCategory, string> = {
 };
 
 /**
- * "Theta har fjernet dit opslag": to the author, when Theta's staff hid or
+ * "Turba har fjernet dit opslag": to the author, when Turba's staff hid or
  * deleted their post or comment after a report of illegal content (OSO-1595).
  * A SERVICE MAIL, sent at once and whatever their settings say: it is the
  * statement of reasons about their own content. Which removal, the category
@@ -1460,7 +1460,7 @@ export function buildVerificationAnnouncementEmail(args: {
 }
 
 /**
- * "Du er nu verificeret af Theta" — an admin's grant has landed (OSO-1577).
+ * "Du er nu verificeret af Turba" — an admin's grant has landed (OSO-1577).
  * The person asked days ago and is not sitting at the screen, so this is how
  * they hear, and what it set in motion: the groups they are now in, the
  * requests that were sent on, the community that was made. A service mail,
@@ -1538,7 +1538,7 @@ export function buildDataExportReadyEmail(args: { to: string; url: string; expir
   const until = new Intl.DateTimeFormat(INTL_TAG[currentLocale()], {
     day: "numeric",
     month: "long",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   }).format(args.expiresAt);
   const body = m.exportBody(until);
   return {
@@ -1582,14 +1582,14 @@ function excerpt(message: string): { text: string; truncated: boolean } {
 
 /**
  * Items quoted per section of the morning mail. The rest are counted, not
- * quoted: every row is in Theta, and a weekend backlog must not push the mail
+ * quoted: every row is in Turba, and a weekend backlog must not push the mail
  * past the size at which Gmail cuts it off.
  */
 const DIGEST_ITEM_LIMIT = 10;
 
 function moreLine(total: number): string {
   const rest = total - DIGEST_ITEM_LIMIT;
-  return rest > 0 ? `${rest} mere, som ikke er vist her. De står alle i Theta.` : "";
+  return rest > 0 ? `${rest} mere, som ikke er vist her. De står alle i Turba.` : "";
 }
 
 /** One feedback submission, as the morning mail lists it. */
@@ -1604,7 +1604,7 @@ export interface OperatorDigestFeedback {
 
 /**
  * One open report of illegal content (OSO-1594): what kind and the category.
- * NEVER the content, the reporter's words or a name: a mail leaves Theta and
+ * NEVER the content, the reporter's words or a name: a mail leaves Turba and
  * stays in an inbox, and a DM's text is sealed at rest.
  */
 export interface OperatorDigestIllegalReport {
@@ -1745,7 +1745,7 @@ export function buildOperatorDigestEmail(args: {
       const intro = `${who(item.submitterName, item.submitterEmail)} skrev:`;
       const cut = item.message ? excerpt(item.message) : null;
       const attached = attachmentsLine(item.hasVoice, item.imageCount);
-      const truncated = cut?.truncated ? "Beskeden er forkortet her. Hele teksten står i Theta." : "";
+      const truncated = cut?.truncated ? "Beskeden er forkortet her. Hele teksten står i Turba." : "";
       // A submission with no text is a voice memo or a screenshot; an empty
       // quote would read as a rendering bug.
       const body = cut ? cut.text : "Ingen skrevet besked.";
@@ -1768,7 +1768,7 @@ export function buildOperatorDigestEmail(args: {
   return {
     kind: "operator_digest",
     to: args.to,
-    subject: `Theta: ${summary}`,
+    subject: `Turba: ${summary}`,
     text: text.join("\n\n"),
     html: layout(html, { settingsFooter: false }),
   };
@@ -1784,7 +1784,7 @@ export function settingsFooterText(settingsUrl: string): string {
  *
  * THE ONE THING THAT MAKES THIS DIFFERENT FROM EVERY OTHER MAIL WE SEND: it
  * is a conversation opener, so `replyTo` is the ADMIN's address rather than
- * the shared inbox `transport.ts` otherwise fills in. `from` stays the Theta
+ * the shared inbox `transport.ts` otherwise fills in. `from` stays the Turba
  * identity — we never send as a person, so SPF and DKIM still line up and
  * nothing is spoofed. That was the plugin's rule
  * (`app/mailers/theta/feedback_mailer.rb`) and it is kept exactly.
@@ -1818,7 +1818,7 @@ export function buildFeedbackReplyEmail(args: {
     : [];
   /**
    * THE ADMIN'S OWN WORDS ARE THEIR OWN BLOCK (OSO-1582). They used to be
-   * paragraphs in the intro's style, so nobody could tell where Theta's
+   * paragraphs in the intro's style, so nobody could tell where Turba's
    * automatic text stopped and a person's answer began. Now a face and a name
    * head them, as on a post's card (`feedCard`), they are set in the text
    * colour rather than the automatic grey, and a hairline closes them off

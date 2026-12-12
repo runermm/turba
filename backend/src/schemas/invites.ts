@@ -361,7 +361,7 @@ export const PublicGroupInviteLinkSchema = z
  * "this address already has an account" precisely because reaching that branch
  * requires possessing a token minted for that address (see its file header).
  * An OPEN link is held by anyone, so that same 409 would become an oracle for
- * testing whether any address you like has a Theta account — and the account
+ * testing whether any address you like has a Turba account — and the account
  * it creates is not proven by anybody, so it cannot be signed straight in.
  *
  * Two different security models, two routes. This one answers `202` with NO
@@ -387,7 +387,7 @@ export const GroupInviteLinkRegistrationBodySchema = z
      * they type is not proved to be theirs. A password accepted here would be
      * a credential chosen by the submitter for an account bound to somebody
      * else's address — so a stranger could pre-set the password on your
-     * account, let Theta mail you a genuine "activate your account" link, and
+     * account, let Turba mail you a genuine "activate your account" link, and
      * own the account the moment you clicked it. (The classic pre-hijack; it
      * also lets them squat an address the owner then cannot register.)
      *

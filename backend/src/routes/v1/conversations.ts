@@ -477,7 +477,7 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
 
           /**
            * The thread records it, and the other seats are told — OSO-549.
-           * "Niels ændrede samtalens navn til 'Thetas første gruppesamtale'." A
+           * "Niels ændrede samtalens navn til 'Turbas første gruppesamtale'." A
            * name is the label everybody in the room is looking at, so changing
            * it is an event in the room, not a silent settings edit — which is
            * all it was: one column, no trace, and the other members finding a
@@ -1736,7 +1736,7 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
            *
            * The duplicate check is the other one. The group re-validation
            * stopped being one with OSO-1341: with no shared group the report
-           * goes to Theta's staff, and the dialog only offers shared groups.
+           * goes to Turba's staff, and the dialog only offers shared groups.
            */
           const noEvidence =
             evidence.length === 0 && view.createdBy?.id === user.id;
@@ -1744,7 +1744,7 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
           return {
             user: userSummary(target),
             groups: groups.map(groupSummary),
-            // No shared group: Theta's staff read it instead (OSO-1341).
+            // No shared group: Turba's staff read it instead (OSO-1341).
             toStaff: groups.length === 0,
             alreadyReported,
             // OSO-1594: the illegal-content route is its own report, one each.
@@ -1765,13 +1765,13 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Anmeld en afsender til administratorerne i én fælles gruppe, eller til Theta.",
+    summary: "Anmeld en afsender til administratorerne i én fælles gruppe, eller til Turba.",
     description:
       "WITHOUT A `groupId` THE REPORT GOES TO THETA'S STAFF (OSO-1341), " +
       "which is accepted only when you share no group with the person " +
       "(`ReportTargets.toStaff`; with one it is 422) and emails every site " +
       "admin, without the message text. WITH A `category` IT IS REPORTED AS " +
-      "ILLEGAL CONTENT (OSO-1594): Theta's staff whatever groups you share, " +
+      "ILLEGAL CONTENT (OSO-1594): Turba's staff whatever groups you share, " +
       "never a group's admins, no `groupId` (422), a `reason` required for " +
       "`other` (422), and the operator's next morning mail lists the " +
       "category without the text. ONE REPORT " +
@@ -1834,7 +1834,7 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
              * the staff queue and in no group's queue, count or notification
              * (`dm_reports_category_check` holds the two together). Naming a
              * group with it is refused, not ignored: the reporter was told it
-             * goes to Theta.
+             * goes to Turba.
              */
             const category = body.category ?? null;
             if (category != null && groupId != null) {
@@ -1859,7 +1859,7 @@ export async function conversationRoutes(app: FastifyInstance): Promise<void> {
             }
 
             // ONE PER ROUTE (OSO-1594): having reported somebody to a group's
-            // admins does not stop reporting them to Theta as illegal, or the
+            // admins does not stop reporting them to Turba as illegal, or the
             // other way round. The second on the same route is the 409.
             const filed = await dmsRepo.reportsFiled(ctx, conversationId, user.id, target.id);
             if (category != null ? filed.illegal : filed.plain) {

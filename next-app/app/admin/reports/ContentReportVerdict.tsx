@@ -13,7 +13,7 @@ import m from "@/lib/i18n/messages/staffVerdicts";
 /**
  * THETA'S VERDICT ON A REPORTED POST OR COMMENT (OSO-1595), at the foot of its
  * card on `/admin/reports`: Skjul / Slet / Afvis while a report on it is open,
- * or "Vis igen" on content Theta hid. Each asks first, with a note that goes
+ * or "Vis igen" on content Turba hid. Each asks first, with a note that goes
  * to the author and the group's admins and never to the reporters. A verdict
  * acts on the content, so it closes every open report on it; it is sent with
  * the newest open report's id (the newest report's, for "Vis igen").

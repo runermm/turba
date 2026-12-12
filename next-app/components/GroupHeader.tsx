@@ -617,7 +617,7 @@ export function GroupHeader({ group }: { group: Group }) {
  * drizzle/0177) — every member of a public group; in a private or hidden one,
  * whoever its "Hvem kan invitere" names. Opens "Inviter til gruppen": the open
  * link and inviting a person. It replaced the share menu's "Åbent
- * invitationslink" and "Inviter til Theta med denne gruppe".
+ * invitationslink" and "Inviter til Turba med denne gruppe".
  */
 function InviteButton({ group }: { group: Group }) {
   const t = useT(groupsAdmin2Messages);
@@ -752,7 +752,7 @@ function MembershipButton({ group }: { group: Group }) {
  * THE "⋯" BESIDE BLIV MEDLEM (OSO-1527): for somebody signed in who is not a
  * member, what a member finds under the card's own buttons. Del gruppe hands
  * the address to the device's share sheet, or copies it where there is none;
- * Anmeld gruppe goes to Theta's own team, never to the group's admins.
+ * Anmeld gruppe goes to Turba's own team, never to the group's admins.
  *
  * Følg gruppen (OSO-1524) first, on a group public to everyone: its posts in
  * the home feed and nothing else. "Bliv medlem" stays beside it.
@@ -819,7 +819,7 @@ function GroupMoreMenu({ group }: { group: Group }) {
  * read as "add a person"): copy it, send it as a message, or the device's
  * share sheet. Every member. Inviting somebody IN is the Inviter button beside
  * it (2026-12-03), which took this menu's "Åbent invitationslink" and "Inviter
- * til Theta med denne gruppe" away. Built as the sidebar's "Del link til
+ * til Turba med denne gruppe" away. Built as the sidebar's "Del link til
  * gruppe" builds it.
  */
 function ShareGroupButton({ group }: { group: Group }) {

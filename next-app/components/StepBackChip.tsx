@@ -24,7 +24,7 @@ const NOWHERE = { href: "", label: "" };
 export function StepBackChip({ className }: { className?: string }) {
   const back = useBackPlace(NOWHERE);
   const tBack = useT(backPlace);
-  // In Theta's language, inside a page that may be Danish whatever it is (the terms).
+  // In Turba's language, inside a page that may be Danish whatever it is (the terms).
   const locale = useLocale();
   // A page it cannot name gets no chip: "‹ Forrige side" says nothing (OSO-1923).
   if (!back.href || back.label === tBack.previousPage) return null;

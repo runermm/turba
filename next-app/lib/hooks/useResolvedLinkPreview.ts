@@ -17,7 +17,7 @@ type ResolvedPreview =
  * server-side anyway because Expo has no Next.js route to call; that is exactly
  * what spec §2.9 asked for, and it is why `app/api/og/route.ts` is gone.
  *
- * A Theta link the reader may not see comes back as `notFound`, which resolves
+ * A Turba link the reader may not see comes back as `notFound`, which resolves
  * to `{kind: "none"}` — the caller renders a plain link and says nothing about
  * why. Same answer as a deleted post, on purpose: the reader must not be able
  * to tell "you can't see this" from "it isn't there".

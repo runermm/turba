@@ -58,7 +58,7 @@ export const CardActionSchema = z.object({
   id: nonEmpty(CARD_LIMITS.actionId),
   label: nonEmpty(CARD_LIMITS.actionLabel),
   style: z.enum(ACTION_STYLES),
-  /** Theta subs. Omitted: everyone who can see the post. */
+  /** Turba subs. Omitted: everyone who can see the post. */
   audience: z.array(z.string().min(1).max(64)).max(CARD_LIMITS.audience).optional(),
   confirm: z.string().trim().min(1).max(CARD_LIMITS.confirm).optional(),
 });

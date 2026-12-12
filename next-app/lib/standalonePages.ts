@@ -1,13 +1,13 @@
 /**
  * PAGES THAT STAND ALONE (OSO-785): no site header, no side menu, no MitID or
  * install banner — a page meant to be passed on to people who have never seen
- * Theta, and read as that one thing. Today the public sign-up page of an
+ * Turba, and read as that one thing. Today the public sign-up page of an
  * event, `/begivenheder/{id}/tilmeld`, and a connected app's consent page,
  * `/forbind/{uid}` — a stop on the way from that app back to it, where the
  * header's links and the MitID banner would only be ways to lose the sign-in.
  * The launch page, `/opret-faellesskab`, and the page its confirm mail
  * links to (OSO-1500) are two more: a QR code at an event opens the first in
- * a phone's browser, for people who have no Theta yet.
+ * a phone's browser, for people who have no Turba yet.
  * The header, the banners, the channel shell and the events layout ask this
  * rather than each spelling the path.
  */

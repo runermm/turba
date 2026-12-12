@@ -19,7 +19,7 @@ export default defineMessages({
         : "Sæt flueben ovenfor for at bekræfte, at grupperne skal slettes.",
     enterPassword: "Skriv din adgangskode.",
     enterCode: "Bekræft med koden fra din mail.",
-    lastSiteAdmin: "Du er den sidste administrator af Theta. Gør en anden til administrator først.",
+    lastSiteAdmin: "Du er den sidste administrator af Turba. Gør en anden til administrator først.",
     immediate: "Din konto slettes med det samme. Det kan ikke fortrydes.",
     postsAndMessages: (posts: number, messages: number) =>
       `Dine ${posts} opslag og kommentarer og ${messages} beskeder bliver erstattet af "slettet". Andres svar bliver stående.`,
@@ -49,7 +49,7 @@ export default defineMessages({
         : "Tick the box above to confirm the groups should be deleted.",
     enterPassword: "Enter your password.",
     enterCode: "Confirm with the code from your email.",
-    lastSiteAdmin: "You're the last admin of Theta. Make someone else an admin first.",
+    lastSiteAdmin: "You're the last admin of Turba. Make someone else an admin first.",
     immediate: "Your account is deleted straight away. This can't be undone.",
     postsAndMessages: (posts, messages) =>
       `Your ${posts} ${posts === 1 ? "post or comment" : "posts and comments"} and ${messages} ${messages === 1 ? "message" : "messages"} will be replaced by "deleted". Other people's replies stay.`,

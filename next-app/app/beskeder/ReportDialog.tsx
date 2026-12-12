@@ -27,7 +27,7 @@ import illegal from "@/lib/i18n/messages/illegalReport";
  * The report goes to the admins of ONE group the two of you share, chosen here.
  * The server re-validates that choice against the current memberships, so this
  * picker is a convenience, never the authorisation. With no shared group it
- * goes to Theta's staff (`toStaff`, OSO-1341), sent without a group.
+ * goes to Turba's staff (`toStaff`, OSO-1341), sent without a group.
  *
  * `can.report` is that authorisation, and it carries the route's refusals (no
  * duplicate, and the evidence rule), so the submit button it draws is never a
@@ -35,8 +35,8 @@ import illegal from "@/lib/i18n/messages/illegalReport";
  *
  * WHERE A GROUP IS SHARED IT STARTS WITH ONE CHOICE (OSO-1594): "Bryder
  * gruppens regler", to that group's admins as above, or "Ulovligt indhold",
- * to Theta with one of six categories and no group. With no shared group
- * there is only Theta, so no choice, and one of the categories must be picked
+ * to Turba with one of six categories and no group. With no shared group
+ * there is only Turba, so no choice, and one of the categories must be picked
  * (OSO-1615). "Blokér afsenderen og skjul samtalen" is on every route.
  *
  * THE TWO ARE TWO REPORTS, one each (`can.report`, `can.reportIllegal`): one
@@ -82,7 +82,7 @@ export function ReportPersonForm({
     staleTime: 60 * 1000,
     // A 404 here is the D7 answer — the other account is gone, or your seat
     // is — and it will never become anything else. (No shared group is not a
-    // 404: since OSO-1341 that report goes to Theta.)
+    // 404: since OSO-1341 that report goes to Turba.)
     // Retrying it is retrying a correct answer, and then telling the user to
     // "Prøv igen" against it is an instruction that cannot succeed.
     retry: retryUnlessNotFound,
@@ -116,7 +116,7 @@ export function ReportPersonForm({
     groupId ?? (groups.length === 1 ? groups[0].id : null);
 
   const chosen = only ?? route;
-  // Theta reads it: there is no shared group, or it is reported as illegal.
+  // Turba reads it: there is no shared group, or it is reported as illegal.
   const toTheta = toStaff || chosen === "illegal";
   // A category picked before going back to "Bryder gruppens regler" is not sent.
   const category = chosen === "illegal" ? pickedCategory : null;

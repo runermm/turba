@@ -7,7 +7,7 @@ import { thetaApi, dataOf } from "@/lib/api/theta";
 export type NearbyGroups = components["schemas"]["NearbyGroups"];
 
 /**
- * NÆRMEST (OSO-1344): the server answers from the viewer's profile area. Theta
+ * NÆRMEST (OSO-1344): the server answers from the viewer's profile area. Turba
  * never sends the device's position. `publicOnly` is Kun offentlige (OSO-1430).
  */
 export function useNearGroups(publicOnly = false) {

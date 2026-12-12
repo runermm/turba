@@ -419,7 +419,7 @@ export async function groupAdminIds(
 
 /**
  * The membership rows that may moderate `groupId`: its own admins and
- * moderators, plus the ADMINS OF ITS PARENT. `Theta::GroupAccess.moderator_user_ids`.
+ * moderators, plus the ADMINS OF ITS PARENT. `Turba::GroupAccess.moderator_user_ids`.
  *
  * Written once because the two callers below must not drift: a spam report and
  * a flag go to the same people, and they differ only in whether
@@ -476,7 +476,7 @@ export async function flagNotifyRecipientIds(
  * Everyone who may moderate a group: its own active admins and moderators,
  * plus the active admins of its PARENT group.
  *
- * `Theta::GroupAccess.moderator_user_ids`, and it is the same audience as
+ * `Turba::GroupAccess.moderator_user_ids`, and it is the same audience as
  * `flagNotifyRecipientIds` MINUS the switch — a spam report ignores
  * `notify_on_flags` on purpose, because a report must not be silenceable by a
  * preference somebody may never have looked at.
@@ -708,7 +708,7 @@ export async function openDmReportExists(
       and(
         eq(dmReports.reportedById, input.reporterId),
         eq(dmReports.reportedUserId, input.reportedUserId),
-        // `null` is Theta's staff queue (OSO-1341).
+        // `null` is Turba's staff queue (OSO-1341).
         input.groupId == null ? isNull(dmReports.groupId) : eq(dmReports.groupId, input.groupId),
         eq(dmReports.status, "pending"),
       ),

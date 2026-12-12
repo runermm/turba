@@ -55,10 +55,10 @@ const TTL_MS = DATA_EXPORT_TTL_DAYS * 24 * 60 * 60 * 1000;
 /** A pending export this old was lost by a worker, not slow. */
 const STALE_PENDING_MS = 24 * 60 * 60 * 1000;
 
-const README = `Dine data fra Theta
+const README = `Dine data fra Turba
 ===================
 
-Denne zip-fil indeholder de oplysninger, Theta har om dig (databeskyttelses-
+Denne zip-fil indeholder de oplysninger, Turba har om dig (databeskyttelses-
 forordningens artikel 15 og 20). Filerne er i JSON, et almindeligt
 maskinlæsbart format, og kan åbnes i en teksteditor.
 
@@ -85,13 +85,13 @@ maskinlæsbart format, og kan åbnes i en teksteditor.
                         "attachments" eller "images" peger på en fil her;
                         "description" er den beskrivelse, du skrev til billedet.
                         Videoer er den komprimerede udgave, der afspilles på
-                        Theta, medmindre du bad om originalerne. Oplysningerne
+                        Turba, medmindre du bad om originalerne. Oplysningerne
                         i filer.json gælder altid den fil, du lagde op.
 
 Adgangskoder, loginnøgler og dit MitID-id er ikke med. Det er nøgler til
 kontoen, ikke oplysninger om dig.
 
-Spørgsmål: support@theta.dk
+Spørgsmål: support@turba.no
 `;
 
 /** Safe inside a zip and on every desktop OS: no separators, no control characters, bounded. */
@@ -235,7 +235,7 @@ export async function runDataExportJob(data: { exportId: number }): Promise<{ st
         present.push({ from: source, zipPath });
         index.push({ ...meta, path: zipPath, ...(compressed ? { version: "komprimeret" } : {}) });
       } else {
-        index.push({ ...meta, path: null, missing: "Filen kunne ikke hentes. Skriv til support@theta.dk, hvis du har brug for den." });
+        index.push({ ...meta, path: null, missing: "Filen kunne ikke hentes. Skriv til support@turba.no, hvis du har brug for den." });
       }
     }
 

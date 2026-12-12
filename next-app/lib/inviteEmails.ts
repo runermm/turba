@@ -1,7 +1,7 @@
 /**
  * AN INVITE-ONLY EVENT'S LIST, AS TYPED OR PASTED (invite-only events spec).
  *
- * The list comes from outside Theta — a spreadsheet column, a newsletter's
+ * The list comes from outside Turba — a spreadsheet column, a newsletter's
  * export — so the box takes whatever separates the addresses there: commas,
  * semicolons, spaces, tabs, newlines. Each entry is trimmed and lower-cased
  * the way `PUT /events/{id}/invitees` stores it, so `Anna@X.dk` and

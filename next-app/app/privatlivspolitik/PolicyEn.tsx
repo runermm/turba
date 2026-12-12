@@ -6,7 +6,7 @@ import { StepBackChip } from "@/components/StepBackChip";
 import { PAGE_TITLE } from "@/components/ui/PageHeader";
 
 /**
- * THE PRIVACY POLICY IN ENGLISH, shown when Theta is in English: a
+ * THE PRIVACY POLICY IN ENGLISH, shown when Turba is in English: a
  * translation of the Danish text in page.tsx, sentence for sentence. Change
  * the Danish and change this with it. The Danish text is the one that applies,
  * which the first card says.
@@ -22,7 +22,7 @@ export function PolicyEn({ updated }: { updated: string }) {
         <StepBackChip />
         <section className="bg-surface rounded-card border border-border p-6">
           <h1 className={`${PAGE_TITLE} native:sr-only`}>
-            Privacy policy for Theta
+            Privacy policy for Turba
           </h1>
           <p className="text-sm text-muted-foreground mt-2 native:mt-0">
             Last updated {updated}
@@ -36,7 +36,7 @@ export function PolicyEn({ updated }: { updated: string }) {
           </h2>
           <div className="mt-3 space-y-3 text-sm text-foreground leading-relaxed">
             <p>
-              Theta is run by Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2.,
+              Turba is run by Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2.,
               2400 København NV, Denmark, which is the data controller for your
               information. If you have questions, or want to use your rights,
               write to <Mail />.
@@ -69,7 +69,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               basis="consent (point (a))"
             >
               You choose whether to verify yourself. When verification is
-              required to take part on Theta, you must be verified to post,
+              required to take part on Turba, you must be verified to post,
               comment, react, join groups and send messages. You can always read
               along without it. We do not receive your CPR number. We store the
               id the MitID service gives you, a one-way code (hash) of it, so
@@ -78,7 +78,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               are 18 or older, but we do not store it. A MitID belongs to the
               account it verified, so we also store which account the code
               belongs to. If your MitID needs to move to another account, write
-              to support@theta.dk.
+              to support@turba.no.
             </Item>
             <Item
               basisLabel={basis}
@@ -86,18 +86,18 @@ export function PolicyEn({ updated }: { updated: string }) {
               basis="consent (point (a))"
             >
               You choose whether to turn on Confirmed name. If you do, we store
-              your full name as MitID gives it to us, or as a member of Theta&apos;s
+              your full name as MitID gives it to us, or as a member of Turba&apos;s
               staff copies it from your passport or driving licence in the
               verification meeting. Your shown name is one of your first names
               and a later name. Everyone who is logged in sees a blue badge by
-              your name. Only you and Theta&apos;s support see your full name. We store the name
+              your name. Only you and Turba&apos;s support see your full name. We store the name
               while Confirmed name is on. If you turn it off, support moves your
-              MitID to another account, or a verification from Theta is
+              MitID to another account, or a verification from Turba is
               withdrawn, we delete it at once.
             </Item>
             <Item
               basisLabel={basis}
-              title="Verification without MitID (meeting with Theta)"
+              title="Verification without MitID (meeting with Turba)"
               basis="consent (point (a) and section 11 of the Danish Data Protection Act)"
             >
               If you do not have MitID, you can ask to be verified in a video
@@ -128,7 +128,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               IP address without its last part (e.g. 203.0.113.0) and browser
               and operating system (e.g. &quot;Firefox / Linux&quot;) for each
               login, and server logs with IP address. To protect your account
-              and Theta and to find errors.
+              and Turba and to find errors.
             </Item>
             <Item
               basisLabel={basis}
@@ -149,7 +149,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               about activity in your groups with short excerpts. If you turn on
               push in your browser, the messages are sent encrypted through the
               browser&apos;s push service (e.g. Google or Apple), which cannot
-              read them. If you use the Theta app, the notification&apos;s title
+              read them. If you use the Turba app, the notification&apos;s title
               and text are instead sent through Expo&apos;s push service, which
               can read them.
             </Item>
@@ -193,7 +193,7 @@ export function PolicyEn({ updated }: { updated: string }) {
             </li>
             <li>
               <strong>Your profile and member lists:</strong> only for people
-              logged in to Theta. Someone who is not a member of a group sees
+              logged in to Turba. Someone who is not a member of a group sees
               only the first 20 on its list and can search for a name. When
               you joined is seen only by the group&apos;s admins and
               moderators. So that nobody can collect member lists in bulk, we
@@ -207,7 +207,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               conversation. The keys are kept in a separate key system on our
               servers in Denmark, which logs every time a key is fetched. This
               applies fully from 13 November 2026, when the last backups from
-              before the encryption have been deleted. Theta must still be able
+              before the encryption have been deleted. Turba must still be able
               to read the messages to show them, send notifications (the first
               100 characters appear in emails and push messages) and, if you
               write to a bot, send the conversation to the bot.
@@ -215,20 +215,20 @@ export function PolicyEn({ updated }: { updated: string }) {
             <li>
               <strong>Reported content:</strong> if someone reports a post, a
               comment or a message, we keep a copy that the moderators and
-              Theta&apos;s administrators can see, also if it is deleted
-              afterwards. Content reported to Theta as illegal is kept for
-              Theta&apos;s team, also if the account is deleted.
+              Turba&apos;s administrators can see, also if it is deleted
+              afterwards. Content reported to Turba as illegal is kept for
+              Turba&apos;s team, also if the account is deleted.
             </li>
             <li>
               <strong>Anonymous posts:</strong> your name is not shown, but
-              Theta stores who wrote it, so we can deal with misuse.
+              Turba stores who wrote it, so we can deal with misuse.
             </li>
           </ul>
         </Section>
 
         <Section title="Sensitive information">
           <p>
-            Theta does not ask for information about e.g. health or political or
+            Turba does not ask for information about e.g. health or political or
             religious beliefs. If you share such things yourself, or your
             membership of a group reveals them, we process it only to show it to
             those you have chosen to share it with. The basis is your explicit
@@ -264,7 +264,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               <strong>Group bots:</strong> Berget AI, in Sweden.
             </li>
             <li>
-              <strong>Push notifications in the Theta app:</strong> Expo (USA).
+              <strong>Push notifications in the Turba app:</strong> Expo (USA).
             </li>
             <li>
               <strong>Feedback we pass on to our development tool:</strong>{" "}
@@ -292,7 +292,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               We fetch the pictures on link cards and in News for you.
             </strong>{" "}
             When a post shows a link with a picture, or News shows an article,
-            the picture and the outlet&apos;s icon come from theta.dk. So the
+            the picture and the outlet&apos;s icon come from turba.no. So the
             website being linked to does not get your IP address just because
             you scroll past. If you click the link, you are of course over with
             them.
@@ -360,7 +360,7 @@ export function PolicyEn({ updated }: { updated: string }) {
             <li>
               <strong>Exclusions and blocks:</strong> if you are excluded from a
               group, or someone has blocked you, when you delete your account,
-              we keep the code of your MitID (or of your CPR number, if Theta
+              we keep the code of your MitID (or of your CPR number, if Turba
               verified you) with that exclusion or block for as long as it
               lasts. If you come back with the same MitID, it applies again.
             </li>
@@ -384,7 +384,7 @@ export function PolicyEn({ updated }: { updated: string }) {
 
         <Section title="Cookies">
           <p>
-            Theta uses one cookie: the login cookie <code>_t</code>, which is
+            Turba uses one cookie: the login cookie <code>_t</code>, which is
             needed for you to stay logged in. No statistics, advertising or
             tracking. Some things are stored only in your own browser, e.g.
             light or dark theme and drafts you have not sent.
@@ -415,10 +415,10 @@ export function PolicyEn({ updated }: { updated: string }) {
 
         <Section title="Changes">
           <p>
-            If we change the policy significantly, we will say so on Theta. The
+            If we change the policy significantly, we will say so on Turba. The
             date at the top shows the latest version. See also{" "}
             <Link href="/om" className="text-primary hover:underline">
-              About Theta
+              About Turba
             </Link>{" "}
             and our{" "}
             <Link

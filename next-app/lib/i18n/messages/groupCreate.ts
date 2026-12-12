@@ -249,9 +249,9 @@ export default defineMessages({
     inviteCopy: "Kopiér",
     inviteCopied: "Kopieret",
     inviteCopyFailed: "Kunne ikke kopiere linket.",
-    inviteMembersTitle: "Inviter folk, du kender på Theta",
+    inviteMembersTitle: "Inviter folk, du kender på Turba",
     /** [In brackets]: the link to the invitations page. */
-    inviteMembersText: "[Klik her] for at sende invitationer til din gruppe afsted til brugere på Theta, eller til en email-adresse.",
+    inviteMembersText: "[Klik her] for at sende invitationer til din gruppe afsted til brugere på Turba, eller til en email-adresse.",
     inviteFirstPostTitle: "Skriv et første opslag",
     /** [In brackets]: the link to the group. */
     inviteFirstPostText: "Byd velkommen og fortæl, hvad gruppen skal bruges til. Så er der noget at se, når de første medlemmer ankommer. [Gå til gruppens opslag.]",
@@ -518,8 +518,8 @@ export default defineMessages({
     inviteCopy: "Copy",
     inviteCopied: "Copied",
     inviteCopyFailed: "Couldn't copy the link.",
-    inviteMembersTitle: "Invite people you know on Theta",
-    inviteMembersText: "[Click here] to send invitations to your group to people on Theta, or to an email address.",
+    inviteMembersTitle: "Invite people you know on Turba",
+    inviteMembersText: "[Click here] to send invitations to your group to people on Turba, or to an email address.",
     inviteFirstPostTitle: "Write a first post",
     inviteFirstPostText: "Say welcome and tell people what the group is for. Then there's something to see when the first members arrive. [Go to the group's posts.]",
 

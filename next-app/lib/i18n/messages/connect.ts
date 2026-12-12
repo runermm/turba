@@ -1,7 +1,7 @@
 import { defineMessages, klCase } from "../core";
 
 /**
- * `/forbind/[uid]`: a connected app asks to sign the reader in with Theta
+ * `/forbind/[uid]`: a connected app asks to sign the reader in with Turba
  * (contracts §3). What each scope lets the app see is worded by the backend
  * (`backend/src/messages/interop.ts`), which knows the scopes; the page owns
  * the rest.
@@ -18,7 +18,7 @@ export default defineMessages({
     expiredHeading: "Forespørgslen er udløbet",
     expired: "Gå tilbage til appen, og log ind derfra igen.",
     failed: "Noget gik galt. Prøv igen.",
-    signInHeading: "Log ind med Theta",
+    signInHeading: "Log ind med Turba",
     onTheWayTo: "Du er på vej til",
     whySignIn: (app: string) =>
       `${app} bruger din Theta-konto til at logge dig ind. Log ind her, så sendes du videre til ${app}. Første gang bliver du spurgt, hvad ${app} må se.`,
@@ -34,10 +34,10 @@ export default defineMessages({
     expiredHeading: "The request has expired",
     expired: "Go back to the app and sign in from there again.",
     failed: "Something went wrong. Please try again.",
-    signInHeading: "Sign in with Theta",
+    signInHeading: "Sign in with Turba",
     onTheWayTo: "You are on your way to",
     whySignIn: (app) =>
-      `${app} uses your Theta account to sign you in. Sign in here and you are sent on to ${app}. The first time, you are asked what ${app} may see.`,
+      `${app} uses your Turba account to sign you in. Sign in here and you are sent on to ${app}. The first time, you are asked what ${app} may see.`,
   },
   kl: {
     title: "App atassuteruk",
@@ -50,7 +50,7 @@ export default defineMessages({
     expiredHeading: "Qinnuteqaat atorunnaarpoq",
     expired: "App-imut uterit, tassanngaanniillu iseqqigit.",
     failed: "Ajutoorpoq. Misileeqqigit.",
-    signInHeading: "Theta atorlugu iserit",
+    signInHeading: "Turba atorlugu iserit",
     onTheWayTo: "Uunga ingerlavutit:",
     whySignIn: (app) =>
       `${app} Theta-mi kontot atorlugu iserteqqissaatit. Maani iserit, taava ${klCase(app, "-mut", "-imut")} ingerlaqqissaatit. Siullermeerluni aperineqassaatit ${app} suut takusinnaanerai.`,

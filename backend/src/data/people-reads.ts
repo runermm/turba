@@ -3,7 +3,7 @@ import { peopleListReads } from "../db/schema/index.ts";
 import type { DataContext } from "./context.ts";
 
 /** Today in Copenhagen, the day the allowance resets on. */
-const TODAY = sql`(now() AT TIME ZONE 'Europe/Copenhagen')::date`;
+const TODAY = sql`(now() AT TIME ZONE 'Europe/Oslo')::date`;
 
 /**
  * Adds `rows` to the viewer's count of people read off member lists today and

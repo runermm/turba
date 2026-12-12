@@ -32,7 +32,7 @@ import { SWITCH_TRACK_ON } from "@/components/ui/Switch";
 const QrDialog = dynamic(() => import("@/components/QrDialog").then((mod) => mod.QrDialog), { ssr: false });
 
 /**
- * INVITER EN VEN (OSO-1015; "Inviter til Theta" until open signup,
+ * INVITER EN VEN (OSO-1015; "Inviter til Turba" until open signup,
  * 2026-12-04), the web's alone: the app opens this page too (its own screen,
  * OSO-975, was removed 2026-12-08). Why a link is worth making and one big way
  * to start, then my live links, newest first: each with its personal message,

@@ -106,7 +106,7 @@ function Shell({
     compact ? "max-w-none" : "sm:block",
     extra,
   );
-  // An internal link stays in the app — sending someone to another Theta page
+  // An internal link stays in the app — sending someone to another Turba page
   // through a new tab loses their place for no reason.
   return internal ? (
     <Link href={href} className={className}>{children}</Link>
@@ -136,7 +136,7 @@ function Image({ src, alt = "", className }: { src: string; alt?: string; classN
   );
 }
 
-/** The strip. `eyebrow` is the domain for a link, the kind for a Theta thing. */
+/** The strip. `eyebrow` is the domain for a link, the kind for a Turba thing. */
 function Strip({
   eyebrow,
   title,
@@ -226,7 +226,7 @@ export function isDrawableLinkPreview(preview: ThetaLinkPreview): boolean {
 }
 
 /**
- * A link to something inside Theta, rendered as a share rather than a link.
+ * A link to something inside Turba, rendered as a share rather than a link.
  *
  * Everything shown here was resolved by the server under the READER'S OWN
  * visibility — see `GET /api/v1/link-previews`. When they may not see the
@@ -284,7 +284,7 @@ function ShareCard({ preview }: { preview: ThetaLinkPreview }) {
    * AN OPEN INVITATION, WHICH IS NOT THE GROUP IT LEADS TO.
    *
    * It used to fall through to the external crawler and render the site-wide
-   * OpenGraph tags — "Theta / Find dit fællesskab" — so an invitation pasted
+   * OpenGraph tags — "Turba / Find dit fællesskab" — so an invitation pasted
    * into a conversation said nothing about who was being invited where
    * (OSO-456). The group NAME is all the server sends, and all it may: the
    * token is public and the group may be secret, so the card cannot say more

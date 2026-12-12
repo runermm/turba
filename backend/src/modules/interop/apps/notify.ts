@@ -9,9 +9,9 @@ import { userIdForSub } from "../oidc/account.ts";
  * `POST /api/v1/app/notifications` — A CONNECTED APP RINGS SOMEBODY'S BELL
  * (contracts §4). Type `appNotification`: the app's own sentence (≤ 200),
  * the app's name and logo in front of it, and a link that is either an
- * absolute URL (into the app) or a path on Theta.
+ * absolute URL (into the app) or a path on Turba.
  *
- * Recipients are Theta subs, and an app reaches ITS OWN people only: somebody
+ * Recipients are Turba subs, and an app reaches ITS OWN people only: somebody
  * with a live consent to the app, or an active member of a group the app is
  * installed in. Anybody else — and a sub with no live account behind it
  * (never issued, deleted, a bot) — is skipped without complaint, and
@@ -26,7 +26,7 @@ import { userIdForSub } from "../oidc/account.ts";
 
 export const NOTIFICATION_TEXT_MAX = 200;
 
-/** A Theta path ("/grupper/…", never "//host") or an absolute https URL. */
+/** A Turba path ("/grupper/…", never "//host") or an absolute https URL. */
 export function isNotificationHref(value: string): boolean {
   if (value.startsWith("/")) return !value.startsWith("//") && !value.startsWith("/\\");
   try {
@@ -42,7 +42,7 @@ export const AppNotificationSchema = z.object({
   href: z
     .string()
     .max(2000)
-    .refine(isNotificationHref, "Skal være en absolut https-adresse eller en sti på Theta."),
+    .refine(isNotificationHref, "Skal være en absolut https-adresse eller en sti på Turba."),
   postId: z.union([z.string().regex(/^[0-9]{1,19}$/), z.number().int().positive()]).optional(),
 });
 

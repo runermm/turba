@@ -37,7 +37,7 @@ const H1 = "font-display text-[26px] leading-tight tracking-[-0.02em] text-foreg
 const BODY = "text-[15px] leading-relaxed text-foreground";
 
 /**
- * SPØRGSMÅL OG SVAR: Om Theta's questions box (`Faq`), filled from the server.
+ * SPØRGSMÅL OG SVAR: Om Turba's questions box (`Faq`), filled from the server.
  * A site admin gets Redigér, which opens the form on a page of its own
  * (`FeedbackFaqEditPage`), as Native does.
  */

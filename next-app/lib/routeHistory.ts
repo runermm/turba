@@ -101,7 +101,7 @@ export function routeBefore(path: string): string | null {
 /**
  * EACH PAGE'S NAME, AS ITS TAB SAID IT WHEN A LINK LEFT IT (OSO-1923), so a
  * back chip can name the page behind it whatever page that was ("‹ Om
- * Theta", "‹ Indstillinger"), not "Forrige side". Taken at the click, while
+ * Turba", "‹ Indstillinger"), not "Forrige side". Taken at the click, while
  * the page and its title are still the one being left; this document only,
  * like the rest of this file.
  */
@@ -109,9 +109,9 @@ const titles = new Map<string, string>();
 
 /** `path`'s page is showing `title` (the tab's text) and is being left by a link. */
 export function rememberTitle(path: string, title: string): void {
-  // "(3) Albumklubben | Theta" → "Albumklubben"; Theta's bare name names no page.
-  const name = title.replace(/^\(\d+\)\s*/, "").replace(/\s*\|\s*Theta$/, "").trim();
-  if (name && name !== "Theta") titles.set(path, name);
+  // "(3) Albumklubben | Turba" → "Albumklubben"; Turba's bare name names no page.
+  const name = title.replace(/^\(\d+\)\s*/, "").replace(/\s*\|\s*Turba$/, "").trim();
+  if (name && name !== "Turba") titles.set(path, name);
 }
 
 /** The name `path`'s page had when a link left it, if one did. */

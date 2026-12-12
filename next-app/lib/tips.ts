@@ -11,7 +11,7 @@ export function tipOfTheDay(count: number, now: Date = new Date()): number {
   // From the parts, not the formatted string: a browser's ICU may print
   // en-CA as M/D/YYYY, and Date.parse of that is NaN.
   const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
     year: "numeric",
     month: "numeric",
     day: "numeric",

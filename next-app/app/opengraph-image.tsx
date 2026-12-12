@@ -54,7 +54,7 @@ export default async function Image() {
             lineHeight: 1,
           }}
         >
-          Theta{/* i18n-ignore: the product name */}
+          Turba{/* i18n-ignore: the product name */}
         </div>
         <div
           style={{

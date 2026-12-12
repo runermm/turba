@@ -53,7 +53,7 @@ export default function VerificeringPage() {
   const verifiedAt = profile?.mitIdVerifiedAt ?? null;
   const isVerified = !!verifiedAt;
   /**
-   * OSO-1577: verified by Theta in a meeting, for somebody without MitID. MitID
+   * OSO-1577: verified by Turba in a meeting, for somebody without MitID. MitID
    * wins when a person has both, so this only shows without it.
    */
   const thetaVerifiedAt = profile?.thetaVerifiedAt ?? null;
@@ -215,7 +215,7 @@ export default function VerificeringPage() {
         </div>
       )}
 
-      {/* The meeting with Theta, for somebody without MitID: the request, or that it is sent. */}
+      {/* The meeting with Turba, for somebody without MitID: the request, or that it is sent. */}
       {dated && !isLoading && me && !isVerified && !thetaVerifiedAt && (
         <div className="bg-surface rounded-2xl border border-border p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">{tg.meetingHeading}</h3>

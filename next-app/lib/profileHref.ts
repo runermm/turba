@@ -10,7 +10,7 @@
  *       JOIN users b ON b.username = a.id::text AND b.id <> a.id;   -- 10
  *
  * Ten accounts carry a numeric username equal to a DIFFERENT user's id — and
- * those ten are precisely the real migrated Theta accounts (`10001` is user
+ * those ten are precisely the real migrated Turba accounts (`10001` is user
  * 179's handle and also user 10001's id; `10181` is user 181's and also user
  * 10181's). The ~100k readable handles are seeded demo data. So a route that
  * accepted both forms would serve the wrong person's profile, for real users,

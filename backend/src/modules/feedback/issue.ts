@@ -12,8 +12,8 @@ import type { LinearClient } from "./linear.ts";
  * route stays the only place that does.
  *
  * WHY ATTACHMENTS ARE COPIED RATHER THAN LINKED
- * `modules/feedback/linear.ts` argues it in full: a Theta media URL needs a
- * Theta session, and a feedback attachment is PROTECTED tier (its reference is
+ * `modules/feedback/linear.ts` argues it in full: a Turba media URL needs a
+ * Turba session, and a feedback attachment is PROTECTED tier (its reference is
  * not a group), so an issue whose screenshots 404 for whoever picks it up is
  * an issue without screenshots. The bytes go to Linear's own asset store.
  *

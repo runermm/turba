@@ -30,8 +30,8 @@ import { isJoinHeld, useIsJoinKept, useVerificationGate } from "@/lib/hooks/useV
  * THE OPEN INVITATION LINK — one page, two readers (OSO-409, 2026-12-02).
  *
  *   signed in  -> "Bliv medlem", one button
- *   a guest    -> "Log ind på Theta" (and come back here, OSO-1055), or "Ny på
- *                 Theta? Opret konto": the ordinary open sign-up, which joins
+ *   a guest    -> "Log ind på Turba" (and come back here, OSO-1055), or "Ny på
+ *                 Turba? Opret konto": the ordinary open sign-up, which joins
  *                 the group through this link once the account exists
  *                 (`/login/opret-konto?link=…`).
  *

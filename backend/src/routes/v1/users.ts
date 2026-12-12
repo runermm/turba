@@ -251,7 +251,7 @@ export async function userRoutes(app: FastifyInstance): Promise<void> {
      * is linked from every post), but that half was still a person — name,
      * picture, bio and the public groups they are in — on an id-addressed
      * route anybody can walk 1..N. The product owner's ruling is that an
-     * anonymous caller gets no person out of Theta; a public post's author
+     * anonymous caller gets no person out of Turba; a public post's author
      * line is the one exception, and it lives on the post. The CONTENT is
      * still shaped by the viewer: the counts run through `postVisible` and the
      * group list through `groupVisible`, so a stranger's profile cannot report

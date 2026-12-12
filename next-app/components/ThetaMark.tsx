@@ -3,7 +3,7 @@
  * the ground is dark.
  *
  * Windows high contrast (forced colours) leaves images and filters alone, so
- * the filter follows Theta's theme, not the Windows one: a black θ on a black
+ * the filter follows Turba's theme, not the Windows one: a black θ on a black
  * Canvas, or a white one on a white Canvas, and the mark is gone. There the
  * picture is swapped for the same file as a MASK over a CanvasText fill,
  * which always stands out from the Canvas, and which carries `alt` there.

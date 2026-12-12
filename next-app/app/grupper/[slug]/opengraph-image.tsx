@@ -11,7 +11,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk";
+  process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.turba.no";
 
 export default async function Image({
   params,
@@ -41,7 +41,7 @@ export default async function Image({
   /**
    * Through the generated client (§5.4), not a hand-written `fetch` against
    * `/theta/*`. A 404 — a deleted group, one that never existed — falls
-   * through to the generic Theta card (D7). A Skjult group draws its card like
+   * through to the generic Turba card (D7). A Skjult group draws its card like
    * a private one (OSO-932): its shell opens for anybody holding the link.
    */
   let group: Group | null = null;
@@ -50,7 +50,7 @@ export default async function Image({
     group = await api.group(slug);
   } catch {}
 
-  const name = group?.name ?? "Theta";
+  const name = group?.name ?? "Turba";
   const initial = name[0]?.toUpperCase() ?? "T";
 
   // The text of the rendered markdown (OSO-1226), entities decoded.
@@ -73,7 +73,7 @@ export default async function Image({
       : null;
   const isPublic = group?.privacyLevel === "public_group";
 
-  // Fallback: generic Theta card (no group found)
+  // Fallback: generic Turba card (no group found)
   if (!group) {
     return new ImageResponse(
       <div

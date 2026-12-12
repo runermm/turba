@@ -23,7 +23,7 @@ import { defineMessages } from "../core";
 const en = {
   whyHeading: "Why verify at all?",
   whyIntro:
-    "Theta should be a place where there is a fellow citizen at the other end. So we ask everyone to show that they are a real person before they write, react or join a group.",
+    "Turba should be a place where there is a fellow citizen at the other end. So we ask everyone to show that they are a real person before they write, react or join a group.",
   why1Title: "Fewer fake profiles",
   why1Body:
     "On other platforms a large share of the profiles are fake. They are used to sow division, push extreme content, commit fraud and influence elections. That is much harder when every account belongs to one real person.",
@@ -48,20 +48,20 @@ const en = {
     "One thing only. If somebody tries to verify another account with the same MitID, we can see that the code is already there and say no. That happens without us knowing who either person is.",
   data4Title: "If you are verified in a video meeting",
   data4Body:
-    "In the meeting a member of Theta's staff sees the CPR number on your passport or driving licence. The number is turned into a one-way code straight away, and we keep only the code. The number itself is not kept, and you don't send us a picture of your ID. We also keep your reason for not using MitID and the time you gave your consent.",
+    "In the meeting a member of Turba's staff sees the CPR number on your passport or driving licence. The number is turned into a one-way code straight away, and we keep only the code. The number itself is not kept, and you don't send us a picture of your ID. We also keep your reason for not using MitID and the time you gave your consent.",
   data5Title: "What can other people see?",
   data5Body:
     "A badge on your profile showing that you are verified. If you turn on Confirmed name, others also see a blue badge by your name. Only you see your full name.",
   data6Title: "If you change your mind",
   data6Body:
-    "Your MitID belongs to the account you verified, and doesn't move to another account by itself. If it needs to move, write to support@theta.dk. If you delete your account, we keep the code for 30 days, so it can't be used on a new account straight away, and then we delete it. If a verification from Theta is withdrawn, we delete that code at once.",
+    "Your MitID belongs to the account you verified, and doesn't move to another account by itself. If it needs to move, write to support@turba.no. If you delete your account, we keep the code for 30 days, so it can't be used on a new account straight away, and then we delete it. If a verification from Turba is withdrawn, we delete that code at once.",
 };
 
 export default defineMessages({
   da: {
     whyHeading: "Hvorfor skal man overhovedet verificere sig?",
     whyIntro:
-      "Theta skal være et sted, hvor der sidder en medborger i den anden ende. Derfor beder vi alle om at vise, at de er et rigtigt menneske, før de skriver, reagerer eller bliver medlem af en gruppe.",
+      "Turba skal være et sted, hvor der sidder en medborger i den anden ende. Derfor beder vi alle om at vise, at de er et rigtigt menneske, før de skriver, reagerer eller bliver medlem af en gruppe.",
     why1Title: "Færre falske profiler",
     why1Body:
       "På andre platforme er en stor del af profilerne falske. De bliver brugt til at så splid, sprede ekstremt indhold, svindle og påvirke valg. Det er meget sværere, når hver konto hører til ét rigtigt menneske.",
@@ -86,19 +86,19 @@ export default defineMessages({
       "Kun til én ting. Prøver nogen at verificere en konto mere med det samme MitID, kan vi se, at koden findes i forvejen, og sige nej. Det sker, uden at vi ved, hvem nogen af personerne er.",
     data4Title: "Hvis du bliver verificeret i et videomøde",
     data4Body:
-      "I mødet ser en medarbejder hos Theta CPR-nummeret på dit pas eller kørekort. Nummeret bliver lavet om til en envejskode med det samme, og vi gemmer kun koden. Selve nummeret bliver ikke gemt, og du sender os ikke et billede af din legitimation. Vi gemmer også din begrundelse for ikke at bruge MitID og tidspunktet for dit samtykke.",
+      "I mødet ser en medarbejder hos Turba CPR-nummeret på dit pas eller kørekort. Nummeret bliver lavet om til en envejskode med det samme, og vi gemmer kun koden. Selve nummeret bliver ikke gemt, og du sender os ikke et billede af din legitimation. Vi gemmer også din begrundelse for ikke at bruge MitID og tidspunktet for dit samtykke.",
     data5Title: "Hvad kan andre se?",
     data5Body:
       "Et mærke på din profil, der viser, at du er verificeret. Slår du Bekræftet navn til, ser andre også et blåt mærke ved dit navn. Dit fulde navn ser kun du.",
     data6Title: "Hvis du fortryder",
     data6Body:
-      "Dit MitID hører til den konto, du verificerede, og kan ikke flyttes til en anden konto af sig selv. Skal det flyttes, så skriv til support@theta.dk. Sletter du din konto, gemmer vi koden i 30 dage, så den ikke kan bruges på en ny konto med det samme, og derefter sletter vi den. Bliver en verificering fra Theta trukket tilbage, sletter vi den kode med det samme.",
+      "Dit MitID hører til den konto, du verificerede, og kan ikke flyttes til en anden konto af sig selv. Skal det flyttes, så skriv til support@turba.no. Sletter du din konto, gemmer vi koden i 30 dage, så den ikke kan bruges på en ny konto med det samme, og derefter sletter vi den. Bliver en verificering fra Turba trukket tilbage, sletter vi den kode med det samme.",
   },
   en,
   // A first draft (2026-11-30) for the translator; Danish to readers until she has reviewed it.
   kl: {
     whyHeading: "Sooq kinaassuseq uppernarsarneqartariaqarpa?",
-    whyIntro: "Theta tassaassaaq innuttaasup naatsorsuutigisinnaasaa. Taamaattumik kikkut tamaasa qinnuigisarpagut kinaanertik uppernarsassagaat, allatsigatik, qisuariartigatik imaluunniit eqimattami ilaasortanngortigatik.",
+    whyIntro: "Turba tassaassaaq innuttaasup naatsorsuutigisinnaasaa. Taamaattumik kikkut tamaasa qinnuigisarpagut kinaanertik uppernarsassagaat, allatsigatik, qisuariartigatik imaluunniit eqimattami ilaasortanngortigatik.",
     why1Title: "Profilit salloqittaatit ikinnerusut",
     why1Body: "Platformini allani profilit ilarpassui salloqittaataapput. Aaqqiagiinnginnermik pilersitsiniutitut, imarisanik ingasattajaartorujussuarnik siaruarterinissamut, peqquserlunnermut toqqaanissamillu sunniiniarnermut atorneqartarput. Tamakku ajornakusoornerulissapput konto tamarmik inuttaveqarunik.",
     why2Title: "Inuk ataaseq, konto ataaseq",
@@ -119,7 +119,7 @@ export default defineMessages({
     data5Title: "Allat suna takusinnaavaat?",
     data5Body: "Et mærke på din profil, der viser, at du er verificeret. Slår du Bekræftet navn til, ser andre også et blåt mærke ved dit navn. Dit fulde navn ser kun du.",
     data6Title: "Peqqissimiguit",
-    data6Body: "Dit MitID hører til den konto, du verificerede, og kan ikke flyttes til en anden konto af sig selv. Skal det flyttes, så skriv til support@theta.dk. Sletter du din konto, gemmer vi koden i 30 dage, så den ikke kan bruges på en ny konto med det samme, og derefter sletter vi den. Bliver en verificering fra Theta trukket tilbage, sletter vi den kode med det samme.",
+    data6Body: "Dit MitID hører til den konto, du verificerede, og kan ikke flyttes til en anden konto af sig selv. Skal det flyttes, så skriv til support@turba.no. Sletter du din konto, gemmer vi koden i 30 dage, så den ikke kan bruges på en ny konto med det samme, og derefter sletter vi den. Bliver en verificering fra Turba trukket tilbage, sletter vi den kode med det samme.",
   },
   klPending: [
     "why4Body",

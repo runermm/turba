@@ -1,7 +1,7 @@
 /**
  * THE FEEDS WE POLL — the whole editorial policy of the news feed, as data.
  *
- * A CONST AND NOT A TABLE. Changing which media Theta ingests is a reviewed,
+ * A CONST AND NOT A TABLE. Changing which media Turba ingests is a reviewed,
  * revertible code change rather than a row somebody edited in psql at some
  * point nobody can reconstruct. For a feature two people are testing that is
  * worth more than an admin screen, and it means there is exactly one place to

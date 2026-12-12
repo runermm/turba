@@ -17,7 +17,7 @@ import { useStaffDmReportCount, useStaffGroupReportCount } from "@/lib/hooks/use
  * the settings (`SectionMenu`): Dashboard, Feedback log, Reports, Users, Verification, Calls and Experiments. "Feedback log",
  * not "Feedback": the side menu's Feedback is where anybody writes one.
  * Reports (OSO-1341) carries the number of DM reports, and of reported groups
- * (OSO-1527), waiting for Theta's staff.
+ * (OSO-1527), waiting for Turba's staff.
  */
 function useAdminItems(): SectionItem[] {
   const t = useT(m);
@@ -73,7 +73,7 @@ function useAdminItems(): SectionItem[] {
       ),
     },
     {
-      // OSO-1577: meeting requests, and granting "Verificeret af Theta".
+      // OSO-1577: meeting requests, and granting "Verificeret af Turba".
       href: "/admin/verificering",
       label: tv.nav,
       icon: (

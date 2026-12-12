@@ -3,7 +3,7 @@
  *
  * These four lived in `app/begivenheder/[id]/page.tsx`, and the calendar had
  * its own copy of the month list (capitalised) and of the time formatter
- * (inline). Two copies of "how Theta writes a date" is how two surfaces drift
+ * (inline). Two copies of "how Turba writes a date" is how two surfaces drift
  * a day apart at a month boundary.
  *
  * NO `"use client"`: the event route's `generateMetadata` runs on the server
@@ -27,7 +27,7 @@
  * and React treats the difference as a text mismatch — so the first paint
  * shows a time two hours out and then silently corrects itself. Any such
  * caller must pass the zone explicitly, which makes the string a fact about
- * Theta rather than about whoever is rendering it. `PollDisplay` is the first
+ * Turba rather than about whoever is rendering it. `PollDisplay` is the first
  * one (OSO-673 put `PostCard` on the server); `TimeAgo`'s relative buckets
  * are the deliberate exception, because they are coarse and approximate — its
  * absolute date (`formatDate`) is not.
@@ -37,13 +37,13 @@ import { INTL_TAG, type Locale } from "./i18n/core";
 import fmt from "./i18n/messages/format";
 
 /**
- * Theta's zone. Used wherever the string must not depend on who is rendering
+ * Turba's zone. Used wherever the string must not depend on who is rendering
  * it — either because there is no reader (a link preview built on the server)
  * or because there are two (a component that renders on both sides).
  *
  * It was `EVENT_TIME_ZONE` while the event page was the only caller.
  */
-export const THETA_TIME_ZONE = "Europe/Copenhagen";
+export const THETA_TIME_ZONE = "Europe/Oslo";
 
 /** The month's name in `locale`, 1-based. Danish is lowercase. */
 export function monthName(month: number, locale: Locale): string {
@@ -82,7 +82,7 @@ export function formatFullDate(iso: string, locale: Locale, timeZone?: string): 
  * wants an age rather than a date. Greenlandic answers in the locative
  * ("aggustimi 2026-mi"), because every caller sets it inside a sentence.
  *
- * The zone is Theta's and is NOT the caller's choice: `GroupInfoSidebar` is
+ * The zone is Turba's and is NOT the caller's choice: `GroupInfoSidebar` is
  * server-rendered from the group layout's seed and hydrated again in the
  * browser, so a local-zone formatting would put a 22:30 UTC creation in
  * August on the server and September in the reader — a React text mismatch
@@ -117,7 +117,7 @@ export function formatShortDateTime(iso: string, locale: Locale, timeZone?: stri
 
 /**
  * "28. maj", or "28. maj 2025" when it is not this year — `TimeAgo`'s answer
- * once something is too old for "3u" to mean anything (OSO-857). Theta's zone,
+ * once something is too old for "3u" to mean anything (OSO-857). Turba's zone,
  * because `TimeAgo` renders on both sides; see this file's header. `""` for
  * a value `Intl` will not take, like `formatShortDateTime`.
  */
@@ -155,7 +155,7 @@ export function formatShortDate(iso: string, locale: Locale, now = Date.now()): 
 /**
  * "tirs. 10. okt. · 20.20", or "tirs. 12. jan. 2027 · 09.30" when it is not
  * this year (OSO-1490) — a date line for a row too narrow for
- * `formatShortDateTime`'s full month: an event in the side menu. Theta's
+ * `formatShortDateTime`'s full month: an event in the side menu. Turba's
  * zone, as `eventWhen` on the cards: an event happens where it happens.
  */
 export function formatCompactDateTime(iso: string, locale: Locale, now = Date.now()): string {
@@ -179,7 +179,7 @@ export function formatCompactDateTime(iso: string, locale: Locale, now = Date.no
  * An event's times: "fredag d. 3. oktober 2026 kl. 17:00 – 19:00", a
  * different end day written out in full. The web's cards and sidebar and the
  * app's event screens all say it this way (OSO-1281: the web's own range had
- * no year, so an event next November read as this one). Theta's zone: the
+ * no year, so an event next November read as this one). Turba's zone: the
  * cards render on both sides, and an event happens where it happens.
  */
 export function eventWhen(startsAt: string, endsAt: string | null, locale: Locale = "da"): string {

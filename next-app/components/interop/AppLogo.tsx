@@ -11,7 +11,7 @@ const SIZES = {
 } as const;
 
 /**
- * A connected app's logo (contracts §4) — the app's own URL, which Theta does
+ * A connected app's logo (contracts §4) — the app's own URL, which Turba does
  * not host and which may not answer. When it is missing or fails, the app's
  * initial in a coloured circle stands in, so a byline, a chip or a settings
  * row never shows a broken image.

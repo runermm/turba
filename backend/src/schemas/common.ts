@@ -59,7 +59,7 @@ export const MIN_PASSWORD = 10;
 export const MAX_PASSWORD = 200;
 
 /**
- * "Jeg er fyldt 18 år", ticked on every sign-up form: Theta is for adults
+ * "Jeg er fyldt 18 år", ticked on every sign-up form: Turba is for adults
  * (vilkår for brug). The proof is MitID's birthdate at verification; this is
  * the person's own word at the door, and nothing of it is stored. OPTIONAL
  * WHILE APPS THAT DO NOT SEND IT ARE STILL INSTALLED; to be made required.

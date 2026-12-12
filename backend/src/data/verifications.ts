@@ -54,7 +54,7 @@ const providerPublicColumns = {
  * Every configured provider, by name. `enabledOnly` for the list a person
  * starts a verification from: a disabled provider starts none, so it is not
  * offered. Everything else — a group's join requirement, the badges, the
- * consent page's scope label — keeps disabled ones, because what Theta
+ * consent page's scope label — keeps disabled ones, because what Turba
  * already knows through a disabled provider stays in force; dropping it there
  * would quietly open a group that requires it.
  */

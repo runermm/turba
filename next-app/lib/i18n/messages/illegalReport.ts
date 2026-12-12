@@ -24,22 +24,22 @@ const en = {
   routeRulesHint: "Goes to the group's admins.",
   routeRulesHintDm: "Goes to the admins of a group you share.",
   routeIllegal: "Illegal content",
-  routeIllegalHint: "Goes to Theta. The group's admins won't be told.",
+  routeIllegalHint: "Goes to Turba. The group's admins won't be told.",
   categoryLegend: "What kind of illegal content?",
   category: (category: IllegalContentCategory) => CATEGORY_EN[category],
   more: "Tell us more (optional)",
   moreRequired: "Say briefly what is illegal",
   thanks: "Thanks for your report",
-  receipt: "Theta's team will look at it. The group's admins won't be told.",
-  already: "You've already reported this to Theta. The team is looking at it.",
+  receipt: "Turba's team will look at it. The group's admins won't be told.",
+  already: "You've already reported this to Turba. The team is looking at it.",
   failed: "The report wasn't sent. Please try again.",
-  onlyIllegal: "The report goes to Theta, as illegal content. The group's admins won't be told.",
-  dmReportedAdmins: "You've already reported this person to a group's admins. You can still report illegal content to Theta.",
-  dmReportedStaff: "You've already reported this person to Theta. You can still report illegal content.",
-  dmReportedIllegal: "You've already reported illegal content from this person to Theta.",
+  onlyIllegal: "The report goes to Turba, as illegal content. The group's admins won't be told.",
+  dmReportedAdmins: "You've already reported this person to a group's admins. You can still report illegal content to Turba.",
+  dmReportedStaff: "You've already reported this person to Turba. You can still report illegal content.",
+  dmReportedIllegal: "You've already reported illegal content from this person to Turba.",
   contentHeading: "Illegal content in posts and comments",
   contentIntro:
-    "Posts and comments reported to Theta as illegal content. Hide, delete or dismiss each one. The author is told, and so are the group's admins once Theta removes something; nobody is told who reported. A report stays on the list after its post or group is deleted.",
+    "Posts and comments reported to Turba as illegal content. Hide, delete or dismiss each one. The author is told, and so are the group's admins once Turba removes something; nobody is told who reported. A report stays on the list after its post or group is deleted.",
   noContentReports: "No reports of illegal content yet",
   reportedPost: (reporter: string, group: string) => `${reporter} reported a post in ${group}`,
   reportedComment: (reporter: string, group: string) => `${reporter} reported a comment in ${group}`,
@@ -50,7 +50,7 @@ const en = {
 
 /**
  * "ULOVLIGT INDHOLD" (OSO-1594): the Anmeld form's first choice, between the
- * group's admins and Theta, the six categories, the receipt, and the reports
+ * group's admins and Turba, the six categories, the receipt, and the reports
  * on the site admin's `/admin/reports`.
  */
 export default defineMessages({
@@ -60,26 +60,26 @@ export default defineMessages({
     routeRulesHint: "Går til gruppens administratorer.",
     routeRulesHintDm: "Går til administratorerne i en gruppe, I deler.",
     routeIllegal: "Ulovligt indhold",
-    routeIllegalHint: "Går til Theta. Gruppens administratorer får det ikke at vide.",
+    routeIllegalHint: "Går til Turba. Gruppens administratorer får det ikke at vide.",
     categoryLegend: "Hvilken slags ulovligt indhold?",
     category: (category: IllegalContentCategory) => CATEGORY_DA[category],
     more: "Fortæl gerne mere (valgfrit)",
     /** The text field's label under "Andet ulovligt", where it must be filled in. */
     moreRequired: "Skriv kort, hvad der er ulovligt",
     thanks: "Tak for din anmeldelse",
-    receipt: "Thetas team kigger på den. Gruppens administratorer får det ikke at vide.",
-    already: "Du har allerede anmeldt det her til Theta. Teamet kigger på det.",
+    receipt: "Turbas team kigger på den. Gruppens administratorer får det ikke at vide.",
+    already: "Du har allerede anmeldt det her til Turba. Teamet kigger på det.",
     failed: "Anmeldelsen blev ikke sendt. Prøv igen.",
-    /** Over the categories when Theta's is the only route open: a moderator, a non-member, a rule report already filed. */
-    onlyIllegal: "Anmeldelsen går til Theta som ulovligt indhold. Gruppens administratorer får det ikke at vide.",
+    /** Over the categories when Turba's is the only route open: a moderator, a non-member, a rule report already filed. */
+    onlyIllegal: "Anmeldelsen går til Turba som ulovligt indhold. Gruppens administratorer får det ikke at vide.",
     /** A person in a conversation: one of the two reports is filed, and the other is the form. */
-    dmReportedAdmins: "Du har allerede anmeldt personen til en gruppes administratorer. Du kan stadig anmelde ulovligt indhold til Theta.",
-    dmReportedStaff: "Du har allerede anmeldt personen til Theta. Du kan stadig anmelde ulovligt indhold.",
-    dmReportedIllegal: "Du har allerede anmeldt ulovligt indhold fra personen til Theta.",
+    dmReportedAdmins: "Du har allerede anmeldt personen til en gruppes administratorer. Du kan stadig anmelde ulovligt indhold til Turba.",
+    dmReportedStaff: "Du har allerede anmeldt personen til Turba. Du kan stadig anmelde ulovligt indhold.",
+    dmReportedIllegal: "Du har allerede anmeldt ulovligt indhold fra personen til Turba.",
     // `/admin/reports`
     contentHeading: "Ulovligt indhold i opslag og kommentarer",
     contentIntro:
-      "Opslag og kommentarer anmeldt til Theta som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Theta fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.",
+      "Opslag og kommentarer anmeldt til Turba som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Turba fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.",
     noContentReports: "Ingen anmeldelser af ulovligt indhold endnu",
     reportedPost: (reporter: string, group: string) => `${reporter} anmeldte et opslag i ${group}`,
     reportedComment: (reporter: string, group: string) => `${reporter} anmeldte en kommentar i ${group}`,

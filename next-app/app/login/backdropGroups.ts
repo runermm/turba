@@ -87,7 +87,7 @@ export const BACKDROP_GROUPS: readonly string[] = [
 ];
 
 /**
- * What Theta stands for, spread among the names and lit in havgrøn instead of
+ * What Turba stands for, spread among the names and lit in havgrøn instead of
  * violet. Same rules as `BACKDROP_GROUPS`.
  */
 export const BACKDROP_VALUES: readonly string[] = [

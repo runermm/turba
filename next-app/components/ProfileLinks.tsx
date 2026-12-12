@@ -29,7 +29,7 @@ function LinkIcon() {
 
 /**
  * A profile's links (OSO-1290), under the bio and the place. Each opens in a
- * new tab, and says nothing for the person's site to Theta's ranking or
+ * new tab, and says nothing for the person's site to Turba's ranking or
  * referrer: `nofollow ugc`, as a link somebody else wrote is. A stored address
  * is read with the save's own http(s) rule and left out if it fails it, as an
  * event's "Link til sted" is.

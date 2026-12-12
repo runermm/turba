@@ -7,7 +7,7 @@ import { BACKDROP_GROUPS, BACKDROP_VALUES, layoutLines } from "./backdropGroups"
 /**
  * THE SIGN-IN SCREEN'S GREY HALF: a faint field of flickering characters that,
  * under the pointer, settle into the names of kinds of group
- * (`BACKDROP_GROUPS`) in bold and the brand violet, with what Theta stands
+ * (`BACKDROP_GROUPS`) in bold and the brand violet, with what Turba stands
  * for (`BACKDROP_VALUES`) among them in havgrøn, and dissolve again
  * behind it. Without a pointer — a phone, or a mouse left still — the spot
  * wanders on its own. It fills its parent, which must be positioned
@@ -15,7 +15,7 @@ import { BACKDROP_GROUPS, BACKDROP_VALUES, layoutLines } from "./backdropGroups"
  *
  * It stays out of the way of reading:
  *  - the field thins to a see-through veil around everything marked
- *    `data-backdrop-quiet` (the mark and "Theta"), where no name is spelled
+ *    `data-backdrop-quiet` (the mark and "Turba"), where no name is spelled
  *    out; the card is opaque;
  *  - it is `aria-hidden` and takes no pointer events;
  *  - "reduce motion" gets one still frame, and high contrast gets nothing.
@@ -35,7 +35,7 @@ const QUIET_FLOOR = 0.35;
 /** The spot under the pointer: its radius (px) and how much is revealed before a name shows. */
 const SPOT = 95;
 const REVEAL = 0.45;
-/** A revealed name's colour: violet-500 (globals.css). Solid — Theta has no brand gradients. */
+/** A revealed name's colour: violet-500 (globals.css). Solid — Turba has no brand gradients. */
 const NAME_INK = "rgb(123,89,254)";
 /** A revealed value's colour: havgroen-500 (globals.css). */
 const VALUE_INK = "rgb(45,153,125)";

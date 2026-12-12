@@ -254,7 +254,7 @@ export function eventCapabilities(
 /**
  * WHO IS COMING, AS PEOPLE — the attendee sheet and the avatar row. On an
  * invite-only event that is the editors' and the attendees' alone: a guest
- * list the organisers keep outside Theta is not for every member to browse,
+ * list the organisers keep outside Turba is not for every member to browse,
  * and somebody whose request is waiting does not get to see who got in.
  * Everybody else gets the counts. Layered on `facts.isListed`, never instead.
  */

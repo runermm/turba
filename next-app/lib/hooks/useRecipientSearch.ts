@@ -76,7 +76,7 @@ export type SearchFailure = "offline" | "signedOut" | "noAccess" | "theta";
  * the request never reached the server; offline, it is never sent); the
  * server's 401 is a signed-out viewer, and its 403/404 for a group
  * (`resolveScopeGroup`) is a group they are no longer in. Anything else — a
- * 5xx, a 429, a request we built wrong, our own code throwing — is Theta's.
+ * 5xx, a 429, a request we built wrong, our own code throwing — is Turba's.
  */
 function failureOf(error: unknown, inGroup: string | undefined): SearchFailure {
   if (!(error instanceof ThetaError)) return noAnswer(error) ? "offline" : "theta";

@@ -14,7 +14,7 @@ import { guardedDispatcher, isAllowedUrl } from "./fetch.ts";
  * already fetching the page the image came from.
  *
  * So `imageUrl` on an external preview now names THIS route, and the bytes
- * arrive from theta.dk. The same route carries the YouTube poster behind the
+ * arrive from turba.no. The same route carries the YouTube poster behind the
  * click-to-play facade (`YouTubeEmbed.tsx`), so a post with a video contacts
  * Google for the first time when the reader asks it to.
  *
@@ -89,7 +89,7 @@ const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
  *
  * Everything else here is inert raster data. An SVG is a document that can
  * carry `<script>`, and proxying one would put attacker-authored markup on
- * theta.dk under an address any post can cause a reader to load. `og:image`
+ * turba.no under an address any post can cause a reader to load. `og:image`
  * pointing at an SVG is rare and the card simply renders without a picture.
  * (The `hardenedHeaders` the route sets are the second line of that defence,
  * not the first — see `modules/media/serve.ts` for why one is not enough.)
@@ -296,7 +296,7 @@ async function fetchRemoteImageUncached(raw: string): Promise<RemoteImage | null
         redirect: "manual",
         dispatcher: guardedDispatcher,
         headers: {
-          "User-Agent": "ThetaBot/1.0 (+https://theta.dk; link preview)",
+          "User-Agent": "ThetaBot/1.0 (+https://turba.no; link preview)",
           Accept: "image/*",
         },
       });

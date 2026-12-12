@@ -36,7 +36,7 @@ export default defineMessages({
     withdrawRequest: "Træk anmodning tilbage",
     /** Under a pending request: the list matches the e-mail you are signed in with, and nothing else. */
     otherEmailHint:
-      "Er du inviteret på en anden e-mailadresse end den, du er logget ind med? Så kan Theta ikke se invitationen. Vent på arrangørernes svar, eller kontakt dem direkte.",
+      "Er du inviteret på en anden e-mailadresse end den, du er logget ind med? Så kan Turba ikke se invitationen. Vent på arrangørernes svar, eller kontakt dem direkte.",
     withdrawing: "Trækker tilbage…",
     requestWithdrawn: "Din anmodning er trukket tilbage.",
 
@@ -82,7 +82,7 @@ export default defineMessages({
     yourNote: "Your message",
     withdrawRequest: "Withdraw request",
     otherEmailHint:
-      "Invited at a different email address than the one you're signed in with? Then Theta can't see the invitation. Wait for the organisers' answer, or contact them directly.",
+      "Invited at a different email address than the one you're signed in with? Then Turba can't see the invitation. Wait for the organisers' answer, or contact them directly.",
     withdrawing: "Withdrawing…",
     requestWithdrawn: "Your request has been withdrawn.",
 

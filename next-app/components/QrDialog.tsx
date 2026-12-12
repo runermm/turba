@@ -12,7 +12,7 @@ import * as download from "@/lib/saveBlob";
 
 /**
  * AN INVITATION LINK AS A QR CODE (OSO-1543), for a poster or a post: the code
- * with the Theta mark in the middle and the two files to take away. `name`
+ * with the Turba mark in the middle and the two files to take away. `name`
  * (the group's name, the link's label) names the files and the picture for a
  * screen reader; it is not drawn. Mount it to open it.
  *

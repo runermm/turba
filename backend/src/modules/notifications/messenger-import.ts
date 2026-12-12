@@ -29,7 +29,7 @@ import { messengerClaimTokenFor } from "../auth/tokens.ts";
  *
  * THE IDS ARE HISTORIC. A thread pages and places its unread divider on id
  * order (`timeOrderedPk`), so an imported message gets the id it would have had
- * if it had been sent through Theta at that moment — `gen_time_public_id`'s
+ * if it had been sent through Turba at that moment — `gen_time_public_id`'s
  * formula, computed here for a past instant. Two messages in one millisecond
  * take consecutive ticks; an id some other message already has (the same chat
  * imported into two groups) is stepped past.

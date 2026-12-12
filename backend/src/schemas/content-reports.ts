@@ -6,7 +6,7 @@ import { UserSummarySchema } from "./user.ts";
 
 /**
  * "ULOVLIGT INDHOLD" (OSO-1594): a post, a comment or a person's messages
- * reported to Theta's staff as illegal, never to a group's admins. One of six
+ * reported to Turba's staff as illegal, never to a group's admins. One of six
  * categories; `other` ("Andet ulovligt") needs the reporter's own words.
  */
 export const IllegalContentCategorySchema = z
@@ -31,7 +31,7 @@ export const ContentReportReceiptSchema = z
   .meta({ id: "ContentReportReceipt" });
 
 /**
- * A report in Theta's staff queue (`/admin/reports`). Who reported, what kind
+ * A report in Turba's staff queue (`/admin/reports`). Who reported, what kind
  * and their words, and where the content is: NOT the content itself, which a
  * site admin without a seat in the group cannot read, and NOT its author
  * (OSO-1595 brings the view and the verdicts, and their fields with them).
@@ -62,7 +62,7 @@ export const AdminContentReportSchema = z
     handledAt: timestamp().nullable(),
     /**
      * The content as it is now: `visible`, `hidden` (by the group),
-     * `staffHidden` (by Theta, which only the staff undo), `deleted`, or
+     * `staffHidden` (by Turba, which only the staff undo), `deleted`, or
      * `gone` (its group was deleted with it).
      */
     contentState: z.enum(["visible", "hidden", "staffHidden", "deleted", "gone"]),
@@ -94,7 +94,7 @@ export const AdminContentReportEntrySchema = AdminContentReportSchema.pick({
 }).meta({ id: "AdminContentReportEntry" });
 
 /**
- * A reported post or comment in Theta's staff queue (`/admin/reports`), with
+ * A reported post or comment in Turba's staff queue (`/admin/reports`), with
  * every report on it. The pictures are the content's as it is now, read for
  * the staff and signed; none once it is gone. Nothing of them is copied.
  */

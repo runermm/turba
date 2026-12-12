@@ -19,7 +19,7 @@ import { appUrl } from "../mail/templates.ts";
 
 /**
  * Where an invited NEW user goes: the invitation's own page, since open
- * sign-up (2026-12-02) — the group, who invited them, and "Ny på Theta?
+ * sign-up (2026-12-02) — the group, who invited them, and "Ny på Turba?
  * Opret konto", which opens the sign-up form pre-filled by the token
  * (`/login/opret-konto?invite=`). It used to be that form directly, so the
  * invitee never saw what they were invited to.

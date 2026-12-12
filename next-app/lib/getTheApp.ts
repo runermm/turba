@@ -12,10 +12,10 @@ export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=dk.
  * release (theta-internal/mobile/app-store-release.md, "APK"). A fixed address, so the page
  * never has to know the version.
  */
-export const APK_URL = "https://cdn.theta.dk/theta-app-uploads/app/theta.apk";
+export const APK_URL = "https://cdn.turba.no/theta-app-uploads/app/theta.apk";
 
 /**
- * Every way to get Theta, with a guide for each (OSO-1176). Here and not in
+ * Every way to get Turba, with a guide for each (OSO-1176). Here and not in
  * `GetTheApp`, a client module, because /om reads it on the server.
  */
 export const GET_THE_APP_PATH = "/hent-appen";

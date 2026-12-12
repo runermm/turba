@@ -72,7 +72,7 @@ export function findAllUrls(text: string): string[] {
 }
 
 /**
- * Does this URL point at a Theta group, post or event?
+ * Does this URL point at a Turba group, post or event?
  *
  * A HINT, NOT A DECISION. It only decides which endpoint the client asks; the
  * server resolves the target under the viewer's own visibility and answers 404

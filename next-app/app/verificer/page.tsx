@@ -352,7 +352,7 @@ function SuccessState({
             ),
         )}
       </div>
-      {/* Theta's own button: going on is not a MitID step, so not MitID's blue. */}
+      {/* Turba's own button: going on is not a MitID step, so not MitID's blue. */}
       <Button asChild className="w-full">
         <Link href={continueHref}>{t.continue}</Link>
       </Button>
@@ -394,7 +394,7 @@ const VERIFY_MESSAGES: Partial<Record<ProblemCode | BrokerReason, keyof (typeof 
 
 /**
  * Refusals the server words itself, because the sentence carries what only it
- * knows: under 18, a MitID Theta has shut out (`forbidden`), or a conflict
+ * knows: under 18, a MitID Turba has shut out (`forbidden`), or a conflict
  * only it can explain (`conflict`). The member's own situation, so not reported.
  */
 const SERVER_WORDED = new Set(["forbidden", "conflict"]);

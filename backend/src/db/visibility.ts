@@ -552,7 +552,7 @@ export function eventRowSql(alias: EventSqlAlias): EventRowColumns {
  * OSO-1643: TRUE when the event may be HANDED OUT in a listing — "Alle", the
  * map, search, a group's tab, "Mine begivenheder". `eventListed`, plus the
  * one arm a listing has that the inside does not: a groupless event its
- * organizer put on Theta ("Vis på Theta", `events.listed`) is listed to
+ * organizer put on Turba ("Vis på Turba", `events.listed`) is listed to
  * everybody but a person they removed — while its discussion and attendees
  * stay `eventListed`'s. `listed` implies `groupless` (a CHECK), so a group
  * event's listing is exactly `eventListed`.
@@ -623,7 +623,7 @@ export function removedFromEvent(eventIdColumn: PgColumn | SQL, viewerId: number
  * THE LISTED ARM (invite-only events, drizzle/0124): the viewer's own e-mail
  * is on the invite list of an event that is invite-only RIGHT NOW. It opens
  * the event — page, discussion, "Mine begivenheder" — private or not, member
- * or not: the organisers invited this person by name, outside Theta, and the
+ * or not: the organisers invited this person by name, outside Turba, and the
  * invitation is no use if the event 404s for them.
  *
  * Only a signed-in, ACTIVE, non-staged, undeleted account counts, matched on
@@ -968,7 +968,7 @@ export function moderatesGroup(
 export function heldPostVisible(
   hiddenAtColumn: PgColumn | SQL,
   /**
-   * `posts.staff_hidden_at` (OSO-1595): a hide by Theta's staff. The author
+   * `posts.staff_hidden_at` (OSO-1595): a hide by Turba's staff. The author
    * still reads it; the group's moderators do not, because the verdict is not
    * theirs to review or undo.
    */

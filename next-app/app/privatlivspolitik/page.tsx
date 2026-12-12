@@ -24,13 +24,13 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
  * A login keeps its IP truncated to the /24 (/48) and its user agent cut to
  * "Browser / OS" (src/auth/ip.ts, user-agent.ts); closed feedback is purged
  * 180 days after it was closed (FEEDBACK_RETENTION_DAYS, drizzle/0065) — in
- * Theta only; the Linear issue built from it is not purged by this code.
+ * Turba only; the Linear issue built from it is not purged by this code.
  * Backups: CNPG base backup + WAL, uploads and OpenBao — 30 days at Hetzner,
  * encrypted before they leave the cluster (new-cluster infra plan, Tasks 10/15).
  * Change the behaviour and this page is wrong
  * — so a change to retention, processors, cookies or visibility updates it in
  * the same PR, and moves UPDATED. The English text (PolicyEn.tsx, shown when
- * Theta is in English) is a translation of this one: change both together.
+ * Turba is in English) is a translation of this one: change both together.
  *
  * The processor list is also our sub-processor register. Video has been
  * self-hosted on our own storage since 2026-11-10 (OSO-1450), so Bunny is
@@ -44,22 +44,22 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await getLocale()) === "en"
     ? {
         title: "Privacy policy",
-        description: "How Theta handles your information.",
+        description: "How Turba handles your information.",
       }
     : {
         title: "Privatlivspolitik",
-        description: "Hvordan Theta behandler dine oplysninger.",
+        description: "Hvordan Turba behandler dine oplysninger.",
       };
 }
 
 export default async function PrivatlivspolitikPage() {
-  // English when Theta is shown in English; Danish otherwise, Greenlandic included.
+  // English when Turba is shown in English; Danish otherwise, Greenlandic included.
   if ((await getLocale()) === "en") return <PolicyEn updated={UPDATED_EN} />;
   return (
-    // Om Theta's ground, cards on grey, as the accessibility statement: in the
+    // Om Turba's ground, cards on grey, as the accessibility statement: in the
     // app it is the header's colour too, so the page and the bar are one.
     <div className="min-h-screen bg-ground">
-      {/* Om Theta's column (its padding, the app's closer top), narrowed to a text's reading width. */}
+      {/* Om Turba's column (its padding, the app's closer top), narrowed to a text's reading width. */}
       <article
         lang="da"
         className={cn(ABOUT_COLUMN_CLASS, "max-w-3xl space-y-4")}
@@ -71,7 +71,7 @@ export default async function PrivatlivspolitikPage() {
             and starts with its date. */}
         <section className="bg-surface rounded-card border border-border p-6">
           <h1 className={`${PAGE_TITLE} native:sr-only`}>
-            Privatlivspolitik for Theta
+            Privatlivspolitik for Turba
           </h1>
           <p className="text-sm text-muted-foreground mt-2 native:mt-0">
             Senest opdateret {UPDATED}
@@ -81,7 +81,7 @@ export default async function PrivatlivspolitikPage() {
           </h2>
           <div className="mt-3 space-y-3 text-sm text-foreground leading-relaxed">
             <p>
-              Theta drives af Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2.,
+              Turba drives af Os &amp; Data FMBA (CVR 45327809), Thoravej 29 2.,
               2400 København NV, som er dataansvarlig for dine oplysninger. Har
               du spørgsmål, eller vil du bruge dine rettigheder, så skriv til{" "}
               <Mail />.
@@ -114,7 +114,7 @@ export default async function PrivatlivspolitikPage() {
               basis="samtykke (litra a)"
             >
               Du vælger selv, om du vil verificere dig. Når verificering er et
-              krav for at deltage på Theta, skal du være verificeret for at
+              krav for at deltage på Turba, skal du være verificeret for at
               skrive opslag, kommentere, reagere, blive medlem af grupper og
               sende beskeder. Du kan altid læse med uden. Vi får ikke dit
               CPR-nummer. Vi gemmer det id, MitID-tjenesten giver dig, en
@@ -123,7 +123,7 @@ export default async function PrivatlivspolitikPage() {
               fødselsdato fra MitID for at se, at du er fyldt 18 år, men vi
               gemmer den ikke. Et MitID hører til den konto, det verificerede,
               så vi gemmer også, hvilken konto koden hører til. Skal dit MitID
-              flyttes til en anden konto, så skriv til support@theta.dk.
+              flyttes til en anden konto, så skriv til support@turba.no.
             </Item>
             <Item
               basisLabel="Grundlag"
@@ -132,17 +132,17 @@ export default async function PrivatlivspolitikPage() {
             >
               Du vælger selv, om du vil slå Bekræftet navn til. Gør du, gemmer
               vi dit fulde navn, som MitID giver os det, eller som en
-              medarbejder hos Theta skriver det af fra dit pas eller kørekort i
+              medarbejder hos Turba skriver det af fra dit pas eller kørekort i
               verificeringsmødet. Dit viste navn er et af dine fornavne og et
               senere navn. Alle, der er logget ind, ser et blåt mærke ved dit
-              navn. Dit fulde navn ser kun du og Thetas support. Vi gemmer navnet, så længe
+              navn. Dit fulde navn ser kun du og Turbas support. Vi gemmer navnet, så længe
               Bekræftet navn er slået til. Slår du det fra, flytter support dit
-              MitID til en anden konto, eller trækkes en verificering fra Theta
+              MitID til en anden konto, eller trækkes en verificering fra Turba
               tilbage, sletter vi det med det samme.
             </Item>
             <Item
               basisLabel="Grundlag"
-              title="Verificering uden MitID (møde med Theta)"
+              title="Verificering uden MitID (møde med Turba)"
               basis="samtykke (litra a og databeskyttelseslovens § 11)"
             >
               Har du ikke MitID, kan du bede om at blive verificeret i et
@@ -171,7 +171,7 @@ export default async function PrivatlivspolitikPage() {
             >
               IP-adresse uden det sidste led (fx 203.0.113.0) og browsertype og
               styresystem (fx &quot;Firefox / Linux&quot;) for hver login, og
-              serverlogs med IP-adresse. For at beskytte din konto og Theta og
+              serverlogs med IP-adresse. For at beskytte din konto og Turba og
               finde fejl.
             </Item>
             <Item
@@ -234,7 +234,7 @@ export default async function PrivatlivspolitikPage() {
             </li>
             <li>
               <strong>Din profil og medlemslister:</strong> kun for personer,
-              der er logget ind på Theta. Er man ikke medlem af en gruppe, ser
+              der er logget ind på Turba. Er man ikke medlem af en gruppe, ser
               man kun de første 20 på listen og kan søge efter et navn. Hvornår
               du meldte dig ind, ser kun gruppens administratorer og
               moderatorer. For at ingen kan hente medlemslister i stort omfang,
@@ -248,7 +248,7 @@ export default async function PrivatlivspolitikPage() {
               Nøglerne ligger i et separat nøglesystem på vores servere i
               Danmark, som logger, hver gang en nøgle bliver hentet. Det gælder
               fuldt ud fra den 13. november 2026, når de sidste backups fra før
-              krypteringen er slettet. Theta skal stadig kunne læse beskederne
+              krypteringen er slettet. Turba skal stadig kunne læse beskederne
               for at vise dem, sende notifikationer (de første 100 tegn står i
               mails og push-beskeder) og — skriver du til en bot — sende
               samtalen til botten.
@@ -256,12 +256,12 @@ export default async function PrivatlivspolitikPage() {
             <li>
               <strong>Anmeldt indhold:</strong> anmelder nogen et opslag, en
               kommentar eller en besked, gemmer vi en kopi, som moderatorerne og
-              Thetas administratorer kan se — også hvis det bagefter bliver
-              slettet. Indhold, der er anmeldt til Theta som ulovligt, gemmes
-              for Thetas team, også hvis kontoen slettes.
+              Turbas administratorer kan se — også hvis det bagefter bliver
+              slettet. Indhold, der er anmeldt til Turba som ulovligt, gemmes
+              for Turbas team, også hvis kontoen slettes.
             </li>
             <li>
-              <strong>Anonyme opslag:</strong> dit navn vises ikke, men Theta
+              <strong>Anonyme opslag:</strong> dit navn vises ikke, men Turba
               gemmer, hvem der skrev det, så vi kan håndtere misbrug.
             </li>
           </ul>
@@ -269,7 +269,7 @@ export default async function PrivatlivspolitikPage() {
 
         <Section title="Følsomme oplysninger">
           <p>
-            Theta beder ikke om oplysninger om fx helbred, politisk eller
+            Turba beder ikke om oplysninger om fx helbred, politisk eller
             religiøs overbevisning. Deler du den slags selv, eller afslører dit
             medlemskab af en gruppe det, behandler vi det kun for at vise det
             til dem, du har valgt at dele det med. Grundlaget er dit
@@ -333,7 +333,7 @@ export default async function PrivatlivspolitikPage() {
               Billeder på linkkort og i Nyheder henter vi for dig.
             </strong>{" "}
             Når et opslag viser et link med billede, eller Nyheder viser en
-            artikel, kommer billedet og mediets ikon fra theta.dk. Det website,
+            artikel, kommer billedet og mediets ikon fra turba.no. Det website,
             der linkes til, får altså ikke din IP-adresse, bare fordi du ruller
             forbi. Klikker du på linket, er du naturligvis ovre hos dem.
           </p>
@@ -400,7 +400,7 @@ export default async function PrivatlivspolitikPage() {
             <li>
               <strong>Udelukkelser og blokeringer:</strong> er du udelukket fra
               en gruppe, eller har nogen blokeret dig, når du sletter din konto,
-              gemmer vi koden af dit MitID (eller af dit CPR-nummer, hvis Theta
+              gemmer vi koden af dit MitID (eller af dit CPR-nummer, hvis Turba
               har verificeret dig) sammen med udelukkelsen eller blokeringen, så
               længe den varer. Kommer du tilbage med samme MitID, gælder den
               igen.
@@ -425,7 +425,7 @@ export default async function PrivatlivspolitikPage() {
 
         <Section title="Cookies">
           <p>
-            Theta bruger én cookie: login-cookien <code>_t</code>, som er
+            Turba bruger én cookie: login-cookien <code>_t</code>, som er
             nødvendig, for at du kan være logget ind. Ingen statistik, reklame
             eller sporing. Nogle ting gemmes kun i din egen browser, fx
             lyst/mørkt tema og kladder, du ikke har sendt.
@@ -456,10 +456,10 @@ export default async function PrivatlivspolitikPage() {
 
         <Section title="Ændringer">
           <p>
-            Ændrer vi politikken væsentligt, fortæller vi det på Theta. Datoen
+            Ændrer vi politikken væsentligt, fortæller vi det på Turba. Datoen
             øverst viser seneste version. Se også{" "}
             <Link href="/om" className="text-primary hover:underline">
-              Om Theta
+              Om Turba
             </Link>{" "}
             og vores{" "}
             <Link

@@ -166,7 +166,7 @@ export const users = pgTable(
 
     /**
      * PERSONAL INVITATION LINKS (OSO-454, drizzle/0087). `canInvite` is the
-     * kill switch a Theta admin flips: off, every live link of this person
+     * kill switch a Turba admin flips: off, every live link of this person
      * stops resolving and they cannot make another. The other two say who
      * brought THIS account in, and through which link — written by the signup
      * that created it, so an account created any other way has neither.
@@ -414,7 +414,7 @@ export const signupRequests = pgTable(
 );
 
 /**
- * Theta's own per-user data. Was `theta_user_profiles`.
+ * Turba's own per-user data. Was `theta_user_profiles`.
  *
  * Kept as its own table rather than folded into `users`: `users` is the
  * authentication record and is read on every request, this is display data

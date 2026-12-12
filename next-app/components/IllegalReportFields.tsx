@@ -8,8 +8,8 @@ import { Textarea } from "./ui/Textarea";
 
 /**
  * "ULOVLIGT INDHOLD" (OSO-1594), the parts the post, comment and person forms
- * share: the first choice between the group's admins and Theta, and under
- * Theta the six categories with the text "Andet ulovligt" needs.
+ * share: the first choice between the group's admins and Turba, and under
+ * Turba the six categories with the text "Andet ulovligt" needs.
  */
 export type ReportRoute = "rules" | "illegal";
 

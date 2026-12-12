@@ -22,7 +22,7 @@ export interface AppIdentity {
   /**
    * Switched off (`interop-admin disable app`): the card is still drawn,
    * with its `via` chip and logo, but with no buttons — pressing one would
-   * have to ask an app Theta no longer talks to.
+   * have to ask an app Turba no longer talks to.
    */
   disabled?: boolean;
 }
@@ -110,7 +110,7 @@ export async function replaceAppCard(
 /**
  * The statuses an app's refusal (any 4xx) keeps on its way to the browser.
  * Any other 4xx goes on as a 409: still the app's refusal and its sentence
- * (contracts §4.2), but never a 401 or a 429 that Theta's own client would
+ * (contracts §4.2), but never a 401 or a 429 that Turba's own client would
  * read as "signed out" or "slow down".
  */
 const PASSED_THROUGH = new Set([400, 403, 404, 409, 422]);

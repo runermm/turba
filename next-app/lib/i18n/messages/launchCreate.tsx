@@ -34,7 +34,7 @@ export default defineMessages({
 
     submit: "Opret gruppe",
     submitting: "Opretter…",
-    sameEmail: "Har du allerede en bruger på Theta? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.",
+    sameEmail: "Har du allerede en bruger på Turba? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.",
 
     // Errors
     firstNameMissing: "Skriv dit fornavn.",
@@ -90,7 +90,7 @@ export default defineMessages({
 
     submit: "Create group",
     submitting: "Creating…",
-    sameEmail: "Already have an account on Theta? Just use the same email, and we'll connect them for you.",
+    sameEmail: "Already have an account on Turba? Just use the same email, and we'll connect them for you.",
 
     firstNameMissing: "Enter your first name.",
     lastNameMissing: "Enter your last name.",

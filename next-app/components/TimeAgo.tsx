@@ -42,7 +42,7 @@ function formatTimeAgo(date: string, t: (typeof m)["da"], locale: Locale): strin
  * browser's clock — which is what actually makes the client value the one that
  * survives.
  *
- * The absolute date past two weeks (OSO-857) is written in Theta's zone, not
+ * The absolute date past two weeks (OSO-857) is written in Turba's zone, not
  * the machine's, so the server and the browser agree on the day as well.
  */
 export function TimeAgo({ date }: { date: string }) {

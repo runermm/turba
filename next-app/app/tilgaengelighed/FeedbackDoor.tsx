@@ -20,16 +20,16 @@ import { SUPPORT_EMAIL } from "@/lib/support";
 const TEXT = {
   da: {
     mailOnly:
-      "Oplever du problemer med tilgængeligheden på Theta, vil vi rigtig gerne høre om det. Send os en email på",
+      "Oplever du problemer med tilgængeligheden på Turba, vil vi rigtig gerne høre om det. Send os en email på",
     mailOnlyEnd: ", så fikser vi det.",
-    both: "Oplever du problemer med tilgængeligheden på Theta, vil vi rigtig gerne høre om det. Brug feedback-knappen, eller send os en email, så fikser vi det.",
+    both: "Oplever du problemer med tilgængeligheden på Turba, vil vi rigtig gerne høre om det. Brug feedback-knappen, eller send os en email, så fikser vi det.",
     button: "Giv feedback",
   },
   en: {
     mailOnly:
-      "If you run into accessibility problems on Theta, we would really like to hear about it. Send us an email at",
+      "If you run into accessibility problems on Turba, we would really like to hear about it. Send us an email at",
     mailOnlyEnd: ", and we will fix it.",
-    both: "If you run into accessibility problems on Theta, we would really like to hear about it. Use the feedback button, or send us an email, and we will fix it.",
+    both: "If you run into accessibility problems on Turba, we would really like to hear about it. Use the feedback button, or send us an email, and we will fix it.",
     button: "Give feedback",
   },
 };

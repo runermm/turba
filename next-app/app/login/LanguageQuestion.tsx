@@ -32,7 +32,7 @@ const ASKED_ON = [
 /**
  * THE LANGUAGE QUESTION (OSO-1605): a browser whose first language is not
  * Danish is asked once, on the login or a sign-up, Dansk or the one other
- * language Theta has for it (`languageToOffer`, which `login/layout.tsx` asks
+ * language Turba has for it (`languageToOffer`, which `login/layout.tsx` asks
  * on the server, so it comes with the page's first paint).
  *
  * A SMALL CARD OVER THE PAGE, NOT IN FRONT OF IT (Niels, 2026-11-30): the page

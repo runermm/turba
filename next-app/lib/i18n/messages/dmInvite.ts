@@ -11,8 +11,8 @@ export default defineMessages({
   da: {
     // "Tilføj deltagere": the link part, and the heading over the search when both are there
     shareLink: "Del et link",
-    shareLinkIntro: "Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Theta endnu.",
-    addPeopleOnTheta: "Tilføj personer på Theta",
+    shareLinkIntro: "Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Turba endnu.",
+    addPeopleOnTheta: "Tilføj personer på Turba",
     linkLabel: "Link til samtalen",
     joinCount: (n: number) => (n === 1 ? "1 er kommet med via linket." : `${n} er kommet med via linket.`),
     newLink: "Udskift invitationslinket",
@@ -40,7 +40,7 @@ export default defineMessages({
     removeFailed: "Det lykkedes ikke at fjerne personen. Prøv igen.",
 
     // Ny besked with nobody picked
-    newGroupTitle: "Vil du skrive med nogen der ikke er på Theta endnu?",
+    newGroupTitle: "Vil du skrive med nogen der ikke er på Turba endnu?",
     newGroupBody: "Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.",
     newGroupName: "Samtalens navn (valgfrit)",
     linkStartsNewChat: (name: string) =>
@@ -63,7 +63,7 @@ export default defineMessages({
     mitidRequiredTitle: "Samtalen kræver, at du er verificeret",
     heldTitle: "Din plads i samtalen er gemt",
     heldBody: "Du kommer med i samtalen, så snart du er verificeret med MitID.",
-    ogDescription: "Følg linket for at komme med i samtalen på Theta.",
+    ogDescription: "Følg linket for at komme med i samtalen på Turba.",
 
     // Verification: a seat kept until then, and where it led
     heldConversationsIntro: "Du kommer med i disse samtaler, så snart du er verificeret:",
@@ -75,8 +75,8 @@ export default defineMessages({
   },
   en: {
     shareLink: "Share a link",
-    shareLinkIntro: "Anyone with the link can join the conversation and read what has been written. Also people who aren't on Theta yet.",
-    addPeopleOnTheta: "Add people on Theta",
+    shareLinkIntro: "Anyone with the link can join the conversation and read what has been written. Also people who aren't on Turba yet.",
+    addPeopleOnTheta: "Add people on Turba",
     linkLabel: "Link to the conversation",
     joinCount: (n) => (n === 1 ? "1 person has joined through the link." : `${n} people have joined through the link.`),
     newLink: "Replace the invite link",
@@ -100,8 +100,8 @@ export default defineMessages({
     removing: "Removing…",
     removeFailed: "Couldn't remove the person. Please try again.",
 
-    newGroupTitle: "Want to write with someone who isn't on Theta yet?",
-    newGroupBody: "Start a conversation and invite them with a link or a QR code. If they already have a Theta account, they simply join with that. You can give the conversation a name if you like.",
+    newGroupTitle: "Want to write with someone who isn't on Turba yet?",
+    newGroupBody: "Start a conversation and invite them with a link or a QR code. If they already have a Turba account, they simply join with that. You can give the conversation a name if you like.",
     newGroupName: "The conversation's name (optional)",
     linkStartsNewChat: (name) =>
       `A link starts a new group chat with you and ${name}. Your chat with ${name} stays private.`,
@@ -122,7 +122,7 @@ export default defineMessages({
     mitidRequiredTitle: "The conversation requires you to be verified",
     heldTitle: "Your place in the conversation is saved",
     heldBody: "You join the conversation as soon as you're verified with MitID.",
-    ogDescription: "Follow the link to join the conversation on Theta.",
+    ogDescription: "Follow the link to join the conversation on Turba.",
 
     heldConversationsIntro: "You join these conversations as soon as you're verified:",
     joinedConversations: "You're now in:",

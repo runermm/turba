@@ -731,7 +731,7 @@ function PostCardBody({
     },
   });
   // Anmeld: a dialog, or on a phone its own page (OSO-1532).
-  // Anmeld is offered by either route (OSO-1594): the group's own, or Theta's for anybody who reads it.
+  // Anmeld is offered by either route (OSO-1594): the group's own, or Turba's for anybody who reads it.
   const report = useContentReport({
     postId: post.id,
     groupId,

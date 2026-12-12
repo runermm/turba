@@ -315,7 +315,7 @@ export async function buildServer(opts: { logStream?: NodeJS.WritableStream } = 
   await app.register(livekitWebhookRoutes);
 
   /**
-   * Theta as an OIDC provider for connected apps (contracts §3), under
+   * Turba as an OIDC provider for connected apps (contracts §3), under
    * `/oidc`. Behind `THETA_INTEROP`: with the flag off nothing is registered
    * and every path under it is a 404. Root routes like the two above, hidden
    * from the OpenAPI document by the same transform.

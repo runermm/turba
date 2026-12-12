@@ -27,7 +27,7 @@ import { appFieldsFor } from "./cards.ts";
  *  - HELD AND HIDDEN CONTENT IS LEFT OUT FOR EVERYONE (`visibleOnly`), even
  *    for its author and a moderator, who see it on the web. An app may cache
  *    one person's read and show it to others, so unapproved content does not
- *    leave Theta this way.
+ *    leave Turba this way.
  *
  * WHO MAY BE READ AS (`requireAppReader`), in this order: the app is installed
  * in the group; the person is a live user with a live consent to this app that

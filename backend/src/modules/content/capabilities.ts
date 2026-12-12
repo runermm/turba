@@ -26,7 +26,7 @@ export interface PostCapabilities {
   comment: boolean;
   flag: boolean;
   /**
-   * OSO-1594: may report this to Theta as illegal content
+   * OSO-1594: may report this to Turba as illegal content
    * (`POST /posts/{id}/reports`). Anybody signed in who is served it and did
    * not write it: a moderator and a non-member reading a public post too.
    * NOT false once used: the route's 409 says so, and the client keeps the
@@ -147,7 +147,7 @@ export interface PostViewer {
   canUploadDocument: boolean;
   /**
    * OSO-1643: the post is in a GROUPLESS event's discussion. Its reports go to
-   * Theta (`reportIllegal`), never to a group's queue (`flag`): there is no
+   * Turba (`reportIllegal`), never to a group's queue (`flag`): there is no
    * group, and its organizers moderate it directly (D7).
    */
   groupless?: boolean;
@@ -328,7 +328,7 @@ export interface CommentCapabilities {
   reply: boolean;
   flag: boolean;
   /**
-   * OSO-1594: may report this to Theta as illegal content
+   * OSO-1594: may report this to Turba as illegal content
    * (`POST /posts/{id}/reports`). Anybody signed in who is served it and did
    * not write it: a moderator and a non-member reading a public post too.
    * NOT false once used: the route's 409 says so, and the client keeps the
@@ -439,6 +439,6 @@ export function heldPostReadable(
 ): boolean {
   if (post.hiddenAt == null) return true;
   if (viewer.id != null && post.authorId === viewer.id) return true;
-  // OSO-1595: a hide by Theta's staff is not the group's to review.
+  // OSO-1595: a hide by Turba's staff is not the group's to review.
   return viewer.canModerate && post.staffHiddenAt == null;
 }

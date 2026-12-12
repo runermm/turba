@@ -4,14 +4,14 @@ import { defineMessages } from "../core";
 export default defineMessages({
   da: {
     metaTitle: "Verificering",
-    metaOgTitle: "Verificering på Theta",
+    metaOgTitle: "Verificering på Turba",
     metaDescription: "Bekræft din identitet med MitID, så andre kan se, at du er en rigtig person.",
 
     title: "Verificering – Indstillinger",
     heading: "Verificering",
     confirmedWithMitid: "Bekræftet med MitID",
     badgeExplained: "Dit badge vises på din profil og fortæller andre, at du er en rigtig person. Du kan skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder.",
-    moveViaSupport: "Skal dit MitID flyttes til en anden konto, så skriv til support@theta.dk.",
+    moveViaSupport: "Skal dit MitID flyttes til en anden konto, så skriv til support@turba.no.",
     notVerified: "Ikke verificeret endnu",
     notVerifiedTitle: "Bekræft med MitID, at du er et rigtigt menneske",
     intro:
@@ -20,14 +20,14 @@ export default defineMessages({
   },
   en: {
     metaTitle: "Verification",
-    metaOgTitle: "Verification on Theta",
+    metaOgTitle: "Verification on Turba",
     metaDescription: "Confirm your identity with MitID so others can see you're a real person.",
 
     title: "Verification – Settings",
     heading: "Verification",
     confirmedWithMitid: "Confirmed with MitID",
     badgeExplained: "Your badge is shown on your profile and tells others you're a real person. You can post, comment, react, join groups and send messages.",
-    moveViaSupport: "If your MitID needs to move to another account, write to support@theta.dk.",
+    moveViaSupport: "If your MitID needs to move to another account, write to support@turba.no.",
     notVerified: "Not verified yet",
     notVerifiedTitle: "Confirm with MitID that you're a real person",
     intro:
@@ -43,7 +43,7 @@ export default defineMessages({
     heading: "Uppernarsaaneq",
     confirmedWithMitid: "MitID-imik uppernarsarneqarpoq",
     badgeExplained: "Dit badge vises på din profil og fortæller andre, at du er en rigtig person. Du kan skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder.",
-    moveViaSupport: "Skal dit MitID flyttes til en anden konto, så skriv til support@theta.dk.",
+    moveViaSupport: "Skal dit MitID flyttes til en anden konto, så skriv til support@turba.no.",
     notVerified: "Suli uppernarsarneqanngilaq",
     notVerifiedTitle: "Bekræft med MitID, at du er et rigtigt menneske",
     intro: "Bekræft med MitID, at du er et rigtigt menneske. Det giver færre falske profiler, én konto per person og tryghed uden overvågning. Dit navn fra MitID bruger vi kun, hvis du selv vælger det.",

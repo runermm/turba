@@ -64,7 +64,7 @@ export function EventMembersOnly({
             className="text-5xl text-center mb-6 tracking-tight text-primary forced-colors:text-[color:CanvasText]"
             style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
           >
-            Theta{/* i18n-ignore: the product name */}
+            Turba{/* i18n-ignore: the product name */}
           </p>
         }
         framed

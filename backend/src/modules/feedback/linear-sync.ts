@@ -95,7 +95,7 @@ export async function pushRepliesToLinear(input: {
         body: replyCommentBody({
           recipient,
           admin:
-            (reply.repliedById != null && loaded.admins.get(reply.repliedById)?.name) || "Theta",
+            (reply.repliedById != null && loaded.admins.get(reply.repliedById)?.name) || "Turba",
           at: reply.createdAt,
           subject: reply.subject,
           body: reply.body,

@@ -389,7 +389,7 @@ export const ConversationSchema = z
       .object({
         /** The sender has verified their identity with MitID. */
         mitIdVerified: z.boolean(),
-        /** The sender holds "Verificeret af Theta" (OSO-1577). Either counts as verified. */
+        /** The sender holds "Verificeret af Turba" (OSO-1577). Either counts as verified. */
         thetaVerified: z.boolean(),
         /** When the sender's account was created. */
         memberSince: timestamp(),
@@ -601,9 +601,9 @@ export const MessageSchema = z
     sharedBy: UserSummarySchema.nullable(),
     /**
      * THE NAME AN IMPORTED MESSAGE WAS WRITTEN UNDER on Messenger (OSO-1016),
-     * and `null` on everything written on Theta. A client renders it as
+     * and `null` on everything written on Turba. A client renders it as
      * "<name> · fra Messenger" when `author` is `null` — somebody who is not on
-     * Theta, or has not claimed the name yet. Once claimed, `author` is the
+     * Turba, or has not claimed the name yet. Once claimed, `author` is the
      * person and this stays as the record of where the message came from.
      */
     importedAuthorName: z.string().nullable(),
@@ -846,7 +846,7 @@ export const ReportTargetsCapabilitiesSchema = z
     /**
      * False when the case is already filed, or the person wrote nothing in a
      * thread you opened. No longer false for an empty `groups`: that report
-     * goes to Theta's staff (`toStaff`, OSO-1341).
+     * goes to Turba's staff (`toStaff`, OSO-1341).
      */
     report: z.boolean(),
     /**
@@ -867,13 +867,13 @@ export const ReportTargetsSchema = z
      */
     groups: z.array(GroupSummarySchema),
     /**
-     * You share no group with the person, so the report goes to Theta's staff
+     * You share no group with the person, so the report goes to Turba's staff
      * (the site /admin queue) instead of a group's admins: file it without a
      * `groupId` (OSO-1341). Before OSO-1341 an empty `groups` meant the report
      * could not be filed at all (§2.10 #96).
      */
     toStaff: z.boolean(),
-    /** A report WITHOUT a category is filed: to a shared group's admins, or as spam to Theta. */
+    /** A report WITHOUT a category is filed: to a shared group's admins, or as spam to Turba. */
     alreadyReported: z.boolean(),
     /** A report of illegal content is filed (OSO-1594). The other may still be. */
     alreadyReportedIllegal: z.boolean(),
@@ -886,17 +886,17 @@ export const CreateReportBodySchema = z
     userId: entityId("user"),
     /**
      * RE-VALIDATED as shared, server side, every time. Never trusted. Absent
-     * or null sends the report to Theta's staff, which is accepted only when
+     * or null sends the report to Turba's staff, which is accepted only when
      * you share no group with the person (`ReportTargets.toStaff`, OSO-1341).
      */
     groupId: entityId("group").nullish(),
     reason: z.string().nullish(),
     /**
-     * "Ulovligt indhold" (OSO-1594): the report goes to Theta's staff and
+     * "Ulovligt indhold" (OSO-1594): the report goes to Turba's staff and
      * never to a group's admins, whatever groups you share, so it is sent
      * WITHOUT a `groupId` (with one it is 422). `other` needs a `reason`.
      * Absent or null is the report as it was before: a shared group's admins,
-     * or Theta when there is no shared group. The web and the app now always
+     * or Turba when there is no shared group. The web and the app now always
      * send one in that last case (OSO-1615); it stays accepted without, for
      * the app builds already installed.
      */
@@ -971,7 +971,7 @@ export const DmReportSchema = z
   .meta({ id: "DmReport" });
 
 /**
- * A report in Theta's staff queue (site /admin, OSO-1341): the group queue's
+ * A report in Turba's staff queue (site /admin, OSO-1341): the group queue's
  * report, plus the state of the staff's switch on the reported person.
  */
 export const AdminDmReportSchema = DmReportSchema.extend({

@@ -104,7 +104,7 @@ export const events = pgTable(
      * organizers and attendees. See drizzle/0178 and `eventListed`.
      */
     groupless: boolean().notNull().default(false),
-    /** OSO-1643 "Vis på Theta": a groupless event listed where public events are. */
+    /** OSO-1643 "Vis på Turba": a groupless event listed where public events are. */
     listed: boolean().notNull().default(false),
     ...timestamps,
   },
@@ -237,7 +237,7 @@ export const eventMutes = pgTable(
 
 /**
  * THE INVITE LIST of an invite-only event (drizzle/0124): the e-mails the
- * organisers invited outside Theta, stored trimmed and lower-cased. It
+ * organisers invited outside Turba, stored trimmed and lower-cased. It
  * mirrors that outside source — approving a request does not add to it — and
  * is purged about 30 days after the event ends. Read by e-mail on every
  * visibility check (`eventInvited`), hence the second index.

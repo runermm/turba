@@ -18,7 +18,7 @@ import { onMembershipChanged } from "./membership-changed.ts";
  *   - `auto_join`: the rules join the person to every group where an auto_join
  *                  rule holds AND every require rule holds, as an active plain
  *                  member with `memberships.source = 'verification'`; and take
- *                  such a membership away again (Theta's "leave",
+ *                  such a membership away again (Turba's "leave",
  *                  `modules/groups/leave.ts`) once that stops being true.
  *
  * Manual memberships — `source` NULL — are never touched. Nor is a row that
@@ -122,7 +122,7 @@ export async function applyVerificationRules(
   /**
    * OSO-1577: verification with a PROVIDER is not identity verification. While
    * the person is held back (mandatory, and neither MitID nor "Verificeret af
-   * Theta"), the rules join them nowhere; taking a membership away still
+   * Turba"), the rules join them nowhere; taking a membership away still
    * runs. `completeHeld` calls this again once they are verified.
    */
   const heldBack = await isHeldBack(ctx, userId);

@@ -41,7 +41,7 @@ import lib from "@/lib/i18n/messages/lib";
  * all the same, with no rule to cite.
  *
  * IT STARTS WITH ONE CHOICE (OSO-1594): "Bryder gruppens regler" is that
- * form, to the group's admins; "Ulovligt indhold" goes to Theta instead
+ * form, to the group's admins; "Ulovligt indhold" goes to Turba instead
  * (`POST /posts/{id}/reports`), with one of six categories, and the group's
  * admins are told nothing. Nothing is chosen for the reader.
  */
@@ -50,7 +50,7 @@ export type ReportedContent = { postId: number; groupId?: number | null; kind: "
 /**
  * WHICH ROUTES THE READER MAY TAKE, as the post or comment itself says
  * (`can.flag`, `can.reportIllegal`): a moderator, a non-member on a public
- * post and somebody who already filed a rule report have Theta's route only.
+ * post and somebody who already filed a rule report have Turba's route only.
  */
 export type ReportRoutes = { rules: boolean; illegal: boolean };
 
@@ -121,7 +121,7 @@ export function ContentReportForm({ routes, ...props }: ReportedContent & { rout
       {!receipt && offered.rules && offered.illegal && (
         <ReportRouteChoice value={route} onChange={setRoute} rulesHint={ti.routeRulesHint} />
       )}
-      {/* Only Theta's route is open: said, since nothing was chosen. */}
+      {/* Only Turba's route is open: said, since nothing was chosen. */}
       {!receipt && !offered.rules && <p className="text-sm text-muted-foreground">{ti.onlyIllegal}</p>}
       {route === "rules" && <RuleReportFields {...props} />}
       {route === "illegal" && <IllegalReportFields postId={props.postId} onDone={props.onDone} onReceipt={() => setReceipt(true)} />}

@@ -1,7 +1,7 @@
 import { defineMessages } from "../core";
 
 /**
- * "Inviter en ven" on the web (OSO-1015; "Inviter til Theta" until open
+ * "Inviter en ven" on the web (OSO-1015; "Inviter til Turba" until open
  * signup, 2026-12-04): a member's own invitation links. The web's alone: the
  * app has no screen for it since 2026-12-08, and opens this page.
  */
@@ -10,7 +10,7 @@ export default defineMessages({
     title: "Inviter en ven",
     heroEyebrow: "Få dine naboer og venner med",
     heroTitle: "Lav et personligt invitationslink",
-    heroBody: "Theta bliver bedre, jo flere fra dit område og dine fællesskaber der er med. Med dit eget invitationslink kan du vise dem de grupper, du selv er glad for, og skrive en personlig hilsen.",
+    heroBody: "Turba bliver bedre, jo flere fra dit område og dine fællesskaber der er med. Med dit eget invitationslink kan du vise dem de grupper, du selv er glad for, og skrive en personlig hilsen.",
     createLink: "Lav et invitationslink",
     /** The new-link page (OSO-1532) for somebody who may not invite. */
     cannotInvite: "Du kan ikke lave invitationslinks.",
@@ -32,7 +32,7 @@ export default defineMessages({
     deactivate: "Slet link",
     deactivating: "Sletter …",
     deactivateTitle: "Slet linket?",
-    deactivateBody: "Linket holder op med at virke. Dem, der allerede er kommet med, bliver på Theta.",
+    deactivateBody: "Linket holder op med at virke. Dem, der allerede er kommet med, bliver på Turba.",
     couldNotDeactivate: "Kunne ikke slette linket.",
     couldNotCreate: "Kunne ikke lave linket.",
     couldNotSave: "Kunne ikke gemme linket.",
@@ -47,7 +47,7 @@ export default defineMessages({
     removeMessage: "Fjern besked",
     messagePlaceholder: "Skriv en hilsen til dem, du inviterer",
     /** What a new link's message starts out as; the creator may keep, change or remove it. */
-    defaultMessage: "Lad os få vores fællesskaber ud af big techs klør? Opret en konto på Theta, et non-profit alternativ til sociale medier, og kom med i grupperne.",
+    defaultMessage: "Lad os få vores fællesskaber ud af big techs klør? Opret en konto på Turba, et non-profit alternativ til sociale medier, og kom med i grupperne.",
     recommend: "Anbefal grupper",
     searchGroups: "Søg efter grupper",
     membersOnly: "Kun for medlemmer, kan ikke anbefales",
@@ -60,7 +60,7 @@ export default defineMessages({
     made: "Linket er lavet. Kopiér det og send det til dem, du vil invitere.",
     madeNoUrl: "Linket er lavet — du kan kopiere det fra Inviter en ven.",
     linkLabel: "Dit invitationslink",
-    withGroup: "Inviter til Theta med denne gruppe",
+    withGroup: "Inviter til Turba med denne gruppe",
     notifySignups: "Giv besked ved tilmelding",
     notifySignupsHint: "Du får en notifikation, når nogen opretter sig via linket.",
     couldNotSaveNotify: "Kunne ikke gemme indstillingen.",
@@ -69,7 +69,7 @@ export default defineMessages({
     title: "Invite a friend",
     heroEyebrow: "Bring your neighbours and friends along",
     heroTitle: "Make a personal invitation link",
-    heroBody: "Theta gets better the more people from your area and your communities are on it. With your own invitation link you can show them the groups you like yourself, and write a personal greeting.",
+    heroBody: "Turba gets better the more people from your area and your communities are on it. With your own invitation link you can show them the groups you like yourself, and write a personal greeting.",
     createLink: "Make an invitation link",
     cannotInvite: "You can't make invitation links.",
     myLinks: "Your links",
@@ -89,7 +89,7 @@ export default defineMessages({
     deactivate: "Delete link",
     deactivating: "Deleting …",
     deactivateTitle: "Delete the link?",
-    deactivateBody: "The link stops working. People who already joined stay on Theta.",
+    deactivateBody: "The link stops working. People who already joined stay on Turba.",
     couldNotDeactivate: "Couldn't delete the link.",
     couldNotCreate: "Couldn't make the link.",
     couldNotSave: "Couldn't save the link.",
@@ -102,7 +102,7 @@ export default defineMessages({
     message: "Personal message",
     removeMessage: "Remove message",
     messagePlaceholder: "Write a greeting to the people you invite",
-    defaultMessage: "Let's get our communities out of big tech's grip! Create an account on Theta, a non-profit alternative to social media, and join the groups.",
+    defaultMessage: "Let's get our communities out of big tech's grip! Create an account on Turba, a non-profit alternative to social media, and join the groups.",
     recommend: "Recommend groups",
     searchGroups: "Search for groups",
     membersOnly: "Members only, can't be recommended",
@@ -115,7 +115,7 @@ export default defineMessages({
     made: "The link has been made. Copy it and send it to the people you want to invite.",
     madeNoUrl: "The link has been made — you can copy it from Invite a friend.",
     linkLabel: "Your invitation link",
-    withGroup: "Invite to Theta with this group",
+    withGroup: "Invite to Turba with this group",
     notifySignups: "Notify me of signups",
     notifySignupsHint: "You get a notification when someone signs up through the link.",
     couldNotSaveNotify: "Couldn't save the setting.",
@@ -124,7 +124,7 @@ export default defineMessages({
     title: "Ikinngutit qaaqqukkit",
     heroEyebrow: "Sanilitit ikinngutitillu ilanngutikkit",
     heroTitle: "Linkimik qaaqqusissummik namminerisamik pilersitsigit",
-    heroBody: "Inuit amerlanerusut peqataappata Theta pitsaanerulissaaq. Linki nammineq pigisat atorlugu eqimattat nammineq nuannarisatit takutissinnaavatit, inuulluaqqusinerlu namminerisaq allassinnaavat.",
+    heroBody: "Inuit amerlanerusut peqataappata Turba pitsaanerulissaaq. Linki nammineq pigisat atorlugu eqimattat nammineq nuannarisatit takutissinnaavatit, inuulluaqqusinerlu namminerisaq allassinnaavat.",
     createLink: "Linkimi qaaqqusissutit suliariuk",
     cannotInvite: "Qaaqqusissutinut linkinik pilersitsisinnaanngilatit.",
     myLinks: "Linkitit",
@@ -157,7 +157,7 @@ export default defineMessages({
     message: "Allagaq namminerisaq",
     removeMessage: "Allagaq peeruk",
     messagePlaceholder: "Qaaqqusatinnut inuulluaqqusineq allaguk",
-    defaultMessage: "Lad os få vores fællesskaber ud af big techs klør? Opret en konto på Theta, et non-profit alternativ til sociale medier, og kom med i grupperne.",
+    defaultMessage: "Lad os få vores fællesskaber ud af big techs klør? Opret en konto på Turba, et non-profit alternativ til sociale medier, og kom med i grupperne.",
     recommend: "Eqimattanik inassuteqarit",
     searchGroups: "Eqimattanik ujaasigit",
     membersOnly: "Taamaallaat ilaasortanut, inassutigineqarsinnaanngilaq",

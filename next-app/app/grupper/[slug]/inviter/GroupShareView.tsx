@@ -25,7 +25,7 @@ const QrDialog = dynamic(() => import("@/components/QrDialog").then((mod) => mod
  * screen. Where the launch page (OSO-1554) lands a new group, and what the
  * group page's "Inviter folk" card opens. Admins only: the link is theirs.
  *
- * Inviting is the creator's own act now (Niels, 2026-11-18): Theta mails
+ * Inviting is the creator's own act now (Niels, 2026-11-18): Turba mails
  * nobody, so the page leads with the big "Del linket" (the phone's share
  * sheet, the clipboard on a desktop), then the link and a ready message to
  * copy, the QR code for a poster, and three tips.

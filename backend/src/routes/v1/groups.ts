@@ -111,7 +111,7 @@ export const HIDDEN_GROUPS_PER_DAY = 50;
 
 /**
  * NEW GROUPS A DAY (2026-12-07): one account made 118 public groups in an
- * hour, named after parties, the royal house and companies, the night Theta
+ * hour, named after parties, the royal house and companies, the night Turba
  * was in the news. What hurts is the lists, so the tight cap is on groups they
  * show (public and private, sub-groups too): `LISTED_GROUPS_PER_DAY`. Skjulte
  * groups are only seen by their members: `HIDDEN_GROUPS_PER_DAY`. Refuses with
@@ -119,7 +119,7 @@ export const HIDDEN_GROUPS_PER_DAY = 50;
  *
  * Takes the member's own advisory lock first, so parallel requests are
  * counted one after another and a script cannot race past the cap. Call it
- * inside the transaction that then writes. Theta's staff are not capped.
+ * inside the transaction that then writes. Turba's staff are not capped.
  */
 async function refuseOverGroupCaps(
   ctx: DataContext,

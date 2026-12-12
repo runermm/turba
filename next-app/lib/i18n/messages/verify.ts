@@ -8,7 +8,7 @@ export default defineMessages({
     verifiedIntro: "Din identitet er nu bekræftet med MitID.",
     continue: "Fortsæt",
     cprAlreadyBound:
-      "Dit MitID er allerede knyttet til en anden konto på Theta. Log ind på den konto i stedet. Har du brug for at flytte det, så skriv til support@theta.dk.",
+      "Dit MitID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. Har du brug for at flytte det, så skriv til support@turba.no.",
     notConfirmed: "MitID-svaret kunne ikke bekræftes. Prøv igen.",
     signInFirst: "Du skal være logget ind for at verificere din identitet.",
     rateLimited: "For mange forsøg. Vent et øjeblik og prøv igen.",
@@ -26,7 +26,7 @@ export default defineMessages({
     verifiedIntro: "Your identity is now confirmed with MitID.",
     continue: "Continue",
     cprAlreadyBound:
-      "Your MitID is already linked to another account on Theta. Sign in to that account instead. If you need to move it, write to support@theta.dk.",
+      "Your MitID is already linked to another account on Turba. Sign in to that account instead. If you need to move it, write to support@turba.no.",
     notConfirmed: "The answer from MitID couldn't be confirmed. Please try again.",
     signInFirst: "You need to sign in to verify your identity.",
     rateLimited: "Too many attempts. Wait a moment and try again.",
@@ -44,7 +44,7 @@ export default defineMessages({
     verifiedIntro: "Kinaassutsit maanna MitID atorlugu uppernarsarneqarpoq.",
     continue: "Nangiguk",
     cprAlreadyBound:
-      "Dit MitID er allerede knyttet til en anden konto på Theta. Log ind på den konto i stedet. Har du brug for at flytte det, så skriv til support@theta.dk.",
+      "Dit MitID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. Har du brug for at flytte det, så skriv til support@turba.no.",
     notConfirmed: "MitID-imit akissut uppernarsarneqarsinnaanngilaq. Misileeqqigit.",
     signInFirst: "Kinaassutsit uppernarsarniarlugu isersimassaatit.",
     rateLimited: "Misileraanerit amerlavallaarput. Sivikitsumik utaqqigit misileeqqillutillu.",

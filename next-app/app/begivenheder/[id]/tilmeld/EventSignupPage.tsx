@@ -38,7 +38,7 @@ import { useVerificationGate } from "@/lib/hooks/useVerification";
 /**
  * AN EVENT'S SIGN-UP PAGE, ON ITS OWN (OSO-785) — `/begivenheder/{id}/tilmeld`.
  *
- * The link an organizer hands out to people who have never seen Theta: the
+ * The link an organizer hands out to people who have never seen Turba: the
  * event and a way to sign up, and nothing else — no site header, no side menu
  * (`lib/standalonePages.ts`), no discussion, no list of who is coming. Those
  * are on the event's own page, where the confirmation mail lands.
@@ -361,7 +361,7 @@ function SignupBar({ shown, title, when, onClick }: { shown: boolean; title: str
  * frame and an empty loader; the event is read in the browser. A browser that
  * cannot run the scripts — older than Chrome/Edge/Firefox 111 or Safari 16.4,
  * or with JavaScript off — is left with an empty white card and no word why,
- * on the one page we hand to people who have never seen Theta.
+ * on the one page we hand to people who have never seen Turba.
  *
  * So the server's HTML carries a line saying to try another browser. It fades
  * in after a few seconds by CSS alone (no script needed), and the first render
@@ -392,7 +392,7 @@ function Frame({ children, bar }: { children: React.ReactNode; bar?: React.React
               className="text-2xl leading-none tracking-tight text-primary"
               style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
             >
-              Theta{/* i18n-ignore: the product name */}
+              Turba{/* i18n-ignore: the product name */}
             </span>
           </Link>
           <p className="text-xs text-muted-foreground max-w-sm">{t.poweredBy}</p>

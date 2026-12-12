@@ -10,14 +10,14 @@ import { MARK_BOX, MARK_HOLE, MARK_OUTER } from "./mark";
  * file (mobile/metro.config.js watches next-app/lib). So it does not make the
  * code either: each client hands it the modules from `qrcode-generator`.
  *
- * THE LOOK IS MEASURED, not chosen by eye (qr.demo.theta.dk, two decoders over
+ * THE LOOK IS MEASURED, not chosen by eye (qr.demo.turba.no, two decoders over
  * short, invite-length and long links at 200 to 3000 px):
  *  - plain square modules. Round dots read 12 of 50 with the weaker decoder.
  *  - error correction Q. M was tried first for its larger squares (a real link,
  *    75 or 80 characters, is 37 modules a side at M against 45 at Q), but the
  *    cleared middle spends nearly all of M's margin: scattered damage to 1% of
  *    the squares left 3 to 6% of marked M codes readable, against 78% at Q, and
- *    a short link ("https://app.theta.dk/") did not decode at M even as a
+ *    a short link ("https://app.turba.no/") did not decode at M even as a
  *    perfect render. An iPhone camera could not read the M demo (2026-11-26).
  *  - no text in the picture: the code and the mark, nothing else. Whoever
  *    makes the poster sets the words around it.

@@ -3,7 +3,7 @@ import { PinPage } from "./PinPage";
 import { getT } from "@/lib/i18n/server";
 import mp from "@/lib/i18n/messages/cPin";
 
-/** A title, though only the app's WebView opens it (WCAG 2.4.2): "Placering | Theta". */
+/** A title, though only the app's WebView opens it (WCAG 2.4.2): "Placering | Turba". */
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT(mp)).placeLabel };
 }

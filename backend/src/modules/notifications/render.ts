@@ -345,7 +345,7 @@ export function renderNotification(input: RenderInput): RenderedNotification {
       break;
 
     /**
-     * OSO-1595: Theta's staff on content reported as illegal. The group's
+     * OSO-1595: Turba's staff on content reported as illegal. The group's
      * name is the one the report stored, so a group the reader cannot open
      * (or one deleted since) still names itself. `is_comment` is stored, not
      * derived: the author's row of a removed root carries no `rootPostId` to
@@ -589,7 +589,7 @@ export function renderNotification(input: RenderInput): RenderedNotification {
       break;
     }
 
-    /** Theta's staff's own sentence, under Theta's name, as an app's is under its. */
+    /** Turba's staff's own sentence, under Turba's name, as an app's is under its. */
     case "thetaMessage": {
       const messageText = str(d["text"]) ?? "";
       set("appName", THETA_NAME);
@@ -802,8 +802,8 @@ export function notificationHref(input: {
 
   /**
    * The app's own link (contracts §4): an absolute URL into the app, or a path
-   * on Theta — checked when it was written (`modules/interop/apps/notify.ts`).
-   * First, because it is the only arm whose address is not Theta's to build.
+   * on Turba — checked when it was written (`modules/interop/apps/notify.ts`).
+   * First, because it is the only arm whose address is not Turba's to build.
    */
   if (type === "appNotification" || type === "thetaMessage") {
     const href = str(d["href"]);
@@ -895,7 +895,7 @@ export function notificationHref(input: {
    * into the thread.
    */
   if (type === "postRejected") return `/afgoerelser/${input.notificationId}`;
-  // OSO-1595: Theta's decision has the same page, which reads this row.
+  // OSO-1595: Turba's decision has the same page, which reads this row.
   if (type === "contentRemovedByTheta") return `/afgoerelser/${input.notificationId}`;
   // OSO-1495: the parent's members, where the "Kom ind via" tag is.
   if (type === "joinedViaSubGroup" && group) return `${group}/admin/medlemmer`;

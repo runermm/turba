@@ -4,14 +4,14 @@ import notificationMessages from "../../messages/notifications.ts";
 
 /**
  * EVENT SERIES (OSO-1283): which dates "Gentag … indtil …" makes, in
- * Europe/Copenhagen wall-clock time, so 17:00 stays 17:00 across a DST switch.
+ * Europe/Oslo wall-clock time, so 17:00 stays 17:00 across a DST switch.
  *
  * Every date is a whole number of local calendar days after the first, and
  * `shiftDays` moves an instant by that many days keeping its local time. The
  * same move carries an "Alle kommende" edit of the time onto each later date.
  */
 
-const ZONE = "Europe/Copenhagen";
+const ZONE = "Europe/Oslo";
 const DAY = 86_400_000;
 /** Decision (Niels, 11 Nov 2026): at most a year ahead, 52 events. */
 export const MAX_SERIES_EVENTS = 52;

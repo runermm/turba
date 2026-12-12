@@ -29,7 +29,7 @@ import linkPreview from "@/lib/i18n/messages/cLinkPreview";
  *   /anmeld?opslag=5&gruppe=2               a post (`ContentReport`)
  *   /anmeld?kommentar=9[&gruppe=2]          a comment (the group, for its rules)
  *   /anmeld?samtale=4&person=7[&bloker=1]   somebody in a conversation (`ReportDialog`)
- *   /anmeld?gruppe=2                        the group itself, to Theta's team (`GroupReport`, OSO-1527)
+ *   /anmeld?gruppe=2                        the group itself, to Turba's team (`GroupReport`, OSO-1527)
  *
  * The forms are the dialogs' own; only the frame is this page's.
  */
@@ -125,7 +125,7 @@ function ContentReportPage(content: ReportedContent) {
    * post or comment itself (`useFeedItem`, the post page's own read; a
    * comment is a post row): one the reader may not report — their own, one
    * gone — gets no form the server would refuse, and one they may only report
-   * to Theta (one they moderate, a public post in a group they are not in,
+   * to Turba (one they moderate, a public post in a group they are not in,
    * one already reported to the group) gets that route alone (OSO-1594).
    */
   const { data: post, isPending, error, refetch } = useFeedItem(content.postId, undefined, { live: false });

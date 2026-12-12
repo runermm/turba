@@ -16,7 +16,7 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
  * but KEPT it, and creates it the moment its creator is verified. So nothing
  * typed is lost, and what is left is MitID (after which `/verificer` goes on
  * to the new community's "inviter" view) or, without MitID, the meeting with
- * Theta, after which the community is simply there.
+ * Turba, after which the community is simply there.
  */
 export function HeldGroupCreation({ groupName }: { groupName: string }) {
   const t = useT(m);

@@ -17,7 +17,7 @@ export function securityTxt(now: Date = new Date()): string {
   expires.setUTCHours(0, 0, 0, 0);
 
   return [
-    "Contact: mailto:security@theta.dk",
+    "Contact: mailto:security@turba.no",
     `Contact: ${GITHUB_REPORT}`,
     `Expires: ${expires.toISOString().replace(".000Z", "Z")}`,
     "Preferred-Languages: da, en",

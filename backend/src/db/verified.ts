@@ -4,7 +4,7 @@ import { sql, type SQL } from "drizzle-orm";
  * WHO IS VERIFIED (OSO-1577), as SQL, written ONCE.
  *
  * An account is verified when it has `user_profiles.verified_at` (MitID), a
- * live row in `theta_verifications` ("Verificeret af Theta"), or is a bot or
+ * live row in `theta_verifications` ("Verificeret af Turba"), or is a bot or
  * an app-store review account (`users.review_account`, drizzle/0112).
  * The session lookup, the `Me` document, the join holds and the announcement's
  * recipient list all read this expression (through
@@ -25,7 +25,7 @@ export type VerificationMethod = "mitid" | "theta" | "bot";
  */
 export const USERS_ID: SQL = sql.raw('"users"."id"');
 
-/** The live Theta grant's time for a user id column, or NULL: the wire's `thetaVerifiedAt`. */
+/** The live Turba grant's time for a user id column, or NULL: the wire's `thetaVerifiedAt`. */
 export function thetaVerifiedAtOf(userId: SQL): SQL<Date | null> {
   return sql<Date | null>`(SELECT tv.granted_at FROM theta_verifications tv
                             WHERE tv.user_id = ${userId} AND tv.revoked_at IS NULL)`.mapWith(

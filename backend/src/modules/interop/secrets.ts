@@ -14,7 +14,7 @@ import {
  * Two kinds, and they are stored differently because they are used
  * differently:
  *
- *  - Secrets Theta must SEND (a verification provider's OIDC client secret,
+ *  - Secrets Turba must SEND (a verification provider's OIDC client secret,
  *    the HMAC secret it signs a connected app's webhooks with, the one it
  *    verifies a provider's webhooks with) have to come back out. They are
  *    AES-256-GCM under a key derived from the master ring for this purpose

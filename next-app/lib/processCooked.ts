@@ -352,7 +352,7 @@ export function processCooked(html: string): string {
 
   // 7. Show what was actually linked. Discourse hides the URL two ways: inline
   //    oneboxes get their link text rewritten to the target page title (every
-  //    Theta link then reads "Theta"), and standalone ones we used to strip
+  //    Turba link then reads "Turba"), and standalone ones we used to strip
   //    outright. Put the href back as the link text — the LinkPreview card
   //    rendered below the post carries the title and description.
   //    Matches onebox, inline-onebox and inline-onebox-loading, in any
@@ -386,7 +386,7 @@ export function extractAndStripImages(html: string): {
   //    <aside class="onebox"> carrying the linked page's og:image and favicon;
   //    those belong to the card, not to the post's gallery. Stripping them
   //    would both gut the card and put the linked site's logo in the gallery —
-  //    the client-side twin of the bug Theta::PostImages fixes server-side.
+  //    the client-side twin of the bug Turba::PostImages fixes server-side.
   //    An HTML comment stands in for the card: none of the rules below match
   //    one, so it comes back untouched at the end.
   const oneboxes: string[] = [];

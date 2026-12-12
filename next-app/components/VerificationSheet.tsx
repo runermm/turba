@@ -36,7 +36,7 @@ export function formatRuleDate(day: string, locale: Locale): string {
 }
 
 /**
- * The day an instant fell on, in Theta's zone and not the reader's or UTC's:
+ * The day an instant fell on, in Turba's zone and not the reader's or UTC's:
  * a request sent at 00:30 Danish time was sent "today", whatever `slice(0, 10)`
  * of its UTC timestamp says.
  */
@@ -114,7 +114,7 @@ export function VerificationWall({ children }: { children?: ReactNode }) {
 }
 
 /**
- * The request for a meeting with Theta, for somebody without MitID, and its
+ * The request for a meeting with Turba, for somebody without MitID, and its
  * "sendt" state once one is open. Shared by the sheet and
  * `/indstillinger/verificering`.
  */
@@ -170,7 +170,7 @@ export function VerificationRequestForm() {
 /**
  * THE VERIFICATION SHEET, ONCE, IN THE ROOT LAYOUT.
  *
- * Why Theta verifies, the MitID button, and "Har du ikke MitID?" for the
+ * Why Turba verifies, the MitID button, and "Har du ikke MitID?" for the
  * meeting. `lib/verificationSheet.ts` says who opens it. It closes when the
  * page changes, which is also what pressing the MitID button does.
  */
@@ -183,7 +183,7 @@ export function VerificationSheetHost() {
   return view ? <Sheet held={view === "held"} /> : null;
 }
 
-/** Why Theta verifies, at the foot of the settings page. */
+/** Why Turba verifies, at the foot of the settings page. */
 const WHY_HREF = "/indstillinger/verificering#hvorfor";
 /** On the settings page itself the address does not change, so close and move the view by hand. */
 const toWhy = () => {

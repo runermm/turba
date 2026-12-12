@@ -22,7 +22,7 @@ export default defineMessages({
     hiddenLoadFailed: "De skjulte opslag kunne ikke hentes.",
     /** Who hid it; the time stands beside it, as on a report. */
     hiddenBy: (name: string) => `Skjult af ${name}`,
-    /** An old hide, from before Theta noted who did it. */
+    /** An old hide, from before Turba noted who did it. */
     hiddenByUnknown: "Skjult",
     showAgain: "Vis igen",
     /** "Vis igen: opslaget fra Ida", the button's name for a screen reader; it starts with the words on the button (WCAG 2.5.3). */

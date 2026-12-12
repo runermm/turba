@@ -24,7 +24,7 @@ import type { DataContext } from "./context.ts";
  * (drizzle/0152; none has RLS, see `src/db/schema/verification.ts`).
  *
  * WHO IS VERIFIED is written ONCE, in `verificationMethodOf` (src/db/verified.ts): MitID
- * (`user_profiles.verified_at`), a live "Verificeret af Theta" grant, or a
+ * (`user_profiles.verified_at`), a live "Verificeret af Turba" grant, or a
  * bot. The session lookup, the `Me` document, the join holds and the
  * announcement's recipient list all build on that one expression.
  */
@@ -68,7 +68,7 @@ export async function methodOf(ctx: DataContext, userId: number): Promise<Verifi
   return rows[0]?.method ?? null;
 }
 
-/** The live Theta grant's time per user, for the serializers that show the badge. */
+/** The live Turba grant's time per user, for the serializers that show the badge. */
 export async function thetaVerifiedAtByUser(
   ctx: DataContext,
   userIds: number[],
@@ -82,7 +82,7 @@ export async function thetaVerifiedAtByUser(
   return new Map(rows.map((r) => [r.userId, r.grantedAt]));
 }
 
-// "Verificeret af Theta"
+// "Verificeret af Turba"
 
 export type ThetaVerification = typeof thetaVerifications.$inferSelect;
 

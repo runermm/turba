@@ -111,7 +111,7 @@ export interface AttendanceRequestRow {
   decidedAt: Date | null;
   /** OSO-1340: the requester's `user_profiles.verified_at`. */
   mitIdVerifiedAt: Date | null;
-  /** OSO-1577: the requester's live "Verificeret af Theta" grant, or null. */
+  /** OSO-1577: the requester's live "Verificeret af Turba" grant, or null. */
   thetaVerifiedAt: Date | null;
   /** OSO-1340: the requester's `users.created_at`. */
   memberSince: Date;

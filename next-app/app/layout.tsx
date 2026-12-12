@@ -52,13 +52,13 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   // Every og:image is resolved against this, so hardcoding prod made stage
-  // advertise app.theta.dk images — unfurlers then rendered prod's generic
-  // Theta card for a stage link. Same env var (and fallback) the per-group
+  // advertise app.turba.no images — unfurlers then rendered prod's generic
+  // Turba card for a stage link. Same env var (and fallback) the per-group
   // opengraph-image route already uses.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk"),
-  // Pages that set a server-side title get " | Theta" appended, matching what
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.turba.no"),
+  // Pages that set a server-side title get " | Turba" appended, matching what
   // useTitle produces client-side. Use `title: { absolute: ... }` to opt out.
-  title: { default: "Theta", template: "%s | Theta" },
+  title: { default: "Turba", template: "%s | Turba" },
   // Danish whatever the reader chose: this is what a link preview shows, and
   // an unfurler carries no language cookie.
   description: "Find dit fællesskab", // i18n-ignore
@@ -77,17 +77,17 @@ export const metadata: Metadata = {
   /**
    * NO `title` OR `description` HERE, DELIBERATELY — OSO-619.
    *
-   * They used to be the literal strings "Theta" / "Find dit fællesskab", and
+   * They used to be the literal strings "Turba" / "Find dit fællesskab", and
    * because a crawler reads `og:title` BEFORE `<title>`
    * (`backend/src/modules/link-previews/fetch.ts`), that literal won on every
    * page — including the ones that had set a perfectly good title of their own.
-   * A link to `/indstillinger/verificering` unfurled as "Theta · Find dit
+   * A link to `/indstillinger/verificering` unfurled as "Turba · Find dit
    * fællesskab", which is what it looked like from the outside: a platform with
    * one page.
    *
    * Left out rather than templated, so a page's own title reaches the card by
    * whichever route survives — Next's own fallback, or failing that the
-   * `<title>` the crawler reads next. `siteName` still says Theta, which is the
+   * `<title>` the crawler reads next. `siteName` still says Turba, which is the
    * job it was actually doing.
    *
    * This does NOT fix every page. Most routes still set their title from a
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
    * server metadata one at a time, and that is the rest of OSO-619.
    */
   openGraph: {
-    siteName: "Theta",
+    siteName: "Turba",
     type: "website",
   },
   twitter: {
@@ -145,14 +145,14 @@ export default async function RootLayout({
     // before the app's injected script (mobile/src/bridge.ts, which sets the
     // same attributes) has run, which on Android can be after the first paint.
     <html
-      lang={locale}
+      lang={locale === "da" ? "nb" : locale /* Turba: the default side reads in bokmål */}
       className={inter.variable}
       data-native-shell={inApp ? "1" : undefined}
       data-native-screen={inApp ? "pushed" : undefined}
       suppressHydrationWarning
     >
       <head>
-        {/* The wordmark's face (the header's "Theta", the login pitch); page
+        {/* The wordmark's face (the header's "Turba", the login pitch); page
             headings left it for Inter on 2026-12-08. Fetched with the page
             instead of when the wordmark is laid out, so it is there for the
             first paint — see `font-display: optional` in globals.css. */}

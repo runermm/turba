@@ -40,7 +40,7 @@ export async function generateMetadata({
         // The card is Danish whoever asks (docs/i18n/README.md, link previews).
         title: m.da.invitedToChat(inviter, chat),
         description: m.da.ogDescription,
-        siteName: "Theta",
+        siteName: "Turba",
         type: "website",
         images: ["/opengraph-image"],
       },

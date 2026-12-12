@@ -41,18 +41,18 @@ import m from "@/lib/i18n/messages/admin";
 import { PHONE_HIDDEN_TITLE } from "@/components/SectionPageTitle";
 
 /**
- * `/admin/reports`: Theta's staff queue of DM reports (OSO-1341). A report
+ * `/admin/reports`: Turba's staff queue of DM reports (OSO-1341). A report
  * comes here instead of to a group's admins when the reporter shares no group
  * with the person reported. The list is the group queue's (`DmReportList`):
  * the frozen snapshot, "Markér som behandlet" and "Afvis"; each row adds the
  * staff's switch on the reported person, "Må ikke skrive til fremmede".
  *
- * Under them, the groups reported to Theta's team (OSO-1527): the same tabs
+ * Under them, the groups reported to Turba's team (OSO-1527): the same tabs
  * and the same "Markér som behandlet" / "Afvis" with a note. Acting on the
  * group itself is done by hand, outside the queue.
  *
  * First, the posts and comments reported as illegal content (OSO-1594): one
- * card per post or comment with every report on it, its pictures and Theta's
+ * card per post or comment with every report on it, its pictures and Turba's
  * verdict (OSO-1595), filtered by state and starting on the open ones. No
  * count in the menu. A message reported as illegal is in the list under it,
  * with its category.
@@ -144,7 +144,7 @@ function contentFilter(fane: string | null | undefined): ReportedContentFilter {
 
 /**
  * The posts and comments reported as illegal, one card each, newest report
- * first, with Theta's verdict (OSO-1595). THE FILTER LIVES IN THE ADDRESS
+ * first, with Turba's verdict (OSO-1595). THE FILTER LIVES IN THE ADDRESS
  * (`?fane=`, none for the open ones), as on a group's moderation queue.
  */
 function ContentReports() {

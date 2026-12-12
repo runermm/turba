@@ -307,7 +307,7 @@ export interface HiddenPostPage {
  * a post hidden from its menu, with no report behind it, was on no list at all.
  *
  * Left out: a post approval mode is HOLDING (it waits in "Afventer", and is not
- * a moderator's decision), one Theta's staff hid (the group's moderators may
+ * a moderator's decision), one Turba's staff hid (the group's moderators may
  * not read it, and only the staff undo it), and a deleted one, or a comment
  * whose top post is deleted or staff-hidden. The scope is the
  * queue's: the group's own posts, and posts in events shared in it.
@@ -327,7 +327,7 @@ export async function listHiddenPostsPage(
     sql`${posts.staffHiddenAt} IS NULL`,
     sql`${posts.hiddenReason} IS DISTINCT FROM ${HELD_REASON}`,
     // A comment goes with its thread: one under a deleted top post, or one
-    // Theta's staff hid, is gone for the moderators too, and its "Vis igen"
+    // Turba's staff hid, is gone for the moderators too, and its "Vis igen"
     // could never succeed. A root the viewer cannot read walks to NULL.
     sql`EXISTS (SELECT 1 FROM posts rp
                  WHERE rp.id = ${rootPostIdSql(posts.id)}

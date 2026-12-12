@@ -6,7 +6,7 @@ export default defineMessages({
     // /begivenheder
     title: "Begivenheder",
     heading: "Udforsk begivenheder",
-    intro: "Kommende begivenheder i dine grupper og åbne begivenheder fra hele Theta.",
+    intro: "Kommende begivenheder i dine grupper og åbne begivenheder fra hele Turba.",
     listView: "Listevisning",
     calendarView: "Kalendervisning",
     viewAs: "Visning",
@@ -63,7 +63,7 @@ export default defineMessages({
   en: {
     title: "Events",
     heading: "Explore events",
-    intro: "Upcoming events in your groups and open events from all of Theta.",
+    intro: "Upcoming events in your groups and open events from all of Turba.",
     listView: "List view",
     calendarView: "Calendar view",
     viewAs: "View",
@@ -119,7 +119,7 @@ export default defineMessages({
     loadingDiscussion: "Oqallinneq aaneqarpoq...",
     title: "Pisussat",
     heading: "Pisussat misissukkit",
-    intro: "Eqimattani peqataaffigisanni pisussat aamma Theta tamakkerlugu pisussat tamanut ammasut.",
+    intro: "Eqimattani peqataaffigisanni pisussat aamma Turba tamakkerlugu pisussat tamanut ammasut.",
     listView: "Allattorsiffiittut",
     calendarView: "Ullorsiutiniittut",
     viewAs: "Takutitsineq",

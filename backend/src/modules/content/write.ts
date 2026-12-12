@@ -592,7 +592,7 @@ async function resolveTokens(
 
 /**
  * The group's moderation policy, applied to a new post
- * (`Theta::ModerationChecker`) or to an edit of one (`previous`). Returns the reason the post must be held for
+ * (`Turba::ModerationChecker`) or to an edit of one (`previous`). Returns the reason the post must be held for
  * review, or null when it may go straight into the feed.
  *
  * Group admins and moderators are trusted and skip both checks, exactly as the

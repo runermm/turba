@@ -116,7 +116,7 @@ export interface EmojiViewer {
  * MEMBER, or a group admin.**
  *
  * THIS REVERSES QR11, AND THE REVERSAL IS A RULING, NOT AN OVERSIGHT.
- * `Theta::CustomEmojisController#destroy` was group-admin-only, and the port
+ * `Turba::CustomEmojisController#destroy` was group-admin-only, and the port
  * first reproduced that deliberately, on the rationale that "an emoji is
  * group-wide furniture". Spec §6.1 ruling 5 overrides it, on the ground that
  * the plugin never explained the rule and the person who added a bad emoji is
@@ -163,7 +163,7 @@ export function customEmojiCapabilities(
 /**
  * MAY THIS VIEWER ADD AN EMOJI TO THIS GROUP?
  *
- * `Theta::CustomEmojisController#ensure_can_add_emojis`, ported exactly: the
+ * `Turba::CustomEmojisController#ensure_can_add_emojis`, ported exactly: the
  * feature must be on, and then either group admins only or any active member,
  * per `custom_emojis_who_can_add`.
  *

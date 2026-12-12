@@ -32,8 +32,8 @@ export default defineMessages({
   en: {
     title: "Frequently asked questions",
     pageTitle: "Frequently asked questions",
-    description: "Here we have gathered the questions, with their answers, that we most often find in the feedback and emails that reach the Theta team.",
-    intro: "Here we have gathered the questions, with their answers, that we most often find in the feedback and emails that reach the Theta team.",
+    description: "Here we have gathered the questions, with their answers, that we most often find in the feedback and emails that reach the Turba team.",
+    intro: "Here we have gathered the questions, with their answers, that we most often find in the feedback and emails that reach the Turba team.",
     topics: "Topics",
     questionCount: (n) => `${n} ${n === 1 ? "question" : "questions"}`,
     empty: "There are no answers yet.",

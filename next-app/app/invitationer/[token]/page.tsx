@@ -45,8 +45,8 @@ import { isJoinHeld, useIsJoinKept, useVerificationGate } from "@/lib/hooks/useV
  *
  * UNDER THE SITE'S TOP BAR (2026-12-02, `InvitationLanding`): the group, who
  * invited you and the group's own words, for everybody. A guest is offered
- * "Log ind på Theta" and, when the invitation names no account yet, "Ny på
- * Theta? Opret konto" — the sign-up with the address filled in, which used to
+ * "Log ind på Turba" and, when the invitation names no account yet, "Ny på
+ * Turba? Opret konto" — the sign-up with the address filled in, which used to
  * be where they were sent without seeing the invitation. Signed in, the header
  * says as whom, so the page no longer does.
  *

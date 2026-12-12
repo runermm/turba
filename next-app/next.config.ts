@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   // framework's advisories to try first (ZAP baseline, issue #958).
   poweredByHeader: false,
   /**
-   * The dev boxes (dev-<name>.theta.dk) serve `next dev` behind Caddy. Since
+   * The dev boxes (dev-<name>.turba.no) serve `next dev` behind Caddy. Since
    * Next 16.4 the dev server refuses its HMR websocket and dev resources to
    * any origin not listed here, and without the socket the page never
    * hydrates: it renders, but nothing can be clicked. Dev-only; a build
@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
    * kept: only a device on the same network can answer to such a name.
    */
   allowedDevOrigins: [
-    "*.theta.dk",
+    "*.turba.no",
     "*.local",
     ...(process.env.THETA_DEV_ORIGINS?.split(",")
       .map((o) => o.trim())
@@ -167,7 +167,7 @@ const nextConfig: NextConfig = {
    *
    * NOT HERE: HSTS and `X-Content-Type-Options: nosniff`. `/api/v1/*` goes
    * from Traefik straight to the backend and never passes through Next, so
-   * those two belong on a Traefik middleware that covers all of app.theta.dk:
+   * those two belong on a Traefik middleware that covers all of app.turba.no:
    * `security-headers` in theta-kube-setup's theta/theta-next.yaml (added in
    * theta-kube-setup PR #25).
    *
@@ -274,7 +274,7 @@ const nextConfig: NextConfig = {
  * this repository is private, so sending it to a third party is an act
  * somebody performs by minting a token, not one a merge turns on quietly.
  * `deleteSourcemapsAfterUpload` keeps the maps out of the served bundle, so
- * shipping them to Sentry does not also publish them at theta.dk.
+ * shipping them to Sentry does not also publish them at turba.no.
  * `telemetry: false` withholds build metadata this project never agreed to
  * send.
  *

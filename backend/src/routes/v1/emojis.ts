@@ -441,7 +441,7 @@ export async function emojiRoutes(app: FastifyInstance): Promise<void> {
 
         /**
          * THE SAME PREDICATE `can.addCustomEmoji` IS COMPUTED FROM (D11) —
-         * `Theta::CustomEmojisController#ensure_can_add_emojis`, ported. The
+         * `Turba::CustomEmojisController#ensure_can_add_emojis`, ported. The
          * feature being OFF is a 403 here and an empty LIST on the read,
          * which is the legacy split and the right one: a picker with no rows
          * still works, a composer that silently discards an emoji does not.

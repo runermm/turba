@@ -16,7 +16,7 @@ const listIn = (word: string) => (names: readonly string[]) =>
 export default defineMessages({
   da: {
     htmlLang: "da",
-    sentFromTheta: "Denne e-mail blev sendt fra Theta",
+    sentFromTheta: "Denne e-mail blev sendt fra Turba",
     changeEmailSettings: "Skift dine e-mailindstillinger",
     changeEmailSettingsText: (url: string) => `Skift dine e-mailindstillinger: ${url}`,
     buttonNotWorking: "Virker knappen ikke? Kopier dette link:",
@@ -27,7 +27,7 @@ export default defineMessages({
       `Du er blevet inviteret til gruppen ${group}. Opret en konto for at blive medlem.`,
     inviteCta: "Opret konto",
     inviteExistingBody: (group: string) =>
-      `Du er blevet inviteret til gruppen ${group}. Du har allerede en bruger på Theta med denne e-mailadresse, så du skal ikke oprette en ny — log ind som du plejer, og accepter eller afvis invitationen.`,
+      `Du er blevet inviteret til gruppen ${group}. Du har allerede en bruger på Turba med denne e-mailadresse, så du skal ikke oprette en ny — log ind som du plejer, og accepter eller afvis invitationen.`,
     inviteExistingCta: "Se invitation",
     /** OSO-1495: the parents accepting also joins. */
     inviteAlsoJoins: (groups: readonly string[]) => `Du bliver også medlem af ${listIn("og")(groups)}.`,
@@ -35,7 +35,7 @@ export default defineMessages({
     linkActivationSubject: (group: string) => `Vælg en adgangskode og bliv medlem af ${group}`,
     linkActivationHeading: "Du mangler kun en adgangskode",
     linkActivationBody: (group: string) =>
-      `Du er ved at blive medlem af gruppen ${group} på Theta. Vælg en adgangskode, så er du inde.`,
+      `Du er ved at blive medlem af gruppen ${group} på Turba. Vælg en adgangskode, så er du inde.`,
     linkActivationCta: "Vælg adgangskode",
     linkActivationFine: (hours: number) =>
       `Linket virker i ${hours} timer. Har du ikke selv oprettet en konto, kan du roligt ignorere denne e-mail.`,
@@ -43,7 +43,7 @@ export default defineMessages({
     linkExistingSubject: (group: string) => `Bliv medlem af ${group}`,
     linkExistingHeading: "Du har allerede en konto",
     linkExistingBody: (group: string) =>
-      `Nogen har brugt din e-mailadresse til at oprette en konto på Theta, men du har allerede en. Log ind og følg linket herunder for at blive medlem af ${group}.`,
+      `Nogen har brugt din e-mailadresse til at oprette en konto på Turba, men du har allerede en. Log ind og følg linket herunder for at blive medlem af ${group}.`,
     linkExistingCta: "Bliv medlem",
     linkExistingFine: "Var det ikke dig, behøver du ikke gøre noget — din konto er uændret.",
 
@@ -54,27 +54,27 @@ export default defineMessages({
     conversationLinkActivationSubject: (name: string | null) =>
       `Vælg en adgangskode og kom med i ${name ?? "en gruppesamtale"}`,
     conversationLinkActivationBody: (name: string | null) =>
-      `Du er inviteret med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`} på Theta. Vælg en adgangskode for at oprette din konto.`,
+      `Du er inviteret med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`} på Turba. Vælg en adgangskode for at oprette din konto.`,
     conversationLinkExistingSubject: (name: string | null) => `Kom med i ${name ?? "en gruppesamtale"}`,
     conversationLinkExistingBody: (name: string | null) =>
-      `Nogen har brugt din e-mailadresse til at oprette en konto på Theta, men du har allerede en. Log ind og følg linket herunder for at komme med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`}.`,
+      `Nogen har brugt din e-mailadresse til at oprette en konto på Turba, men du har allerede en. Log ind og følg linket herunder for at komme med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`}.`,
     conversationLinkExistingCta: "Gå med i samtalen",
     conversationLinkExistingFine: "Var det ikke dig, behøver du ikke gøre noget. Din konto er uændret.",
 
     /** A member's personal invitation link (OSO-454): the inviter, not a group. */
-    personalLinkActivationSubject: (inviter: string) => `${inviter} har inviteret dig til Theta`,
+    personalLinkActivationSubject: (inviter: string) => `${inviter} har inviteret dig til Turba`,
     personalLinkActivationBody: (inviter: string) =>
-      `${inviter} har inviteret dig til Theta. Vælg en adgangskode, så er du inde.`,
-    personalLinkExistingSubject: (inviter: string) => `${inviter} har inviteret dig til Theta`,
+      `${inviter} har inviteret dig til Turba. Vælg en adgangskode, så er du inde.`,
+    personalLinkExistingSubject: (inviter: string) => `${inviter} har inviteret dig til Turba`,
     personalLinkExistingBody: (inviter: string) =>
-      `Nogen har brugt din e-mailadresse til at oprette en konto på Theta via en invitation fra ${inviter}, men du har allerede en. Log ind og følg linket herunder for at se de grupper, ${inviter} anbefaler.`,
+      `Nogen har brugt din e-mailadresse til at oprette en konto på Turba via en invitation fra ${inviter}, men du har allerede en. Log ind og følg linket herunder for at se de grupper, ${inviter} anbefaler.`,
     personalLinkExistingCta: "Se invitationen",
     /** The resend to an unfinished link signup: names no link, see `signUpThroughLink`. */
-    linkResumeBody: "Du er ved at oprette en konto på Theta. Vælg en adgangskode, så er du inde.",
+    linkResumeBody: "Du er ved at oprette en konto på Turba. Vælg en adgangskode, så er du inde.",
 
     activationSubject: "Aktivér din Theta-konto",
     activationHeading: "Aktivér din konto",
-    activationBody: "Velkommen til Theta. Bekræft din e-mailadresse for at aktivere din konto.",
+    activationBody: "Velkommen til Turba. Bekræft din e-mailadresse for at aktivere din konto.",
     activationCta: "Aktivér konto",
 
     resetSubject: "Nulstil din adgangskode",
@@ -86,8 +86,8 @@ export default defineMessages({
     resetFine:
       "Har du ikke bedt om det, kan du roligt ignorere denne e-mail. Din adgangskode er uændret.",
 
-    loginSubject: "Log ind på Theta",
-    loginHeading: "Log ind på Theta",
+    loginSubject: "Log ind på Turba",
+    loginHeading: "Log ind på Turba",
     loginBody: "Skriv koden på siden, hvor du logger ind:",
     loginLifetime: (minutes: number) => `Koden virker i ${minutes} minutter og kan kun bruges én gang.`,
     loginFine:
@@ -97,26 +97,26 @@ export default defineMessages({
     // mail whether or not the address has one — there, the code signs it in.
     // The send time in the subject (2026-12-08): each mail its own, so a mail
     // client does not thread "Send igen"'s mails into one.
-    signupCodeSubject: (hour: string, minute: string) => `Bekræft din e-mail til Theta (kl. ${hour}.${minute})`,
+    signupCodeSubject: (hour: string, minute: string) => `Bekræft din e-mail til Turba (kl. ${hour}.${minute})`,
     signupCodeHeading: "Bekræft din e-mail",
-    signupCodeBody: "Skriv koden i Theta, på siden hvor du opretter din konto:",
+    signupCodeBody: "Skriv koden i Turba, på siden hvor du opretter din konto:",
     // OSO-1741: people answered the mail with the code, thinking that confirmed it.
-    signupCodeNoReply: "Du skal ikke svare på denne e-mail: skriv koden i Theta.",
+    signupCodeNoReply: "Du skal ikke svare på denne e-mail: skriv koden i Turba.",
     signupCodeLifetime: (minutes: number) => `Koden virker i ${minutes} minutter og kan kun bruges én gang.`,
     // 2026-12-08: what to do when it does not work, and where to get help.
     signupCodeTrouble:
-      "Virker koden ikke? Gå tilbage til Theta, og tryk 'Send igen'. Har du fået flere mails, så brug koden fra den nyeste.",
+      "Virker koden ikke? Gå tilbage til Turba, og tryk 'Send igen'. Har du fået flere mails, så brug koden fra den nyeste.",
     /** `address`: the support address, as text or as a link. */
     signupCodeHelp: (address: string) => `Brug for hjælp? Skriv til ${address}.`,
     signupCodeFine:
-      "Har du ikke selv oprettet en konto på Theta, kan du roligt ignorere denne e-mail. Der bliver ikke oprettet nogen konto uden koden.",
+      "Har du ikke selv oprettet en konto på Turba, kan du roligt ignorere denne e-mail. Der bliver ikke oprettet nogen konto uden koden.",
 
     // An event sign-up from the anonymous form (OSO-785): a new account, or a
     // login link for an existing one. Only the reader of the inbox sees which.
     eventSignupSubject: (event: string) => `Bekræft din tilmelding til ${event}`,
     eventSignupHeading: "Bekræft din tilmelding",
     eventSignupNewBody: (event: string) =>
-      `Tryk på knappen for at bekræfte din tilmelding til ${event}. Så opretter vi samtidig din konto på Theta, og du bliver logget ind.`,
+      `Tryk på knappen for at bekræfte din tilmelding til ${event}. Så opretter vi samtidig din konto på Turba, og du bliver logget ind.`,
     eventSignupExistingBody: (event: string) =>
       `Tryk på knappen for at bekræfte din tilmelding til ${event}. Du bliver logget ind på din Theta-konto.`,
     eventSignupCta: "Bekræft tilmelding",
@@ -131,7 +131,7 @@ export default defineMessages({
     groupCreationSubject: (group: string) => `Bekræft din nye gruppe ${group}`,
     groupCreationHeading: "Bekræft din nye gruppe",
     groupCreationBody: (group: string) =>
-      `Skriv koden på siden for at oprette ${group} på Theta. Du bliver logget ind, og har du ikke en konto i forvejen, opretter vi den samtidig.`,
+      `Skriv koden på siden for at oprette ${group} på Turba. Du bliver logget ind, og har du ikke en konto i forvejen, opretter vi den samtidig.`,
     groupCreationCodeLifetime: (minutes: number) => `Koden virker i ${minutes} minutter.`,
     groupCreationOrLink: "Er du på en anden enhed? Så tryk på knappen i stedet.",
     /** The plain-text part has no button: the link stands where it would. */
@@ -143,37 +143,37 @@ export default defineMessages({
     emailChangeSubject: "Bekræft din nye e-mailadresse",
     emailChangeHeading: "Din bekræftelseskode",
     emailChangeBody: (minutes: number) =>
-      "Skriv koden i Theta for at skifte din e-mailadresse til denne. " +
+      "Skriv koden i Turba for at skifte din e-mailadresse til denne. " +
       `Den virker i ${minutes} minutter og kan kun bruges én gang.`,
     emailChangeFine:
       "Har du ikke bedt om det, kan du roligt ignorere denne e-mail. Intet ændres uden koden.",
 
     contentRemovedSubject: (isComment: boolean): string =>
-      isComment ? "Theta har fjernet din kommentar" : "Theta har fjernet dit opslag",
+      isComment ? "Turba har fjernet din kommentar" : "Turba har fjernet dit opslag",
     contentRemovedHeading: (isComment: boolean, removal: string) =>
       `${isComment ? "Din kommentar" : "Dit opslag"} er ${removal === "deleted" ? "slettet" : "skjult"}`,
     contentRemovedBody: (isComment: boolean, removal: string, group: string | null) =>
       `${isComment ? "En kommentar" : "Et opslag"}, du har skrevet${group ? ` i ${group}` : ""}, er blevet ` +
-      `anmeldt til Theta som ulovligt indhold. Thetas team har set på det og har ` +
+      `anmeldt til Turba som ulovligt indhold. Turbas team har set på det og har ` +
       `${removal === "deleted" ? "slettet" : "skjult"} det, så andre ikke kan se det.`,
     contentRemovedCategory: (category: string) => `Årsag: ${category}`,
-    contentRemovedNote: (note: string) => `Note fra Theta: ${note}`,
+    contentRemovedNote: (note: string) => `Note fra Turba: ${note}`,
     contentRemovedExcerpt: "Det fjernede indhold:",
     contentRemovedCta: "Se afgørelsen",
     contentRemovedReply:
       "Er det en fejl, så svar på denne mail. Vi fortæller aldrig, hvem der har anmeldt.",
 
-    emailChangedSubject: "Din e-mailadresse på Theta er ændret",
+    emailChangedSubject: "Din e-mailadresse på Turba er ændret",
     emailChangedHeading: "Din e-mailadresse er ændret",
     emailChangedBody:
-      "Din Theta-konto bruger ikke længere denne e-mailadresse. Mails fra Theta går nu " +
+      "Din Theta-konto bruger ikke længere denne e-mailadresse. Mails fra Turba går nu " +
       "til den nye adresse.",
-    emailChangedNotYou: "Var det ikke dig, der skiftede adressen, så skriv til support@theta.dk.",
+    emailChangedNotYou: "Var det ikke dig, der skiftede adressen, så skriv til support@turba.no.",
 
     /** A name change's mail, with its "Fortryd" link (drizzle/0200). Names arrive rendered. */
-    nameChangedSubject: "Dit navn på Theta er ændret",
+    nameChangedSubject: "Dit navn på Turba er ændret",
     nameChangedHeading: "Dit navn er ændret",
-    nameChangedBody: (from: string, to: string) => `Dit navn på Theta er ændret fra ${from} til ${to}.`,
+    nameChangedBody: (from: string, to: string) => `Dit navn på Turba er ændret fra ${from} til ${to}.`,
     nameChangedVerifiedOffBody: (to: string) => `Bekræftet navn er slået fra, og dit navn er nu ${to}.`,
     nameChangedNotYou:
       "Var det ikke dig? Så kan du fortryde ændringen. Så får du også dit navneskift tilbage.",
@@ -181,24 +181,24 @@ export default defineMessages({
     nameChangedCta: "Fortryd ændringen",
     nameChangedFine: "Linket virker i 30 dage, eller indtil du skifter navn igen.",
 
-    staffDmReportSubject: "Ny anmeldelse af en besked til Theta",
+    staffDmReportSubject: "Ny anmeldelse af en besked til Turba",
     staffDmReportHeading: "En anmeldelse venter",
     staffDmReportBody:
-      "Et medlem har anmeldt en besked fra en person, de ikke deler en gruppe med. Den slags anmeldelser kommer til Theta i stedet for til en gruppes administratorer.",
+      "Et medlem har anmeldt en besked fra en person, de ikke deler en gruppe med. Den slags anmeldelser kommer til Turba i stedet for til en gruppes administratorer.",
     staffDmReportCta: "Åbn anmeldelserne",
-    staffDmReportFine: "Du får denne e-mail, fordi du er administrator på Theta.",
+    staffDmReportFine: "Du får denne e-mail, fordi du er administrator på Turba.",
 
     verificationAnnouncementSubject: (date: string) =>
-      `Fra ${date} skal du være verificeret for at deltage på Theta`,
+      `Fra ${date} skal du være verificeret for at deltage på Turba`,
     verificationAnnouncementHeading: "Verificering bliver et krav",
     verificationAnnouncementBody: (date: string) =>
-      `Fra ${date} skal alle på Theta have bekræftet, hvem de er, for at kunne skrive opslag, ` +
+      `Fra ${date} skal alle på Turba have bekræftet, hvem de er, for at kunne skrive opslag, ` +
       "kommentere, reagere, sende beskeder og blive medlem af grupper. Du kan stadig læse med uden.",
     // Once the date has passed (OSO-1577): the same mail, saying it is so now.
-    verificationAnnouncementPassedSubject: "Nu skal du være verificeret for at deltage på Theta",
+    verificationAnnouncementPassedSubject: "Nu skal du være verificeret for at deltage på Turba",
     verificationAnnouncementPassedHeading: "Verificering er nu et krav",
     verificationAnnouncementPassedBody: (date: string) =>
-      `Siden ${date} skal alle på Theta have bekræftet, hvem de er, for at kunne skrive opslag, ` +
+      `Siden ${date} skal alle på Turba have bekræftet, hvem de er, for at kunne skrive opslag, ` +
       "kommentere, reagere, sende beskeder og blive medlem af grupper. Du kan stadig læse med.",
     verificationAnnouncementPassedAdmins:
       "Administrerer du en gruppe? Indtil du er verificeret, kan du ikke godkende medlemmer, fjerne " +
@@ -214,7 +214,7 @@ export default defineMessages({
       "indhold eller ændre gruppens indstillinger, før du er verificeret.",
     verificationAnnouncementWhyTitle: "Hvorfor skal man verificere sig?",
     verificationAnnouncementWhy:
-      "Theta skal være et sted, hvor der sidder en medborger i den anden ende. På andre platforme " +
+      "Turba skal være et sted, hvor der sidder en medborger i den anden ende. På andre platforme " +
       "er en stor del af profilerne falske, og de bliver brugt til at så splid, svindle og sprede " +
       "ekstremt indhold. Når hver konto hører til ét rigtigt menneske, bliver det meget sværere, og " +
       "den, der bliver udelukket, kan ikke bare oprette en ny konto.",
@@ -231,9 +231,9 @@ export default defineMessages({
       "verificere en konto mere med det samme MitID, kan vi se, at koden findes i forvejen, og sige nej.",
     verificationAnnouncementMore: "Du kan læse det hele samme sted, som du verificerer dig.",
     verificationAnnouncementFine:
-      "Du får denne e-mail, fordi din konto på Theta ikke er verificeret endnu.",
+      "Du får denne e-mail, fordi din konto på Turba ikke er verificeret endnu.",
 
-    thetaVerifiedSubject: "Du er nu verificeret af Theta",
+    thetaVerifiedSubject: "Du er nu verificeret af Turba",
     thetaVerifiedHeading: "Du er verificeret",
     thetaVerifiedBody:
       "Vi har bekræftet, hvem du er. Du kan nu skrive opslag, kommentere, reagere, sende beskeder " +
@@ -242,10 +242,10 @@ export default defineMessages({
     thetaVerifiedRequested: (groups: string) =>
       `Din anmodning om medlemskab er sendt til: ${groups}.`,
     thetaVerifiedCreated: (groups: string) => `Dit fællesskab er oprettet: ${groups}.`,
-    thetaVerifiedCta: "Åbn Theta",
+    thetaVerifiedCta: "Åbn Turba",
 
-    accountCodeSubject: "Din kode fra Theta",
-    accountCodeHeading: "Din kode fra Theta",
+    accountCodeSubject: "Din kode fra Turba",
+    accountCodeHeading: "Din kode fra Turba",
     accountCodeBody: "Brug koden for at bekræfte, at det er dig:",
     accountCodeLifetime: (minutes: number) =>
       `Koden virker i ${minutes} minutter og kan kun bruges én gang.`,
@@ -257,18 +257,18 @@ export default defineMessages({
       "Din Theta-konto er slettet. Dine opslag, kommentarer og beskeder er " +
       "erstattet af \"slettet\", og dine dokumenter, begivenheder og filer er " +
       "fjernet. Du kan ikke logge ind med kontoen igen.",
-    deletedNotYou: "Var det ikke dig, der slettede kontoen, så skriv til support@theta.dk.",
+    deletedNotYou: "Var det ikke dig, der slettede kontoen, så skriv til support@turba.no.",
 
     exportSubject: "Dine data er klar til download",
     exportHeading: "Dine data er klar",
     exportBody: (until: string) =>
-      "Din eksport af dine data fra Theta er klar. Du henter den som en zip-fil " +
+      "Din eksport af dine data fra Turba er klar. Du henter den som en zip-fil " +
       `under Indstillinger → Privatliv, hvor du skal være logget ind. Den kan hentes indtil ${until}.`,
     exportCta: "Hent dine data",
-    exportNotYou: "Har du ikke bestilt en eksport, så skriv til support@theta.dk.",
+    exportNotYou: "Har du ikke bestilt en eksport, så skriv til support@turba.no.",
 
     replyIntro: (recipient: string, admin: string) =>
-      `Hej ${recipient}, ${admin} har svaret på den feedback du sendte til Theta.`,
+      `Hej ${recipient}, ${admin} har svaret på den feedback du sendte til Turba.`,
     replyNote: (address: string) =>
       `Du kan svare direkte på denne e-mail. Dit svar går til ${address}.`,
     replyOriginal: "Din oprindelige besked:",
@@ -278,7 +278,7 @@ export default defineMessages({
   },
   en: {
     htmlLang: "en",
-    sentFromTheta: "This email was sent from Theta",
+    sentFromTheta: "This email was sent from Turba",
     changeEmailSettings: "Change your email settings",
     changeEmailSettingsText: (url) => `Change your email settings: ${url}`,
     buttonNotWorking: "Button not working? Copy this link:",
@@ -289,14 +289,14 @@ export default defineMessages({
       `You've been invited to the group ${group}. Create an account to join.`,
     inviteCta: "Create account",
     inviteExistingBody: (group) =>
-      `You've been invited to the group ${group}. You already have a Theta account with this email address, so there is no need to create a new one — log in as usual and accept or decline the invitation.`,
+      `You've been invited to the group ${group}. You already have a Turba account with this email address, so there is no need to create a new one — log in as usual and accept or decline the invitation.`,
     inviteAlsoJoins: (groups) => `You will also become a member of ${listIn("and")(groups)}.`,
     inviteExistingCta: "View invitation",
 
     linkActivationSubject: (group) => `Choose a password and join ${group}`,
     linkActivationHeading: "All you need is a password",
     linkActivationBody: (group) =>
-      `You're about to join the group ${group} on Theta. Choose a password and you're in.`,
+      `You're about to join the group ${group} on Turba. Choose a password and you're in.`,
     linkActivationCta: "Choose password",
     linkActivationFine: (hours) =>
       `The link works for ${hours} hours. If you didn't create an account yourself, you can safely ignore this email.`,
@@ -304,67 +304,67 @@ export default defineMessages({
     linkExistingSubject: (group) => `Join ${group}`,
     linkExistingHeading: "You already have an account",
     linkExistingBody: (group) =>
-      `Someone used your email address to create an account on Theta, but you already have one. Sign in and follow the link below to join ${group}.`,
+      `Someone used your email address to create an account on Turba, but you already have one. Sign in and follow the link below to join ${group}.`,
     linkExistingCta: "Join",
     linkExistingFine: "If it wasn't you, you don't need to do anything — your account is unchanged.",
 
     conversationLinkActivationSubject: (name) =>
       `Choose a password and join ${name ?? "a group conversation"}`,
     conversationLinkActivationBody: (name) =>
-      `You have been invited to join ${name === null ? "a group conversation" : `the conversation ${name}`} on Theta. Choose a password to create your account.`,
+      `You have been invited to join ${name === null ? "a group conversation" : `the conversation ${name}`} on Turba. Choose a password to create your account.`,
     conversationLinkExistingSubject: (name) => `Join ${name ?? "a group conversation"}`,
     conversationLinkExistingBody: (name) =>
-      `Someone used your email address to create an account on Theta, but you already have one. Sign in and follow the link below to join ${name === null ? "a group conversation" : `the conversation ${name}`}.`,
+      `Someone used your email address to create an account on Turba, but you already have one. Sign in and follow the link below to join ${name === null ? "a group conversation" : `the conversation ${name}`}.`,
     conversationLinkExistingCta: "Join the conversation",
     conversationLinkExistingFine: "If it wasn't you, you don't need to do anything. Your account is unchanged.",
 
-    personalLinkActivationSubject: (inviter) => `${inviter} has invited you to Theta`,
+    personalLinkActivationSubject: (inviter) => `${inviter} has invited you to Turba`,
     personalLinkActivationBody: (inviter) =>
-      `${inviter} has invited you to Theta. Choose a password and you're in.`,
-    personalLinkExistingSubject: (inviter) => `${inviter} has invited you to Theta`,
+      `${inviter} has invited you to Turba. Choose a password and you're in.`,
+    personalLinkExistingSubject: (inviter) => `${inviter} has invited you to Turba`,
     personalLinkExistingBody: (inviter) =>
-      `Someone used your email address to create an account on Theta through an invitation from ${inviter}, but you already have one. Sign in and follow the link below to see the groups ${inviter} recommends.`,
+      `Someone used your email address to create an account on Turba through an invitation from ${inviter}, but you already have one. Sign in and follow the link below to see the groups ${inviter} recommends.`,
     personalLinkExistingCta: "See the invitation",
-    linkResumeBody: "You're creating an account on Theta. Choose a password and you're in.",
+    linkResumeBody: "You're creating an account on Turba. Choose a password and you're in.",
 
-    activationSubject: "Activate your Theta account",
+    activationSubject: "Activate your Turba account",
     activationHeading: "Activate your account",
-    activationBody: "Welcome to Theta. Confirm your email address to activate your account.",
+    activationBody: "Welcome to Turba. Confirm your email address to activate your account.",
     activationCta: "Activate account",
 
     resetSubject: "Reset your password",
     resetHeading: "Reset your password",
     resetBody: (hours) =>
-      "We've received a request to reset the password for your Theta account. " +
+      "We've received a request to reset the password for your Turba account. " +
       `The link works for ${hours} hours and can only be used once.`,
     resetCta: "Choose a new password",
     resetFine:
       "If you didn't ask for this, you can safely ignore this email. Your password is unchanged.",
 
-    loginSubject: "Sign in to Theta",
-    loginHeading: "Sign in to Theta",
+    loginSubject: "Sign in to Turba",
+    loginHeading: "Sign in to Turba",
     loginBody: "Enter the code on the page where you're signing in:",
     loginLifetime: (minutes) => `The code works for ${minutes} minutes and can only be used once.`,
     loginFine:
       "If you didn't ask to sign in, you can safely ignore this email. Nobody gets in without the code.",
 
-    signupCodeSubject: (hour, minute) => `Confirm your email for Theta (at ${hour}:${minute})`,
+    signupCodeSubject: (hour, minute) => `Confirm your email for Turba (at ${hour}:${minute})`,
     signupCodeHeading: "Confirm your email",
-    signupCodeBody: "Enter the code in Theta, on the page where you're creating your account:",
-    signupCodeNoReply: "There's no need to reply to this email: enter the code in Theta.",
+    signupCodeBody: "Enter the code in Turba, on the page where you're creating your account:",
+    signupCodeNoReply: "There's no need to reply to this email: enter the code in Turba.",
     signupCodeLifetime: (minutes) => `The code works for ${minutes} minutes and can only be used once.`,
     signupCodeTrouble:
-      "Code not working? Go back to Theta and tap 'Send again'. If you got more than one email, use the code from the newest.",
+      "Code not working? Go back to Turba and tap 'Send again'. If you got more than one email, use the code from the newest.",
     signupCodeHelp: (address) => `Need help? Write to ${address}.`,
     signupCodeFine:
-      "If you didn't create an account on Theta yourself, you can safely ignore this email. No account is created without the code.",
+      "If you didn't create an account on Turba yourself, you can safely ignore this email. No account is created without the code.",
 
     eventSignupSubject: (event) => `Confirm your sign-up for ${event}`,
     eventSignupHeading: "Confirm your sign-up",
     eventSignupNewBody: (event) =>
-      `Press the button to confirm your sign-up for ${event}. We'll create your Theta account at the same time and sign you in.`,
+      `Press the button to confirm your sign-up for ${event}. We'll create your Turba account at the same time and sign you in.`,
     eventSignupExistingBody: (event) =>
-      `Press the button to confirm your sign-up for ${event}. You'll be signed in to your Theta account.`,
+      `Press the button to confirm your sign-up for ${event}. You'll be signed in to your Turba account.`,
     eventSignupCta: "Confirm sign-up",
     eventSignupNewFine: (hours) =>
       `The link works for ${hours} hours. If you didn't sign up yourself, you can safely ignore this email. Nothing will happen.`,
@@ -374,7 +374,7 @@ export default defineMessages({
     groupCreationSubject: (group) => `Confirm your new group ${group}`,
     groupCreationHeading: "Confirm your new group",
     groupCreationBody: (group) =>
-      `Enter the code on the page to create ${group} on Theta. You will be signed in, and if you do not have an account yet, we create it at the same time.`,
+      `Enter the code on the page to create ${group} on Turba. You will be signed in, and if you do not have an account yet, we create it at the same time.`,
     groupCreationCodeLifetime: (minutes) => `The code works for ${minutes} minutes.`,
     groupCreationOrLink: "On another device? Press the button instead.",
     groupCreationOrLinkText: "On another device? Open the link instead:",
@@ -385,34 +385,34 @@ export default defineMessages({
     emailChangeSubject: "Confirm your new email address",
     emailChangeHeading: "Your confirmation code",
     emailChangeBody: (minutes) =>
-      "Enter this code in Theta to change your email address to this one. " +
+      "Enter this code in Turba to change your email address to this one. " +
       `It works for ${minutes} minutes and can only be used once.`,
     emailChangeFine:
       "If you didn't ask for this, you can safely ignore this email. Nothing changes without the code.",
 
-    contentRemovedSubject: (isComment) => (isComment ? "Theta has removed your comment" : "Theta has removed your post"),
+    contentRemovedSubject: (isComment) => (isComment ? "Turba has removed your comment" : "Turba has removed your post"),
     contentRemovedHeading: (isComment, removal) =>
       `${isComment ? "Your comment" : "Your post"} has been ${removal === "deleted" ? "deleted" : "hidden"}`,
     contentRemovedBody: (isComment, removal, group) =>
-      `${isComment ? "A comment" : "A post"} you wrote${group ? ` in ${group}` : ""} was reported to Theta ` +
-      `as illegal content. Theta's team has looked at it and has ${removal === "deleted" ? "deleted" : "hidden"} ` +
+      `${isComment ? "A comment" : "A post"} you wrote${group ? ` in ${group}` : ""} was reported to Turba ` +
+      `as illegal content. Turba's team has looked at it and has ${removal === "deleted" ? "deleted" : "hidden"} ` +
       `it, so others can't see it.`,
     contentRemovedCategory: (category) => `Reason: ${category}`,
-    contentRemovedNote: (note) => `Note from Theta: ${note}`,
+    contentRemovedNote: (note) => `Note from Turba: ${note}`,
     contentRemovedExcerpt: "What was removed:",
     contentRemovedCta: "See the decision",
     contentRemovedReply: "If this is a mistake, reply to this email. We never say who reported it.",
 
-    emailChangedSubject: "Your email address on Theta has changed",
+    emailChangedSubject: "Your email address on Turba has changed",
     emailChangedHeading: "Your email address has changed",
     emailChangedBody:
-      "Your Theta account no longer uses this email address. Email from Theta now goes " +
+      "Your Turba account no longer uses this email address. Email from Turba now goes " +
       "to the new address.",
-    emailChangedNotYou: "If you didn't change the address, write to support@theta.dk.",
+    emailChangedNotYou: "If you didn't change the address, write to support@turba.no.",
 
-    nameChangedSubject: "Your name on Theta has changed",
+    nameChangedSubject: "Your name on Turba has changed",
     nameChangedHeading: "Your name has changed",
-    nameChangedBody: (from, to) => `Your name on Theta has been changed from ${from} to ${to}.`,
+    nameChangedBody: (from, to) => `Your name on Turba has been changed from ${from} to ${to}.`,
     nameChangedVerifiedOffBody: (to) => `Confirmed name has been turned off, and your name is now ${to}.`,
     nameChangedNotYou:
       "Wasn't it you? Then you can undo the change. You also get your name change back.",
@@ -420,23 +420,23 @@ export default defineMessages({
     nameChangedCta: "Undo the change",
     nameChangedFine: "The link works for 30 days, or until you change your name again.",
 
-    staffDmReportSubject: "New message report to Theta",
+    staffDmReportSubject: "New message report to Turba",
     staffDmReportHeading: "A report is waiting",
     staffDmReportBody:
-      "A member has reported a message from someone they share no group with. Such reports come to Theta instead of to a group's admins.",
+      "A member has reported a message from someone they share no group with. Such reports come to Turba instead of to a group's admins.",
     staffDmReportCta: "Open the reports",
-    staffDmReportFine: "You're getting this email because you're an administrator on Theta.",
+    staffDmReportFine: "You're getting this email because you're an administrator on Turba.",
 
     verificationAnnouncementSubject: (date) =>
-      `From ${date} you need to be verified to take part on Theta`,
+      `From ${date} you need to be verified to take part on Turba`,
     verificationAnnouncementHeading: "Verification becomes a requirement",
     verificationAnnouncementBody: (date) =>
-      `From ${date}, everyone on Theta needs to have confirmed who they are in order to post, ` +
+      `From ${date}, everyone on Turba needs to have confirmed who they are in order to post, ` +
       "comment, react, send messages and join groups. You can still read without it.",
-    verificationAnnouncementPassedSubject: "You now need to be verified to take part on Theta",
+    verificationAnnouncementPassedSubject: "You now need to be verified to take part on Turba",
     verificationAnnouncementPassedHeading: "Verification is now a requirement",
     verificationAnnouncementPassedBody: (date) =>
-      `Since ${date}, everyone on Theta needs to have confirmed who they are in order to post, ` +
+      `Since ${date}, everyone on Turba needs to have confirmed who they are in order to post, ` +
       "comment, react, send messages and join groups. You can still read along.",
     verificationAnnouncementPassedAdmins:
       "Do you administer a group? Until you are verified, you can't approve members, remove " +
@@ -452,7 +452,7 @@ export default defineMessages({
       "or change the group's settings until you are verified.",
     verificationAnnouncementWhyTitle: "Why verify?",
     verificationAnnouncementWhy:
-      "Theta should be a place where there is a fellow citizen at the other end. On other platforms " +
+      "Turba should be a place where there is a fellow citizen at the other end. On other platforms " +
       "a large share of the profiles are fake, and they are used to sow division, commit fraud and " +
       "push extreme content. That is much harder when every account belongs to one real person, and " +
       "someone who is removed can't simply make a new account.",
@@ -470,42 +470,42 @@ export default defineMessages({
       "already there and say no.",
     verificationAnnouncementMore: "You can read all of it in the same place you verify.",
     verificationAnnouncementFine:
-      "You're getting this email because your account on Theta isn't verified yet.",
+      "You're getting this email because your account on Turba isn't verified yet.",
 
-    thetaVerifiedSubject: "You're now verified by Theta",
+    thetaVerifiedSubject: "You're now verified by Turba",
     thetaVerifiedHeading: "You're verified",
     thetaVerifiedBody:
       "We've confirmed who you are. You can now post, comment, react, send messages and join groups.",
     thetaVerifiedJoined: (groups) => `You're now a member of: ${groups}.`,
     thetaVerifiedRequested: (groups) => `Your request to join has been sent to: ${groups}.`,
     thetaVerifiedCreated: (groups) => `Your community has been created: ${groups}.`,
-    thetaVerifiedCta: "Open Theta",
+    thetaVerifiedCta: "Open Turba",
 
-    accountCodeSubject: "Your code from Theta",
-    accountCodeHeading: "Your code from Theta",
+    accountCodeSubject: "Your code from Turba",
+    accountCodeHeading: "Your code from Turba",
     accountCodeBody: "Use the code to confirm that it's you:",
     accountCodeLifetime: (minutes) =>
       `The code works for ${minutes} minutes and can only be used once.`,
     accountCodeFine: "If you didn't ask for the code yourself, ignore this email.",
 
-    deletedSubject: "Your Theta account has been deleted",
+    deletedSubject: "Your Turba account has been deleted",
     deletedHeading: "Your account has been deleted",
     deletedBody:
-      "Your Theta account has been deleted. Your posts, comments and messages " +
+      "Your Turba account has been deleted. Your posts, comments and messages " +
       "have been replaced with \"deleted\", and your documents, events and files " +
       "have been removed. You can't sign in with the account again.",
-    deletedNotYou: "If you didn't delete your account, write to support@theta.dk.",
+    deletedNotYou: "If you didn't delete your account, write to support@turba.no.",
 
     exportSubject: "Your data is ready to download",
     exportHeading: "Your data is ready",
     exportBody: (until) =>
-      "Your data export from Theta is ready. Download it as a zip file from " +
+      "Your data export from Turba is ready. Download it as a zip file from " +
       `Settings → Privacy (you'll need to be signed in). It's available until ${until}.`,
     exportCta: "Download your data",
-    exportNotYou: "If you didn't request an export, write to support@theta.dk.",
+    exportNotYou: "If you didn't request an export, write to support@turba.no.",
 
     replyIntro: (recipient, admin) =>
-      `Hi ${recipient}, ${admin} has replied to the feedback you sent to Theta.`,
+      `Hi ${recipient}, ${admin} has replied to the feedback you sent to Turba.`,
     replyNote: (address) =>
       `You can reply directly to this email. Your reply goes to ${address}.`,
     replyOriginal: "Your original message:",
@@ -586,7 +586,7 @@ export default defineMessages({
       "Theta-mi kontot peerneqarpoq. Allagarsiussatit, oqaaseqaatitit oqariartuutitillu " +
       "\"slettet\"-imik taarserneqarput, allagaatitit, pisussatullu nalunaarsukkatit filiutitillu " +
       "peerneqarput. Konto atorlugu iseqqissinnaanngilatit.",
-    deletedNotYou: "Konto illit peersimanngikkukku support@theta.dk-mut allagit.",
+    deletedNotYou: "Konto illit peersimanngikkukku support@turba.no-mut allagit.",
 
     exportSubject: "Paasissutissaatitit aasinnaanngorpatit",
     exportHeading: "Paasissutissatitit piareerput",
@@ -594,7 +594,7 @@ export default defineMessages({
       "Illit pillutit paasissutissat Thetamut nassiussatit piareerput. Zip-filitut Inissiiffiit → Namminermut paasissutissat " +
       `ataanni aassavatit, tassanilu isersimassaatit. ${until} tikillugu aallertoqarsinnaavoq.`,
     exportCta: "Paasissutissatitit aakkit",
-    exportNotYou: "Paasissutissaatitit piniarsimanngikkukkit support@theta.dk-mut allagit.",
+    exportNotYou: "Paasissutissaatitit piniarsimanngikkukkit support@turba.no-mut allagit.",
 
     replyIntro: (recipient, admin) =>
       `Aluu ${recipient}, ${klCase(admin, "-p", "-ip")} Thetamut isummersuutit akivaa.`,
@@ -675,12 +675,12 @@ export default defineMessages({
     emailChangedBody:
       "Thetami kontoppit emaili una atorunnaarpaa. Thetamit e-mailisiat " +
       "e-mailinnut nutaamut nassiunneqassapput.",
-    emailChangedNotYou: "E-mailit illit allanngortissimanngikkukku support@theta.dk-mut allagit.",
+    emailChangedNotYou: "E-mailit illit allanngortissimanngikkukku support@turba.no-mut allagit.",
 
     // Danish until the translator has a draft (klPending).
-    nameChangedSubject: "Dit navn på Theta er ændret",
+    nameChangedSubject: "Dit navn på Turba er ændret",
     nameChangedHeading: "Dit navn er ændret",
-    nameChangedBody: (from, to) => `Dit navn på Theta er ændret fra ${from} til ${to}.`,
+    nameChangedBody: (from, to) => `Dit navn på Turba er ændret fra ${from} til ${to}.`,
     nameChangedVerifiedOffBody: (to) => `Bekræftet navn er slået fra, og dit navn er nu ${to}.`,
     nameChangedNotYou:
       "Var det ikke dig? Så kan du fortryde ændringen. Så får du også dit navneskift tilbage.",
@@ -721,7 +721,7 @@ export default defineMessages({
       "uppernarsarneqartinnallu imarisami eqimattamilu inissiiffissanik allanngortitsisinnaanak.",
     verificationAnnouncementWhyTitle: "Sooq uppernarsaaneq pisariaqarpa?",
     verificationAnnouncementWhy:
-      "Theta tassaassaaq illuatungaani innuttaaqammik naapitsiffiusartussaq. Platformini allani " +
+      "Turba tassaassaaq illuatungaani innuttaaqammik naapitsiffiusartussaq. Platformini allani " +
       "profilerpassuit salloqittaataapput, avissaartuutsitsiniarnermut, peqquserlunnermut imarisanillu ingasattajaartunik " +
       "siaruarterinermut atorneqartartut. Konto inuttaminut piviusumut ataatsimut atagaangat taamaaliornissaq ajornarnerujussuanngortarpoq " +
       "mattussaasorlu kontomik nutaamik pilersitsiinnarsinnaanngilaq.",
@@ -748,7 +748,7 @@ export default defineMessages({
     thetaVerifiedJoined: (groups) => `Maanna ukunani ilaasortaavutit: ${groups}.`,
     thetaVerifiedRequested: (groups) => `Ilaasortanngornissamut qinnuteqaatit uunga nassiunneqarpoq: ${groups}.`,
     thetaVerifiedCreated: (groups) => `${klCase(groups, "-mi", "-imi")} peqatigiinnerit pilersinneqarpoq.`,
-    thetaVerifiedCta: "Theta ammaruk",
+    thetaVerifiedCta: "Turba ammaruk",
 
     accountCodeSubject: "Theta-mit kodit",
     accountCodeHeading: "Theta-mit kodit",

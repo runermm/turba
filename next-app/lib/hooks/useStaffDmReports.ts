@@ -5,7 +5,7 @@ import { getStaffDmReportCounts } from "@/lib/api/dmReports";
 import { getStaffGroupReportCounts } from "@/lib/api/groupReports";
 import { useMe } from "@/lib/hooks/useCurrentUser";
 
-/** Every cache entry of Theta's staff DM report queue starts with this (OSO-1341). */
+/** Every cache entry of Turba's staff DM report queue starts with this (OSO-1341). */
 export const STAFF_DM_REPORTS_KEY = ["v1", "admin", "dm-reports"] as const;
 /** And of its queue of reported groups (OSO-1527). */
 export const STAFF_GROUP_REPORTS_KEY = ["v1", "admin", "group-reports"] as const;
@@ -13,7 +13,7 @@ export const STAFF_GROUP_REPORTS_KEY = ["v1", "admin", "group-reports"] as const
 export const STAFF_CONTENT_REPORTS_KEY = ["v1", "admin", "content-reports"] as const;
 
 /**
- * How many reports wait in Theta's staff queue, for the number beside it in
+ * How many reports wait in Turba's staff queue, for the number beside it in
  * the admin menu. Asked only for a site admin: anybody else is refused it.
  */
 export function useStaffDmReportCount(): number | undefined {

@@ -29,7 +29,7 @@ import { events } from "./events.ts";
  *
  * THERE ARE NO TITLES ON THE CONTENT MODEL.
  * Discourse required every post to hang off a `topics` row, and a topic
- * requires a title, so Theta generated a UUID for every single one and then
+ * requires a title, so Turba generated a UUID for every single one and then
  * spent the rest of the codebase making sure no UI ever showed it (plus a
  * `theta_display_title` custom field for the rare post that really did have a
  * user-supplied heading). The topic is gone. `title` here is the optional,
@@ -121,7 +121,7 @@ export const posts = pgTable(
     /**
      * The connected app a PERSON posted through (drizzle/0113): the App API's
      * `author.type = "user"`, shown as "via <app>". NULL for every post written
-     * in Theta itself — and for a post written AS the app, whose author is
+     * in Turba itself — and for a post written AS the app, whose author is
      * already the app's bot account.
      */
     viaAppId: fk().references(() => connectedApps.id, { onDelete: "set null" }),
@@ -169,7 +169,7 @@ export const posts = pgTable(
     hiddenReason: text(),
     /**
      * The moderator who hid it (drizzle/0185), shown in the group's "Skjult"
-     * tab. NULL for an approval-mode hold, a hide by Theta's staff, and a
+     * tab. NULL for an approval-mode hold, a hide by Turba's staff, and a
      * direct hide from before the column existed.
      */
     hiddenById: fk().references(() => users.id, { onDelete: "set null" }),

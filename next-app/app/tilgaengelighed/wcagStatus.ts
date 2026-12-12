@@ -1,5 +1,5 @@
 /**
- * Where Theta stands on each of WCAG 2.1's 78 success criteria, one array per
+ * Where Turba stands on each of WCAG 2.1's 78 success criteria, one array per
  * level, in criterion-number order. `name` is the criterion's name in the
  * authorised Danish translation (w3.org/Translations/WCAG21-da); `description`
  * says in one plain sentence what it asks.
@@ -15,7 +15,7 @@
  * - done — met
  * - part — partly met
  * - none — not met
- * - na   — Theta has nothing the criterion is about (left off the page)
+ * - na   — Turba has nothing the criterion is about (left off the page)
  */
 export type WcagStatus = "done" | "part" | "none" | "na";
 

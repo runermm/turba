@@ -17,7 +17,7 @@ export async function revokeConnectedApp(slug: string): Promise<void> {
 }
 
 /**
- * Press a button on an app's card. Theta asks the app (synchronously, 5 s) and
+ * Press a button on an app's card. Turba asks the app (synchronously, 5 s) and
  * answers with the app's new card and its message; a refusal is a `ThetaError`
  * whose `message` is the app's own sentence.
  */

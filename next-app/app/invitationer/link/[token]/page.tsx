@@ -8,7 +8,7 @@ import InviteLinkClient from "./InviteLinkClient";
 /**
  * THE CARD AN INVITATION LINK MAKES WHEN IT IS SHARED — OSO-456, OSO-1556
  *
- * An open invitation link is mostly pasted OFF Theta — into Messenger, into a
+ * An open invitation link is mostly pasted OFF Turba — into Messenger, into a
  * group chat, into an SMS thread — which is the whole reason it exists.
  * Without metadata of its own every one of those scrapers drew the platform's
  * generic card, naming neither the group nor the fact that it was an
@@ -85,7 +85,7 @@ export async function generateMetadata({
       robots: NOINDEX,
       title: { absolute: t.joinTitle(data.data.groupName) },
       description,
-      openGraph: { title: card, description, siteName: "Theta", type: "website" },
+      openGraph: { title: card, description, siteName: "Turba", type: "website" },
       twitter: { card: "summary_large_image", title: card, description },
     };
   } catch {

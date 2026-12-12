@@ -8,14 +8,14 @@ export default defineMessages({
     heading: "Privatliv",
     /** `link` renders the privacy-policy link around its text. */
     intro: (link: (text: string) => ReactNode): ReactNode => (
-      <>Læs hvordan vi behandler dine oplysninger i {link("Thetas privatlivspolitik")}.</>
+      <>Læs hvordan vi behandler dine oplysninger i {link("Turbas privatlivspolitik")}.</>
     ),
     dataHeading: "Dine data",
   },
   en: {
     title: "Privacy – Settings",
     heading: "Privacy",
-    intro: (link) => <>Read how we handle your information in {link("Theta's privacy policy")}.</>,
+    intro: (link) => <>Read how we handle your information in {link("Turba's privacy policy")}.</>,
     dataHeading: "Your data",
   },
   kl: {

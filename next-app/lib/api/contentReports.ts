@@ -15,7 +15,7 @@ export const ILLEGAL_CONTENT_CATEGORIES: readonly IllegalContentCategory[] = [
 ];
 
 /**
- * Report a post or a comment to Theta's staff as illegal content (OSO-1594),
+ * Report a post or a comment to Turba's staff as illegal content (OSO-1594),
  * never to the group's admins. `other` needs a `text`; a second report of the
  * same one is `409 conflict`. Separate from `flagPost`, the group's own queue.
  */
@@ -31,7 +31,7 @@ export async function reportIllegalContent(
 /** A verdict's answer: the report as it now stands. Site admins only. */
 export type AdminContentReport = Schemas["AdminContentReport"];
 
-/** A reported post or comment in Theta's staff queue on `/admin/reports`, with every report on it. */
+/** A reported post or comment in Turba's staff queue on `/admin/reports`, with every report on it. */
 export type AdminReportedContent = Schemas["AdminReportedContent"];
 export type AdminContentReportEntry = Schemas["AdminContentReportEntry"];
 
@@ -53,9 +53,9 @@ export async function getStaffReportedContent(
 
 /**
  * THETA'S VERDICT on a reported post or comment (OSO-1595), site admins only.
- * `hide` and `delete` remove it as Theta's and close every pending report it
+ * `hide` and `delete` remove it as Turba's and close every pending report it
  * covers; `dismiss` closes the report and leaves the content; `unhide` undoes
- * Theta's hide. The note goes to the author and the group's admins, never to
+ * Turba's hide. The note goes to the author and the group's admins, never to
  * the reporter. Each answers the report as it now stands, or `409` when it is
  * already decided.
  */

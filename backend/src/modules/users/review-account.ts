@@ -41,7 +41,7 @@ import groupMessages from "../../messages/groups.ts";
  * joining, and turning it on again. Once verification is enforced (OSO-1577)
  * the flag is what exempts the account, so with it off the join is held, and
  * dropped when the flag goes back on. Give the account a note-only
- * "Verificeret af Theta" grant (/admin/verificering) before the first such
+ * "Verificeret af Turba" grant (/admin/verificering) before the first such
  * join; the grant keeps it verified while the flag is off.
  */
 export async function refuseReviewAccount(ctx: DataContext, userId: number): Promise<void> {

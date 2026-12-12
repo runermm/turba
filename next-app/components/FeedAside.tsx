@@ -53,8 +53,8 @@ function CardChip({ chosen, onClick, children }: { chosen: boolean; onClick: () 
 }
 
 /**
- * TIPS AND NEW FEATURES, ONE CARD (OSO-1428). It was "Nyt på Theta", which
- * read as new CONTENT on Theta rather than new features. Now two chips, and
+ * TIPS AND NEW FEATURES, ONE CARD (OSO-1428). It was "Nyt på Turba", which
+ * read as new CONTENT on Turba rather than new features. Now two chips, and
  * the chosen chip is the card's name: there is no heading over them.
  *
  * Tips: one a day, the same for everybody (`tipOfTheDay`), and "Næste tip"

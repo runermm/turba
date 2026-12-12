@@ -38,8 +38,8 @@ import m from "@/lib/i18n/messages/adminVerification";
 import { THETA_TIME_ZONE } from "@/lib/dates";
 
 /**
- * `/admin/verificering` (OSO-1577): where Theta's site admins see who has
- * asked for a meeting, grant and revoke "Verificeret af Theta", and send the
+ * `/admin/verificering` (OSO-1577): where Turba's site admins see who has
+ * asked for a meeting, grant and revoke "Verificeret af Turba", and send the
  * one announcement of the date. Admins only: the section's menu and every
  * route behind this page are `can.administerSite`, which a moderator lacks.
  */
@@ -72,7 +72,7 @@ export default function AdminVerificationPage() {
   );
 }
 
-/** In Theta's zone, whichever the admin's browser is in: the times are compared with the rule's Danish date. */
+/** In Turba's zone, whichever the admin's browser is in: the times are compared with the rule's Danish date. */
 const dateTime = (iso: string, locale: Locale) =>
   new Intl.DateTimeFormat(INTL_TAG[locale], { dateStyle: "long", timeStyle: "short", timeZone: THETA_TIME_ZONE }).format(new Date(iso));
 
@@ -303,7 +303,7 @@ function Person({
       )}
       {verification.request && <p className="text-muted-foreground">{t.openRequest}</p>}
       <Support user={user} verification={verification} />
-      {/* "Bekræft navn": only Theta's own grant. A MitID-verified person turns it on themself. */}
+      {/* "Bekræft navn": only Turba's own grant. A MitID-verified person turns it on themself. */}
       {theta && !verification.verifiedName && <ConfirmNameForm user={user} />}
       {theta ? (
         <Button type="button" variant="destructive" disabled={revoke.isPending} onClick={() => setConfirming(true)}>
@@ -329,7 +329,7 @@ function Person({
 }
 
 /**
- * "BEKRÆFT NAVN" (tier 2) for somebody Theta verified: the full legal name,
+ * "BEKRÆFT NAVN" (tier 2) for somebody Turba verified: the full legal name,
  * typed as it stands on the ID shown in the meeting. The server shows the
  * first and the last word at once; the person picks others in their settings.
  */

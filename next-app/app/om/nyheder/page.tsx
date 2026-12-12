@@ -22,7 +22,7 @@ type T = (typeof m)["da"];
 
 /**
  * THE CHANGELOG, ON ITS OWN PAGE (OSO-1684). It was the middle of `/om`; /om
- * is now the page about Theta and links here from its version box.
+ * is now the page about Turba and links here from its version box.
  *
  * `openGraph` is spelled out rather than left to the root layout: this is the
  * page worth sharing when something has changed, and OSO-619 was about exactly
@@ -41,7 +41,7 @@ export const metadata: Metadata = (() => {
     openGraph: {
       title: t.news,
       description: t.newsDescription,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: ["/opengraph-image"],
     },

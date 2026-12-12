@@ -11,13 +11,13 @@ import {
 import { OIDC_MOUNT, oidcProvider, serveOidc } from "../modules/interop/oidc/provider.ts";
 
 /**
- * Theta as an OIDC provider, under `/oidc` (contracts §3). Registered by
+ * Turba as an OIDC provider, under `/oidc` (contracts §3). Registered by
  * src/server.ts only when `THETA_INTEROP` is on; with it off every path here
  * is a plain 404.
  *
  * Two kinds of route share the prefix:
  *
- *  - The interaction routes (`/oidc/interaction/:uid…`) are ours: Theta's
+ *  - The interaction routes (`/oidc/interaction/:uid…`) are ours: Turba's
  *    session decides them (src/modules/interop/oidc/interactions.ts). They
  *    are registered as ordinary routes, and the router prefers them over the
  *    wildcard below.
@@ -76,7 +76,7 @@ export async function oidcRoutes(app: FastifyInstance): Promise<void> {
  * oidc-provider answers its own failures — a 500 page, an `invalid_grant` to
  * the app — and says nothing to anybody else unless asked. Its `server_error`
  * (a bug or an outage behind a request) and `grant.error` (a failed token
- * request) events go to Theta's log, so a broken sign-in into an app is not
+ * request) events go to Turba's log, so a broken sign-in into an app is not
  * only visible to the app. Once per provider: the provider outlives a
  * `buildServer()` in the tests.
  */

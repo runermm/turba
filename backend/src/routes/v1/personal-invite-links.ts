@@ -34,7 +34,7 @@ import { signUpThroughLink } from "./invite-links.ts";
 /**
  * PERSONAL INVITATION LINKS — OSO-454, spec 2026-10-09 §3.
  *
- * A member's own link onto Theta. `invite-links.ts` is the group's link, and
+ * A member's own link onto Turba. `invite-links.ts` is the group's link, and
  * this file borrows the two things that make that one safe rather than
  * re-deriving them: the derived token (re-mintable, hashed at rest, revoked by
  * a stamp) and the whole signup — `signUpThroughLink`, which answers `202` for
@@ -73,7 +73,7 @@ export async function personalInviteLinkRoutes(app: FastifyInstance): Promise<vo
     method: "GET",
     url: "/me/invite-links",
     visibility: AUTHENTICATED,
-    summary: "Mine invitationslinks til Theta.",
+    summary: "Mine invitationslinks til Turba.",
     description:
       "The viewer's LIVE personal links, newest first — a deactivated one is " +
       "gone from the list. NO URL AND NO TOKEN (A9): ask " +
@@ -93,9 +93,9 @@ export async function personalInviteLinkRoutes(app: FastifyInstance): Promise<vo
     url: "/me/invite-links",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Lav et invitationslink til Theta.",
+    summary: "Lav et invitationslink til Turba.",
     description:
-      "Every member may, as many as they like (spec §3.2), unless a Theta " +
+      "Every member may, as many as they like (spec §3.2), unless a Turba " +
       "admin has switched their \"Kan invitere\" off — then `403`. `groupIds` " +
       "are the groups it recommends, changeable later with PATCH: each must be a group " +
       "the viewer is an ACTIVE member of, Skjult ones included, or the whole " +

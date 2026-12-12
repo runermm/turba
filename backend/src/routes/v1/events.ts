@@ -552,7 +552,7 @@ export async function eventRoutes(app: FastifyInstance): Promise<void> {
         }
 
         /**
-         * OSO-1643: a groupless event keeps its shape, and "Vis på Theta" is
+         * OSO-1643: a groupless event keeps its shape, and "Vis på Turba" is
          * the one thing about it an organizer switches, until its organizer
          * moves it into a group by naming groups. That is ONE WAY: it becomes
          * a group event like any other (the group set below is checked as any
@@ -1931,8 +1931,8 @@ function fieldProblem(path: string, message: string): Problem {
 }
 
 /**
- * OSO-1643 (D1): only a VERIFIED account puts an event in no group on Theta
- * (creates one, or switches "Vis på Theta" on), whether or not
+ * OSO-1643 (D1): only a VERIFIED account puts an event in no group on Turba
+ * (creates one, or switches "Vis på Turba" on), whether or not
  * `THETA_VERIFICATION_REQUIRED_FROM` makes verification mandatory for every
  * write. The same 403 the general gate answers, so a client opens its
  * verification sheet on it.

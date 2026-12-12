@@ -3,7 +3,7 @@ import { sql, type SQL, type SQLWrapper } from "drizzle-orm";
 /**
  * ONE THREAD, ONE DEFINITION OF WHAT IS IN IT
  *
- * A Theta thread is a tree: the root post, comments on it, replies to those
+ * A Turba thread is a tree: the root post, comments on it, replies to those
  * comments, and — because `POST /theta/topics/:id/comments` accepted ANY
  * in-thread post as `reply_to_post_number` — replies to those, without limit.
  * The migrated corpus really contains depth 3, 4 and 5.

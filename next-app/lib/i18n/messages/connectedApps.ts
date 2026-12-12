@@ -24,7 +24,7 @@ export default defineMessages({
     settingsIntro:
       "Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.",
     empty: "Du har ikke forbundet nogen apps endnu.",
-    emptyHint: "Når du logger ind i en app med Theta, kommer den til at stå her.",
+    emptyHint: "Når du logger ind i en app med Turba, kommer den til at stå her.",
     grantedOn: (date: string) => `Forbundet ${date}`,
     /** The operator switched the app off; the consent still stands until removed. */
     disabled: "Deaktiveret",
@@ -57,9 +57,9 @@ export default defineMessages({
     dismiss: "Dismiss message",
     settingsTitle: "Connected apps",
     settingsIntro:
-      "Apps you have allowed to sign you in with your Theta account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.",
+      "Apps you have allowed to sign you in with your Turba account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.",
     empty: "You haven't connected any apps yet.",
-    emptyHint: "When you sign in to an app with Theta, it will be listed here.",
+    emptyHint: "When you sign in to an app with Turba, it will be listed here.",
     grantedOn: (date) => `Connected ${date}`,
     disabled: "Disabled",
     accessHeading: "Has access to",
@@ -94,7 +94,7 @@ export default defineMessages({
     settingsIntro:
       "App-it Theta-mi kontunnik iserfigisinnaanngortitatit. Akuersissutigisatit takusinnaavaat, eqimattanilu ikkussuiffigisimasaanni atinnik allagarsiussanik oqaaseqaatinillu allassinnaapput (akuersissutigisimaguit).",
     empty: "Suli app-imik atassusiisimanngilatit.",
-    emptyHint: "App-imut Theta atorlugu iserukkuit, maani takuneqarsinnaalissaaq.",
+    emptyHint: "App-imut Turba atorlugu iserukkuit, maani takuneqarsinnaalissaaq.",
     grantedOn: (date) => `Atassusiivoq ${date}`,
     disabled: "Atorunnaarsinneqarpoq",
     accessHeading: "Takusinnaavai",

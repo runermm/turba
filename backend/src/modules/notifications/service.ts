@@ -23,7 +23,7 @@ import { GROUP_OVERRIDE_EXEMPT_TYPE_IDS, MODERATION_TYPE_IDS, NOTIFICATION_TYPES
  * inside its own `request.data()` transaction and is done: the notification is
  * committed with the thing that caused it, and both delivery channels are
  * decided here rather than at eighteen call sites (which is what the plugin
- * had before `Theta::Notifications::Delivery` was extracted, and it is why the
+ * had before `Turba::Notifications::Delivery` was extracted, and it is why the
  * preference checks drifted apart).
  *
  * THE TRANSACTION BOUNDARY IS THE INTERESTING PART.
@@ -146,7 +146,7 @@ async function deliver(
    * (`shouldShowInApp`, the "I appen" switch), push and e-mail. Wanted by none
    * of them, there is no row at all. Wanted by push or e-mail but not in the
    * app: a row for them to hang off, kept out of the list and the badge
-   * (`inBell` false, drizzle/0095). Stille timer or "looking at Theta right
+   * (`inBell` false, drizzle/0095). Stille timer or "looking at Turba right
    * now" only hold a push back (`shouldPushNow`); they never decide the row.
    */
   const decide = (override: DeliveryOverride | null) => ({

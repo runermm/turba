@@ -5,7 +5,7 @@ import { appUrl } from "../../mail/templates.ts";
 import { displayName } from "../../users/display-name.ts";
 
 /**
- * WHO a Theta account is to a connected app (contracts §3).
+ * WHO a Turba account is to a connected app (contracts §3).
  *
  * `sub` is the account's id as a string: `users.id` is already THE public
  * identifier (ruling O-22 — random, on the wire and in every path), so a
@@ -13,7 +13,7 @@ import { displayName } from "../../users/display-name.ts";
  * app sees the same `sub` (no pairwise subjects): the App API addresses people
  * by it (`recipients: [sub]`, `author: { type: "user", sub }`).
  *
- * `preferred_username` is deliberately absent although §3 lists it: Theta has
+ * `preferred_username` is deliberately absent although §3 lists it: Turba has
  * no handle (O-22 dropped `username`), and a name is not one.
  */
 

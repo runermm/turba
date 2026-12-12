@@ -69,7 +69,7 @@ export default defineMessages({
     requestToJoin: "Anmod om adgang",
     join: "Bliv medlem",
     signInToJoin: "Log ind for at blive medlem",
-    newToTheta: "Ny på Theta? Bed den, der delte linket, om et invitationslink.",
+    newToTheta: "Ny på Turba? Bed den, der delte linket, om et invitationslink.",
     withdrawTitle: "Træk anmodningen tilbage?",
     leaveTitle: "Forlad gruppen?",
     withdrawBody: (group: string) =>
@@ -116,7 +116,7 @@ export default defineMessages({
     requestToJoin: "Request to join",
     join: "Join",
     signInToJoin: "Sign in to join",
-    newToTheta: "New to Theta? Ask whoever shared the link for an invitation link.",
+    newToTheta: "New to Turba? Ask whoever shared the link for an invitation link.",
     withdrawTitle: "Withdraw your request?",
     leaveTitle: "Leave the group?",
     withdrawBody: (group) =>

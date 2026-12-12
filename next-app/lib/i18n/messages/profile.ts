@@ -24,7 +24,7 @@ export default defineMessages({
     loadFailedHint: "Tjek din internetforbindelse og prøv igen.",
     tryAgain: "Prøv igen",
 
-    welcome: "Velkommen til Theta!",
+    welcome: "Velkommen til Turba!",
     welcomeIntro: "Tilføj et profilbillede og en kort bio, så andre kan lære dig at kende.",
     editProfile: "Redigér profil",
     signOutConfirm: "Log ud?",
@@ -68,7 +68,7 @@ export default defineMessages({
     loadFailedHint: "Check your internet connection and try again.",
     tryAgain: "Try again",
 
-    welcome: "Welcome to Theta!",
+    welcome: "Welcome to Turba!",
     welcomeIntro: "Add a profile picture and a short bio so others can get to know you.",
     editProfile: "Edit profile",
     signOutConfirm: "Sign out?",

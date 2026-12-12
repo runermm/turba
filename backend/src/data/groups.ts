@@ -85,7 +85,7 @@ import type { UploadHost, UploadStatus } from "./uploads.ts";
  * forgets. Belt AND braces, by design.
  *
  * INHERITED ADMIN. An active `admin` of a parent group administers every one of
- * its sub-groups without a membership row on them (Theta::GroupAccess). That
+ * its sub-groups without a membership row on them (Turba::GroupAccess). That
  * fact is loaded ONCE, by `loadGroupAccess`, and every permission decision in
  * the groups domain is taken from that one row — see src/modules/groups/access.ts.
  * Nothing re-derives it with its own query.
@@ -457,7 +457,7 @@ function columnsFor(ctx: DataContext) {
         ) ELSE 0 END)`
     ).as("pending_requests_count"),
     // Never counts a report ABOUT the viewer — same rule as the DM-reports
-    // queue itself (Theta::DmReport.reviewable_by).
+    // queue itself (Turba::DmReport.reviewable_by).
     pendingSpamReportsCount:
       viewerId == null
         ? sql<number>`0`.as("pending_spam_reports_count")

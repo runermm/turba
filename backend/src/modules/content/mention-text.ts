@@ -17,7 +17,7 @@ import type { MentionLookups } from "./mentions.ts";
  * row about a post naming somebody read "@[181] hej" (OSO-445): *I am not a
  * number.*
  *
- * This is `Theta::Mentions` (`discourse-plugin/lib/theta/mentions.rb`) for the
+ * This is `Turba::Mentions` (`discourse-plugin/lib/theta/mentions.rb`) for the
  * one shape that survives, and it keeps that file's structural lesson: THE
  * LOOKUP IS SEPARATE FROM THE REWRITE. Its header — "every list endpoint here
  * is polled at 1s, so a `User.where` hidden inside a per-post rewrite is one

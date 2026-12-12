@@ -20,7 +20,7 @@ import { users } from "./users.ts";
  * MANDATORY VERIFICATION (OSO-1577, drizzle/0152).
  *
  * An account is VERIFIED when it has `user_profiles.verified_at` (MitID), a
- * live row in `theta_verifications` ("Verificeret af Theta"), or is a bot.
+ * live row in `theta_verifications` ("Verificeret af Turba"), or is a bot.
  * That rule is written once, in `src/db/verified.ts`.
  * From `THETA_VERIFICATION_REQUIRED_FROM` on, an unverified account is
  * read-only (`src/http/define-route.ts`).
@@ -79,7 +79,7 @@ export const thetaVerifications = pgTable(
 
 /**
  * SOMEBODY WITHOUT MITID ASKING FOR THE MEETING. `consent_at` is when they
- * agreed that Theta sees their CPR number in the meeting and stores a one-way
+ * agreed that Turba sees their CPR number in the meeting and stores a one-way
  * code of it. One open request per account; `closed_reason` says how it ended.
  */
 export const verificationRequests = pgTable(
@@ -225,7 +225,7 @@ export const verificationAnnouncements = pgTable(
  * A PERSON THETA'S STAFF SUSPENDED OR DELETED, BY IDENTITY ONLY (drizzle/0187).
  *
  * The hash a MitID verification keeps (`user_profiles.mitid_cpr_hash`, kind
- * `mitid`) or a "Verificeret af Theta" grant keeps (`theta_verifications.cpr_hash`,
+ * `mitid`) or a "Verificeret af Turba" grant keeps (`theta_verifications.cpr_hash`,
  * kind `cpr`), so the person cannot come back with a new account. No user id,
  * no name, no email: the row outlives the account on purpose, including a
  * suspended person deleting their own account to start over.
@@ -258,7 +258,7 @@ export const bannedIdentities = pgTable(
  *
  * When an account is deleted while banned from a group, the ban is copied
  * here under the person's identity hashes (`mitidHash` from the profile,
- * `cprHash` from a live "Verificeret af Theta" grant; the two kinds of
+ * `cprHash` from a live "Verificeret af Turba" grant; the two kinds of
  * `banned_identities`), so deleting the account and coming back does not
  * wipe it. When either hash is bound to an account again, a trigger
  * recreates the membership as banned with the same end and reason, and
@@ -365,9 +365,9 @@ export const cooldownResets = pgTable(
 
 /**
  * "NAVN BEKRÆFTET" (drizzle/0199): the person's legal name, from MitID's
- * `name` claim or typed by Theta staff from an ID, ONLY WHILE THE CONFIRMED
+ * `name` claim or typed by Turba staff from an ID, ONLY WHILE THE CONFIRMED
  * NAME IS ON. Their shown name is words picked from it. Triggers delete the
- * row when its source goes (MitID unbound or moved; Theta grant revoked) and
+ * row when its source goes (MitID unbound or moved; Turba grant revoked) and
  * keep `users.name_verified` in step.
  */
 export const verifiedNames = pgTable(

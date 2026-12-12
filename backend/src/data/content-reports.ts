@@ -348,7 +348,7 @@ export async function staffAttachmentsFor(
   return byPost;
 }
 
-/** Hide or delete as Theta. `false` when it was already removed by Theta or deleted. */
+/** Hide or delete as Turba. `false` when it was already removed by Turba or deleted. */
 export async function staffRemovePost(
   ctx: DataContext,
   postId: number,
@@ -361,7 +361,7 @@ export async function staffRemovePost(
   return [...rows][0]?.changed === true;
 }
 
-/** Undo Theta's hide. `false` when there was none to undo. */
+/** Undo Turba's hide. `false` when there was none to undo. */
 export async function staffUnhidePost(ctx: DataContext, postId: number): Promise<boolean> {
   const rows = (await ctx.tx.execute(sql`SELECT app_staff_unhide_post(${postId}::bigint) AS changed`)) as unknown as {
     changed: boolean;

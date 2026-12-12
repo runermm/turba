@@ -74,7 +74,7 @@ export function deriveAppSecret(
  * after approval the member must find their own way back, and on iOS that is
  * often Safari, leaving the app's auth session behind (Thomas, 2026-11-25).
  * With `appswitch:<platform>` and a universal-link `resumeUrl`, the MitID app
- * reopens Theta first — the bare resume link, no parameters — and the auth
+ * reopens Turba first — the bare resume link, no parameters — and the auth
  * session then finishes in the foreground and returns `theta://verificer`.
  * https://docs.idura.app/verify/guides/appswitch/
  *
@@ -83,7 +83,7 @@ export function deriveAppSecret(
  * build. Anything else — a browser, an unknown client — gets no app switch.
  *
  * ANDROID GETS NO APP SWITCH (the route asks for it on iOS only). There the
- * resume link opens Theta itself, and expo-web-browser's Android auth session
+ * resume link opens Turba itself, and expo-web-browser's Android auth session
  * reads "the app is active again" as the end of the session and closes the
  * Custom Tab, which still had to go on to /verificer with the code. Every
  * Android attempt then ended with nothing (2026-11-25 to 2026-12-06). Without

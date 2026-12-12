@@ -14,7 +14,7 @@ const n2 = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : man
  * of the same Danish in `mobile/src/i18n/messages/subgroups.ts`.
  *
  * The Greenlandic is drafted (nutserut.gl back-translation) and owed a review
- * round on oversaet.theta.dk.
+ * round on oversaet.turba.no.
  */
 export default defineMessages({
   da: {
@@ -26,9 +26,9 @@ export default defineMessages({
     whoMembersHelp: "De kan finde gruppen, læse med og blive medlem.",
     whoMembersApproval: (parent: string | null) => `Medlemmer af ${parent ?? "overgruppen"}, efter godkendelse`,
     whoMembersApprovalHelp: "De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.",
-    whoEveryone: "Alle på Theta",
+    whoEveryone: "Alle på Turba",
     whoEveryoneHelp: "Alle kan finde gruppen i Udforsk, læse med og blive medlem.",
-    whoEveryoneApproval: "Alle på Theta, efter godkendelse",
+    whoEveryoneApproval: "Alle på Turba, efter godkendelse",
     whoEveryoneApprovalHelp: "Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.",
     whoInvited: "Kun inviterede",
     whoInvitedHelp: "Gruppen er skjult. Man kommer kun ind med en invitation.",
@@ -119,9 +119,9 @@ export default defineMessages({
     whoMembersHelp: "They can find the group, read along and join.",
     whoMembersApproval: (parent) => `Members of ${parent ?? "the parent group"}, after approval`,
     whoMembersApprovalHelp: "They can find the group and ask to join. Only members can read along.",
-    whoEveryone: "Everyone on Theta",
+    whoEveryone: "Everyone on Turba",
     whoEveryoneHelp: "Anyone can find the group in Explore, read along and join.",
-    whoEveryoneApproval: "Everyone on Theta, after approval",
+    whoEveryoneApproval: "Everyone on Turba, after approval",
     whoEveryoneApprovalHelp: "Anyone can find the group and ask to join. Only members can read along.",
     whoInvited: "Invited only",
     whoInvitedHelp: "The group is hidden. People only get in with an invitation.",

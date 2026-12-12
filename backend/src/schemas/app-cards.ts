@@ -2,7 +2,7 @@ import { z } from "zod";
 import { timestamp } from "./common.ts";
 
 /**
- * Connected apps on Theta's own wire (contracts §4): the card an app attached
+ * Connected apps on Turba's own wire (contracts §4): the card an app attached
  * to a post, "via <app>" beside a post an app wrote, and the person's list of
  * apps under Indstillinger. A LEAF module with no imports from the other
  * schema files, so `posts.ts` and `notifications.ts` can take these without
@@ -53,7 +53,7 @@ export const AppCardActionSchema = z
 
 /**
  * The card (`theta.card/v1`) as it is rendered for the viewer — below the
- * post's body, in Theta's own card primitives (web: `AppCard`).
+ * post's body, in Turba's own card primitives (web: `AppCard`).
  */
 export const AppCardSchema = z
   .object({

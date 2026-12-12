@@ -426,7 +426,7 @@ export const PostCapabilitiesSchema = z
      */
     flag: z.boolean(),
     /**
-     * OSO-1594: may report this to Theta's staff as illegal content
+     * OSO-1594: may report this to Turba's staff as illegal content
      * (`POST /posts/{id}/reports`). True for anybody signed in who did not
      * write it, a moderator and a non-member on a public post included. It
      * stays true after use; the route answers a second report with 409.

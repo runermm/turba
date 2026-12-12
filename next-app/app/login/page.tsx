@@ -24,14 +24,14 @@ export default function LoginPage() {
 }
 
 /**
- * `/login` (Figma "Theta — Opslagskort", Login desktop and mobile, 2026-11-27).
+ * `/login` (Figma "Turba — Opslagskort", Login desktop and mobile, 2026-11-27).
  *
  * DESKTOP (lg and up) IS SPLIT: the pitch on the grey half, over the
  * flickering group names that the pointer reveals, and the form on the white
  * half. Once a code is on its way ("Tjek din mail") the grey half goes and the
  * step stands alone in one column, as every later sign-in step does.
  *
- * A PHONE SHOWS THE PITCH FIRST, with "Log ind" and "Ny på Theta? Opret konto"
+ * A PHONE SHOWS THE PITCH FIRST, with "Log ind" and "Ny på Turba? Opret konto"
  * under it; "Log ind" opens the form as a step of its own (one column, a way
  * back). That is a history entry, so the phone's own Back returns to the
  * pitch. The form is one and the same element throughout — only what is drawn
@@ -43,7 +43,7 @@ function LoginForm() {
   useTitle(t.signInTitle);
   const router = useRouter();
   const searchParams = useSearchParams();
-  // Sent here by an app signing the reader in with Theta: say so, or it looks like any login.
+  // Sent here by an app signing the reader in with Turba: say so, or it looks like any login.
   const app = useConnectingApp(searchParams.get("redirect"));
   const [step, setStep] = useState<LoginStep>("start");
   /** A phone's "Log ind" pressed: the form instead of the pitch. */
@@ -167,7 +167,7 @@ function LoginForm() {
         )}
       >
         <div className={cn("w-full max-w-[402px] px-8 py-6 lg:py-16", split && "lg:max-w-[384px] lg:p-8")}>
-          {/* The step's head: a way back and the small "Theta" — not beside the pitch, which has its own. */}
+          {/* The step's head: a way back and the small "Turba" — not beside the pitch, which has its own. */}
           <AuthStepHead back={back} className={split ? "lg:hidden" : undefined} />
           <LoginCard
             heading={app ? c.signInHeading : t.signInHeading}

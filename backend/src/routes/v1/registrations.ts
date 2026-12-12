@@ -758,7 +758,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
         state,
         nonce: derive("nonce"),
         verifier: derive("verifier"),
-        // iOS only: on Android the resume link brings Theta to the front, and
+        // iOS only: on Android the resume link brings Turba to the front, and
         // expo-web-browser then closes the Custom Tab before Idura has sent the
         // code back (see `appSwitchPlatform`). The resume path is an app link the
         // app already owns (mobile/app.json); older apps just show that screen.
@@ -983,7 +983,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
 }
 
 /**
- * A MitID identity Theta's staff suspended or deleted (`banned_identities`,
+ * A MitID identity Turba's staff suspended or deleted (`banned_identities`,
  * drizzle/0187) binds to no account while the ban lasts. Asked before the
  * holder is, so the refusal is the same whoever holds it, and it says
  * nothing about why.

@@ -493,7 +493,7 @@ export function MessageBubble({
   const mine = message.isMine;
   // Where the layout puts it: yours on the right, as a bubble — except in a row.
   const side = mine && !row;
-  // An imported message from somebody not (yet) on Theta wears its Messenger name (OSO-1016).
+  // An imported message from somebody not (yet) on Turba wears its Messenger name (OSO-1016).
   const authorName = authorNameOf(message);
   const bodyHtml = saved?.bodyHtml ?? message.bodyHtml;
   const editedAt = saved?.editedAt ?? message.editedAt;

@@ -68,7 +68,7 @@ export function dmReportsQuery(groupSlug: string, status: DmReportStatusFilter) 
 }
 
 /**
- * Where a queue's reports come from and go: a group's (below), or Theta's
+ * Where a queue's reports come from and go: a group's (below), or Turba's
  * staff's on `/admin/reports` (OSO-1341). One list, so the two queues read
  * and close a report the same way.
  */
@@ -234,7 +234,7 @@ export function ReportHeadline({ status, children }: { status: ClosableReport["s
 /**
  * A QUEUE OF REPORTS, WHATEVER IS REPORTED: the status tabs, the rows, "Markér
  * som behandlet" and "Afvis" with their note, and "Indlæs flere". A DM report
- * (above) and a group reported to Theta's team (OSO-1527, `/admin/reports`)
+ * (above) and a group reported to Turba's team (OSO-1527, `/admin/reports`)
  * each draw their own `head`; closing one is the same everywhere.
  */
 export function ReportList<R extends ClosableReport>({

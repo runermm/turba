@@ -37,7 +37,7 @@ import { storedCard } from "./cards.ts";
  *    `posts` scope — the consent page's "Skrive opslag i dit navn …" line —
  *    AND they are an active member of the group, else `403 userNotEligible`,
  *    and nothing is written in their name; the app may then post as itself
- *    (its own fallback — Theta never swaps the author on its behalf). The web
+ *    (its own fallback — Turba never swaps the author on its behalf). The web
  *    shows "via <app>" beside their name.
  *
  * Either way the post is written AS its author (`withData`), so it goes

@@ -197,8 +197,8 @@ export const MeCapabilitiesSchema = z
      */
     administerSite: z.boolean(),
     /**
-     * May make personal invitation links onto Theta (OSO-454) — every member,
-     * until a Theta admin switches "Kan invitere" off. `POST /me/invite-links`
+     * May make personal invitation links onto Turba (OSO-454) — every member,
+     * until a Turba admin switches "Kan invitere" off. `POST /me/invite-links`
      * enforces exactly this.
      */
     invite: z.boolean(),
@@ -238,7 +238,7 @@ export const MeProfileSchema = z
     baseLocation: z.string().nullable(),
     mitIdVerifiedAt: timestamp().nullable(),
     /**
-     * "Verificeret af Theta" (OSO-1577): when a platform admin verified the
+     * "Verificeret af Turba" (OSO-1577): when a platform admin verified the
      * person, in a video meeting or by a note. `null` without a live grant.
      * A client shows the MitID badge when `mitIdVerifiedAt` is set too.
      */
@@ -363,7 +363,7 @@ export const MeSchema = z
     groupActivity: z.string().nullable(),
     /**
      * OSO-1577: whether this person is verified (MitID or "Verificeret af
-     * Theta"), and the rule. With `enforced` and not `isVerified` the account
+     * Turba"), and the rule. With `enforced` and not `isVerified` the account
      * is read-only: every write but a declared few answers `403
      * identityVerificationRequired`, and a client opens its verification
      * sheet instead of sending one. A future `requiredFrom` with `enforced`
@@ -547,14 +547,14 @@ export const UserProfileSchema = z
     /** MitID. `null` for an unverified account. */
     mitIdVerifiedAt: timestamp().nullable(),
     /**
-     * "Verificeret af Theta" (OSO-1577): when a platform admin verified the
+     * "Verificeret af Turba" (OSO-1577): when a platform admin verified the
      * person, in a video meeting or by a note. `null` without a live grant.
      * A client shows the MitID badge when `mitIdVerifiedAt` is set too.
      */
     thetaVerifiedAt: timestamp().nullable(),
     /**
      * "Navn bekræftet" (drizzle/0199): whose check the shown name stands on
-     * (MitID or Theta). `null` when off. NOT the legal name: that is the
+     * (MitID or Turba). `null` when off. NOT the legal name: that is the
      * owner's alone (`Me.verifiedName`).
      */
     verifiedName: VerifiedNameBadgeSchema.nullable(),

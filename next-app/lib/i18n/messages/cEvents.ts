@@ -184,7 +184,7 @@ export default defineMessages({
     groupsDisallowPublic: "The groups don't allow public events, so it's only visible to members.",
     openSignup: "Open sign-up",
     openSignupHelp:
-      "Anyone who can see the event can sign up, even without being a member. People without a Theta account get one when they confirm their sign-up by email.",
+      "Anyone who can see the event can sign up, even without being a member. People without a Turba account get one when they confirm their sign-up by email.",
     signupJoinsGroup: (group) => `People who sign up also join ${group}`,
     signupJoinsGroupLabel: "People who sign up also join",
     signupJoinsNoGroup: "No group",

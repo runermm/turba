@@ -48,7 +48,7 @@ export default defineMessages({
 
     /** The language setting. Its heading carries both words on purpose. */
     languageHeading: "Sprog · Language",
-    languageIntro: "Vælg sproget på Theta. Det indhold, der er skrevet af brugere, oversættes ikke. Grønlandsk er ikke færdigoversat endnu, så det, der mangler, står på dansk. Når du skifter sprog, genindlæses siden.",
+    languageIntro: "Vælg sproget på Turba. Det indhold, der er skrevet af brugere, oversættes ikke. Grønlandsk er ikke færdigoversat endnu, så det, der mangler, står på dansk. Når du skifter sprog, genindlæses siden.",
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",
@@ -91,7 +91,7 @@ export default defineMessages({
     signOutStillUnconfirmed: "It still did not work.",
 
     languageHeading: "Language · Sprog",
-    languageIntro: "Choose the language of Theta. Content written by users is not translated. Greenlandic is not fully translated yet, so what is missing is shown in Danish. When you change language, the page reloads.",
+    languageIntro: "Choose the language of Turba. Content written by users is not translated. Greenlandic is not fully translated yet, so what is missing is shown in Danish. When you change language, the page reloads.",
     languageDanish: "Dansk",
     languageEnglish: "English",
     languageGreenlandic: "Kalaallisut",

@@ -61,9 +61,9 @@ export default defineMessages({
       `Du kan blive medlem af ${group ?? "gruppen"} igen`,
     /** OSO-1527: handled or dismissed alike, and never by whom. */
     groupReportResolved: (group: string | null) =>
-      `Thetas team har set på din anmeldelse af ${group ?? "gruppen"}`,
+      `Turbas team har set på din anmeldelse af ${group ?? "gruppen"}`,
     /**
-     * OSO-1595: Theta's staff removed a post or comment reported as illegal.
+     * OSO-1595: Turba's staff removed a post or comment reported as illegal.
      * To its author: which removal, the category and the staff's note, never
      * who reported. `removal` is "hidden" or "deleted".
      */
@@ -74,10 +74,10 @@ export default defineMessages({
       category: string,
       note: string | null,
     ) =>
-      `Theta har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}` +
+      `Turba har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}` +
       (group ? ` i ${group}` : "") +
       `. Årsag: ${category}` +
-      (note ? `. Note fra Theta: ${note}` : ""),
+      (note ? `. Note fra Turba: ${note}` : ""),
     /** OSO-1595: to the group's admins and moderators. Never the content, never who reported. */
     groupContentRemovedByTheta: (
       author: string,
@@ -87,15 +87,15 @@ export default defineMessages({
       category: string,
       note: string | null,
     ) =>
-      `Theta har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "en kommentar" : "et opslag"} af ${author}` +
+      `Turba har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "en kommentar" : "et opslag"} af ${author}` +
       (group ? ` i ${group}` : "") +
       `. Årsag: ${category}` +
-      (note ? `. Note fra Theta: ${note}` : ""),
+      (note ? `. Note fra Turba: ${note}` : ""),
     /** OSO-1595: to each reporter. Never the staff's note. */
     contentReportRemoved: (isComment: boolean, group: string | null) =>
-      `Theta har fjernet ${isComment ? "den kommentar" : "det opslag"}, du anmeldte` + (group ? ` i ${group}` : ""),
+      `Turba har fjernet ${isComment ? "den kommentar" : "det opslag"}, du anmeldte` + (group ? ` i ${group}` : ""),
     contentReportDismissed: (isComment: boolean, group: string | null) =>
-      `Theta har set på din anmeldelse af ${isComment ? "en kommentar" : "et opslag"}` +
+      `Turba har set på din anmeldelse af ${isComment ? "en kommentar" : "et opslag"}` +
       (group ? ` i ${group}` : "") +
       " og fjerner det ikke. Bryder det gruppens regler, kan du anmelde det til gruppens admins",
     /** The report form's own names for the six categories (OSO-1594). */
@@ -137,9 +137,9 @@ export default defineMessages({
       group ? `${actors} kommenterede i ${group}` : `${actors} kommenterede et opslag`,
     inviteAccepted: (actor: string) => `${actor} har accepteret din invitation`,
     /** OSO-454: written when the newcomer's account is activated. */
-    inviteeJoined: (actor: string) => `${actor} kom på Theta via dit link`,
+    inviteeJoined: (actor: string) => `${actor} kom på Turba via dit link`,
     // Past tense, right for one name and for a collapsed list (OSO-1271).
-    inviteeJoinedGrouped: (actors: string) => `${actors} kom på Theta via dine invitationer`,
+    inviteeJoinedGrouped: (actors: string) => `${actors} kom på Turba via dine invitationer`,
     /** OSO-1495: a parent group's admins; the sub-group's invitation brought them in. */
     joinedViaSubGroup: (actor: string, group: string | null, sub: string | null) =>
       `${actor} kom ind i ${group ?? "gruppen"} via ${sub ?? "en undergruppe"}`,
@@ -280,21 +280,21 @@ export default defineMessages({
       (reason ? `. Reason: ${reason}` : ""),
     membershipSuspensionEnded: (group) => `You can post in ${group ?? "the group"} again`,
     membershipSuspensionEndedRejoin: (group) => `You can join ${group ?? "the group"} again`,
-    groupReportResolved: (group) => `Theta's team has looked at your report of ${group ?? "the group"}`,
+    groupReportResolved: (group) => `Turba's team has looked at your report of ${group ?? "the group"}`,
     contentRemovedByTheta: (isComment, removal, group, category, note) =>
-      `Theta has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}` +
+      `Turba has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}` +
       (group ? ` in ${group}` : "") +
       `. Reason: ${category}` +
-      (note ? `. Note from Theta: ${note}` : ""),
+      (note ? `. Note from Turba: ${note}` : ""),
     groupContentRemovedByTheta: (author, isComment, removal, group, category, note) =>
-      `Theta has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "a comment" : "a post"} by ${author}` +
+      `Turba has ${removal === "deleted" ? "deleted" : "hidden"} ${isComment ? "a comment" : "a post"} by ${author}` +
       (group ? ` in ${group}` : "") +
       `. Reason: ${category}` +
-      (note ? `. Note from Theta: ${note}` : ""),
+      (note ? `. Note from Turba: ${note}` : ""),
     contentReportRemoved: (isComment, group) =>
-      `Theta has removed the ${isComment ? "comment" : "post"} you reported` + (group ? ` in ${group}` : ""),
+      `Turba has removed the ${isComment ? "comment" : "post"} you reported` + (group ? ` in ${group}` : ""),
     contentReportDismissed: (isComment, group) =>
-      `Theta has looked at your report of ${isComment ? "a comment" : "a post"}` +
+      `Turba has looked at your report of ${isComment ? "a comment" : "a post"}` +
       (group ? ` in ${group}` : "") +
       " and is not removing it. If it breaks the group's rules, you can report it to the group's admins",
     illegalCategory: (category) =>
@@ -330,8 +330,8 @@ export default defineMessages({
     groupComment: (actors, group) =>
       group ? `${actors} commented in ${group}` : `${actors} commented on a post`,
     inviteAccepted: (actor) => `${actor} has accepted your invitation`,
-    inviteeJoined: (actor) => `${actor} joined Theta through your link`,
-    inviteeJoinedGrouped: (actors) => `${actors} joined Theta through your invitations`,
+    inviteeJoined: (actor) => `${actor} joined Turba through your link`,
+    inviteeJoinedGrouped: (actors) => `${actors} joined Turba through your invitations`,
     joinedViaSubGroup: (actor, group, sub) =>
       `${actor} joined ${group ?? "the group"} through ${sub ?? "a sub-group"}`,
     joinedViaSubGroupGrouped: (actors, group) => `${actors} joined ${group ?? "the group"} through sub-groups`,

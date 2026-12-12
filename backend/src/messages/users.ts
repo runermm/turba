@@ -12,7 +12,7 @@ export default defineMessages({
       `Undergrupperne af ${names} bliver ikke slettet med din konto. Slet eller flyt ` +
       "dem, eller gør en anden til administrator, før du sletter din konto.",
     lastSiteAdmin:
-      "Du er den sidste administrator af Theta. Gør en anden til " +
+      "Du er den sidste administrator af Turba. Gør en anden til " +
       "administrator, før du sletter din konto.",
     invalidLocation: "Ugyldig stedangivelse.",
     invalidLink: "Skriv en webadresse, fx eksempel.dk.",
@@ -24,14 +24,14 @@ export default defineMessages({
     exportGone: "Eksporten er ikke længere tilgængelig. Bestil en ny.",
 
     unknownTimezone: "Ukendt tidszone.",
-    timezoneHint: "Brug et IANA-tidszonenavn serveren kender, fx Europe/Copenhagen.",
+    timezoneHint: "Brug et IANA-tidszonenavn serveren kender, fx Europe/Oslo.",
     notGroupMember: "Du er ikke medlem af gruppen.",
 
     searchTypesEmpty: "Angiv mindst én type, eller udelad parameteren.",
     searchUnknownType: (type: string) => `Ukendt type: ${type}.`,
     searchPerTypeNoCursor: "perType giver én side og kan ikke bladres med cursor.",
     nameChangeUsed:
-      "Du har brugt dit gratis navneskift. Skriv til support@theta.dk, hvis du har brug for at skifte navn igen.",
+      "Du har brugt dit gratis navneskift. Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     nameIsVerified:
       "Dit navn er bekræftet. Du skifter det ved at vælge andre dele af dit navn under Indstillinger › Verificering, eller ved at slå Bekræftet navn fra.",
     verifiedNameNotOn: "Bekræftet navn er ikke slået til.",
@@ -41,7 +41,7 @@ export default defineMessages({
     verifiedNameOtherMitid: "Brug den MitID, din konto er verificeret med.",
     verifiedNameNotMitidVerified: "Din konto skal være verificeret med MitID først.",
     verifiedNameNoName: "MitID sendte ikke dit navn. Prøv igen om lidt.",
-    verifiedNameNotThetaVerified: "Kontoen er ikke verificeret af Theta. Et navn fra MitID slår personen selv til.",
+    verifiedNameNotThetaVerified: "Kontoen er ikke verificeret af Turba. Et navn fra MitID slår personen selv til.",
     verifiedNameLegalNameInvalid: "Skriv det fulde navn, som det står på legitimationen, med mindst to ord.",
     nameUndoGone: "Linket er brugt eller udløbet.",
     nameUndoNotConfirmedWords:
@@ -57,7 +57,7 @@ export default defineMessages({
       `The subgroups of ${names} aren't deleted with your account. Delete or move ` +
       "them, or make someone else an admin, before you delete your account.",
     lastSiteAdmin:
-      "You're the last admin of Theta. Make someone else an " +
+      "You're the last admin of Turba. Make someone else an " +
       "admin before you delete your account.",
     invalidLocation: "Invalid location.",
     invalidLink: "Enter a web address, e.g. example.com.",
@@ -69,14 +69,14 @@ export default defineMessages({
     exportGone: "The export is no longer available. Request a new one.",
 
     unknownTimezone: "Unknown time zone.",
-    timezoneHint: "Use an IANA time zone name the server knows, e.g. Europe/Copenhagen.",
+    timezoneHint: "Use an IANA time zone name the server knows, e.g. Europe/Oslo.",
     notGroupMember: "You're not a member of the group.",
 
     searchTypesEmpty: "Provide at least one type, or leave the parameter out.",
     searchUnknownType: (type) => `Unknown type: ${type}.`,
     searchPerTypeNoCursor: "perType returns a single page and cannot be paged with a cursor.",
     nameChangeUsed:
-      "You have used your free name change. Write to support@theta.dk if you need to change your name again.",
+      "You have used your free name change. Write to support@turba.no if you need to change your name again.",
     nameIsVerified:
       "Your name is confirmed. You change it by picking other parts of your name under Settings › Verification, or by turning Confirmed name off.",
     verifiedNameNotOn: "Confirmed name is not turned on.",
@@ -86,7 +86,7 @@ export default defineMessages({
     verifiedNameOtherMitid: "Use the MitID your account is verified with.",
     verifiedNameNotMitidVerified: "Your account must be verified with MitID first.",
     verifiedNameNoName: "MitID did not send your name. Try again in a moment.",
-    verifiedNameNotThetaVerified: "The account is not verified by Theta. A name from MitID is turned on by the person themself.",
+    verifiedNameNotThetaVerified: "The account is not verified by Turba. A name from MitID is turned on by the person themself.",
     verifiedNameLegalNameInvalid: "Enter the full name as it is on the ID, with at least two words.",
     nameUndoGone: "The link has been used or has expired.",
     nameUndoNotConfirmedWords:
@@ -114,14 +114,14 @@ export default defineMessages({
     exportGone: "Zip-fili atorsinnaajunnaarpoq. Nutaamik piniarit.",
 
     unknownTimezone: "Nalunaaqutaqatigiissut ilisimaneqanngitsoq.",
-    timezoneHint: "Nalunaaqutaqatigiissutsip atia IANA-mit serverip ilisimasaa atoruk, ass. Europe/Copenhagen.",
+    timezoneHint: "Nalunaaqutaqatigiissutsip atia IANA-mit serverip ilisimasaa atoruk, ass. Europe/Oslo.",
     notGroupMember: "Eqimattami ilaasortaanngilatit.",
 
     searchTypesEmpty: "Suussuseq minnerpaamik ataaseq taaguk, imaluunniit uuttuut ilanngunnagu.",
     searchUnknownType: (type) => `Suussuseq ilisimaneqanngitsoq: ${type}.`,
     searchPerTypeNoCursor: "perType quppernermik ataatsimik tunniussivoq, cursor atorlugu qupperneqarsinnaanngilaq.",
     nameChangeUsed:
-      "Du har brugt dit gratis navneskift. Skriv til support@theta.dk, hvis du har brug for at skifte navn igen.",
+      "Du har brugt dit gratis navneskift. Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     nameIsVerified:
       "Dit navn er bekræftet. Du skifter det ved at vælge andre dele af dit navn under Indstillinger › Verificering, eller ved at slå Bekræftet navn fra.",
     verifiedNameNotOn: "Bekræftet navn er ikke slået til.",
@@ -131,7 +131,7 @@ export default defineMessages({
     verifiedNameOtherMitid: "Brug den MitID, din konto er verificeret med.",
     verifiedNameNotMitidVerified: "Din konto skal være verificeret med MitID først.",
     verifiedNameNoName: "MitID sendte ikke dit navn. Prøv igen om lidt.",
-    verifiedNameNotThetaVerified: "Kontoen er ikke verificeret af Theta. Et navn fra MitID slår personen selv til.",
+    verifiedNameNotThetaVerified: "Kontoen er ikke verificeret af Turba. Et navn fra MitID slår personen selv til.",
     verifiedNameLegalNameInvalid: "Skriv det fulde navn, som det står på legitimationen, med mindst to ord.",
     nameUndoGone: "Linket er brugt eller udløbet.",
     nameUndoNotConfirmedWords:

@@ -25,7 +25,7 @@ export const CreateVerificationRequestBodySchema = z
     /** Why MitID is not an option, in the person's own words. */
     reason: z.string().trim().min(1).max(1000),
     /**
-     * The consent, and it must be given: Theta sees the CPR number in the
+     * The consent, and it must be given: Turba sees the CPR number in the
      * meeting and stores only a one-way code of it.
      */
     consent: z.literal(true),
@@ -161,7 +161,7 @@ export const GrantThetaVerificationBodySchema = z
   })
   .meta({ id: "GrantThetaVerificationBody" });
 
-/** What Theta's support did for a person on /admin (drizzle/0201). */
+/** What Turba's support did for a person on /admin (drizzle/0201). */
 export const SupportActionKindSchema = z.enum(["name_change", "mitid_release"]).meta({ id: "SupportActionKind" });
 
 /** The `verification` stanza of the admin's person card. */

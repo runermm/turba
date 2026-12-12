@@ -18,7 +18,7 @@ import type { MembershipChange } from "../verification/membership-changed.ts";
  * THETA → APP EVENTS (contracts §5) AND THE ONE SIGNED POST THEY SHARE WITH
  * THE CARD BUTTONS (§4.2).
  *
- * Every webhook Theta sends an app is a CloudEvent signed with the app's
+ * Every webhook Turba sends an app is a CloudEvent signed with the app's
  * `webhook_secret` (§1), POSTed to its `webhook_url` with a 5 s timeout.
  *
  *  - SYNCHRONOUS: a card button (`dk.theta.card.action`, modules/interop/apps/
@@ -67,7 +67,7 @@ function targetOf(app: ConnectedAppRow): WebhookTarget | null {
   return { appId: app.id, name: app.name, url: app.webhookUrl, secret: decryptSecret(app.webhookSecretEnc) };
 }
 
-/** Where (and with what secret) an app hears from Theta; null when it has no webhook. */
+/** Where (and with what secret) an app hears from Turba; null when it has no webhook. */
 export async function webhookTargetFor(appId: number): Promise<WebhookTarget | null> {
   // The registry is world-readable (drizzle/0113): no viewer is needed to read it.
   const app = await withData(ANONYMOUS, (ctx) => interopRepo.findConnectedAppById(ctx, appId));

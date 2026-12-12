@@ -11,7 +11,7 @@ export default defineMessages({
   en: {
     heading: "Choose a location",
     use: "Use",
-    onlyInApp: "The pin can only be chosen from here in the Theta app.",
+    onlyInApp: "The pin can only be chosen from here in the Turba app.",
   },
   kl: {
     // Unreviewed Greenlandic (OSO-1339): glossary *sumiiffik* (place), *Toqqaruk* (choose).

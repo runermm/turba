@@ -1606,7 +1606,7 @@ export async function searchRanked(
        WHERE ${gate}
          AND e.deleted_at IS NULL
          AND ${match}
-         -- OSO-1643: plus a groupless event its organizer shows on Theta.
+         -- OSO-1643: plus a groupless event its organizer shows on Turba.
          AND ${eventFindable(sql`e.id`, sql`e.is_private`, viewer, eventRowSql("e"))}
          AND ${inGroupEvents}
          AND ${keyset("event", rank, null, sql`e.id`)}`);

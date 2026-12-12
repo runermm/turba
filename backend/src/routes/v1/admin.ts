@@ -1067,7 +1067,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       "can only ever serialise requests that share a key, and a client that " +
       "mints one per POST sends two. The issue body carries the submitter, " +
       "the message and every attachment COPIED into Linear's own asset " +
-      "store (a Theta media URL needs a Theta session), with the transcript " +
+      "store (a Turba media URL needs a Turba session), with the transcript " +
       "folded in when there is one — so transcribe first. Linear refusing " +
       "or timing out is `502 linearUnavailable`, writes nothing, and " +
       "releases both the claim and the key.",
@@ -1546,7 +1546,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       "worse for a permanently undeliverable address. `Idempotency-Key` is " +
       "REQUIRED (D13): an email cannot be unsent, and 'I clicked send once " +
       "and it sent twice' is the failure that rule exists for. The reply " +
-      "goes FROM the Theta identity with the admin's address as `Reply-To`, " +
+      "goes FROM the Turba identity with the admin's address as `Reply-To`, " +
       "never as the person. `422 noRecipientAddress` when the submitter's " +
       "account carries no address (or has been erased), `422 emailDisabled` " +
       "while the mail kill switch is off — said here, where the admin can " +
@@ -1598,7 +1598,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
           }
 
           const to = row.userEmail;
-          const adminName = admin.name?.trim() || "Theta";
+          const adminName = admin.name?.trim() || "Turba";
           await sendEmailInTx(
             ctx,
             // In the submitter's language, not the admin's.
@@ -1606,7 +1606,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
               to,
               // The one mail in this service whose Reply-To is a PERSON: it is
               // a conversation opener, and the answer has to reach the admin
-              // who wrote it. `from` stays the Theta identity, so SPF and DKIM
+              // who wrote it. `from` stays the Turba identity, so SPF and DKIM
               // still line up and nothing is spoofed.
               replyTo: admin.email,
               // O-21/O-22: `users.username` is dropped (drizzle/0023), so
@@ -1920,7 +1920,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
 
   /**
    * THE PERSON THE ADMIN LOOKED UP — and, since OSO-454, their invitations:
-   * who brought them onto Theta, how many they have brought, and the kill
+   * who brought them onto Turba, how many they have brought, and the kill
    * switch for their personal links (spec §3.6).
    */
   const AdminUserLookupSchema = z
@@ -1938,12 +1938,12 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       reviewAccount: z.boolean(),
       /** "Må ikke skrive til fremmede" (OSO-1341): only people they share a group with. */
       dmStrangersRevoked: z.boolean(),
-      /** OSO-1577: MitID, "Verificeret af Theta" (who granted it, and the note), and an open request. */
+      /** OSO-1577: MitID, "Verificeret af Turba" (who granted it, and the note), and an open request. */
       verification: AdminUserVerificationSchema,
       /** A platform admin (`users.admin`): /admin/brugere offers neither suspending nor deleting one. */
       siteAdmin: z.boolean(),
       /**
-       * Suspended right now by Theta's staff: signed out and refused at sign-in
+       * Suspended right now by Turba's staff: signed out and refused at sign-in
        * until `until`, or until lifted when `until` is `null`. `null` when not suspended.
        */
       suspension: z

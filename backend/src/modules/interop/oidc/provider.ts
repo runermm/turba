@@ -25,16 +25,16 @@ import { errorPage, loggedOutPage, logoutPage } from "./pages.ts";
  *
  * `oidc-provider` (a Koa app) mounted under `/oidc` (src/routes/oidc.ts),
  * reached through Next's `/oidc/:path*` rewrite. Connected apps
- * (`connected_apps`) are its clients; people sign in with their Theta session
+ * (`connected_apps`) are its clients; people sign in with their Turba session
  * (authorization code + PKCE) and apps call the App API with client-credentials
  * tokens (`app-token.ts`). Decisions, each explained where it is made:
  *
  *  - The issuer is `FRONTEND_URL/oidc`, and every URL the provider prints is
  *    built on it, whatever the request's Host says (`pinIssuerOrigin`).
- *  - Theta's `_t` session IS the login. The provider keeps its own session
+ *  - Turba's `_t` session IS the login. The provider keeps its own session
  *    cookie for SSO bookkeeping, but a check below forces a fresh "login"
- *    interaction the moment the two disagree — a different Theta account
- *    signed in on the same browser, or a Theta logout.
+ *    interaction the moment the two disagree — a different Turba account
+ *    signed in on the same browser, or a Turba logout.
  *  - Consent is remembered per (user, app) in `connected_app_consents`, not
  *    in the provider's session (`loadExistingGrant`).
  *  - Client secrets are checked against the stored verifier
@@ -126,7 +126,7 @@ function cookieKeys(): string[] {
   return ringKeyIds().map((kid) => purposeKey("oidc-cookie", kid).toString("base64url"));
 }
 
-// --- The Theta session is the login ------------------------------------------
+// --- The Turba session is the login ------------------------------------------
 
 /**
  * Who the request's `_t` session belongs to, as a `sub`, for the policy check
@@ -137,7 +137,7 @@ const thetaSessions = new WeakMap<IncomingMessage, string | null>();
 
 const thetaSessionCheck = new interactionPolicy.Check(
   "theta_session_changed",
-  "the Theta session has ended or belongs to another account",
+  "the Turba session has ended or belongs to another account",
   (ctx) => {
     const accountId = ctx.oidc.session?.accountId;
     // No provider session at all is the built-in `no_session` check's case.
@@ -159,7 +159,7 @@ function policy() {
 /**
  * The person's standing consent, as a grant the provider can use. Replaces
  * oidc-provider's default, which keeps grants in ITS session only — gone with
- * a cookie, and blind to a consent the person revoked in Theta.
+ * a cookie, and blind to a consent the person revoked in Turba.
  *
  * A grant just made by the consent interaction (`result.consent.grantId`) is
  * used as it is. Otherwise a live `connected_app_consents` row becomes a fresh

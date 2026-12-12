@@ -2071,7 +2071,7 @@ export async function requireMembership(
 
 /**
  * Validate the emoji and resolve a custom shortcode against the post's OWN
- * group. Danish messages kept verbatim from `Theta::ReactionManager` — they
+ * group. Danish messages kept verbatim from `Turba::ReactionManager` — they
  * reach the user.
  */
 async function resolveEmoji(

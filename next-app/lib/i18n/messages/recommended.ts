@@ -175,7 +175,7 @@ export default defineMessages({
     loadFailed: "The page could not be loaded.",
   },
   // Unreviewed Greenlandic (2026-11-05, OSO-1430), short on purpose: for the
-  // next oversaet.theta.dk round.
+  // next oversaet.turba.no round.
   kl: {
     title: "Inassut ima atorneqartarpoq",
     intro:

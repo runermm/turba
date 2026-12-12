@@ -27,7 +27,7 @@ import { openVerificationSheet } from "@/lib/verificationSheet";
 
 /**
  * A NEW MEMBER'S TWO WELCOME POSTS (Figma "Post card" 235:7870 and
- * "Recommended groups" 235:7609, 2026-11-30): "Kom godt i gang" from Theta
+ * "Recommended groups" 235:7609, 2026-11-30): "Kom godt i gang" from Turba
  * Teamet, with the member's own profile card and the MitID ask, and three
  * groups from Udforsk grupper's "Anbefalet" order.
  *
@@ -53,7 +53,7 @@ export function WelcomePosts({ profile, at }: { profile: UserProfile; at: string
   );
 }
 
-/** The θ on the brand colour: Theta Teamet's face, at a post author's 32px. */
+/** The θ on the brand colour: Turba Teamet's face, at a post author's 32px. */
 function TeamAvatar() {
   return (
     <span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center forced-colors:border forced-colors:border-[color:CanvasText]">
@@ -115,7 +115,7 @@ export function ProfileCard({ profile }: { profile: UserProfile }) {
           <Avatar url={profile.avatar.medium} name={profile.name ?? ""} alt="" size="full" />
         </div>
         <p className="text-base font-semibold text-foreground">{profile.name}</p>
-        {/* The profile's own badge (ProfileClient): "Bekræftet person", by MitID or by Theta. */}
+        {/* The profile's own badge (ProfileClient): "Bekræftet person", by MitID or by Turba. */}
         <VerifiedBadge person={profile} className="mt-1.5" />
         {bio && <p className="mt-2 text-sm text-foreground line-clamp-3 wrap-anywhere">{bio}</p>}
         {ask && <p className="mt-2 text-sm italic text-subtle-foreground">{ask}</p>}

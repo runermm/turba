@@ -4,8 +4,8 @@
  * both save through this.
  *
  * People type a bare host ("albumklubben.dk") as often as a URL, and a bare
- * host in an `href` is a path on Theta itself
- * (stage.theta.dk/begivenheder/albumklubben.dk). So it gets `https://` and is
+ * host in an `href` is a path on Turba itself
+ * (stage.turba.no/begivenheder/albumklubben.dk). So it gets `https://` and is
  * stored as `URL` spells it (a maps search's spaces encoded). Refused: any
  * scheme but http(s) (`javascript:`, `data:`, `mailto:`) and an e-mail
  * address, which `https://` would make a login name for the host.

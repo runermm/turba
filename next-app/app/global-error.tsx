@@ -19,7 +19,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
   return (
     <html lang="da">
       <head>
-        <title>{`${common.da.somethingWentWrong} | Theta`}</title>
+        <title>{`${common.da.somethingWentWrong} | Turba`}</title>
       </head>
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f3f4f6", color: "#111827" }}>
         <div style={{ maxWidth: 420, margin: "64px auto", padding: 32, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, textAlign: "center" }}>

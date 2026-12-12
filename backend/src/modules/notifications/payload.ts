@@ -15,7 +15,7 @@ import { EVENT_TYPE_IDS, NOTIFICATION_TYPES } from "./types.ts";
  * Everything a delivered notification says is decided here, once, and reused by
  * every transport: the web-push body, the Expo message, the single-notification
  * email and each row of a bundled one. That is how it worked in the plugin too
- * (`Theta::EmailSender` called `NotificationHandler.build_push_payload`), and
+ * (`Turba::EmailSender` called `NotificationHandler.build_push_payload`), and
  * it is the reason the email and the push never disagree about what happened.
  * One deliberate exception: an event push's second line, `eventPushLine`.
  *
@@ -117,7 +117,7 @@ export interface PushPayload {
   data: {
     url: string;
     notification_id: number;
-    /** Only when false: the bell will not list it, so show the push even to a member looking at Theta (OSO-1298). */
+    /** Only when false: the bell will not list it, so show the push even to a member looking at Turba (OSO-1298). */
     in_bell?: false;
     comm?: PushComm;
     media?: PushMedia;

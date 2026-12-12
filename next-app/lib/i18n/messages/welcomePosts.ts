@@ -2,17 +2,17 @@ import { defineMessages } from "../core";
 
 /**
  * The two welcome posts at a new member's sign-up in the feed (`WelcomePosts`):
- * "Kom godt i gang" from Theta Teamet, and "Anbefalede grupper". Danish from
+ * "Kom godt i gang" from Turba Teamet, and "Anbefalede grupper". Danish from
  * the Figma frames "Post card" and "Recommended groups" (2026-11-30).
  */
 export default defineMessages({
   da: {
-    team: "Theta Teamet",
+    team: "Turba Teamet",
     welcomeTitle: "Kom godt i gang",
     welcomeHello: (firstName: string | null) =>
       firstName
-        ? `Hej ${firstName} - velkommen til Theta. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.`
-        : "Hej og velkommen til Theta. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.",
+        ? `Hej ${firstName} - velkommen til Turba. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.`
+        : "Hej og velkommen til Turba. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.",
     welcomeMitid:
       "For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed. Dit navn fra MitID bruger vi kun, hvis du selv vælger det.",
     /** The profile card's ask, for what is still missing: both, the picture, or the bio. */
@@ -29,12 +29,12 @@ export default defineMessages({
     and: "og",
   },
   en: {
-    team: "The Theta Team",
+    team: "The Turba Team",
     welcomeTitle: "Get started",
     welcomeHello: (firstName) =>
       firstName
-        ? `Hi ${firstName} - welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily.`
-        : "Hi and welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily.",
+        ? `Hi ${firstName} - welcome to Turba. We recommend filling in your profile, so other members can recognise you more easily.`
+        : "Hi and welcome to Turba. We recommend filling in your profile, so other members can recognise you more easily.",
     welcomeMitid:
       "To take part in the groups, you need to confirm who you are with MitID. It means fewer fake profiles, one account per person, and peace of mind. We only use your name from MitID if you choose to.",
     profileAddBoth: "Add a photo and tell people a little about yourself",
@@ -48,7 +48,7 @@ export default defineMessages({
     and: "and",
   },
   kl: {
-    // Unreviewed Greenlandic: *Theta-mi sulisut* (Theta's staff).
+    // Unreviewed Greenlandic: *Theta-mi sulisut* (Turba's staff).
     team: "Theta-p sulisui",
     // Unreviewed Greenlandic: *aallartigit* as in feed's noGroupsIntro.
     welcomeTitle: "Ajunngitsumik aallartigit",

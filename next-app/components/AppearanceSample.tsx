@@ -16,7 +16,7 @@ import comments from "@/lib/i18n/messages/cComments";
  * made-up post read out between them is noise), and its link goes nowhere:
  * an `<a>` with no `href`, so the running-text link rules still draw it.
  *
- * Under the post, a comment's own "Reagér" and "Svar" (OSO-1339): Theta's
+ * Under the post, a comment's own "Reagér" and "Svar" (OSO-1339): Turba's
  * words, taken from where the real ones live, so a change of language shows
  * here as well as one of size or colour.
  */

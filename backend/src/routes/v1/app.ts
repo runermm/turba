@@ -172,7 +172,7 @@ export async function appApiRoutes(app: FastifyInstance): Promise<void> {
   appRoute(app, {
     method: "POST",
     url: "/notifications",
-    summary: "Ring the bell of Theta users by their sub.",
+    summary: "Ring the bell of Turba users by their sub.",
     handler: async (request, row) => {
       const input = parseBody(AppNotificationSchema, request.body);
       return notifyFromApp(row, input);

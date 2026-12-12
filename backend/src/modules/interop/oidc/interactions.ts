@@ -12,13 +12,13 @@ import { APP_SCOPE, oidcProvider, PERSON_SCOPES, pinIssuerOrigin } from "./provi
 
 /**
  * The interaction endpoints — where a sign-in request that needs a person
- * comes to Theta (contracts §3; the browser reaches them through Next's
+ * comes to Turba (contracts §3; the browser reaches them through Next's
  * `/oidc/:path*` rewrite, so they sit under the path oidc-provider scoped its
  * `_interaction` cookie to):
  *
- *   GET  /oidc/interaction/:uid           the provider redirects here. No Theta
+ *   GET  /oidc/interaction/:uid           the provider redirects here. No Turba
  *        session -> /login, back to /forbind/:uid after. A login step -> done
- *        with the Theta session, straight back to the provider. A consent step
+ *        with the Turba session, straight back to the provider. A consent step
  *        -> the consent page /forbind/:uid.
  *   GET  /oidc/interaction/:uid/app       which app is asking — for the login
  *        page, before anyone is signed in.
@@ -58,7 +58,7 @@ function signedInSub(request: FastifyRequest): string {
   return subForUser(request.requireUser().id);
 }
 
-/** Is this interaction a consent step for exactly the person now signed in to Theta? */
+/** Is this interaction a consent step for exactly the person now signed in to Turba? */
 function awaitsConsentFrom(interaction: Interaction, sub: string): boolean {
   return interaction.prompt.name === "consent" && interaction.session?.accountId === sub;
 }
@@ -112,7 +112,7 @@ export async function enterInteraction(
   const sub = subForUser(user.id);
   if (!awaitsConsentFrom(interaction, sub)) {
     // A login step, or a consent step left over from another account: the
-    // Theta session answers it. oidc-provider itself handles the case where
+    // Turba session answers it. oidc-provider itself handles the case where
     // its session belongs to someone else (it ends that session first).
     const returnTo = await finish(request, reply, { login: { accountId: sub } }, false);
     await reply.redirect(returnTo, 303);
@@ -148,7 +148,7 @@ function asksForAppScope(interaction: Interaction): boolean {
  * (`interop-admin disable app`). A consent page opened before the switch
  * then answers 404 like an unknown app, and "Tillad" writes no consent: the
  * provider would refuse the resumed sign-in anyway (its Client lookup no
- * longer finds the app), but nothing should be recorded for an app Theta is
+ * longer finds the app), but nothing should be recorded for an app Turba is
  * not talking to.
  */
 async function enabledApp(clientId: string) {
@@ -184,7 +184,7 @@ export async function interactionDetails(
   /**
    * The verifications label names the providers configured HERE ("f.eks.
    * DN-medlemskab" on an instance whose one provider is DN) — the registry is
-   * data, and no organisation's name is written into Theta's code.
+   * data, and no organisation's name is written into Turba's code.
    */
   const providerNames = requested.has("verifications")
     ? (await withData(ANONYMOUS, (ctx) => verificationsRepo.listProviders(ctx))).map((p) => p.shortName)
@@ -213,7 +213,7 @@ export interface InteractionAppBody {
 
 /**
  * Which app this sign-in is for, so the login page can say why the reader is
- * signing in ("Vores DN bruger Theta til at logge dig ind") rather than look
+ * signing in ("Vores DN bruger Turba til at logge dig ind") rather than look
  * like any other login. No session needed — the reader has none yet — but the
  * interaction cookie is: only the browser in the middle of this sign-in learns
  * the app, and only what the consent page would show it anyway.

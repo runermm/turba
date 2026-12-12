@@ -321,7 +321,7 @@ export async function applyInteropConfig(
 // --- Switching off and on ------------------------------------------------------
 
 /**
- * A DISABLED app or provider stops talking to the world, and Theta keeps
+ * A DISABLED app or provider stops talking to the world, and Turba keeps
  * everything it knows: nothing is deleted, and enabling it again restores it
  * as it was. What each gate does is in ./README.md ("Disabled and removed").
  * Idempotent: disabling twice keeps the first `disabled_at`.

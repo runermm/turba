@@ -1,7 +1,7 @@
 export type DeviceKind = "ios" | "android" | "desktop";
 
 /**
- * Which way to Theta suits this browser best: its app store on a phone or
+ * Which way to Turba suits this browser best: its app store on a phone or
  * tablet, the web app on a computer. iPadOS Safari says "Macintosh", so a Mac
  * with a touch screen is an iPad, which only the browser can tell (the server
  * passes no `maxTouchPoints` and takes it for a computer).

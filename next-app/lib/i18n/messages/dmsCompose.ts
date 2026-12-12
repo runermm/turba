@@ -41,9 +41,9 @@ export default defineMessages({
     searchFailed: (why: SearchFailure): string =>
       ({
         offline: "Ingen internetforbindelse",
-        theta: "Der er en fejl på Theta, beklager. Prøv venligst igen senere.",
+        theta: "Der er en fejl på Turba, beklager. Prøv venligst igen senere.",
         noAccess: "Du har ikke længere adgang til gruppen.",
-        signedOut: "Du er logget ud af Theta",
+        signedOut: "Du er logget ud af Turba",
       })[why],
     typeMore: "Vi fandt alt for mange resultater. Skriv venligst lidt mere af navnet, så vi kan snævre resultaterne ind",
 
@@ -53,7 +53,7 @@ export default defineMessages({
     // "Send som besked" for a post only its group can see (OSO-1532), when the
     // group's members cannot be offered: it failed to load, or you are not one.
     membersOnlyUnavailable: "Kun gruppens medlemmer kan se opslaget, og dem kan vi ikke finde lige nu. Prøv igen senere.",
-    // A `?del=` that is not one of Theta's own post or group addresses (OSO-1532).
+    // A `?del=` that is not one of Turba's own post or group addresses (OSO-1532).
     shareRefused: "Linket kan ikke deles herfra.",
 
     // From a post's "Skriv til deltagerne" (OSO-1047); `leftOut` did not fit.
@@ -92,9 +92,9 @@ export default defineMessages({
     searchFailed: (why) =>
       ({
         offline: "No internet connection",
-        theta: "Something went wrong on Theta, sorry. Please try again later.",
+        theta: "Something went wrong on Turba, sorry. Please try again later.",
         noAccess: "You no longer have access to the group.",
-        signedOut: "You're signed out of Theta",
+        signedOut: "You're signed out of Turba",
       })[why],
     typeMore: "We found far too many results. Please type a little more of the name so we can narrow them down",
 

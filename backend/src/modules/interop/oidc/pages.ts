@@ -7,7 +7,7 @@ import { BRAND, appUrl, escapeHtml } from "../../mail/templates.ts";
  * "Log ud" and its post-logout page, and a sign-in request that cannot go on.
  * Everything a person decides on (the consent page) is the Next page
  * `/forbind/[uid]`; these only inform, so they are plain server-rendered HTML
- * in the light Theta palette the mail templates already carry (`BRAND`).
+ * in the light Turba palette the mail templates already carry (`BRAND`).
  */
 
 function page(title: string, body: string): string {
@@ -17,7 +17,7 @@ function page(title: string, body: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(title)} · Theta</title>
+<title>${escapeHtml(title)} · Turba</title>
 <style>
   body { margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
          background: ${BRAND.page}; color: ${BRAND.text}; font-family: ${BRAND.font}; padding: 16px; box-sizing: border-box; }
@@ -39,8 +39,8 @@ function page(title: string, body: string): string {
  * RP-INITIATED LOGOUT, and why it does not ask. oidc-provider renders a
  * "do you want to sign out?" form here, with an xsrf token, and ends its own
  * session only on the POST. The person already chose "Log ud" in the app, and
- * logging out of the app ends nothing on Theta itself (the `_t` session is
- * Theta's, not the provider's), so there is nothing left to decide: the form
+ * logging out of the app ends nothing on Turba itself (the `_t` session is
+ * Turba's, not the provider's), so there is nothing left to decide: the form
  * submits itself, and the button is there for a browser without script.
  */
 export function logoutPage(form: string, clientName: string | undefined): string {

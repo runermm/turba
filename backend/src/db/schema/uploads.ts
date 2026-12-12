@@ -20,7 +20,7 @@ import { users } from "./users.ts";
  *
  * NOTE ON REAPING — deliberate divergence.
  * Discourse decides an upload is orphaned by scanning `upload_references`, a
- * polymorphic table every feature has to remember to write. Theta forgot it
+ * polymorphic table every feature has to remember to write. Turba forgot it
  * twice: profile and event cover images were reaped out from under live rows
  * (fixed in PR #108 by adding UploadReference.ensure_exist! calls after the
  * fact). Here there is no reference table at all. An upload is referenced by a

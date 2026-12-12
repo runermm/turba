@@ -199,7 +199,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
             letterSpacing: "-1px",
           }}
         >
-          Theta{/* i18n-ignore: the product name */}
+          Turba{/* i18n-ignore: the product name */}
         </div>
       </div>
     </div>,

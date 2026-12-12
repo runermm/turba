@@ -23,7 +23,7 @@ const CHIP = "rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foregroun
  * where it is and who wrote it, what was reported (the copy taken with the
  * report, cut at six lines with "Vis mere"), its pictures as they are now
  * (thumbnails that open the lightbox, with what each is said to show), the
- * reports newest first, and Theta's verdict.
+ * reports newest first, and Turba's verdict.
  */
 export function ReportedContentCard({ item }: { item: AdminReportedContent }) {
   const t = useT(m);

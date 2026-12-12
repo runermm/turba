@@ -83,9 +83,9 @@ export async function contentReportRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Anmeld et opslag eller en kommentar til Theta som ulovligt indhold.",
+    summary: "Anmeld et opslag eller en kommentar til Turba som ulovligt indhold.",
     description:
-      "OSO-1594. Goes to Theta's site admins (`GET /admin/content-reports`), " +
+      "OSO-1594. Goes to Turba's site admins (`GET /admin/content-reports`), " +
       "never to the group's admins or moderators, who are told nothing, and " +
       "the operator's next morning mail lists the category without the " +
       "content. Anybody signed " +
@@ -166,7 +166,7 @@ export async function contentReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/content-reports",
     visibility: STAFF,
     tier: "internal",
-    summary: "Thetas kø af opslag og kommentarer anmeldt som ulovligt indhold.",
+    summary: "Turbas kø af opslag og kommentarer anmeldt som ulovligt indhold.",
     description:
       "Site admins only (OSO-1594). One item per reported post or comment, " +
       "with every report on it newest first, filtered by `state` (`open` by " +
@@ -199,18 +199,18 @@ export async function contentReportRoutes(app: FastifyInstance): Promise<void> {
 
   /**
    * THE STAFF'S VERDICTS (OSO-1595, modules/moderation/staff-removal.ts).
-   * `hide` and `delete` remove the content as Theta's, close every pending
+   * `hide` and `delete` remove the content as Turba's, close every pending
    * report it covers (for a root, its whole thread), and tell the author (bell
    * and email), the group's admins and moderators, and each reporter.
    * `dismiss` closes the reports on that content and tells the reporters.
-   * `unhide` undoes Theta's hide and tells nobody. Already in that state is a
+   * `unhide` undoes Turba's hide and tells nobody. Already in that state is a
    * `409`. Each answers with the report as the queue now shows it.
    */
   const verdicts = [
-    { path: "hide", summary: "Skjul anmeldt indhold som Theta." },
-    { path: "delete", summary: "Slet anmeldt indhold som Theta." },
+    { path: "hide", summary: "Skjul anmeldt indhold som Turba." },
+    { path: "delete", summary: "Slet anmeldt indhold som Turba." },
     { path: "dismiss", summary: "Afvis en anmeldelse af ulovligt indhold." },
-    { path: "unhide", summary: "Vis indhold, Theta har skjult, igen." },
+    { path: "unhide", summary: "Vis indhold, Turba har skjult, igen." },
   ] as const;
   for (const verdict of verdicts) {
     defineRoute(app, {
@@ -221,13 +221,13 @@ export async function contentReportRoutes(app: FastifyInstance): Promise<void> {
       summary: verdict.summary,
       description:
         "Site admins only (OSO-1595). `hide`/`delete`: the content is removed " +
-        "as Theta's (the group's moderators can neither read nor restore it), " +
+        "as Turba's (the group's moderators can neither read nor restore it), " +
         "every pending report it covers is closed (a root's covers its " +
         "thread), the group's own pending flags on it are closed, and the " +
         "author, the group's admins and moderators and each reporter are told. " +
         "The note goes to the author and the group, never to a reporter. " +
         "`dismiss`: the reports of that content are closed and the reporters " +
-        "told. `unhide`: Theta's hide is undone, nobody is told. `409` when " +
+        "told. `unhide`: Turba's hide is undone, nobody is told. `409` when " +
         "the content is already in that state.",
       schema: { params: ReportIdParams, body: StaffVerdictBodySchema },
       response: { data: AdminContentReportSchema },

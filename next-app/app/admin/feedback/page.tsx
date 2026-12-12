@@ -550,7 +550,7 @@ function ReplyForm({
 
   return (
     <div className="rounded-lg border border-border p-3 space-y-3">
-      {/* The reply goes FROM the Theta identity with the acting admin's own
+      {/* The reply goes FROM the Turba identity with the acting admin's own
           address as Reply-To — the server knows both, so the configured
           `reply_to` the legacy payload shipped is gone. */}
       <p className="text-xs text-subtle-foreground">

@@ -5,9 +5,9 @@ import m from "@/lib/i18n/messages/auth";
 import { ThetaMark } from "@/components/ThetaMark";
 
 /**
- * WHAT THETA IS, BESIDE THE LOGIN (Figma "Theta — Opslagskort", Login,
- * 2026-11-27): the mark and "Theta", the pink headline, then three points with
- * an icon each — who owns it (an outline of Denmark), what you can do (Theta's group icon),
+ * WHAT THETA IS, BESIDE THE LOGIN (Figma "Turba — Opslagskort", Login,
+ * 2026-11-27): the mark and "Turba", the pink headline, then three points with
+ * an icon each — who owns it (an outline of Denmark), what you can do (Turba's group icon),
  * and that it is still being built (the feedback bulb, as in the header).
  *
  * Desktop draws it on the grey half, left-aligned with an intro line under
@@ -25,15 +25,15 @@ export function Pitch({ compact = false }: { compact?: boolean }) {
     // screen spreads them: brand at the top, points in the middle, buttons last.
     <div className={compact ? "contents" : "flex w-full max-w-[460px] flex-col gap-6"}>
       <div data-backdrop-quiet className={compact ? "flex w-full flex-col items-center gap-[clamp(10.5px,calc(10.5px_+_(100svh_-_700px)_*_0.0458),16px)] text-center" : "flex flex-col gap-3"}>
-        {/* The wordmark, not the page's h1: that is the form's "Log ind på Theta" (WCAG 1.3.1). */}
+        {/* The wordmark, not the page's h1: that is the form's "Log ind på Turba" (WCAG 1.3.1). */}
         <p className="flex items-center gap-1">
           <ThetaMark width={24} height={24} className={compact ? "size-[clamp(21px,calc(21px_+_(100svh_-_700px)_*_0.025),24px)]" : "size-6"} />
           <span className="font-display text-base leading-[22px] tracking-[-0.02em] text-foreground">
-            Theta{/* i18n-ignore: the product name */}
+            Turba{/* i18n-ignore: the product name */}
           </span>
         </p>
         {/* A phone's first screen has no form in sight, so its headline is the page's h1
-            there; beside the desktop's form, whose "Log ind på Theta" is, it is text. */}
+            there; beside the desktop's form, whose "Log ind på Turba" is, it is text. */}
         <Headline className={`font-display text-[32px] text-accent [text-wrap:balance] ${compact ? "leading-[1.18]" : "leading-[1.15]"}`}>
           {t.pitchHeadline(<br aria-hidden />)}
         </Headline>
@@ -59,7 +59,7 @@ function Point({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   );
 }
 
-/** One of Theta's line icons at the pitch's 24px. */
+/** One of Turba's line icons at the pitch's 24px. */
 function Glyph({ children }: { children: ReactNode }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block text-foreground">

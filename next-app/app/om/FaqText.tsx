@@ -67,7 +67,7 @@ function inline(text: string): ReactNode[] {
 /** `->` as an arrow, with one space either side. */
 const arrows = (text: string) => text.replace(/\s*->\s*/g, " → ");
 
-/** Theta's own pages through the router (and so a Native screen in the app); the rest as plain links. */
+/** Turba's own pages through the router (and so a Native screen in the app); the rest as plain links. */
 function FaqLink({ href, children }: { href: string; children: ReactNode }) {
   if (href.startsWith("/")) {
     return (

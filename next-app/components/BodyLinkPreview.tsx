@@ -18,7 +18,7 @@ import { ThetaShareCard, isDrawableLinkPreview } from "./LinkPreviewCard";
  * author saw in the composer, because both go through the same resolver.
  *
  * Renders NOTHING when the link cannot be previewed, including when the target
- * is a Theta thing this reader may not see. The anchor is still in the body, so
+ * is a Turba thing this reader may not see. The anchor is still in the body, so
  * they keep the link — they just do not get told what is behind it.
  *
  * IT OWNS ITS OWN TOP MARGIN, so that "nothing" really is nothing. The spacing

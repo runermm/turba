@@ -2,7 +2,7 @@ import { z } from "zod";
 import { UserSummarySchema } from "./user.ts";
 
 /**
- * A resolved preview of a link that points back into Theta.
+ * A resolved preview of a link that points back into Turba.
  *
  * TWO KINDS, ONE ENDPOINT, FOR DIFFERENT REASONS. An external link is here so
  * that Expo has something to call — it has no Next.js route, which is exactly
@@ -73,7 +73,7 @@ export const EventPreviewSchema = z.strictObject({
  *
  * Pasted into the app it used to fall through to the external crawler, which
  * fetched the landing page and read the SITE-WIDE OpenGraph tags off it — so
- * every invitation card in every conversation read "Theta / Find dit
+ * every invitation card in every conversation read "Turba / Find dit
  * fællesskab" and named neither the group nor the invitation (OSO-456).
  *
  * THE GROUP NAME IS ALL IT CARRIES, and that is not a narrowing for tidiness.

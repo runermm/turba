@@ -818,7 +818,7 @@ export async function ownEmojiPage(
 /**
  * THE TWO COLUMNS THAT DECIDE WHO MAY ADD AN EMOJI, and nothing else.
  *
- * `Theta::CustomEmojisController#ensure_can_add_emojis` asks two questions of
+ * `Turba::CustomEmojisController#ensure_can_add_emojis` asks two questions of
  * the group row: is the feature on, and is adding restricted to admins. The
  * alternative to this function is `groupsRepo.findGroupById` inside every
  * emoji route, which pulls the full group with its six counter subqueries to
@@ -928,7 +928,7 @@ export async function isGroupAdmin(
  *
  * SHARED ON PURPOSE: DM message reactions (`src/routes/dms.ts`) write the same
  * rows. Call this from there rather than repeating the upsert — the plugin's
- * `Theta::EmojiFrequency.record!` was already the one thing the two reaction
+ * `Turba::EmojiFrequency.record!` was already the one thing the two reaction
  * managers shared, and that is the right shape.
  *
  * Only ever called on ADDING a reaction, never on removing one: the row is a

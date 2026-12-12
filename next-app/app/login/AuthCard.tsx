@@ -8,9 +8,9 @@ import { BUTTON_EDGE } from "@/components/ui/forcedColors";
 import { PAGE_TITLE } from "@/components/ui/PageHeader";
 
 /**
- * THE SIGN-IN STEPS' FRAME (Figma "Theta — Opslagskort", "Check email",
+ * THE SIGN-IN STEPS' FRAME (Figma "Turba — Opslagskort", "Check email",
  * 2026-11-27): one centred column on the page's own white — a round back
- * button, the small "Theta" in the brand violet, then the step's own
+ * button, the small "Turba" in the brand violet, then the step's own
  * heading, text and form. Every sign-in screen after the first uses it: the
  * code from the mail, the mail link's page, a forgotten or new password, a new
  * account. The first screen, `/login`, is the split one (`AuthSplit`).
@@ -126,14 +126,14 @@ export function stepSlides(): boolean {
 
 export type AuthBackTarget = { href: string; onClick?: (e: MouseEvent<HTMLAnchorElement>) => void } | { onClick: () => void };
 
-/** The back button and the small "Theta" over a step's heading: `AuthCard`'s, and `/login`'s own once it leaves the split. */
+/** The back button and the small "Turba" over a step's heading: `AuthCard`'s, and `/login`'s own once it leaves the split. */
 export function AuthStepHead({ back, className }: { back?: AuthBackTarget; className?: string }) {
   return (
     <div className={className}>
       {back && <AuthBack target={back} />}
       {/* The wordmark, not the page's h1: that is the step's own heading, which says what the page is for (WCAG 1.3.1). */}
       <p className={`${AUTH_SMALL_WORDMARK} mb-2`} style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}>
-        Theta{/* i18n-ignore: the product name */}
+        Turba{/* i18n-ignore: the product name */}
       </p>
     </div>
   );
@@ -169,7 +169,7 @@ export function AuthBack({ target, label }: { target: AuthBackTarget; label?: st
 const AUTH_BACK =
   "mb-12 flex size-11 items-center justify-center rounded-full border-2 border-background bg-muted text-foreground hover:bg-border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring forced-colors:border-[color:ButtonText]";
 
-/** "Theta" small, in the brand violet — the brand over a step (Neureal 16/22, as the frame). */
+/** "Turba" small, in the brand violet — the brand over a step (Neureal 16/22, as the frame). */
 export const AUTH_SMALL_WORDMARK =
   "w-fit text-base leading-[22px] tracking-[-0.02em] text-primary forced-colors:text-[color:CanvasText]";
 
@@ -181,14 +181,14 @@ export const AUTH_INTRO = "mt-2 text-sm font-normal text-foreground";
 /** A space between 40px and 12px, the first thing to give (`CenteredCard`). */
 export const ROOM = "shrink-[4] basis-10 min-h-3 max-h-10 w-full";
 
-/* THE SIGN-IN PAGES' CONTROLS — Theta's `Button` and `Input` (components/ui),
+/* THE SIGN-IN PAGES' CONTROLS — Turba's `Button` and `Input` (components/ui),
    at the 44px height the frames draw. Class strings, for the forms that build
    their own buttons (a link styled as one, a submit with a spinner). */
 const CONTROL =
   "w-full h-11 px-4 inline-flex items-center justify-center gap-2 rounded-control text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 /** The main action: primary, "Log ind". */
 export const buttonClass = `${CONTROL} bg-primary-solid text-primary-solid-foreground hover:bg-primary-solid-hover ${BUTTON_EDGE}`;
-/** A choice beside it: outline, "Ny på Theta? Opret konto". */
+/** A choice beside it: outline, "Ny på Turba? Opret konto". */
 export const secondaryButtonClass = `${CONTROL} border border-border text-foreground hover:bg-muted`;
 /** The quietest: ghost, "Få tilsendt engangskode". */
 export const ghostButtonClass = `${CONTROL} text-foreground hover:bg-muted`;

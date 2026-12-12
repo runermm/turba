@@ -19,7 +19,7 @@ import { openVerificationSheet } from "@/lib/verificationSheet";
  * `/invitationer/[token]`, and the open link, `/invitationer/link/[token]` —
  * stand under the ordinary header, which says who you are signed in as (or
  * offers "Opret konto" and "Log ind"), so the page no longer does. No card and
- * no ident: the header carries the mark. Figma: "Theta — Updates", 427:15814 …
+ * no ident: the header carries the mark. Figma: "Turba — Updates", 427:15814 …
  * 427:16115.
  *
  * `InvitationShell` is the page's column, for every state of both pages, so a

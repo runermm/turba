@@ -35,7 +35,7 @@ const IdParam = z.object({ id: z.coerce.number().int().positive() });
 
 /** `theta-data-2026-09-24.zip` — the day it was built, in Danish time. */
 const downloadName = (at: Date | null) =>
-  `theta-data-${new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(at ?? new Date())}.zip`;
+  `theta-data-${new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Oslo" }).format(at ?? new Date())}.zip`;
 
 export async function dataExportRoutes(app: FastifyInstance): Promise<void> {
   defineRoute(app, {

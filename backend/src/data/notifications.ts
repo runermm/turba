@@ -2305,7 +2305,7 @@ async function sealDmExcerpt(
  * OPEN THE DM EXCERPTS ON A PAGE OF NOTIFICATIONS, in one key fetch.
  *
  * `onUnavailable: "drop"` is the bell's: OpenBao being down must not take the
- * bell with it (DM spec §5, "the rest of Theta works"), so a sealed excerpt
+ * bell with it (DM spec §5, "the rest of Turba works"), so a sealed excerpt
  * is left out and the row renders without a preview. The push and mail jobs
  * and the data export pass "throw" — they fail and are retried.
  *
@@ -3636,7 +3636,7 @@ function digestNotBlocked(viewerId: number, authorId: SQLWrapper, isAnonymous?: 
  * Runs as the USER (`withData({id: userId})`), not as the system — so the
  * digest is filtered by the very same visibility predicate and the very same
  * RLS policies as the feed the user would see if they opened the app. That is
- * the property the old digest achieved by routing through `Theta::FeedQuery`,
+ * the property the old digest achieved by routing through `Turba::FeedQuery`,
  * stated here as a rule rather than as a happy accident of which query object
  * got reused.
  */
@@ -4043,7 +4043,7 @@ export async function digestEventsFor(
  * (`coalesce(ends_at, starts_at)`, the end when it has one) or was soft-deleted
  * (a hard delete cascades). Returns how many went, so the nightly
  * `runPurgeExpiredDataJob` can loop until a short batch. The e-mails are a
- * copy of a list kept outside Theta; nothing reads them after the event.
+ * copy of a list kept outside Turba; nothing reads them after the event.
  *
  * Raw SQL by `ctid`: the table has no surrogate id, and the batch must be a
  * bounded subquery so the first run over a backlog holds no lock for long.

@@ -6,7 +6,7 @@
  * A cover may be zoomed out until the whole picture fits inside the frame;
  * the bands it leaves are filled with one of these, and the saved JPEG with
  * it. White first, as the default: the page a cover sits on. Then black, and
- * Theta's Deep Violet and its light tint (`--primary`, `--primary-muted`).
+ * Turba's Deep Violet and its light tint (`--primary`, `--primary-muted`).
  * The names are `cImage`'s `fillName`.
  */
 export type CoverFillKey = "white" | "black" | "indigo" | "lightIndigo";

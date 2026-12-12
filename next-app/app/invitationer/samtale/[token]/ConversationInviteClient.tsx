@@ -32,7 +32,7 @@ import auth from "@/lib/i18n/messages/auth";
  *   signed in  -> "Gå med i samtalen", then into the chat. Already in it:
  *                 straight there (D6). Not verified: it says so first, the
  *                 seat is kept, and MitID from here ends in the chat (D7, D18).
- *   a guest    -> "Log ind på Theta" (and come back here), or "Ny på Theta?
+ *   a guest    -> "Log ind på Turba" (and come back here), or "Ny på Turba?
  *                 Opret konto": the ordinary open sign-up, which joins the
  *                 chat through this link once the account exists
  *                 (`/login/opret-konto?samtale=…`).

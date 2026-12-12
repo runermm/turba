@@ -23,7 +23,7 @@ export const NewsItemSchema = z
      *  join and a source it does not recognise can simply be skipped. */
     sourceId: z.string(),
     /** The article. This is what gets pasted into a post when somebody shares
-     *  it, and the only thing about the article Theta ever republishes in
+     *  it, and the only thing about the article Turba ever republishes in
      *  full. */
     url: z.string(),
     title: z.string(),

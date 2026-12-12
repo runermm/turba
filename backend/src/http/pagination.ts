@@ -36,7 +36,7 @@ import { z } from "zod";
  * allowed to be optimistic on an exact boundary — the client simply fetches one
  * empty page.
  *
- * DEFAULT PER-PAGE IS 20 (`Theta::FeedQuery::DEFAULT_PER_PAGE`). `?per_page=`
+ * DEFAULT PER-PAGE IS 20 (`Turba::FeedQuery::DEFAULT_PER_PAGE`). `?per_page=`
  * is honoured only where the frontend actually sends it (`getSubGroups`), and
  * is capped.
  *

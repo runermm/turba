@@ -28,10 +28,10 @@ export default function SignInPage() {
  * back to the page the reader came from, the form, and back to that page once
  * signed in. Every "Log ind" a page draws for a signed-out reader comes here
  * (`loginHref`), the header's included. `/login` is the welcome screen, with
- * the pitch, for somebody who opens Theta from nothing.
+ * the pitch, for somebody who opens Turba from nothing.
  *
  * The form is `/login`'s own (`LoginCard`): password, a code by mail, and
- * "Glemt adgangskode". Its "Ny på Theta? Opret konto" is the page's own
+ * "Glemt adgangskode". Its "Ny på Turba? Opret konto" is the page's own
  * sign-up — an invitation's, when the page was one (`signUpHref`).
  */
 function SignIn() {
@@ -42,7 +42,7 @@ function SignIn() {
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
   const to = safeRedirect(redirect);
-  // Sent here by an app signing the reader in with Theta: say so.
+  // Sent here by an app signing the reader in with Turba: say so.
   const app = useConnectingApp(redirect);
   // Back to the page the reader came from: the browser's own Back when that
   // is where they came from (`useStepBack`), else a link to it.

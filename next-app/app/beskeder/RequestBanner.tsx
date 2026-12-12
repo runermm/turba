@@ -135,7 +135,7 @@ function SenderFacts({ context }: { context: NonNullable<Conversation["senderCon
             {t.mitIdVerified}
           </span>
         ) : context.thetaVerified ? (
-          // OSO-1577: verified by Theta in a meeting. MitID wins when a sender has both.
+          // OSO-1577: verified by Turba in a meeting. MitID wins when a sender has both.
           <span className="inline-flex items-center rounded-full bg-primary-muted/50 px-1.5 py-0.5 font-medium text-primary-muted-foreground">
             {tg.verifiedByTheta}
           </span>

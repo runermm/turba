@@ -44,7 +44,7 @@ export default defineMessages({
     andJoined: (groups) => ` and have joined ${groups}`,
     and: "and",
     failedCancelled: "You cancelled the confirmation. You can try again whenever you like.",
-    failedTaken: "The membership is already linked to another Theta account.",
+    failedTaken: "The membership is already linked to another Turba account.",
     failedOther: "The confirmation did not work. Please try again shortly.",
     dismiss: "Close message",
     badgeTitle: (shortName) => `Confirmed by ${shortName}`,

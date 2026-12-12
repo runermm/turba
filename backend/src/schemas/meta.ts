@@ -90,7 +90,7 @@ export const PlatformPolicySchema = z
     /**
      * The `popular` sort, in words, because §1.4 makes the formula
      * server-owned: named sorts, not composed ones. Discourse's `views` term
-     * is gone (quirk C7) — it counted topic impressions no Theta surface ever
+     * is gone (quirk C7) — it counted topic impressions no Turba surface ever
      * displayed.
      */
     popularSortFormula: z.string(),

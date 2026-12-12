@@ -17,7 +17,7 @@ import { ANONYMOUS_DISPLAY_NAME } from "../../lib/anonymous.ts";
 /**
  * THETA'S STAFF DECIDE A REPORT OF ILLEGAL CONTENT (OSO-1595).
  *
- * A post or comment reported to Theta (`POST /posts/{id}/reports`, OSO-1594)
+ * A post or comment reported to Turba (`POST /posts/{id}/reports`, OSO-1594)
  * is hidden, deleted or left as it is, from `/admin/reports`. The design,
  * decided with Niels on 2026-12-07:
  *
@@ -33,7 +33,7 @@ import { ANONYMOUS_DISPLAY_NAME } from "../../lib/anonymous.ts";
  *  · THE AUTHOR IS TOLD FIRST, before the removal, so the excerpt is the text
  *    acted on: a bell row (the decision page reads it) and an email of its
  *    own, sent at once whatever their settings say. Never who reported.
- *  · THE GROUP'S ADMINS AND MODERATORS ARE TOLD that Theta acted in their
+ *  · THE GROUP'S ADMINS AND MODERATORS ARE TOLD that Turba acted in their
  *    group: the author's name, the category and the note, never the content.
  *
  * Every write past RLS goes through a SECURITY DEFINER function that checks
@@ -59,12 +59,12 @@ export async function removeReportedContent(
 ): Promise<void> {
   const report = await reportOr404(ctx, input.reportId);
   const state = (await contentReportsRepo.staffPostStates(ctx, [report.postId])).get(report.postId);
-  // Gone with its group, deleted, or already Theta's: nothing left to decide.
+  // Gone with its group, deleted, or already Turba's: nothing left to decide.
   if (!state || state.deletedAt) {
     throw new Problem("conflict", { message: "Indholdet er allerede slettet." });
   }
   if (input.action === "hidden" && state.staffHiddenAt) {
-    throw new Problem("conflict", { message: "Indholdet er allerede skjult af Theta." });
+    throw new Problem("conflict", { message: "Indholdet er allerede skjult af Turba." });
   }
 
   const isComment = report.kind === "comment";
@@ -125,7 +125,7 @@ export async function removeReportedContent(
     ctx,
     report.postId,
     input.action,
-    `Skjult af Theta: ${categoryDa}`,
+    `Skjult af Turba: ${categoryDa}`,
   );
   if (!changed) throw new Problem("conflict", { message: "Indholdet er allerede fjernet." });
 
@@ -152,11 +152,11 @@ export async function dismissReport(
   await tellReporters(ctx, closed, false);
 }
 
-/** Undo Theta's hide. The reports stay closed and nobody is notified. */
+/** Undo Turba's hide. The reports stay closed and nobody is notified. */
 export async function unhideReportedContent(ctx: DataContext, input: { reportId: number }): Promise<void> {
   const report = await reportOr404(ctx, input.reportId);
   if (!(await contentReportsRepo.staffUnhidePost(ctx, report.postId))) {
-    throw new Problem("conflict", { message: "Indholdet er ikke skjult af Theta." });
+    throw new Problem("conflict", { message: "Indholdet er ikke skjult af Turba." });
   }
 }
 

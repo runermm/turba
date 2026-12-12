@@ -26,7 +26,7 @@ import { Loader } from "@/components/ui/Loading";
  * link — who is not necessarily the person whose address they typed. A
  * password accepted there would be a credential a stranger chose for an
  * account bound to somebody else's address: they wait for you to click the
- * genuine mail Theta sends you, and then they own the account.
+ * genuine mail Turba sends you, and then they own the account.
  *
  * So the mail is the proof and this page is the credential. Everyone who
  * reaches it has demonstrated the one thing the form could not: they read that

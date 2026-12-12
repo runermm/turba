@@ -7,7 +7,7 @@ export default defineMessages({
     followPublicOnly: "Du kan kun følge offentlige grupper.",
     followMember: "Du er medlem af gruppen og får allerede alt fra den.",
     /** OSO-1527: one open report per person per group. */
-    groupReportDuplicate: "Du har allerede anmeldt gruppen. Thetas team kigger på det.",
+    groupReportDuplicate: "Du har allerede anmeldt gruppen. Turbas team kigger på det.",
     memberToPost: "Du skal være medlem af gruppen for at skrive et opslag.",
     groupNotFound: "Gruppen blev ikke fundet.",
     onlyParentAdminsCreateSubgroups:
@@ -71,7 +71,7 @@ export default defineMessages({
     noRightToInvite: "Du kan ikke invitere til denne gruppe.",
     userExpelled: "Denne person er bortvist fra gruppen. Kun en administrator kan invitere vedkommende igen.",
     tooManyInvitations: (max: number) =>
-      `Du kan højst sende ${max} invitationer i timen. Grænsen er der, så ingen kan bruge Theta til at sende spam. Prøv igen om en time.`,
+      `Du kan højst sende ${max} invitationer i timen. Grænsen er der, så ingen kan bruge Turba til at sende spam. Prøv igen om en time.`,
     emailOrPerson: "Angiv enten en e-mailadresse eller en person.",
     userBanned: "Denne bruger er udelukket fra gruppen.",
     userAlreadyMember: "Denne bruger er allerede medlem af gruppen.",
@@ -89,7 +89,7 @@ export default defineMessages({
     onlyAdminsDeleteGroupChat: "Kun gruppens administratorer kan slette gruppechatten.",
     groupChatInCall: "Der er et opkald i gruppechatten lige nu. Gruppechatten kan slettes, når det er slut.",
     /** Personal invitation links (OSO-454). */
-    cannotInvite: "Du kan ikke invitere nye folk til Theta lige nu.",
+    cannotInvite: "Du kan ikke invitere nye folk til Turba lige nu.",
     recommendOwnGroupsOnly: "Du kan kun anbefale grupper, du selv er medlem af.",
     descriptionTooLong: (n: number) => `Beskrivelsen kan højst være ${n.toLocaleString("da-DK")} tegn.`,
     /** OSO-594, a sidebar card under "Om". */
@@ -101,7 +101,7 @@ export default defineMessages({
   en: {
     followPublicOnly: "You can only follow public groups.",
     followMember: "You're a member of the group and already get everything from it.",
-    groupReportDuplicate: "You've already reported this group. Theta's team is looking at it.",
+    groupReportDuplicate: "You've already reported this group. Turba's team is looking at it.",
     memberToPost: "You need to be a member of the group to write a post.",
     groupNotFound: "Group not found.",
     onlyParentAdminsCreateSubgroups:
@@ -162,7 +162,7 @@ export default defineMessages({
     noRightToInvite: "You can't invite people to this group.",
     userExpelled: "This person was removed from the group. Only an admin can invite them again.",
     tooManyInvitations: (max: number) =>
-      `You can send at most ${max} invitations an hour. The limit is there so nobody can use Theta to send spam. Try again in an hour.`,
+      `You can send at most ${max} invitations an hour. The limit is there so nobody can use Turba to send spam. Try again in an hour.`,
     emailOrPerson: "Provide either an email address or a person.",
     userBanned: "This user is banned from the group.",
     userAlreadyMember: "This user is already a member of the group.",
@@ -178,7 +178,7 @@ export default defineMessages({
     onlyAdminsGroupChat: "Only the group's admins can turn on the group chat.",
     onlyAdminsDeleteGroupChat: "Only the group's admins can delete the group chat.",
     groupChatInCall: "There's a call in the group chat right now. The group chat can be deleted once it has ended.",
-    cannotInvite: "You can't invite new people to Theta right now.",
+    cannotInvite: "You can't invite new people to Turba right now.",
     recommendOwnGroupsOnly: "You can only recommend groups you're a member of yourself.",
     descriptionTooLong: (n) => `The description can be at most ${n.toLocaleString("en-GB")} characters.`,
     sidebarCardTitleRequired: "Every card needs a title.",
@@ -252,7 +252,7 @@ export default defineMessages({
     noRightToInvite: "Eqimattamut uunga qaaqqusisinnaanngilatit.",
     userExpelled: "Inuk una eqimattamit peersinneqarsimavoq. Aqutsisup kisimi qaaqqoqqissinnaavaa.",
     tooManyInvitations: (max: number) =>
-      `Nalunaaquttap akunneranut annerpaamik qaaqqusissutit ${max} nassiussinnaavatit. Killiliineq pissuteqarpoq Theta spam-inik nassiussinermut atorneqaqqunagu. Nalunaaquttap akunnera ataaseq qaangiuppat misileeqqigit.`,
+      `Nalunaaquttap akunneranut annerpaamik qaaqqusissutit ${max} nassiussinnaavatit. Killiliineq pissuteqarpoq Turba spam-inik nassiussinermut atorneqaqqunagu. Nalunaaquttap akunnera ataaseq qaangiuppat misileeqqigit.`,
     emailOrPerson: "E-mail imaluunniit inuk taaguk.",
     userBanned: "Atuisoq una eqimattamit anisitaanikuuvoq.",
     userAlreadyMember: "Atuisoq una eqimattani ilaasortaareerpoq.",

@@ -2,7 +2,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { appUrl } from "../mail/templates.ts";
 
 /**
- * SIGNED EVENTS between Theta and the systems it is connected to: a
+ * SIGNED EVENTS between Turba and the systems it is connected to: a
  * CloudEvents 1.0 body in structured mode, and
  *
  *   X-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>

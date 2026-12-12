@@ -4,7 +4,7 @@ import { FeedbackFaqPage } from "./FeedbackFaqPage";
 
 /**
  * OFTE STILLEDE SPØRGSMÅL: the feedback members write most often, answered, in the
- * shape of Om Theta's questions. The header's bulb offers it beside Giv
+ * shape of Om Turba's questions. The header's bulb offers it beside Giv
  * feedback. Danish metadata for crawlers, as /om; the tab title follows the
  * reader's language (`FeedbackFaqPage`).
  */
@@ -16,7 +16,7 @@ export const metadata: Metadata = (() => {
     openGraph: {
       title: t.pageTitle,
       description: t.description,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: ["/opengraph-image"],
     },

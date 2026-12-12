@@ -1,7 +1,7 @@
 import { defineMessages } from "../lib/i18n.ts";
 
 /**
- * Theta as an OIDC provider (src/modules/interop/oidc): what a scope lets an
+ * Turba as an OIDC provider (src/modules/interop/oidc): what a scope lets an
  * app see, as the consent page lists it, and the provider's own small pages —
  * logging out of an app, and a sign-in request that cannot go on.
  */
@@ -32,12 +32,12 @@ export default defineMessages({
     verificationRequired: (provider: string) => `Gruppen kræver medlemskab af ${provider}.`,
     verificationNotFound: "Du har ingen bekræftelse fra den udbyder.",
     logoutTitle: "Logger ud …",
-    logoutBody: (app: string) => `Du bliver logget ud af ${app}. Du er stadig logget ind på Theta.`,
+    logoutBody: (app: string) => `Du bliver logget ud af ${app}. Du er stadig logget ind på Turba.`,
     logoutButton: "Fortsæt",
     loggedOutTitle: "Du er logget ud",
     loggedOutBody: (app: string) => `Du er logget ud af ${app}.`,
     anApp: "appen",
-    backToTheta: "Gå til Theta",
+    backToTheta: "Gå til Turba",
     errorTitle: "Det lykkedes ikke at logge ind",
     errorInvalid:
       "Login-forespørgslen var ugyldig. Gå tilbage til den tjeneste, du kom fra, og prøv igen.",
@@ -78,12 +78,12 @@ export default defineMessages({
     verificationRequired: (provider) => `The group requires a membership of ${provider}.`,
     verificationNotFound: "You have no verification from that provider.",
     logoutTitle: "Signing out …",
-    logoutBody: (app) => `You are being signed out of ${app}. You are still signed in to Theta.`,
+    logoutBody: (app) => `You are being signed out of ${app}. You are still signed in to Turba.`,
     logoutButton: "Continue",
     loggedOutTitle: "You are signed out",
     loggedOutBody: (app) => `You are signed out of ${app}.`,
     anApp: "the app",
-    backToTheta: "Go to Theta",
+    backToTheta: "Go to Turba",
     errorTitle: "Signing in did not work",
     errorInvalid: "The sign-in request was invalid. Go back to the service you came from and try again.",
     errorExpired: "The sign-in request has expired. Go back to the service you came from and try again.",

@@ -19,7 +19,7 @@ const da = {
   description:
     "Korte guides med billeder: find grupper, opret en gruppe, inviter folk, opret en begivenhed, start en gruppebesked og en chat for gruppen, og bliv verificeret.",
   intro:
-    "Syv korte guides til det, de fleste gør først på Theta. Vælg, om du bruger Theta på computeren eller i appen, så passer billederne til det, du ser.",
+    "Syv korte guides til det, de fleste gør først på Turba. Vælg, om du bruger Turba på computeren eller i appen, så passer billederne til det, du ser.",
   platformLabel: "Vis vejledningen for",
   platformWeb: "På computeren",
   platformApp: "I appen",
@@ -33,7 +33,7 @@ const da = {
   // 1. Find grupper
   findTitle: "Sådan finder du grupper",
   findIntro:
-    "På Theta mødes man i grupper: en forening, en opgang, en haveklub. Sådan finder du dem, der passer til dig.",
+    "På Turba mødes man i grupper: en forening, en opgang, en haveklub. Sådan finder du dem, der passer til dig.",
   findWeb1: "Klik på **Udforsk grupper** i menuen til venstre.",
   findApp1: "Tryk på **Grupper** nederst, og tryk så på kompasset øverst: **Udforsk grupper**.",
   findStep2:
@@ -52,9 +52,9 @@ const da = {
   createStep2:
     "Vælg **Trin for trin**. Ved du allerede, hvad du vil, kan du vælge **Hurtig oprettelse**, som er én formular.",
   createStep3: "Vælg, hvilken slags gruppe det er, og giv den et navn og gerne et billede.",
-  createStep4: "Vælg, hvem der skal kunne finde og læse gruppen: **Offentlig**, **Privat** eller **Skjult**. Theta foreslår et valg ud fra, hvilken slags gruppe det er.",
+  createStep4: "Vælg, hvem der skal kunne finde og læse gruppen: **Offentlig**, **Privat** eller **Skjult**. Turba foreslår et valg ud fra, hvilken slags gruppe det er.",
   createStep5: "Gå resten af trinene igennem: hvor gruppen hører til, hvilke funktioner den skal have (fx en gruppechat), og hvilke regler der gælder. Til sidst ser du det hele samlet og opretter gruppen.",
-  createStep6: "Bagefter viser Theta, hvordan du inviterer folk. Se også [Sådan inviterer du folk](#inviter).",
+  createStep6: "Bagefter viser Turba, hvordan du inviterer folk. Se også [Sådan inviterer du folk](#inviter).",
 
   // 3. Inviter folk
   inviteTitle: "Sådan inviterer du folk til din gruppe",
@@ -69,7 +69,7 @@ const da = {
   inviteApp3:
     "Tryk på **Del link** for at sende det med sms, mail eller en anden app. Står de ved siden af dig, så tryk på **QR-kode**, og lad dem scanne den.",
   inviteStep4:
-    "Er personen allerede på Theta, kan du også skrive navnet under **Inviter en person**. Du kan også skrive e-mailadressen på en, der ikke er på Theta endnu.",
+    "Er personen allerede på Turba, kan du også skrive navnet under **Inviter en person**. Du kan også skrive e-mailadressen på en, der ikke er på Turba endnu.",
   inviteNote: "I private og skjulte grupper bestemmer administratorerne, hvem der må invitere. Fra start er det kun administratorerne. Det ændres under **Admin** › **Invitationer**.",
 
   // 4. Opret en begivenhed
@@ -88,7 +88,7 @@ const da = {
   eventWebLast: "Skriv navn, tidspunkt og sted, og klik på **Opret begivenhed**.",
   eventAppLast: "Skriv navn, tidspunkt og sted, og tryk på **Opret** øverst.",
   eventNote:
-    "En personlig begivenhed deler du med et link. Under **Hvem kan finde den?** vælger du, om kun dem med linket kan se den, eller om den også vises på Theta.",
+    "En personlig begivenhed deler du med et link. Under **Hvem kan finde den?** vælger du, om kun dem med linket kan se den, eller om den også vises på Turba.",
 
   // 5. Start en gruppebesked
   dmTitle: "Sådan starter du en gruppebesked",
@@ -99,15 +99,15 @@ const da = {
   dmWeb2: "Skriv navnet på dem, du vil skrive med, i feltet **Til**. Du kan vælge flere.",
   dmApp2: "Vælg den første person, og tryk på **+** for at tilføje flere.",
   dmStep3: "Skriv din første besked, og send den. Så er samtalen startet.",
-  dmInviteHeading: "Inviter nogen, der ikke er på Theta",
+  dmInviteHeading: "Inviter nogen, der ikke er på Turba",
   dmWebInvite1:
     "Lad feltet **Til** være tomt. Giv samtalen et navn, og klik på **Opret og inviter**.",
   dmAppInvite1: "Tryk på **Ny gruppesamtale**, før du vælger nogen.",
   dmAppInvite2: "Giv samtalen et navn, og tryk på **Opret samtale**.",
   dmWebInvite2:
-    "Kopiér linket, og send det, eller lad dem scanne QR-koden. Når de har oprettet sig på Theta, kommer de med i samtalen.",
+    "Kopiér linket, og send det, eller lad dem scanne QR-koden. Når de har oprettet sig på Turba, kommer de med i samtalen.",
   dmAppInvite3:
-    "Tryk på **Del link**, eller lad dem scanne QR-koden. Når de har oprettet sig på Theta, kommer de med i samtalen.",
+    "Tryk på **Del link**, eller lad dem scanne QR-koden. Når de har oprettet sig på Turba, kommer de med i samtalen.",
 
   // 6. Start gruppens chat
   chatTitle: "Sådan starter du en chat for gruppen",
@@ -135,11 +135,11 @@ const da = {
   verifyAppTab: "Vælg fanen **Verificering**. Den er den sidste, så du skal måske skubbe fanerne til siden for at se den.",
   verifyWeb2: "Vælg **Verificeret navn fra MitID** eller **Bekræftet uden navn**. Klik så på **Verificér med navn** eller **Bekræft uden navn**, og log ind med MitID, som du plejer.",
   verifyApp2: "Tryk på **Verificér med navn** eller **Verificér uden navn**, og log ind med MitID, som du plejer.",
-  verifyStep3: "Når du kommer tilbage til Theta, er du verificeret.",
-  verifyNote: "Har du ikke MitID? På siden **Verificering** kan du bede om at blive verificeret af Theta i et kort videomøde, hvor du viser dit pas eller kørekort.",
+  verifyStep3: "Når du kommer tilbage til Turba, er du verificeret.",
+  verifyNote: "Har du ikke MitID? På siden **Verificering** kan du bede om at blive verificeret af Turba i et kort videomøde, hvor du viser dit pas eller kørekort.",
   verifyWhy: "Hvorfor skal man verificere sig, og hvad gør vi med dine oplysninger?",
   verifyBadges:
-    "Når du er verificeret, står der **Bekræftet person** med et grønt flueben på din profil. Vælger du **Verificér med navn**, når du verificerer dig med MitID, eller trykker du senere på **Vis bekræftet navn** på siden **Verificering**, vælger du selv, hvilke dele af dit navn der vises. Så står der et lille blåt flueben ved dit navn, som viser andre, at navnet er en del af dit rigtige, fulde navn. Er du verificeret af Theta, kan vi bekræfte dit navn ud fra din legitimation.",
+    "Når du er verificeret, står der **Bekræftet person** med et grønt flueben på din profil. Vælger du **Verificér med navn**, når du verificerer dig med MitID, eller trykker du senere på **Vis bekræftet navn** på siden **Verificering**, vælger du selv, hvilke dele af dit navn der vises. Så står der et lille blåt flueben ved dit navn, som viser andre, at navnet er en del af dit rigtige, fulde navn. Er du verificeret af Turba, kan vi bekræfte dit navn ud fra din legitimation.",
 };
 
 const en: typeof da = {
@@ -147,7 +147,7 @@ const en: typeof da = {
   description:
     "Short guides with pictures: find groups, create a group, invite people, create an event, start a group message and a chat for the group, and get verified.",
   intro:
-    "Seven short guides to what most people do first on Theta. Choose whether you use Theta on a computer or in the app, so the pictures match what you see. The pictures show Theta in Danish.",
+    "Seven short guides to what most people do first on Turba. Choose whether you use Turba on a computer or in the app, so the pictures match what you see. The pictures show Turba in Danish.",
   platformLabel: "Show the guide for",
   platformWeb: "On a computer",
   platformApp: "In the app",
@@ -160,7 +160,7 @@ const en: typeof da = {
 
   findTitle: "How to find groups",
   findIntro:
-    "On Theta people meet in groups: an association, a block of flats, a gardening club. This is how you find the ones that suit you.",
+    "On Turba people meet in groups: an association, a block of flats, a gardening club. This is how you find the ones that suit you.",
   findWeb1: "Click **Explore groups** in the menu on the left.",
   findApp1: "Tap **Groups** at the bottom, then tap the compass at the top: **Explore groups**.",
   findStep2:
@@ -178,9 +178,9 @@ const en: typeof da = {
   createStep2:
     "Choose **Step by step**. If you already know what you want, choose **Quick setup**, which is one form.",
   createStep3: "Choose what kind of group it is, and give it a name and, if you like, a picture.",
-  createStep4: "Choose who should be able to find and read the group: **Public**, **Private** or **Hidden**. Theta suggests a choice based on the kind of group.",
+  createStep4: "Choose who should be able to find and read the group: **Public**, **Private** or **Hidden**. Turba suggests a choice based on the kind of group.",
   createStep5: "Go through the remaining steps: where the group belongs, which features it should have (such as a group chat), and which rules apply. Finally you see it all together and create the group.",
-  createStep6: "Afterwards Theta shows you how to invite people. See also [How to invite people](#inviter).",
+  createStep6: "Afterwards Turba shows you how to invite people. See also [How to invite people](#inviter).",
 
   inviteTitle: "How to invite people to your group",
   inviteIntro:
@@ -194,7 +194,7 @@ const en: typeof da = {
   inviteApp3:
     "Tap **Share link** to send it by text message, email or another app. If they are next to you, tap **QR code** and let them scan it.",
   inviteStep4:
-    "If the person is already on Theta, you can also type their name under **Invite someone**. You can also type the email address of someone who isn't on Theta yet.",
+    "If the person is already on Turba, you can also type their name under **Invite someone**. You can also type the email address of someone who isn't on Turba yet.",
   inviteNote: "In private and hidden groups the admins decide who may invite. At first only the admins can. It can be changed under **Admin** › **Invitations**.",
 
   eventTitle: "How to create an event",
@@ -212,7 +212,7 @@ const en: typeof da = {
   eventWebLast: "Type the name, time and place, and click **Create event**.",
   eventAppLast: "Type the name, time and place, and tap **Create** at the top.",
   eventNote:
-    "You share a personal event with a link. Under **Who can find it?** you choose whether only people with the link can see it, or whether it is also shown on Theta.",
+    "You share a personal event with a link. Under **Who can find it?** you choose whether only people with the link can see it, or whether it is also shown on Turba.",
 
   dmTitle: "How to start a group message",
   dmIntro:
@@ -222,15 +222,15 @@ const en: typeof da = {
   dmWeb2: "Type the names of the people you want to write to in the **To** field. You can choose several.",
   dmApp2: "Choose the first person, then tap **+** to add more.",
   dmStep3: "Write your first message and send it. The conversation has started.",
-  dmInviteHeading: "Invite someone who isn't on Theta",
+  dmInviteHeading: "Invite someone who isn't on Turba",
   dmWebInvite1:
     "Leave the **To** field empty. Give the conversation a name and click **Create and invite**.",
   dmAppInvite1: "Tap **New group chat** before you choose anyone.",
   dmAppInvite2: "Give the conversation a name and tap **Create conversation**.",
   dmWebInvite2:
-    "Copy the link and send it, or let them scan the QR code. Once they have signed up to Theta, they join the conversation.",
+    "Copy the link and send it, or let them scan the QR code. Once they have signed up to Turba, they join the conversation.",
   dmAppInvite3:
-    "Tap **Share link**, or let them scan the QR code. Once they have signed up to Theta, they join the conversation.",
+    "Tap **Share link**, or let them scan the QR code. Once they have signed up to Turba, they join the conversation.",
 
   chatTitle: "How to start a chat for the group",
   chatIntro: "The group chat is a chat for the group's members, who join it themselves when they want to. It is the group's **Chat** tab, right after Posts. Only an admin of the group can turn it on.",
@@ -256,11 +256,11 @@ const en: typeof da = {
   verifyAppTab: "Choose the **Verification** tab. It is the last one, so you may need to swipe the tabs to see it.",
   verifyWeb2: "Choose **Confirmed name from MitID** or **Confirmed without name**. Then click **Verify with name** or **Confirm without name** and log in with MitID as usual.",
   verifyApp2: "Tap **Verify with name** or **Verify without name** and log in with MitID as usual.",
-  verifyStep3: "When you come back to Theta, you are verified.",
-  verifyNote: "No MitID? On the **Verification** page you can ask to be verified by Theta in a short video meeting, where you show your passport or driving licence.",
+  verifyStep3: "When you come back to Turba, you are verified.",
+  verifyNote: "No MitID? On the **Verification** page you can ask to be verified by Turba in a short video meeting, where you show your passport or driving licence.",
   verifyWhy: "Why verify, and what do we do with your information?",
   verifyBadges:
-    "Once you are verified, your profile says **Confirmed person** with a green tick. If you choose **Verify with name** when you verify with MitID, or later press **Show confirmed name** on the **Verification** page, you choose which parts of your name are shown. A small blue check then appears by your name, showing others that the name is part of your real, full name. If Theta verified you, we can confirm your name from your ID.",
+    "Once you are verified, your profile says **Confirmed person** with a green tick. If you choose **Verify with name** when you verify with MitID, or later press **Show confirmed name** on the **Verification** page, you choose which parts of your name are shown. A small blue check then appears by your name, showing others that the name is part of your real, full name. If Turba verified you, we can confirm your name from your ID.",
 };
 
 // Unreviewed Greenlandic (2026-12-06, OSO-1719): drafted from the glossary's
@@ -273,7 +273,7 @@ const kl: typeof da = {
   description:
     "Ilitsersuutit naatsut assilissallit: eqimattanik nassaarneq, eqimattamik pilersitsineq, inunnik qaaqqusineq, pisussamik pilersitsineq, eqimattamut oqariartuummik eqimattamullu chat-imik aallartitsineq, uppernarsarnerlu.",
   intro:
-    "Ilitsersuutit naatsut arfineq-marluk, Theta-mi siullermik iliuuserineqartartut pillugit. Theta qarasaasiakkut imaluunniit app-ikkut atorneraa toqqaruk, assiliartat takusatit naapertuussagaat.",
+    "Ilitsersuutit naatsut arfineq-marluk, Theta-mi siullermik iliuuserineqartartut pillugit. Turba qarasaasiakkut imaluunniit app-ikkut atorneraa toqqaruk, assiliartat takusatit naapertuussagaat.",
   platformLabel: "Ilitsersuut takutiguk",
   platformWeb: "Qarasaasiami",
   platformApp: "App-imi",
@@ -304,7 +304,7 @@ const kl: typeof da = {
   createStep2:
     "**Alloriarnerit malillugit** toqqaruk. Piumasat ilisimareersimagukkit **Sukkasuumik pilersitsineq** toqqarsinnaavat, immersugassaq ataasiinnaavoq.",
   createStep3: "Eqimattap suussusia toqqaruk, aqqissiullugulu assimillu ilaneqarsinnaalluni.",
-  createStep4: "Eqimattaq kikkut nassaarisinnaaneraat atuarsinnaaneraallu toqqaruk: **Tamanut ammasoq**, **Matoqqasoq** imaluunniit **Isertorsimasoq**. Theta eqimattap suussusia naapertorlugu siunnersuuteqassaaq.",
+  createStep4: "Eqimattaq kikkut nassaarisinnaaneraat atuarsinnaaneraallu toqqaruk: **Tamanut ammasoq**, **Matoqqasoq** imaluunniit **Isertorsimasoq**. Turba eqimattap suussusia naapertorlugu siunnersuuteqassaaq.",
   createStep5: "Alloriarfiit sinneri ingerlakkit: eqimattaq sumiinnersoq, suut atortussaanersut (soorlu eqimattap chat-ia), malittarisassallu. Naggataatigut tamaat takussavat eqimattarlu pilersissallugu.",
   createStep6: "Kingorna Theta-p inunnik qanoq qaaqqusisinnaanerit takutissavaa. Aamma takuuk [Inunnik qanoq qaaqqusisinnaavit](#inviter).",
 
@@ -385,7 +385,7 @@ const kl: typeof da = {
   verifyNote: "MitID-eqanngilatit? Quppernermi **Uppernarsaaneq** Theta-mit video-kkut ataatsimiinnermi naatsumi uppernarsarneqarnissat qinnutigisinnaavat, passit imaluunniit biilernermut allagartat takutillugu.",
   verifyWhy: "Sooq uppernarsaasoqartariaqarpa, paasissutissallu qanoq atortarpigit?",
   verifyBadges:
-    "Når du er verificeret, står der **Bekræftet person** med et grønt flueben på din profil. Vælger du **Verificér med navn**, når du verificerer dig med MitID, eller trykker du senere på **Vis bekræftet navn** på siden **Verificering**, vælger du selv, hvilke dele af dit navn der vises. Så står der et lille blåt flueben ved dit navn, som viser andre, at navnet er en del af dit rigtige, fulde navn. Er du verificeret af Theta, kan vi bekræfte dit navn ud fra din legitimation.",
+    "Når du er verificeret, står der **Bekræftet person** med et grønt flueben på din profil. Vælger du **Verificér med navn**, når du verificerer dig med MitID, eller trykker du senere på **Vis bekræftet navn** på siden **Verificering**, vælger du selv, hvilke dele af dit navn der vises. Så står der et lille blåt flueben ved dit navn, som viser andre, at navnet er en del af dit rigtige, fulde navn. Er du verificeret af Turba, kan vi bekræfte dit navn ud fra din legitimation.",
 };
 
 export default defineMessages({

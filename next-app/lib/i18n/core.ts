@@ -68,7 +68,7 @@ export function isLocale(value: unknown): value is Locale {
  * is Greenlandic, and that comes from the hand-written table in
  * `messages/format.ts` (`fmt.kl.monthYear`), not from `Intl`.
  */
-export const INTL_TAG: Record<Locale, string> = { da: "da-DK", en: "en-GB", kl: "da-DK" };
+export const INTL_TAG: Record<Locale, string> = { da: "nb-NO", en: "en-GB", kl: "da-DK" };
 
 /**
  * THE BROWSER'S FIRST LANGUAGE, from `Accept-Language`: the primary subtag of
@@ -118,22 +118,37 @@ type Widen<T> = {
       : T[K];
 };
 
-export function defineMessages<T extends MessageShape>(messages: {
+export function defineMessages<T extends MessageShape>(input: {
   da: T;
   en: NoInfer<Widen<T>>;
   kl: NoInfer<Widen<T>>;
   klPending?: readonly NoInfer<keyof T & string>[];
+  nb?: NoInfer<Partial<Widen<T>>>;
 }): Messages<Widen<T>> {
+  const messages = withNorwegian(input);
   // A capture build photographs the drafts: the screenshots are what the translator reviews.
   if (process.env.NEXT_PUBLIC_I18N_CAPTURE === "1") return tagForCapture({ da: messages.da, en: messages.en, kl: messages.kl } as Messages<Widen<T>>);
   return withKlPending(messages) as Messages<Widen<T>>;
 }
 
 /**
+ * TURBA: NORWEGIAN (BOKMÅL) OVER THE DANISH. Turba.no's default language is
+ * Norwegian. For the prototype, a module may carry an `nb` side with the
+ * bokmål for some or all of its keys; those replace the Danish side, so the
+ * default locale (still named `da` internally) reads in Norwegian, and a key
+ * nobody has translated yet falls back to Danish. A proper `nb` locale (its
+ * own cookie value, `users.locale` and setting) is follow-up work.
+ */
+export function withNorwegian<S extends { da: MessageShape; nb?: Partial<MessageShape> }>({ nb, ...sides }: S): Omit<S, "nb"> {
+  if (!nb) return sides;
+  return { ...sides, da: { ...sides.da, ...nb } } as Omit<S, "nb">;
+}
+
+/**
  * GREENLANDIC NOBODY HAS REVIEWED IS SHOWN IN DANISH (OSO-1646). We write
  * texts faster than the translator can read them, so a key in `klPending`
  * shows its Danish side to a Greenlandic reader. Its `kl` draft stays in the
- * module for the review tool (oversaet.theta.dk) to show the translator, and
+ * module for the review tool (oversaet.turba.no) to show the translator, and
  * the key leaves the list when the translator has approved it. A new or
  * reworded Danish text goes on the list in the same commit.
  */

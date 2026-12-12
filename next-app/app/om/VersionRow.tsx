@@ -30,7 +30,7 @@ export function formatBuildDate(
   return date.toLocaleString(INTL_TAG[locale], {
     dateStyle: "long",
     timeStyle: "short",
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
   });
 }
 

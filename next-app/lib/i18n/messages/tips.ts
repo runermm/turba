@@ -6,7 +6,7 @@ import { defineMessages } from "../core";
  * day's).
  *
  * TO ADD A TIP, add a line to `da.tips` and the same tip, in the same place,
- * to `en.tips`. One or two short sentences about something Theta really does
+ * to `en.tips`. One or two short sentences about something Turba really does
  * today, in plain words, with no em-dash. The card shows one tip a day, the
  * same for everybody, and "Næste tip" pages on from there through the list.
  * The lists must be equally long: a test checks it.
@@ -31,7 +31,7 @@ const da = {
     "På Notifikationer og Beskeder viser Ulæste det, du ikke har læst endnu.",
     "Vil du gemme noter til dig selv? Søg på dit eget navn under Ny besked. Kun du kan se den samtale.",
     "Under Indstillinger, Privatliv bestemmer du, om alle eller kun folk, du deler en gruppe med, kan skrive til dig.",
-    "Under Indstillinger, Privatliv kan du bestille en zip-fil med alt det, Theta har om dig.",
+    "Under Indstillinger, Privatliv kan du bestille en zip-fil med alt det, Turba har om dig.",
     "En begivenhed kan komme med i din egen kalender: brug Tilføj til kalender på begivenhedens side.",
     "Er du administrator eller moderator i en gruppe, kan du skrive @alle i et opslag og give hele gruppen besked.",
     "Dobbelttryk på et opslag, en kommentar eller en besked på telefonen, så giver du det et hjerte.",
@@ -54,7 +54,7 @@ export default defineMessages({
       "On Notifications and Messages, Unread shows what you have not read yet.",
       "Want to keep notes for yourself? Search for your own name under New message. Only you can see that conversation.",
       "Under Settings, Privacy you decide whether everybody or only people you share a group with can message you.",
-      "Under Settings, Privacy you can order a zip file with everything Theta has about you.",
+      "Under Settings, Privacy you can order a zip file with everything Turba has about you.",
       "An event can go into your own calendar: use Add to calendar on the event's page.",
       "If you are an admin or moderator in a group, you can write @alle in a post to notify the whole group.",
       "Double-tap a post, a comment or a message on your phone to give it a heart.",

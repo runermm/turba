@@ -292,7 +292,7 @@ export async function moderationRoutes(app: FastifyInstance): Promise<void> {
                 });
               }
               // OSO-1643 (D7): a groupless discussion has no group queue;
-              // a report goes to Theta (`POST /posts/{id}/reports`).
+              // a report goes to Turba (`POST /posts/{id}/reports`).
               if (viewer.groupless) throw new Problem("forbidden");
               if (viewer.canModerate) {
                 /**
@@ -457,7 +457,7 @@ export async function moderationRoutes(app: FastifyInstance): Promise<void> {
       "`total` (D4). Each row says who hid it, when and why, embeds the " +
       "content as the queue does, and carries `can.unhide` for " +
       "`POST /posts/{id}/unhide`. A post held by approval mode, one hidden by " +
-      "Theta's staff and a deleted one are not listed. A non-moderator gets " +
+      "Turba's staff and a deleted one are not listed. A non-moderator gets " +
       "a 404 byte-identical to the queue's.",
     schema: { params: RefParams, querystring: z.strictObject({ ...paginationFields }) },
     response: { collection: HiddenPostSchema },

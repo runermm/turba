@@ -65,7 +65,7 @@ export default defineMessages({
     replySent: (date: string, by: string | null, subject: string | null) =>
       `Svar sendt ${date}${by ? ` af ${by}` : ""}${subject ? ` · ${subject}` : ""}`,
 
-    defaultSubject: "Svar på din feedback til Theta",
+    defaultSubject: "Svar på din feedback til Turba",
     replyTo: (name: string, address: string | null) => `Til ${name} · ${address ?? "ingen e-mailadresse"}`,
     subject: "Emne",
     messagePlaceholder: "Skriv din besked…",
@@ -161,7 +161,7 @@ export default defineMessages({
     replySent: (date, by, subject) =>
       `Reply sent ${date}${by ? ` by ${by}` : ""}${subject ? ` · ${subject}` : ""}`,
 
-    defaultSubject: "Reply to your feedback to Theta",
+    defaultSubject: "Reply to your feedback to Turba",
     replyTo: (name, address) => `To ${name} · ${address ?? "no email address"}`,
     subject: "Subject",
     messagePlaceholder: "Write your message…",

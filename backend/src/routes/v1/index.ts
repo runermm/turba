@@ -103,7 +103,7 @@ export async function apiV1Routes(app: FastifyInstance): Promise<void> {
    *
    * NOT declared through `defineRoute`, because it is the one response in the
    * surface that is not an envelope: it is an OpenAPI 3.1 document, and
-   * wrapping it would mean every tool that reads it needs to know about Theta's
+   * wrapping it would mean every tool that reads it needs to know about Turba's
    * envelope first. It therefore sets the visibility marker by hand — which is
    * exactly what `installRouteGuard` demands, and the reason the guard checks
    * the marker rather than "was defineRoute called".

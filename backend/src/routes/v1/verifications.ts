@@ -45,7 +45,7 @@ import {
  * {slug}/callback`, reached through Next's `/api/v1` rewrite). Both answer
  * 302s. A failure the person can do something about goes back to where they
  * came from with `?verificeringsfejl=` (`afbrudt` — they cancelled at the
- * provider; `optaget` — the membership is linked to another Theta account;
+ * provider; `optaget` — the membership is linked to another Turba account;
  * `mislykkedes` — anything else); a state that is not ours is a 400, because
  * then there is no trustworthy "where they came from".
  */
@@ -147,7 +147,7 @@ export async function verificationRoutes(app: FastifyInstance): Promise<void> {
       "endpoint (code + PKCE S256; `login_hint` is the person's e-mail; " +
       "`signup=1` adds `screen_hint=signup`). " +
       "Signed out: `302` to `/login?redirect=<returnTo>`. `returnTo` must be a " +
-      "path on this Theta; anything else is `/`. A provider switched off by the " +
+      "path on this Turba; anything else is `/`. A provider switched off by the " +
       "operator: `302` to `returnTo?verificeringsfejl=mislykkedes`.",
     schema: { params: VerificationSlugParams, querystring: StartVerificationQuery },
     response: { bytes: true },
@@ -324,7 +324,7 @@ function refusalPage(reply: FastifyReply, message: string): FastifyReply {
     .type("text/html; charset=utf-8")
     .send(
       `<!doctype html><html lang="da"><head><meta charset="utf-8">` +
-        `<meta name="viewport" content="width=device-width, initial-scale=1"><title>Theta</title></head>` +
+        `<meta name="viewport" content="width=device-width, initial-scale=1"><title>Turba</title></head>` +
         `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#1f2937">` +
         `<p>${escapeHtml(message)}</p><p><a href="${home}" style="color:${BRAND.primary}">${escapeHtml(t(messages).backToTheta)}</a></p>` +
         `</body></html>`,

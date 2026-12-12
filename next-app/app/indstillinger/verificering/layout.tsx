@@ -13,7 +13,7 @@ const t = m.da;
  * `page.tsx` here is `"use client"`, and a client component cannot export
  * `metadata`. This route is the one from the report: somebody pasted
  * `/indstillinger/verificering` into a group post to tell members MitID was
- * back up, and the card read "Theta · Find dit fællesskab".
+ * back up, and the card read "Turba · Find dit fællesskab".
  *
  * IT DESCRIBES THE PAGE, NOT THE VIEWER. Nothing here depends on who is
  * looking or on whether they are verified, which is what makes it safe to
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
      */
     title: t.metaOgTitle,
     description: t.metaDescription,
-    siteName: "Theta",
+    siteName: "Turba",
     type: "website",
     images: ["/opengraph-image"],
   },

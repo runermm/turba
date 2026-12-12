@@ -1,7 +1,7 @@
 import { ConsentClient } from "./ConsentClient";
 
 /**
- * `/forbind/[uid]` — the consent page of Theta's OIDC provider (contracts §3).
+ * `/forbind/[uid]` — the consent page of Turba's OIDC provider (contracts §3).
  *
  * A connected app sent the reader to `/oidc/auth`; the provider's interaction
  * route (backend `src/modules/interop/oidc/interactions.ts`) sends them here

@@ -130,7 +130,7 @@ export function InstallPrompt() {
   }
 
   // NOT OVER A SIGN-IN SCREEN: it covered the bottom of the card, and
-  // installing Theta is an offer for somebody who is already in.
+  // installing Turba is an offer for somebody who is already in.
   if (!visible || isSignInScreen(pathname)) return null;
 
   return (

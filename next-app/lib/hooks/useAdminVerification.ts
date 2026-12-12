@@ -61,7 +61,7 @@ export function useAdminVerificationLookup(q: string) {
 }
 
 /**
- * Grant "Verificeret af Theta". THE CPR NUMBER GOES IN THE REQUEST BODY AND
+ * Grant "Verificeret af Turba". THE CPR NUMBER GOES IN THE REQUEST BODY AND
  * NOWHERE ELSE: not in a query key, a URL, a draft or storage. The mutation's
  * variables are dropped with `gcTime: 0` once it settles.
  */
@@ -125,7 +125,7 @@ export function useReleaseMitid() {
 }
 
 /**
- * "Bekræft navn" for a person Theta verified (a live grant): the legal name as
+ * "Bekræft navn" for a person Turba verified (a live grant): the legal name as
  * it stands on the ID shown, at least two words. Turns the confirmed name on
  * at once, showing the first and the last word.
  */

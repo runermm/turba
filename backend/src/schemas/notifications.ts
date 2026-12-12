@@ -601,7 +601,7 @@ export const NotificationPreferencesSchema = z
     emailPosts: z.boolean(),
     emailInvites: z.boolean(),
     /**
-     * "Nyheder om Theta på e-mail": mail about new versions and changes to the
+     * "Nyheder om Turba på e-mail": mail about new versions and changes to the
      * project, not about anything in it. Consent, so `false` until the member
      * ticks it; stored as the time they did.
      */
@@ -614,7 +614,7 @@ export const NotificationPreferencesSchema = z
     quietHoursStart: z.number().int().min(0).max(23).nullable(),
     quietHoursEnd: z.number().int().min(0).max(23).nullable(),
     /**
-     * §1.13 / QN3. An IANA name; `Europe/Copenhagen` by default. `digestHour`
+     * §1.13 / QN3. An IANA name; `Europe/Oslo` by default. `digestHour`
      * and the quiet hours are interpreted in it — before this column they were
      * interpreted in the PLATFORM's zone, so a member abroad had their quiet
      * hours shifted by an hour or two, every night, invisibly.

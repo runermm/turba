@@ -36,7 +36,7 @@ const SAVED_LOGIN_SETTLE_MS = 150;
 
 
 /**
- * THE LOGIN FORM (Figma "Theta — Opslagskort", Login, Get one time key and
+ * THE LOGIN FORM (Figma "Turba — Opslagskort", Login, Get one time key and
  * Check email, 2026-11-27). Three steps:
  *
  *   start    the address and the password, both in sight: "Log ind" signs in
@@ -45,7 +45,7 @@ const SAVED_LOGIN_SETTLE_MS = 150;
  *   askCode  that button with no address typed: a step that asks for it alone;
  *   sent     "Tjek din mail": the code in six boxes, "Fortsæt", and "Send igen".
  *
- * Under them both, "Ny på Theta? Opret konto".
+ * Under them both, "Ny på Turba? Opret konto".
  *
  * One definition for the login page (`/login`, which draws the frame around
  * it and follows `onStepChange`) and the login modal over a private event a
@@ -68,9 +68,9 @@ export function LoginCard({
   heading: string;
   /** The start's heading: the split page's "Heading/Section" by default. */
   headingClassName?: string;
-  /** Extra classes for "Ny på Theta? Opret konto" — /login leaves it out on a phone, whose pitch already offers it. */
+  /** Extra classes for "Ny på Turba? Opret konto" — /login leaves it out on a phone, whose pitch already offers it. */
   newHereClassName?: string;
-  /** Where "Ny på Theta? Opret konto" goes: an invitation's own sign-up, from `/login/log-ind` on one. */
+  /** Where "Ny på Turba? Opret konto" goes: an invitation's own sign-up, from `/login/log-ind` on one. */
   newHereHref?: string;
   /**
    * After the session exists and `GET /me` has been told to read again.

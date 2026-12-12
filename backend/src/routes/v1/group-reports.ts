@@ -62,9 +62,9 @@ export async function groupReportRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: groupExists,
     status: 201,
-    summary: "Anmeld en gruppe til Thetas team.",
+    summary: "Anmeld en gruppe til Turbas team.",
     description:
-      "OSO-1527. Goes to Theta's site admins (`GET /admin/group-reports`), " +
+      "OSO-1527. Goes to Turba's site admins (`GET /admin/group-reports`), " +
       "never to the group's admins, who are told nothing. Anybody signed in " +
       "who can open the group's page. One OPEN report per person per group: " +
       "a second while the first is pending is `409 conflict`; once it is " +
@@ -102,7 +102,7 @@ export async function groupReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/group-reports",
     visibility: STAFF,
     tier: "internal",
-    summary: "Thetas kø af anmeldte grupper.",
+    summary: "Turbas kø af anmeldte grupper.",
     description:
       "Site admins only (OSO-1527). `?status=` defaults to `pending`; " +
       "cursor-paged on `(createdAt DESC, id DESC)`.",
@@ -131,7 +131,7 @@ export async function groupReportRoutes(app: FastifyInstance): Promise<void> {
     url: "/admin/group-reports/counts",
     visibility: STAFF,
     tier: "internal",
-    summary: "Hvor mange anmeldte grupper venter i Thetas kø.",
+    summary: "Hvor mange anmeldte grupper venter i Turbas kø.",
     description:
       "Site admins only (OSO-1527). The number beside the queue in the admin " +
       "menu, as `/admin/dm-reports/counts`.",

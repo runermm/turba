@@ -20,11 +20,11 @@ function nameList(names: string[], and: string, others: (n: number) => string): 
 /** The bundled notification mail and the daily digest (modules/notifications). */
 export default defineMessages({
   da: {
-    seeInTheta: "Se i Theta",
+    seeInTheta: "Se i Turba",
     bundleSubject: (n: number) => `Du har ${n} nye notifikationer`,
     bundleIntro: "Her er, hvad du er gået glip af.",
     seeAllNotifications: "Se alle notifikationer",
-    openTheta: "Åbn Theta",
+    openTheta: "Åbn Turba",
     openConversation: "Åbn samtalen",
     /** Who wrote in a conversation and how many, never what (OSO-1365). */
     newMessagesFrom: (names: string[], n: number) =>
@@ -49,7 +49,7 @@ export default defineMessages({
     digestDate: (day: number, month: number, clock: string) =>
       `${day}. ${DA_MONTHS[month - 1]} ${clock}`,
     /** The digest's per-post link (OSO-1130). */
-    openInTheta: "Åbn i Theta",
+    openInTheta: "Åbn i Turba",
     /** A post's pictures, when none of them is shown (a private group's). */
     images: (n: number) => (n === 1 ? "1 billede" : `${n} billeder`),
     /** The pictures after the first, which is shown. */
@@ -64,11 +64,11 @@ export default defineMessages({
     imageAlt: "Billede fra opslaget",
   },
   en: {
-    seeInTheta: "See in Theta",
+    seeInTheta: "See in Turba",
     bundleSubject: (n) => `You have ${n} new notifications`,
     bundleIntro: "Here's what you've missed.",
     seeAllNotifications: "See all notifications",
-    openTheta: "Open Theta",
+    openTheta: "Open Turba",
     openConversation: "Open the conversation",
     newMessagesFrom: (names, n) =>
       `${nameList(names, "and", (k) => `${k} others`)} wrote ${n === 1 ? "1 new message" : `${n} new messages`}.`,
@@ -90,7 +90,7 @@ export default defineMessages({
     digestTomorrow: (clock) => `tomorrow ${clock}`,
     digestClock: (hh, mm) => `${hh}:${mm}`,
     digestDate: (day, month, clock) => `${day} ${EN_MONTHS[month - 1]} ${clock}`,
-    openInTheta: "Open in Theta",
+    openInTheta: "Open in Turba",
     images: (n) => (n === 1 ? "1 picture" : `${n} pictures`),
     moreImages: (n) => (n === 1 ? "+1 more picture" : `+${n} more pictures`),
     comments: (n) => (n === 1 ? "1 comment" : `${n} comments`),
@@ -105,7 +105,7 @@ export default defineMessages({
     bundleSubject: (n) => (n === 1 ? "Nalunaarut 1 nutaaq pigaat" : `Nalunaarutit ${klNum(n, "-t", "-it")} nutaat pigaatit`),
     bundleIntro: "Aaku arajutsisatit.",
     seeAllNotifications: "Nalunaarutit tamaasa takukkit",
-    openTheta: "Theta ammaruk",
+    openTheta: "Turba ammaruk",
     openConversation: "Oqaloqatigiinneq ammaruk",
     newMessagesFrom: (names, n) =>
       `${nameList(names, "aamma", (k) => `allat ${k}`)}: ${n === 1 ? "oqariartuut 1 nutaaq" : `oqariartuutit ${n} nutaat`}`,

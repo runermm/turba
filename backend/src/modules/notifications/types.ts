@@ -75,7 +75,7 @@ export const NOTIFICATION_TYPES = {
    * The pair to `inviteAccepted` (1006), pointing the other way: 1006 tells
    * the INVITER their invitation was taken up, this tells the INVITEE there is
    * one waiting. §2.5 has always asked for a notification here; there was no
-   * type, so the existing-user arm sent the same "join Theta" email a stranger
+   * type, so the existing-user arm sent the same "join Turba" email a stranger
    * gets — to somebody already signed in to the app it was telling them about.
    */
   inviteReceived: 1020,
@@ -148,7 +148,7 @@ export const NOTIFICATION_TYPES = {
    *
    * The sentence is the APP's (stored in `data.text`, at most 200 characters)
    * with the app's name in front of it, and the link is the app's too: an
-   * absolute URL into the app or a path on Theta (`data.href`). The actor is
+   * absolute URL into the app or a path on Turba (`data.href`). The actor is
    * the app's bot account. Governed by `activity` (so it can be switched
    * off), and NEVER MAILED (`pushOnly` at its one producer): the app's link
    * may be an absolute URL, which the mail's `appUrl(href)` would mangle, and
@@ -212,7 +212,7 @@ export const NOTIFICATION_TYPES = {
   eventPost: 1034,
   /**
    * THETA'S STAFF REMOVED YOUR POST OR COMMENT (OSO-1595). It was reported to
-   * Theta as illegal content and the staff hid or deleted it. To the author:
+   * Turba as illegal content and the staff hid or deleted it. To the author:
    * which removal, the category and the staff's note, never who reported.
    * Bell only here; the author's own email is sent beside it, at once
    * (`modules/moderation/staff-removal.ts`). Links to `/afgoerelser/{id}`,
@@ -233,10 +233,10 @@ export const NOTIFICATION_TYPES = {
    */
   contentReportResolved: 1037,
   /**
-   * A MESSAGE FROM THETA: a sentence Theta's staff wrote (at most 200
-   * characters) and a path on Theta to open, sent to a list of people from a
+   * A MESSAGE FROM THETA: a sentence Turba's staff wrote (at most 200
+   * characters) and a path on Turba to open, sent to a list of people from a
    * one-off tool (`tools/theta-message.ts`, `modules/notifications/
-   * theta-message.ts`). Shown under Theta's name and logo, as a connected app's
+   * theta-message.ts`). Shown under Turba's name and logo, as a connected app's
    * message is under the app's. No actor, no group. Bell and push, never
    * mailed, and behind the `activity` switch like `appNotification`.
    */
@@ -254,7 +254,7 @@ export const NOTIFICATION_TYPES = {
 } as const satisfies Record<string, number>;
 
 /** The name a `thetaMessage` is shown under, in every language. */
-export const THETA_NAME = "Theta";
+export const THETA_NAME = "Turba";
 
 /** The logo it is shown with: the app icon, a path the web app serves. */
 export const THETA_LOGO_PATH = "/icon-192.png";
@@ -461,14 +461,14 @@ export const BELL_TYPES: readonly NotificationTypeName[] = [
    */
   "mediaFailed",
   // The inviter's only surface for it besides the push: there is no list of
-  // "people I brought in" anywhere but the native "Inviter til Theta" count.
+  // "people I brought in" anywhere but the native "Inviter til Turba" count.
   "inviteeJoined",
   // OSO-1105: a decision about the member, like `postRejected`.
   "membershipSuspended",
   "membershipSuspensionEnded",
   // Contracts §4: a connected app's own sentence. The bell is where it lives.
   "appNotification",
-  // Theta's own message, like a connected app's.
+  // Turba's own message, like a connected app's.
   "thetaMessage",
   // OSO-1228: a grant to you, like `membershipApproved`.
   "eventEditorAdded",
@@ -483,7 +483,7 @@ export const BELL_TYPES: readonly NotificationTypeName[] = [
   "groupReportResolved",
   // OSO-1643: the news of a groupless event's discussion.
   "eventPost",
-  // OSO-1595: Theta's decisions about reported content, bell only.
+  // OSO-1595: Turba's decisions about reported content, bell only.
   "contentRemovedByTheta",
   "groupContentRemovedByTheta",
   "contentReportResolved",
@@ -550,7 +550,7 @@ export const GROUPABLE_BY_EVENT_TYPES: readonly NotificationTypeName[] = [
 
 /**
  * Collapsed in the bell by type alone (OSO-1271). Everyone who joins through
- * your personal link is one row, "Ada, Bo og 3 andre kom på Theta via dine
+ * your personal link is one row, "Ada, Bo og 3 andre kom på Turba via dine
  * invitationer": no root post and no event ties them together, and they are
  * the same news. A single newcomer keeps their own `/profil` link.
  */
@@ -637,14 +637,14 @@ export const EVENT_TYPES: readonly NotificationTypeName[] = [
 /**
  * TYPES NO PER-GROUP SETTING SILENCES (OSO-1527). The row still names its
  * group (`notifications.group_id`), but `notify()` decides delivery as if it
- * had none: Theta's answer to your report of a group is not news FROM that
+ * had none: Turba's answer to your report of a group is not news FROM that
  * group, and somebody who muted the group they reported is exactly who the
  * promised receipt must still reach. Only `notify()` (and `notifyMany`, which calls it) honours it:
  * `notifyBatch` and `pushAllowedNow` do not (the one exempt type uses neither).
  */
 export const GROUP_OVERRIDE_EXEMPT_TYPES: readonly NotificationTypeName[] = [
   "groupReportResolved",
-  // OSO-1595: Theta's decision about your content, and its answer to your report.
+  // OSO-1595: Turba's decision about your content, and its answer to your report.
   "contentRemovedByTheta",
   "contentReportResolved",
 ];
@@ -694,7 +694,7 @@ export type PreferenceGroup =
   | "moderation"
   | "messages"
   | "posts"
-  /** "<name> kom på Theta via dit link" (OSO-454): the spec asks for its own switch. */
+  /** "<name> kom på Turba via dit link" (OSO-454): the spec asks for its own switch. */
   | "invites";
 
 export const PREFERENCE_GROUP: Partial<

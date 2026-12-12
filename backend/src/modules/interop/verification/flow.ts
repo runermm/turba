@@ -8,7 +8,7 @@ import { appUrl } from "../../mail/templates.ts";
  * EXTERNAL VERIFICATION — THETA AS AN OIDC CLIENT (contracts §6)
  *
  * A verification provider is an OIDC provider whose ID token says something
- * about a Theta user ("member of X"). The flow is MitID's for the app
+ * about a Turba user ("member of X"). The flow is MitID's for the app
  * (`modules/auth/mitid-app-flow.ts`) made generic: authorization code + PKCE
  * (S256), with the flow's secrets held by the server WITHOUT storing them.
  *
@@ -132,7 +132,7 @@ export function flowSecret(state: string, kind: "verifier" | "nonce"): string {
 const RETURN_TO_MAX = 1000;
 
 /**
- * A path on THIS Theta, or "/". The value comes from a query string, so it is
+ * A path on THIS Turba, or "/". The value comes from a query string, so it is
  * resolved the way a browser would resolve it — against our own origin — and
  * kept only if it stays there:
  *

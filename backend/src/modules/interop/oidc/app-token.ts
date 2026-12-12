@@ -14,7 +14,7 @@ import { APP_SCOPE, oidcProvider } from "./provider.ts";
  * `/api/v1/app/*`. Those routes call `requireAppToken(request)` and act as
  * the app from then on (T4: through the app's bot account).
  *
- * WHY THE PREFIX MATTERS. Everywhere else a Bearer token is a Theta SESSION
+ * WHY THE PREFIX MATTERS. Everywhere else a Bearer token is a Turba SESSION
  * token (D6, src/auth/session.ts). The auth plugin therefore skips session
  * resolution on `APP_API_PREFIX` altogether (`isAppApiPath`), so an app
  * token is never looked up as a session there and a session token — cookie or

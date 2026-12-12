@@ -78,7 +78,7 @@ export interface PreferenceValues {
   emailMessages: boolean;
   emailPosts: boolean;
   emailInvites: boolean;
-  /** "Nyheder om Theta på e-mail" — consent, so always off until ticked (drizzle/0170). */
+  /** "Nyheder om Turba på e-mail" — consent, so always off until ticked (drizzle/0170). */
   emailNews: boolean;
   dailyDigest: boolean;
   digestHour: number;
@@ -138,7 +138,7 @@ export const DEFAULT_PREFERENCES: PreferenceValues = Object.freeze({
    * drizzle/0031, like every other value in this constant.
    */
   pushPosts: false,
-  /** "<name> kom på Theta via dit link" — on, like the other kinds (drizzle/0087). */
+  /** "<name> kom på Turba via dit link" — on, like the other kinds (drizzle/0087). */
   pushInvites: true,
   /** The bell's switches restate push's defaults (drizzle/0144): on, posts off. */
   inAppActivity: true,
@@ -175,7 +175,7 @@ export const DEFAULT_PREFERENCES: PreferenceValues = Object.freeze({
    * their quiet hours are concerned — which is the same answer they got before
    * the column existed, when the platform zone was the only one there was.
    */
-  timezone: "Europe/Copenhagen",
+  timezone: "Europe/Oslo",
 });
 
 /**
@@ -445,9 +445,9 @@ export function inQuietHours(
  *
  * NOT "IS THEY LOOKING AT IT" (OSO-842). That used to be a two-minute rule on
  * `users.last_seen_at` — any request, from any device — so a member with
- * Theta open on a laptop never got a push on their phone. The device decides
+ * Turba open on a laptop never got a push on their phone. The device decides
  * now: the app shows nothing while it is in the foreground (its notification
- * handler), the service worker nothing while a Theta window has focus.
+ * handler), the service worker nothing while a Turba window has focus.
  * A DM push is held a few seconds instead and dropped if the conversation
  * was read meanwhile (`DM_PUSH_HOLD_SECONDS`), which is what keeps it off
  * the phone while the chat is open elsewhere.

@@ -14,7 +14,7 @@ import { saveBlob } from "@/lib/saveBlob";
  * THE INVITATION LINK'S QR CODE, RIGHT UNDER THE LINK (OSO-1713, Niels
  * 2026-12-06): there to scan off the screen without a press, with "Hent
  * QR-kode" for the PNG. The look is `QrDialog`'s (`lib/qr/draw.ts`): dark on
- * white in either theme, the Theta mark in the middle.
+ * white in either theme, the Turba mark in the middle.
  *
  * As wide as the column, up to 16rem, so it scans from across a table (Niels).
  * The dialog's body scrolls on a short phone. Only ever given a

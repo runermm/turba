@@ -15,7 +15,7 @@ import m from "@/lib/i18n/messages/connectedApps";
 
 /**
  * INDSTILLINGER → FORBUNDNE APPS (contracts §3–§4): the apps the person let
- * sign them in with Theta — what each may see and since when — each with
+ * sign them in with Turba — what each may see and since when — each with
  * "Fjern adgang". Revoking means the app has to ask again next time, and can
  * no longer write posts in their name. An app the operator switched off
  * (`app.disabled`) stays listed, marked "Deaktiveret", so it can still be

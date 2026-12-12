@@ -56,7 +56,7 @@ import { isThetaError } from "@theta/api-client";
 import { ThetaMark } from "./ThetaMark";
 
 /**
- * Routes that carry their OWN Theta mark and must not get the bar's as well.
+ * Routes that carry their OWN Turba mark and must not get the bar's as well.
  *
  * These are the standalone token-landing screens: an invitation, an open
  * invite link, an activation link. Each is a page somebody arrives at from an
@@ -194,7 +194,7 @@ export function SiteHeader() {
   /**
    * THE PRIMARY NAVIGATION ON A PHONE, AND IT WAS NOT A DIALOG (OSO-638).
    * Enter on the hamburger opened the drawer and left focus on the hamburger,
-   * OUTSIDE it: Tab then walked into the page behind the backdrop — the Theta
+   * OUTSIDE it: Tab then walked into the page behind the backdrop — the Turba
    * logo, the header links — and never once into the drawer, and Escape did
    * nothing at all. The only dismissal was a tap on the backdrop `div`, which
    * has no keyboard equivalent.
@@ -445,7 +445,7 @@ export function SiteHeader() {
           </button>
         )}
 
-        {/* Logo — icon always visible, "Theta" text slides in on hover, IN
+        {/* Logo — icon always visible, "Turba" text slides in on hover, IN
             THE DESKTOP LAYOUT ONLY (`lg:group-hover`). Tailwind already limits
             hover to devices that have one, but a narrow window with a mouse —
             or Chrome's phone simulation — has one, and there the wordmark slid
@@ -463,14 +463,14 @@ export function SiteHeader() {
           className="shrink-0 group flex items-center gap-0 overflow-hidden p-1.5 lg:p-0 native:p-0"
         >
           <ThetaMark
-            alt="Theta" // i18n-ignore: product name
+            alt="Turba" // i18n-ignore: product name
             className="w-7 h-7 shrink-0"
           />
           <span
             className="text-2xl tracking-tight text-foreground max-w-0 lg:group-hover:max-w-[120px] overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out opacity-0 lg:group-hover:opacity-100 ml-0 lg:group-hover:ml-1.5 native:max-w-[120px] native:opacity-100 native:ml-1.5 native:text-primary"
             style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
           >
-            Theta{/* i18n-ignore: product name */}
+            Turba{/* i18n-ignore: product name */}
           </span>
         </Link>
         </div>
@@ -875,7 +875,7 @@ export function SiteHeader() {
             >
               {/* A REAL DISCLOSURE, NOT A HOVER TARGET (OSO-637). Click opens
                   it, the same as messages and notifications — on a desktop this
-                  menu is the only route to Profil, Inviter til Theta,
+                  menu is the only route to Profil, Inviter til Turba,
                   Indstillinger and Log ud, so it must work without a mouse.
 
                   The accessible name was "S", the letter avatar's initial, so
@@ -994,10 +994,10 @@ export function SiteHeader() {
             slid away) and ITS CONTENTS AS TALL AS THE SCREEN YOU SEE (`dvh`,
             the bottom padding is the difference). Sized to what you see, the
             panel left a band of page beneath it while Chrome slid its address
-            bar away; sized to the largest, Feedback and Om Theta sat under the
+            bar away; sized to the largest, Feedback and Om Turba sat under the
             browser's own bar. The padding changes in one step when the
             address bar has finished sliding, so it is eased: Feedback and Om
-            Theta glide to their place instead of jumping. And 1px past the
+            Turba glide to their place instead of jumping. And 1px past the
             bottom:
             When the viewport height is not a whole number of device pixels —
             a zoomed DevTools phone, a mobile browser bar sliding in or out —
@@ -1018,7 +1018,7 @@ export function SiteHeader() {
           className={`lg:hidden fixed top-0 h-[calc(100lvh+1px)] left-0 w-76 max-w-[85vw] bg-ground z-[60] shadow-xl forced-colors:border-r forced-colors:border-[color:CanvasText] flex flex-col pb-[calc(100lvh-100dvh)] transition-[padding] duration-300 ease-out motion-reduce:transition-none outline-none ${drawer.closing ? "animate-slide-out-left" : "animate-slide-in-left"}`}
         >
           {/* ABOVE the page's own floating things (`z-[60]`, they are `z-50`):
-              the "Installer Theta" banner covered Feedback and Om Theta at
+              the "Installer Turba" banner covered Feedback and Om Turba at
               the bottom of the drawer.
 
               The title row, and its "<" — the same arrow that closes a
@@ -1026,7 +1026,7 @@ export function SiteHeader() {
               menu (with the backdrop and Escape): the row itself is not a
               button any more. */}
           {/* 57px with its line INSIDE, so the line sits exactly on the
-              header's: that is 56px with its line BELOW. "Theta" closes the
+              header's: that is 56px with its line BELOW. "Turba" closes the
               menu too — a second, larger target for a thumb; the "<" is the
               one a screen reader and the keyboard get. */}
           <div className="flex items-center justify-between pl-4 pr-2.5 h-[3.5625rem] shrink-0 border-b border-border">
@@ -1038,7 +1038,7 @@ export function SiteHeader() {
               className="text-xl tracking-tight text-foreground"
               style={{ fontFamily: "Neureal, var(--font-inter), sans-serif" }}
             >
-              Theta{/* i18n-ignore: product name */}
+              Turba{/* i18n-ignore: product name */}
             </button>
             <button
               type="button"

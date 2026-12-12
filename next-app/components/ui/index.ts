@@ -1,4 +1,4 @@
-// Theta Design System — core primitives.
+// Turba Design System — core primitives.
 // Token-based, presentation-only building blocks. Import from "@/components/ui".
 export { cn } from "./cn";
 export { Button, type ButtonProps } from "./Button";

@@ -24,7 +24,7 @@ import { currentLocale, type Locale } from "./lib/i18n.ts";
  * Danish unless the current scope says English (src/lib/i18n.ts): a request
  * in English gets Zod's English messages. Zod ships no Greenlandic, so a
  * request in Greenlandic gets the Danish ones — every Greenlandic reader of
- * Theta reads Danish too, and a mistranslated field error would be worse
+ * Turba reads Danish too, and a mistranslated field error would be worse
  * than a Danish one. The hand-written messages are all three languages.
  */
 const zodDanish = z.locales.da().localeError;
@@ -304,26 +304,26 @@ const schema = z.object({
    * (`lib/theta/email_interceptor.rb:7`), so an instance that sets nothing
    * sends the links it sends today.
    */
-  FRONTEND_URL: z.string().min(1).default("https://app.theta.dk"),
+  FRONTEND_URL: z.string().min(1).default("https://app.turba.no"),
 
   // Mail.
   /**
    * The sender identity. Once three Ruby constants in the plugin
-   * (`lib/theta/email_interceptor.rb`): `noreply@theta.dk` with Reply-To on
-   * `osogdata.dk`. Now an address that answers: `hej@theta.dk` is a Google
+   * (`lib/theta/email_interceptor.rb`): `noreply@turba.no` with Reply-To on
+   * `osogdata.dk`. Now an address that answers: `hej@turba.no` is a Google
    * group that reaches the operator. A `noreply@` From is something Resend warns
    * about and some filters score down, and a Reply-To on another domain than
    * the From is a phishing signal on mail whose whole point is "click this link
    * and choose a password".
    */
-  THETA_EMAIL_FROM: z.string().min(1).default("Theta <hej@theta.dk>"),
+  THETA_EMAIL_FROM: z.string().min(1).default("Turba <hej@turba.no>"),
   /**
    * Default Reply-To. Applied only when the sender has not chosen one — an
    * admin answering feedback sets their own so the reply reaches them. The
    * same address as the From, so a reply reaches it whether or not the client
    * honours Reply-To.
    */
-  THETA_EMAIL_REPLY_TO: z.string().min(1).default("hej@theta.dk"),
+  THETA_EMAIL_REPLY_TO: z.string().min(1).default("hej@turba.no"),
   /**
    * WHO IS TOLD THAT A MEMBER SENT FEEDBACK. Empty means nobody, and nobody is
    * a supported answer — a dev box or a fork should not mail an operator who
@@ -422,7 +422,7 @@ const schema = z.object({
    * `https:` URL, and `vapidSubjectProblem` below makes that a boot failure
    * rather than a preference — see it for why.
    */
-  THETA_VAPID_CONTACT: z.string().default("mailto:hej@theta.dk"),
+  THETA_VAPID_CONTACT: z.string().default("mailto:hej@turba.no"),
   /** Expo's push endpoint. Overridable so a test can point it at a stub. */
   THETA_EXPO_PUSH_URL: z
     .string()
@@ -438,7 +438,7 @@ const schema = z.object({
    * 22:00" actually started at midnight local in winter and 01:00 in summer.
    * See quirk QN3.
    */
-  THETA_LOCAL_TIME_ZONE: z.string().default("Europe/Copenhagen"),
+  THETA_LOCAL_TIME_ZONE: z.string().default("Europe/Oslo"),
   /**
    * An Uptime Kuma push URL the nightly `theta.daily-stats` job GETs after a
    * snapshot is written, so a night with no row alerts. Unset = no ping.
@@ -470,7 +470,7 @@ const schema = z.object({
    * `/audio/transcriptions` — and is only ever changed by the tests.
    *
    * `THETA_TRANSCRIPTION_VOCAB` is a comma-separated list of names and terms
-   * the model should expect. Without it "Theta" comes back as anything but.
+   * the model should expect. Without it "Turba" comes back as anything but.
    *
    * Transcription ALSO needs `ffmpeg` on PATH: the memo is transcoded to WAV
    * before it is sent. See `src/modules/feedback/audio.ts`.
@@ -480,7 +480,7 @@ const schema = z.object({
   THETA_TRANSCRIPTION_MODEL: z.string().default(TRANSCRIPTION_MODEL),
   THETA_TRANSCRIPTION_VOCAB: z
     .string()
-    .default("Theta, Os & Data, MitID, Admin, Gruppeadmin"),
+    .default("Turba, Os & Data, MitID, Admin, Gruppeadmin"),
 
   /**
    * A group's bot talks to ONE fixed, platform-wide, self-hosted model
@@ -886,7 +886,7 @@ const schema = z.object({
    *   unset     nothing changes.
    *   future    announced: the clients' nudge names the date.
    *   reached   enforced, from 00:00 Danish time that day: an account that is
-   *             not verified (MitID, "Verificeret af Theta", or a bot) is
+   *             not verified (MitID, "Verificeret af Turba", or a bot) is
    *             read-only. See `src/modules/verification/policy.ts`.
    *
    * Clearing it, or moving it forward, is the rollback. Anything that is not
@@ -897,7 +897,7 @@ const schema = z.object({
   /**
    * THE NEWEST APP IN EACH STORE (OSO-1682), `1.0.13`: `GET /meta` publishes
    * them as `latestApp`, and an app older than its platform's shows "Der er en
-   * ny version af Theta" at the top of the feed. Per platform, because the two
+   * ny version af Turba" at the top of the feed. Per platform, because the two
    * stores go live on different days (Android is promoted from the internal
    * track by hand): set each when its release is LIVE, not when it is
    * submitted. Unset: no banner. The phone compares, so it sends nothing about
@@ -906,7 +906,7 @@ const schema = z.object({
   THETA_LATEST_APP_IOS: z.string().trim().regex(/^(\d+(\.\d+)*)?$/, "a version like 1.0.13").optional(),
   THETA_LATEST_APP_ANDROID: z.string().trim().regex(/^(\d+(\.\d+)*)?$/, "a version like 1.0.13").optional(),
   /**
-   * HMAC key over a CPR number an admin types into the "Verificeret af Theta"
+   * HMAC key over a CPR number an admin types into the "Verificeret af Turba"
    * grant. ITS OWN KEY, not `IDURA_CPR_HMAC_SECRET`: that one hashes the MitID
    * subject, and the two hashes are never compared. Without it a grant with a
    * CPR number answers 422 `integrationNotConfigured`; a note-only grant works.
@@ -921,7 +921,7 @@ const schema = z.object({
   THETA_INTEROP: booleanish.default(false),
 
   /**
-   * Where Theta's OIDC provider keeps its RS256 signing key (a private JWKS,
+   * Where Turba's OIDC provider keeps its RS256 signing key (a private JWKS,
    * src/modules/interop/oidc/provider.ts). Generated on first boot when the
    * file is missing, written 0600, and read from then on — so ID tokens stay
    * verifiable across restarts (an app's logout sends one back as
@@ -1027,7 +1027,7 @@ export type Config = z.infer<typeof schema> & {
  * THROWS on anything else. That throw happens inside `sendWebPush`, which
  * reports failure as a `PushResult` rather than an exception — deliberately,
  * because one dead endpoint must not cost a member their other devices — so a
- * contact like `Theta` or `ops@example.org` does not break loudly. It turns
+ * contact like `Turba` or `ops@example.org` does not break loudly. It turns
  * every push on the site into a swallowed result and presents, weeks later, as
  * "push stopped working". The hand-rolled stack `4bbc067` replaced sent
  * whatever string it was given, so this is a constraint the code acquired
@@ -1068,7 +1068,7 @@ function verificationRequiredFrom(value: string | null): { date: string; from: D
     );
   }
   const danishHour = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Copenhagen",
+    timeZone: "Europe/Oslo",
     hour: "2-digit",
     hourCycle: "h23",
   });
@@ -1290,8 +1290,8 @@ export function config(): Config {
       throw new Error(
         `THETA_VAPID_CONTACT is unusable (${problem}): web-push requires an ` +
           "https: or mailto: URL and refuses to sign without one, which " +
-          "disables push entirely. Accepted forms: mailto:drift@theta.dk or " +
-          "https://theta.dk/kontakt — not a bare email address, not http:, " +
+          "disables push entirely. Accepted forms: mailto:drift@turba.no or " +
+          "https://turba.no/kontakt — not a bare email address, not http:, " +
           "not localhost. To run without push at all, leave " +
           "THETA_VAPID_PUBLIC_KEY empty and this is not checked. " +
           `Got: ${env.THETA_VAPID_CONTACT}`,

@@ -29,7 +29,7 @@ type Schemas = components["schemas"];
  *    `GET /admin/feedbacks/counts` — an aggregate resource beside the list, the
  *    way `/group-locations` sits beside `/groups?location=` — never as a field
  *    on the collection. See `useAdminFeedbackCounts`.
- *  - `reply_to`, the configured Reply-To address. The reply goes from the Theta
+ *  - `reply_to`, the configured Reply-To address. The reply goes from the Turba
  *    identity with the acting admin's address as `Reply-To`, which the server
  *    knows and the client need not be told.
  *

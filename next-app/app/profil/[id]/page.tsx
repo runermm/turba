@@ -7,7 +7,7 @@ import { parseUserId } from "@/lib/profileHref";
 import about from "@/lib/i18n/messages/about";
 import ProfileClient from "./ProfileClient";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.turba.no";
 
 /**
  * `/profil/{id}` — ID-ADDRESSED, WITH NO USERNAME FALLBACK (ruling O-21a)
@@ -20,7 +20,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://app.theta.dk";
  *       JOIN users b ON b.username = a.id::text AND b.id <> a.id;   -- 10
  *
  * Ten accounts carry a numeric username equal to a DIFFERENT user's id, and
- * those ten are precisely the real migrated Theta accounts (`10177`, `10001`,
+ * those ten are precisely the real migrated Turba accounts (`10177`, `10001`,
  * …) — the ~100k readable handles are seeded demo data. It is the ambiguity D8
  * solved for groups with the `groups_slug_not_numeric` CHECK, except here the
  * numeric form is the one that is real, so that constraint is not available
@@ -51,11 +51,11 @@ function absolute(url: string | null): string {
 }
 
 const fallbackMetadata = (tagline: string): Metadata => ({
-  title: { absolute: "Theta" },
+  title: { absolute: "Turba" },
   openGraph: {
-    title: "Theta",
+    title: "Turba",
     description: tagline,
-    siteName: "Theta",
+    siteName: "Turba",
     type: "website",
     images: [{ url: `${BASE_URL}/icon-192.png` }],
   },
@@ -68,7 +68,7 @@ const fallbackMetadata = (tagline: string): Metadata => ({
  * the incoming `Cookie` header on every API call. The old version of this
  * function did not — it read the legacy profile route anonymously — and since
  * OSO-695 that would be a 401 for everybody: `GET /users/{id}` is signed-in
- * only, so without the cookie a member following a link would get "Theta" in
+ * only, so without the cookie a member following a link would get "Turba" in
  * the tab while the page below rendered the person.
  *
  * The forwarded cookie is also why `thetaServerApi` fetches `no-store`. The
@@ -89,7 +89,7 @@ const fallbackMetadata = (tagline: string): Metadata => ({
  * `"signedOut"` is the 401 (OSO-695), and it is the caller `middleware.ts`
  * lets through without a session: a crawler or a link unfurler. It gets the
  * generic card and a page seeded with nothing — no name, no bio, no face —
- * which is the product owner's rule that nobody outside Theta gets a person
+ * which is the product owner's rule that nobody outside Turba gets a person
  * out of it. Not folded into `"unavailable"`, which it would otherwise land in:
  * that one means "our problem", and this is a correct answer.
  *
@@ -144,7 +144,7 @@ export async function generateMetadata({
   // `name` is the only human label on the wire now (O-21) and the SERVER
   // guarantees it is never blank — `displayName()` writes `Bruger {id}` for a
   // row with no name, so there is no `name || username` fallback left to do.
-  const title = profile.name ?? "Theta";
+  const title = profile.name ?? "Turba";
   const description = profile.bioText?.slice(0, 200) ?? tagline;
 
   return {
@@ -152,7 +152,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      siteName: "Theta",
+      siteName: "Turba",
       type: "website",
       images: [{ url: absolute(profile.avatar.large) }],
     },
