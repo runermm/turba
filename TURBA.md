@@ -45,3 +45,16 @@ the domain's A record at it:
 It wraps Theta's `scripts/setup-dev-box.sh` (Postgres in Docker, systemd user
 units, Caddy with HTTPS) and seeds the Norwegian demo data. `pnpm db:migrate`
 now falls back to one migration per transaction on a fresh database (55P04).
+
+Update later (as root, in the checkout you ran it from):
+
+    git pull && bash scripts/setup-demo.sh turba.no
+
+Restart only the web app:
+
+    sudo -u turba XDG_RUNTIME_DIR=/run/user/$(id -u turba) systemctl --user restart theta-dev-nextjs
+
+(`sudo -iu turba systemctl --user ...` fails with "Failed to connect to bus"
+because XDG_RUNTIME_DIR is not set.) `next dev` runs behind Caddy, so the
+domain must be listed in `allowedDevOrigins` in next-app/next.config.ts, or
+the page never hydrates and login silently does nothing.
