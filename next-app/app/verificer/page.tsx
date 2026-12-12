@@ -53,6 +53,27 @@ export default function VerificerPage() {
     return <VerificationShell><LoadingState /></VerificationShell>;
   }
 
+  // Turba: with no Idura (BankID) client configured — the prototype and any
+  // dev box — say what will happen here instead of crashing in the SDK.
+  if (!process.env.NEXT_PUBLIC_IDURA_DOMAIN || !process.env.NEXT_PUBLIC_IDURA_CLIENT_ID) {
+    return (
+      <VerificationShell>
+        <div className="space-y-4">
+          <p className="text-2xl font-bold tracking-tight text-[#39134c] dark:text-white">BankID{/* i18n-ignore: a name */}</p>
+          <h1 className="text-lg font-semibold text-foreground">Innlogging med BankID kommer</h1>
+          {/* i18n-ignore: Turba prototype text */}
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Her blir du sendt videre til BankID for å bekrefte at du er en ekte person med én konto.
+            I prototypen er BankID ikke koblet til ennå.
+          </p>
+          <Link href="/feed" className="inline-block text-sm font-medium text-primary hover:underline">
+            Tilbake til feeden
+          </Link>
+        </div>
+      </VerificationShell>
+    );
+  }
+
   return (
     <CriiptoVerifyProvider
       domain={process.env.NEXT_PUBLIC_IDURA_DOMAIN!}

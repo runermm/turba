@@ -52,7 +52,7 @@ const WELCOME_GROUP_NAME = "Velkommen til Turba"; // i18n-ignore: a group's name
 const PRESS_EMAIL = "presse@turba.no";
 
 /** Turba: where Turba's own source is published (AGPL-3.0). Set NEXT_PUBLIC_SOURCE_URL once the repository exists. */
-const TURBA_SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/osogdata/theta";
+const TURBA_SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL;
 
 const LINK = "font-semibold text-primary hover:underline";
 const BODY = "text-[15px] leading-relaxed text-foreground";
@@ -220,7 +220,7 @@ function Project({ t }: { t: T }) {
       <LinkList
         links={[
           // Turba: AGPL-3.0 §13 — every user of the network service is offered the source.
-          [t.linkTeam, TURBA_SOURCE_URL],
+          ...(TURBA_SOURCE_URL ? [[t.linkTeam, TURBA_SOURCE_URL] as [string, string]] : []),
           [t.linkDescription, "https://github.com/osogdata/theta"],
           [t.linkSupport, "https://www.gnu.org/licenses/agpl-3.0.html"],
         ]}

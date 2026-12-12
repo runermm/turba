@@ -146,4 +146,10 @@ export default defineMessages({
     "webAppIphoneSteps",
     "webAppTitle",
   ],
+  nb: {
+    title: "Last ned Turba",
+    otherWays: "Last ned Turba-appen",
+    aboutBody:
+      "Turba-appene for iPhone og Android kommer. Inntil videre kan du bruke Turba som web-app på hjemskjermen.",
+  },
 });
