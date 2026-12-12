@@ -33,3 +33,15 @@ Postgres 16+, Node 22, pnpm 10. As in Theta's README, plus:
   transaction); apply the migrations one per transaction instead.
 - `backend/.env`: `CORS_ORIGINS=http://localhost:3000`, `FRONTEND_URL=http://localhost:3000`.
 - `pnpm db:seed`, then log in as `ingrid@turba.test` / `turba-test-1234`.
+
+## Demo server
+
+On a fresh Ubuntu 24.04 VPS (4 vCPU / 8 GB is comfortable), after pointing
+the domain's A record at it:
+
+    git clone https://github.com/runermm/turba && cd turba
+    sudo bash scripts/setup-demo.sh turba.no
+
+It wraps Theta's `scripts/setup-dev-box.sh` (Postgres in Docker, systemd user
+units, Caddy with HTTPS) and seeds the Norwegian demo data. `pnpm db:migrate`
+now falls back to one migration per transaction on a fresh database (55P04).
