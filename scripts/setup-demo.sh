@@ -47,6 +47,15 @@ say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 say "The Theta dev-box setup, for https://$DOMAIN"
 bash scripts/setup-dev-box.sh "$DOMAIN"
 
+# setup-dev-box.sh installs Node and pnpm through nvm in its own process; load them here too.
+export NVM_DIR="$HOME/.nvm"
+# shellcheck disable=SC1091
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+NODE_BIN="$(dirname "$(command -v node)")"
+export PATH="$NODE_BIN:$PATH"
+command -v pnpm >/dev/null 2>&1 || corepack enable >/dev/null 2>&1 || true
+command -v pnpm >/dev/null 2>&1 || { echo "pnpm not found after setup-dev-box.sh" >&2; exit 1; }
+
 say "Demo settings"
 cd backend
 sed -i "s#^THETA_LOCAL_TIME_ZONE=.*#THETA_LOCAL_TIME_ZONE=Europe/Oslo#" .env
