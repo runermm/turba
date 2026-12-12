@@ -778,4 +778,221 @@ export default defineMessages({
     "nameChangedSubject", "nameChangedHeading", "nameChangedBody", "nameChangedVerifiedOffBody",
     "nameChangedNotYou", "nameChangedNotYouOff", "nameChangedCta", "nameChangedFine",
   ],
+  nb: {
+    htmlLang: "nb",
+    sentFromTheta: "Denne e-posten ble sendt fra Turba",
+    changeEmailSettings: "Endre e-postinnstillingene dine",
+    changeEmailSettingsText: (url: string) => `Endre e-postinnstillingene dine: ${url}`,
+    buttonNotWorking: "Virker ikke knappen? Kopier denne lenken:",
+    inviteSubject: (group: string) => `Du er invitert til ${group}`,
+    inviteHeading: "Du er invitert!",
+    inviteBody: (group: string) =>
+      `Du har blitt invitert til gruppen ${group}. Opprett en konto for å bli medlem.`,
+    inviteCta: "Opprett konto",
+    inviteExistingBody: (group: string) =>
+      `Du har blitt invitert til gruppen ${group}. Du har allerede en bruker på Turba med denne e-postadressen, så du skal ikke opprette en ny. Logg inn som vanlig, og godta eller avslå invitasjonen.`,
+    inviteExistingCta: "Se invitasjonen",
+    inviteAlsoJoins: (groups: readonly string[]) => `Du blir også medlem av ${listIn("og")(groups)}.`,
+    linkActivationSubject: (group: string) => `Velg et passord og bli medlem av ${group}`,
+    linkActivationHeading: "Du mangler bare et passord",
+    linkActivationBody: (group: string) =>
+      `Du er i ferd med å bli medlem av gruppen ${group} på Turba. Velg et passord, så er du inne.`,
+    linkActivationCta: "Velg passord",
+    linkActivationFine: (hours: number) =>
+      `Lenken virker i ${hours} timer. Har du ikke selv opprettet en konto, kan du trygt se bort fra denne e-posten.`,
+    linkExistingSubject: (group: string) => `Bli medlem av ${group}`,
+    linkExistingHeading: "Du har allerede en konto",
+    linkExistingBody: (group: string) =>
+      `Noen har brukt e-postadressen din til å opprette en konto på Turba, men du har allerede en. Logg inn og følg lenken nedenfor for å bli medlem av ${group}.`,
+    linkExistingCta: "Bli medlem",
+    linkExistingFine: "Var det ikke deg, trenger du ikke gjøre noe. Kontoen din er uendret.",
+    conversationLinkActivationSubject: (name: string | null) =>
+      `Velg et passord og bli med i ${name ?? "en gruppesamtale"}`,
+    conversationLinkActivationBody: (name: string | null) =>
+      `Du er invitert med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`} på Turba. Velg et passord for å opprette kontoen din.`,
+    conversationLinkExistingSubject: (name: string | null) => `Bli med i ${name ?? "en gruppesamtale"}`,
+    conversationLinkExistingBody: (name: string | null) =>
+      `Noen har brukt e-postadressen din til å opprette en konto på Turba, men du har allerede en. Logg inn og følg lenken nedenfor for å bli med i ${name === null ? "en gruppesamtale" : `samtalen ${name}`}.`,
+    conversationLinkExistingCta: "Bli med i samtalen",
+    conversationLinkExistingFine: "Var det ikke deg, trenger du ikke gjøre noe. Kontoen din er uendret.",
+    personalLinkActivationSubject: (inviter: string) => `${inviter} har invitert deg til Turba`,
+    personalLinkActivationBody: (inviter: string) =>
+      `${inviter} har invitert deg til Turba. Velg et passord, så er du inne.`,
+    personalLinkExistingSubject: (inviter: string) => `${inviter} har invitert deg til Turba`,
+    personalLinkExistingBody: (inviter: string) =>
+      `Noen har brukt e-postadressen din til å opprette en konto på Turba via en invitasjon fra ${inviter}, men du har allerede en. Logg inn og følg lenken nedenfor for å se gruppene ${inviter} anbefaler.`,
+    personalLinkExistingCta: "Se invitasjonen",
+    linkResumeBody: "Du er i ferd med å opprette en konto på Turba. Velg et passord, så er du inne.",
+    activationSubject: "Aktiver Turba-kontoen din",
+    activationHeading: "Aktiver kontoen din",
+    activationBody: "Velkommen til Turba. Bekreft e-postadressen din for å aktivere kontoen.",
+    activationCta: "Aktiver konto",
+    resetSubject: "Tilbakestill passordet ditt",
+    resetHeading: "Tilbakestill passordet ditt",
+    resetBody: (hours: number) =>
+      "Vi har fått en forespørsel om å tilbakestille passordet til Turba-kontoen din. " +
+      `Lenken virker i ${hours} timer og kan bare brukes én gang.`,
+    resetCta: "Velg nytt passord",
+    resetFine:
+      "Har du ikke bedt om dette, kan du trygt se bort fra denne e-posten. Passordet ditt er uendret.",
+    loginSubject: "Logg inn på Turba",
+    loginHeading: "Logg inn på Turba",
+    loginBody: "Skriv inn koden på siden der du logger inn:",
+    loginLifetime: (minutes: number) => `Koden virker i ${minutes} minutter og kan bare brukes én gang.`,
+    loginFine:
+      "Har du ikke bedt om å logge inn, kan du trygt se bort fra denne e-posten. Ingen kommer inn uten koden.",
+    signupCodeSubject: (hour: string, minute: string) => `Bekreft e-posten din til Turba (kl. ${hour}.${minute})`,
+    signupCodeHeading: "Bekreft e-posten din",
+    signupCodeBody: "Skriv inn koden i Turba, på siden der du oppretter kontoen din:",
+    signupCodeNoReply: "Du skal ikke svare på denne e-posten: skriv inn koden i Turba.",
+    signupCodeLifetime: (minutes: number) => `Koden virker i ${minutes} minutter og kan bare brukes én gang.`,
+    signupCodeTrouble:
+      "Virker ikke koden? Gå tilbake til Turba og trykk «Send igjen». Har du fått flere e-poster, bruk koden fra den nyeste.",
+    signupCodeHelp: (address: string) => `Trenger du hjelp? Skriv til ${address}.`,
+    signupCodeFine:
+      "Har du ikke selv opprettet en konto på Turba, kan du trygt se bort fra denne e-posten. Det blir ikke opprettet noen konto uten koden.",
+    eventSignupSubject: (event: string) => `Bekreft påmeldingen din til ${event}`,
+    eventSignupHeading: "Bekreft påmeldingen din",
+    eventSignupNewBody: (event: string) =>
+      `Trykk på knappen for å bekrefte påmeldingen din til ${event}. Da oppretter vi samtidig kontoen din på Turba, og du blir logget inn.`,
+    eventSignupExistingBody: (event: string) =>
+      `Trykk på knappen for å bekrefte påmeldingen din til ${event}. Du blir logget inn på Turba-kontoen din.`,
+    eventSignupCta: "Bekreft påmelding",
+    eventSignupNewFine: (hours: number) =>
+      `Lenken virker i ${hours} timer. Har du ikke meldt deg på selv, kan du trygt se bort fra denne e-posten. Da skjer det ingenting.`,
+    eventSignupExistingFine: (minutes: number) =>
+      `Lenken virker i ${minutes} minutter og kan bare brukes én gang. Har du ikke meldt deg på selv, kan du trygt se bort fra denne e-posten.`,
+    groupCreationSubject: (group: string) => `Bekreft den nye gruppen din ${group}`,
+    groupCreationHeading: "Bekreft den nye gruppen din",
+    groupCreationBody: (group: string) =>
+      `Skriv inn koden på siden for å opprette ${group} på Turba. Du blir logget inn, og har du ikke en konto fra før, oppretter vi den samtidig.`,
+    groupCreationCodeLifetime: (minutes: number) => `Koden virker i ${minutes} minutter.`,
+    groupCreationOrLink: "Er du på en annen enhet? Trykk på knappen i stedet.",
+    groupCreationOrLinkText: "Er du på en annen enhet? Trykk på lenken i stedet:",
+    groupCreationCta: "Opprett gruppen",
+    groupCreationFine: (days: number) =>
+      `Lenken virker i ${days} dager. Koden og lenken kan bare brukes én gang. Har du ikke fylt ut skjemaet selv, kan du trygt se bort fra denne e-posten. Da skjer det ingenting.`,
+    emailChangeSubject: "Bekreft den nye e-postadressen din",
+    emailChangeHeading: "Bekreftelseskoden din",
+    emailChangeBody: (minutes: number) =>
+      "Skriv inn koden i Turba for å bytte e-postadressen din til denne. " +
+      `Den virker i ${minutes} minutter og kan bare brukes én gang.`,
+    emailChangeFine:
+      "Har du ikke bedt om dette, kan du trygt se bort fra denne e-posten. Ingenting endres uten koden.",
+    contentRemovedSubject: (isComment: boolean): string =>
+      isComment ? "Turba har fjernet kommentaren din" : "Turba har fjernet innlegget ditt",
+    contentRemovedHeading: (isComment: boolean, removal: string) =>
+      `${isComment ? "Kommentaren din" : "Innlegget ditt"} er ${removal === "deleted" ? "slettet" : "skjult"}`,
+    contentRemovedBody: (isComment: boolean, removal: string, group: string | null) =>
+      `${isComment ? "En kommentar" : "Et innlegg"} du har skrevet${group ? ` i ${group}` : ""}, har blitt ` +
+      `rapportert til Turba som ulovlig innhold. Turbas team har sett på det og har ` +
+      `${removal === "deleted" ? "slettet" : "skjult"} det, så andre ikke kan se det.`,
+    contentRemovedCategory: (category: string) => `Årsak: ${category}`,
+    contentRemovedNote: (note: string) => `Merknad fra Turba: ${note}`,
+    contentRemovedExcerpt: "Det fjernede innholdet:",
+    contentRemovedCta: "Se avgjørelsen",
+    contentRemovedReply:
+      "Er det en feil, svar på denne e-posten. Vi forteller aldri hvem som har rapportert.",
+    emailChangedSubject: "E-postadressen din på Turba er endret",
+    emailChangedHeading: "E-postadressen din er endret",
+    emailChangedBody:
+      "Turba-kontoen din bruker ikke lenger denne e-postadressen. E-post fra Turba går nå " +
+      "til den nye adressen.",
+    emailChangedNotYou: "Var det ikke du som byttet adresse, skriv til support@turba.no.",
+    nameChangedSubject: "Navnet ditt på Turba er endret",
+    nameChangedHeading: "Navnet ditt er endret",
+    nameChangedBody: (from: string, to: string) => `Navnet ditt på Turba er endret fra ${from} til ${to}.`,
+    nameChangedVerifiedOffBody: (to: string) => `Bekreftet navn er slått av, og navnet ditt er nå ${to}.`,
+    nameChangedNotYou:
+      "Var det ikke deg? Da kan du angre endringen. Da får du også navnebyttet ditt tilbake.",
+    nameChangedNotYouOff: "Var det ikke deg? Da kan du angre endringen.",
+    nameChangedCta: "Angre endringen",
+    nameChangedFine: "Lenken virker i 30 dager, eller til du bytter navn igjen.",
+    staffDmReportSubject: "Ny rapport om en melding til Turba",
+    staffDmReportHeading: "En rapport venter",
+    staffDmReportBody:
+      "Et medlem har rapportert en melding fra en person de ikke deler en gruppe med. Slike rapporter går til Turba i stedet for til en gruppes administratorer.",
+    staffDmReportCta: "Åpne rapportene",
+    staffDmReportFine: "Du får denne e-posten fordi du er administrator på Turba.",
+    verificationAnnouncementSubject: (date: string) =>
+      `Fra ${date} må du være verifisert for å delta på Turba`,
+    verificationAnnouncementHeading: "Verifisering blir et krav",
+    verificationAnnouncementBody: (date: string) =>
+      `Fra ${date} må alle på Turba ha bekreftet hvem de er, for å kunne skrive innlegg, ` +
+      "kommentere, reagere, sende meldinger og bli medlem av grupper. Du kan fortsatt lese uten.",
+    verificationAnnouncementPassedSubject: "Nå må du være verifisert for å delta på Turba",
+    verificationAnnouncementPassedHeading: "Verifisering er nå et krav",
+    verificationAnnouncementPassedBody: (date: string) =>
+      `Siden ${date} må alle på Turba ha bekreftet hvem de er, for å kunne skrive innlegg, ` +
+      "kommentere, reagere, sende meldinger og bli medlem av grupper. Du kan fortsatt lese.",
+    verificationAnnouncementPassedAdmins:
+      "Administrerer du en gruppe? Til du er verifisert, kan du ikke godkjenne medlemmer, fjerne " +
+      "innhold eller endre gruppens innstillinger.",
+    verificationAnnouncementHow: "Det tar under ett minutt med BankID.",
+    verificationAnnouncementCta: "Verifiser brukeren din",
+    verificationAnnouncementFallback:
+      "Har du ikke BankID? Da kan du samme sted be om et kort videomøte med oss, der du viser " +
+      "bildelegitimasjon med fødselsnummeret ditt. Også der lagrer vi bare en enveiskode av nummeret, ikke " +
+      "selve nummeret.",
+    verificationAnnouncementAdmins: (date: string) =>
+      `Administrerer du en gruppe? Fra ${date} kan du heller ikke godkjenne medlemmer, fjerne ` +
+      "innhold eller endre gruppens innstillinger før du er verifisert.",
+    verificationAnnouncementWhyTitle: "Hvorfor må man verifisere seg?",
+    verificationAnnouncementWhy:
+      "Turba skal være et sted der det sitter en medborger i den andre enden. På andre plattformer " +
+      "er en stor del av profilene falske, og de brukes til å så splid, svindle og spre " +
+      "ekstremt innhold. Når hver konto hører til ett ekte menneske, blir det mye vanskeligere, og " +
+      "den som blir utestengt, kan ikke bare opprette en ny konto.",
+    verificationAnnouncementDataTitle: "Hva gjør vi med opplysningene dine?",
+    verificationAnnouncementData:
+      "Verifisering betyr ikke at vi vet hvem du er. Vi vet bare at du er noen. Når du bruker " +
+      "BankID, får vi ikke navnet, adressen eller fødselsnummeret ditt. Vi får bare et tilfeldig nummer " +
+      "som hører til BankID-en din. Det nummeret lagrer vi ikke. Vi gjør det om til en enveiskode og lagrer " +
+      "bare koden.",
+    verificationAnnouncementHash:
+      "En enveiskode (også kalt hashing) er en regnemetode som gjør et " +
+      "nummer om til en lang rekke tegn. Det samme nummeret gir alltid den samme koden, men man kan " +
+      "ikke regne baklengs fra koden til nummeret. Vi bruker bare koden til én ting: Prøver noen å " +
+      "verifisere en konto til med den samme BankID-en, kan vi se at koden finnes fra før, og si nei.",
+    verificationAnnouncementMore: "Du kan lese alt samme sted som du verifiserer deg.",
+    verificationAnnouncementFine:
+      "Du får denne e-posten fordi kontoen din på Turba ikke er verifisert ennå.",
+    thetaVerifiedSubject: "Du er nå verifisert av Turba",
+    thetaVerifiedHeading: "Du er verifisert",
+    thetaVerifiedBody:
+      "Vi har bekreftet hvem du er. Du kan nå skrive innlegg, kommentere, reagere, sende meldinger " +
+      "og bli medlem av grupper.",
+    thetaVerifiedJoined: (groups: string) => `Du er nå medlem av: ${groups}.`,
+    thetaVerifiedRequested: (groups: string) =>
+      `Forespørselen din om medlemskap er sendt til: ${groups}.`,
+    thetaVerifiedCreated: (groups: string) => `Fellesskapet ditt er opprettet: ${groups}.`,
+    thetaVerifiedCta: "Åpne Turba",
+    accountCodeSubject: "Koden din fra Turba",
+    accountCodeHeading: "Koden din fra Turba",
+    accountCodeBody: "Bruk koden for å bekrefte at det er deg:",
+    accountCodeLifetime: (minutes: number) =>
+      `Koden virker i ${minutes} minutter og kan bare brukes én gang.`,
+    accountCodeFine: "Har du ikke bedt om koden selv, se bort fra denne e-posten.",
+    deletedSubject: "Turba-kontoen din er slettet",
+    deletedHeading: "Kontoen din er slettet",
+    deletedBody:
+      "Turba-kontoen din er slettet. Innleggene, kommentarene og meldingene dine er " +
+      "erstattet av «slettet», og dokumentene, arrangementene og filene dine er " +
+      "fjernet. Du kan ikke logge inn med kontoen igjen.",
+    deletedNotYou: "Var det ikke du som slettet kontoen, skriv til support@turba.no.",
+    exportSubject: "Dataene dine er klare til nedlasting",
+    exportHeading: "Dataene dine er klare",
+    exportBody: (until: string) =>
+      "Eksporten av dataene dine fra Turba er klar. Du henter den som en zip-fil " +
+      `under Innstillinger → Personvern, der du må være logget inn. Den kan hentes til ${until}.`,
+    exportCta: "Last ned dataene dine",
+    exportNotYou: "Har du ikke bestilt en eksport, skriv til support@turba.no.",
+    replyIntro: (recipient: string, admin: string) =>
+      `Hei ${recipient}, ${admin} har svart på tilbakemeldingen du sendte til Turba.`,
+    replyNote: (address: string) =>
+      `Du kan svare direkte på denne e-posten. Svaret ditt går til ${address}.`,
+    replyOriginal: "Den opprinnelige meldingen din:",
+    replyHeading: "Svar på tilbakemeldingen din",
+    replyNoName: "der",
+  },
 });
