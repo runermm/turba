@@ -439,6 +439,18 @@ export async function setReaction(
     customEmojiUrl: string | null;
   },
 ): Promise<void> {
+  // TURBA: one reaction per person on a post or comment, as on Facebook and
+  // LinkedIn: a new emoji replaces the old one (drizzle/0207 cleaned up the
+  // rows from before). The caller holds `lockPostReactions`.
+  await ctx.tx
+    .delete(reactions)
+    .where(
+      and(
+        eq(reactions.postId, input.postId),
+        eq(reactions.userId, input.userId),
+        ne(reactions.emoji, input.emoji),
+      ),
+    );
   await ctx.tx
     .insert(reactions)
     .values({

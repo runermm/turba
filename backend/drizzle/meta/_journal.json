@@ -1450,6 +1450,13 @@
       "when": 1797112379277,
       "tag": "0206_friendships",
       "breakpoints": true
+    },
+    {
+      "idx": 207,
+      "version": "7",
+      "when": 1797114454768,
+      "tag": "0207_one_reaction_per_person",
+      "breakpoints": true
     }
   ]
 }

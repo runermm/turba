@@ -112,8 +112,8 @@ describe("usePostReaction", () => {
     await waitFor(() => expect(asked).toBe("like"));
   });
 
-  it("adds a second emoji beside the first: the pill moves by one at once", () => {
-    respondWith(summary({ like: 4, love: 1 }, "like"));
+  it("replaces the reader's emoji with the new one at once (TURBA: one per person)", () => {
+    respondWith(summary({ like: 4 }, "like"));
     const doc: ReactionSummary = {
       counts: [
         { emoji: "love", count: 1, mine: true, url: null },
@@ -128,7 +128,8 @@ describe("usePostReaction", () => {
     });
 
     expect(countOf(result.current.counts, "like")).toBe(4);
-    expect(result.current.mine.map((r) => r.emoji)).toEqual(["love", "like"]);
+    expect(countOf(result.current.counts, "love")).toBe(0);
+    expect(result.current.mine.map((r) => r.emoji)).toEqual(["like"]);
   });
 
   /**

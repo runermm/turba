@@ -164,15 +164,19 @@ const NONE: Pending = new Map();
  */
 function withPending(counts: readonly Count[], pending: Pending): Count[] {
   if (pending.size === 0) return counts as Count[];
+  // TURBA: one reaction per person, as on Facebook. The newest emoji being
+  // added replaces whatever else is the reader's, at once as on the server.
+  let adding: string | null = null;
+  for (const [emoji, p] of pending) if (p.mine) adding = emoji;
   const next = counts
     .map((c) => {
-      const p = pending.get(c.emoji);
+      const p = adding !== null && c.emoji !== adding ? { mine: false } : pending.get(c.emoji);
       if (p === undefined || p.mine === c.mine) return c;
       return { ...c, mine: p.mine, count: c.count + (p.mine ? 1 : -1) };
     })
     .filter((c) => c.count > 0);
   for (const [emoji, p] of pending) {
-    if (p.mine && !counts.some((c) => c.emoji === emoji)) {
+    if (p.mine && emoji === adding && !counts.some((c) => c.emoji === emoji)) {
       next.push({ emoji, count: 1, url: p.url, mine: true });
     }
   }
