@@ -70,6 +70,14 @@ elif [ "$(psql "$DATABASE_ADMIN_URL" -At -c "select count(*) from users where em
 else
   echo "  demo data already there (use --reset-data to start over)"
 fi
+cd "$SRC"
+if [ -f "$HOME/.config/systemd/user/theta-dev-nextjs.service.d/turba-prod.conf" ]; then
+  say "Production mode is on (scripts/demo-prod.sh): rebuilding the web app"
+  API_URL="$(sed -n 's/^Environment=NEXT_PUBLIC_API_URL=//p' "$HOME/.config/systemd/user/theta-dev-nextjs.service")"
+  (cd next-app && NODE_ENV=production NEXT_PUBLIC_API_URL="$API_URL" NODE_OPTIONS=--max-old-space-size=3072 \
+    node node_modules/next/dist/bin/next build)
+fi
+systemctl --user daemon-reload
 systemctl --user restart theta-dev-backend.service theta-dev-worker.service theta-dev-nextjs.service
 
 cat <<DONE

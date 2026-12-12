@@ -17,4 +17,9 @@ export default defineMessages({
     addToHomeScreen: "Turba PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.",
     install: "Ikkussoruk",
   },
+  nb: {
+    title: "Installer Turba",
+    addToHomeScreen: "Legg Turba til på hjemskjermen for raskere tilgang",
+    install: "Installer",
+  },
 });

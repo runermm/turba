@@ -59,3 +59,6 @@ Restart only the web app:
 because XDG_RUNTIME_DIR is not set.) `next dev` runs behind Caddy, so the
 domain must be listed in `allowedDevOrigins` in next-app/next.config.ts, or
 the page never hydrates and login silently does nothing.
+
+
+Production mode: `sudo bash scripts/demo-prod.sh` builds next-app and runs `next start` instead of `next dev` (a systemd drop-in, `theta-dev-nextjs.service.d/turba-prod.conf`). The backend and worker keep their dev settings, since Theta's production checks want database TLS and a key vault. `demo-prod.sh --dev` goes back. While it is on, setup-demo.sh rebuilds the web app on every update.
