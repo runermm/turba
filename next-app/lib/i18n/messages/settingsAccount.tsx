@@ -77,4 +77,28 @@ export default defineMessages({
   klPending: [
     "nameHint",
   ],
+  nb: {
+    title: "Konto – Innstillinger",
+    heading: "Konto",
+    profileHeading: "Profilopplysninger",
+    userId: "Bruker-ID",
+    userIdHint: "Bruker-ID kan ikke endres.",
+    name: "Navn",
+    nameHint: (link: (text: string) => ReactNode): ReactNode => (
+      <>Rediger visningsnavnet ditt på {link("profilsiden")} din.</>
+    ),
+    email: "E-post",
+    changeEmail: "Bytt e-postadresse",
+    changePassword: "Bytt passord",
+    choosePassword: "Velg passord",
+    securityHeading: "Sikkerhet",
+    password: "Passord",
+    passwordHint: "Bytt passordet ditt",
+    noPasswordHint: "Du logger inn med en lenke på e-post. Du kan velge et passord.",
+    choose: "Velg",
+    change: "Bytt",
+    dangerZone: "Slett kontoen din",
+    deleteAccount: "Slett konto",
+    deleteAccountHint: "Sletter kontoen din med en gang. Det kan ikke angres.",
+  },
 });

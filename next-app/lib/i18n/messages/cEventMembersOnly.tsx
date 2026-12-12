@@ -32,4 +32,14 @@ export default defineMessages({
     joinBodyOne: "Nalunaarniaruit eqimattamut pisussamik aaqqissuisumut ilaasortanngorit",
     joinBodyMany: "Nalunaarniaruit eqimattat makkua akornanni ataatsimi ilaasortanngorit. Ilaasortaaffigerusutat toqqaruk:",
   },
+  nb: {
+    titleOne: (group: string) => `Bare for medlemmer av ${group}`,
+    bodyOne: (group: ReactNode): ReactNode => (
+      <>For å se arrangementet må du bli medlem av gruppen {group}.</>
+    ),
+    titleMany: "Bare for medlemmer",
+    bodyMany: "For å se arrangementet må du være medlem av minst én av disse gruppene:",
+    joinBodyOne: "Du kan melde deg på når du er medlem av gruppen bak arrangementet.",
+    joinBodyMany: "Du kan melde deg på når du er medlem av én av gruppene bak arrangementet. Velg den du vil bli medlem av:",
+  },
 });

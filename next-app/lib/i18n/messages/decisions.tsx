@@ -109,4 +109,38 @@ export default defineMessages({
   },
   // OSO-1595's lines are not translated yet: Danish to Greenlandic readers.
   klPending: ["thetaHeading", "thetaNote", "thetaReason", "thetaWayForward"],
+  nb: {
+    title: "Avgjørelse",
+    heading: (isComment: boolean, removal: Removal) => {
+      const subject = isComment ? "Kommentaren din" : "Innlegget ditt";
+      return removal === "hidden"
+        ? `${subject} er skjult`
+        : removal === "deleted"
+          ? `${subject} er slettet`
+          : `${subject} ble fjernet av en moderator`;
+    },
+    notFound: "Fant ikke avgjørelsen",
+    notFoundHint: "Meldingen finnes ikke lenger, eller den er ikke din.",
+    backToNotifications: "Varsler",
+    loadingDecision: "Laster avgjørelse …",
+    inGroup: (group: ReactNode): ReactNode => <>I {group}</>,
+    removedContent: "Det som ble fjernet",
+    reason: "Begrunnelse",
+    rule: (position: number, title: string) => `Regel ${position} — ${title}`,
+    noRule: "Moderatoren viste ikke til en bestemt regel.",
+    moderatorNote: (note: string) => `Moderatorens merknad: ${note}`,
+    seeRules: "Se gruppens regler",
+    rephrase: (isComment: boolean) =>
+      isComment
+        ? "Hvis du kan formulere kommentaren din på nytt slik at den følger gruppens regler, er du velkommen til å skrive den igjen."
+        : "Hvis du kan formulere innlegget ditt på nytt slik at det følger gruppens regler, er du velkommen til å legge det ut igjen.",
+    seeInThread: (isComment: boolean) => `Se ${isComment ? "kommentaren" : "innlegget"} i tråden`,
+    gone: (isComment: boolean, deleted: boolean) =>
+      `${isComment ? "Kommentaren" : "Innlegget"} ${deleted ? "er slettet og kan ikke lenger ses." : "kan ikke lenger åpnes."}`,
+    thetaHeading: (isComment: boolean, deleted: boolean) =>
+      `Turba har ${deleted ? "slettet" : "skjult"} ${isComment ? "kommentaren din" : "innlegget ditt"}`,
+    thetaReason: (category: string) => `Rapportert til Turba som ulovlig innhold: ${category}`,
+    thetaNote: (note: string) => `Notat fra Turba: ${note}`,
+    thetaWayForward: "Er det en feil, svar på e-posten du fikk fra Turba. Vi forteller aldri hvem som har rapportert.",
+  },
 });

@@ -113,4 +113,36 @@ export default defineMessages({
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: [
     ],
+  nb: {
+    statusPending: "Venter",
+    statusHandled: "Behandlet",
+    statusDismissed: "Avvist",
+    statusAll: "Alle",
+    noteHandled: "Valgfritt notat om hva som ble gjort",
+    noteDismissed: "Valgfritt notat om hvorfor rapporten avvises",
+    updateFailed: "Rapporten kunne ikke oppdateres. Prøv igjen.",
+    loadingDots: "Laster …",
+    loadFailed: "Rapportene kunne ikke hentes. Prøv igjen.",
+    noReportsYet: "Ingen spamrapporter ennå",
+    reported: (reporter: string, reported: string) => `${reporter} rapporterte ${reported}`,
+    reportedAt: (when: ReactNode) => <>Rapportert {when}</>,
+    onlyTheirMessages: (name: string) => `Du ser bare meldingene ${name} har sendt. Resten av samtalen er privat.`,
+    handledBy: (name: string, when: ReactNode) => (
+      <>
+        Behandlet av {name}
+        {when && <> {when}</>}
+      </>
+    ),
+    markHandled: "Merk som behandlet",
+    dismissReport: "Avvis rapport",
+    markHandledOf: (name: string) => `Merk rapporten om ${name} som behandlet`,
+    dismissReportOf: (name: string) => `Avvis rapporten om ${name}`,
+    markHandledBy: (name: string) => `Merk ${daGenitive(name)} rapport som behandlet`,
+    dismissReportBy: (name: string) => `Avvis ${daGenitive(name)} rapport`,
+    seeMember: "Se medlem",
+    loading: "Henter …",
+    loadMore: "Hent flere",
+    unreadMessages: "Uleste meldinger",
+    unreadConversations: (n: number) => `${n} uleste samtaler`,
+  },
 });

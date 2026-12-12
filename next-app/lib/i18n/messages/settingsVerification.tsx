@@ -50,4 +50,19 @@ export default defineMessages({
     introMore: "Sooq taamaannersoq paasissutissallu ilinnut tunngasut qanoq pisarnerigut atuakkit",
   },
   klPending: ["intro", "moveViaSupport", "notVerifiedTitle", "badgeExplained"],
+  nb: {
+    metaTitle: "Verifisering",
+    metaOgTitle: "Verifisering på Turba",
+    metaDescription: "Bekreft identiteten din med BankID, så andre kan se at du er en ekte person.",
+    title: "Verifisering – Innstillinger",
+    heading: "Verifisering",
+    confirmedWithMitid: "Bekreftet med BankID",
+    badgeExplained: "Merket ditt vises på profilen din og forteller andre at du er en ekte person. Du kan skrive innlegg, kommentere, reagere, bli medlem av grupper og sende meldinger.",
+    moveViaSupport: "Skal BankID-en din flyttes til en annen konto, skriv til support@turba.no.",
+    notVerified: "Ikke verifisert ennå",
+    notVerifiedTitle: "Bekreft med BankID at du er et ekte menneske",
+    intro:
+      "Bekreft med BankID at du er et ekte menneske. Det gir færre falske profiler, én konto per person og trygghet uten overvåking. Navnet ditt fra BankID bruker vi bare hvis du selv velger det.",
+    introMore: "Les hvorfor, og hva vi gjør med opplysningene dine",
+  },
 });

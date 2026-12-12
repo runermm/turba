@@ -26,4 +26,12 @@ export default defineMessages({
     ),
     dataHeading: "Paasissutissaatitit",
   },
+  nb: {
+    title: "Personvern – Innstillinger",
+    heading: "Personvern",
+    intro: (link: (text: string) => ReactNode): ReactNode => (
+      <>Les hvordan vi behandler opplysningene dine i {link("Turbas personvernerklæring")}.</>
+    ),
+    dataHeading: "Dataene dine",
+  },
 });

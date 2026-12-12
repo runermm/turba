@@ -86,4 +86,30 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["staffSee", "staffNote"],
+  nb: {
+    title: "Rapporter",
+    sendFailed: "Rapporten kunne ikke sendes. Prøv igjen.",
+    fetching: "Henter …",
+    gone: "Samtalen eller personen finnes ikke lenger, så det er ikke noe å rapportere.",
+    prepareFailed: "Rapporten kunne ikke forberedes. Prøv igjen.",
+    alreadyReported: (name: string | null) =>
+      `Rapportert ✓. Du har allerede rapportert ${name ?? "personen"} i denne samtalen.`,
+    aboutToReport: (name: ReactNode): ReactNode => <>Du er i ferd med å rapportere {name}.</>,
+    thePerson: "personen",
+    sendTo: "Send rapporten til administratorene i",
+    chooseGroup: "Velg en gruppe",
+    sendToStaff: "Rapporten går til Turba",
+    staffNote: "Dere deler ingen grupper, så Turbas ansatte ser på den i stedet for en gruppes administratorer.",
+    reason: "Begrunnelse",
+    reasonPlaceholder: "Valgfri begrunnelse …",
+    blockAndHide: "Blokker avsenderen og skjul samtalen",
+    adminsSee: (name: string | null) =>
+      `Gruppens administratorer ser bare meldingene ${name ?? "personen"} har sendt deg. Resten av samtalen er privat.`,
+    sending: "Sender …",
+    send: "Send rapport",
+    nothingToReport: (name: string | null) =>
+      `${name ?? "Personen"} har ikke skrevet noe til deg, så det er ingenting å rapportere.`,
+    staffSee: (name: string | null) =>
+      `Turba ser bare meldingene ${name ?? "personen"} har sendt deg. Resten av samtalen er privat.`,
+  },
 });
