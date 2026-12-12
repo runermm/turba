@@ -208,6 +208,8 @@ export interface GroupAccessRow {
   /** OSO-1105: when the viewer's suspension ends; null when none is in force. */
   suspendedUntil: Date | null;
   suspensionReason: string | null;
+  /** TURBA: set on a person's profile wall (drizzle/0205); its owner's id. */
+  profileUserId?: number | null;
 }
 
 /** OSO-1105: the viewer's suspension end, or null when none is in force. */
@@ -838,6 +840,7 @@ export async function loadGroupAccessMany(
       parentAdmin: parentAdminExpr(ctx.viewer.id).as("viewer_parent_admin"),
       suspendedUntil: suspendedUntilExpr().as("viewer_suspended_until"),
       suspensionReason: suspensionReasonExpr().as("viewer_suspension_reason"),
+      profileUserId: groups.profileUserId,
     })
     .from(groups)
     .leftJoin(memberships, viewerMembershipCondition(ctx))
@@ -879,6 +882,7 @@ async function loadAccessWhere(
       parentAdmin: parentAdminExpr(ctx.viewer.id).as("viewer_parent_admin"),
       suspendedUntil: suspendedUntilExpr().as("viewer_suspended_until"),
       suspensionReason: suspensionReasonExpr().as("viewer_suspension_reason"),
+      profileUserId: groups.profileUserId,
     })
     .from(groups)
     .leftJoin(memberships, viewerMembershipCondition(ctx))

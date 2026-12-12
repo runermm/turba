@@ -16,6 +16,7 @@ by Os & Data. This branch is a demo prototype. See `NOTICE` for licensing.
 | Legal pages | Os & Data's | Placeholders (`components/turba/PlaceholderPage.tsx`) until Turba's own exist |
 | Seed data | Danish | Norwegian people, groups and places (`backend/tools/seed-local/data.ts`) |
 | Profile posts | none: every post is in a group | Posts on your own profile, outside any group. Each account has a hidden profile group (`groups.profile_user_id`, drizzle/0205: trigger on `users` plus a backfill) whose only member is the owner. Following a person follows that group, so their posts reach the follower's home feed. `groupListed` keeps these groups out of every listing. UI: `components/turba/ProfileWall.tsx` |
+| Friends | none: Følg only | Friend requests with approval, like Facebook (`friendships`, drizzle/0206). Accepting makes each a plain member of the other's profile group, so a friend's profile posts reach the home feed and friends may comment and react; unfriending, declining and blocking remove it. Nobody else can join a profile group (`PUT /groups/:ref/membership` refuses), and under a profile post a non-friend sees "Bare venner av … kan kommentere" with Legg til venn, never "Bli medlem". API: `PUT/DELETE /users/:id/friend`, `GET /users/:id/friendship`, `GET /users/:id/friends`, `GET /me/friend-requests`. UI: `components/turba/Friends.tsx` (profile buttons, Venner list, requests card on the feed and own profile) |
 
 ## Still Danish / follow-up
 

@@ -31,6 +31,7 @@ export * as callsRepo from "./calls.ts";
 export * as contentReportsRepo from "./content-reports.ts";
 export * as groupReportsRepo from "./group-reports.ts";
 export * as groupFollowsRepo from "./group-follows.ts";
+export * as friendsRepo from "./friends.ts";
 export * as groupChatRepo from "./group-chat.ts";
 export * as messengerImportRepo from "./messenger-import.ts";
 export * as dmKeysRepo from "./dm-keys.ts";

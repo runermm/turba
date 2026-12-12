@@ -51,6 +51,7 @@ import { ImageLightbox } from "./ImageLightbox";
 import { RichContent } from "./RichContent";
 import { PollDisplay } from "./PollDisplay";
 import { PostJoinPrompt } from "./PostJoinPrompt";
+import { ProfilePostFriendPrompt } from "./turba/Friends";
 import { PostActionMenu } from "./PostActionMenu";
 import { AddToDocuments, filableFiles } from "./AddToDocuments";
 import { useNativeLongPress, type NativeMenuAction } from "@/lib/nativeMenu";
@@ -1589,7 +1590,11 @@ function PostCardBody({
 
       {/* OSO-931: a public post's thread is members-only — the way in, not
           an empty list. */}
-      {!pending && !channel && commentsLocked && (
+      {/* TURBA: a profile post's way in is a friendship, never a group. */}
+      {!pending && !channel && commentsLocked && post.onProfile && (
+        <ProfilePostFriendPrompt owner={post.author} />
+      )}
+      {!pending && !channel && commentsLocked && !post.onProfile && (
         <PostJoinPrompt
           groupSlug={groupSlug}
           canReact={can.react}
@@ -1654,6 +1659,8 @@ function PostCardBody({
             </button>
           </div>
           )
+        ) : post.onProfile ? (
+          <ProfilePostFriendPrompt owner={post.author} onClose={() => setShowJoinPrompt(false)} />
         ) : (
           <PostJoinPrompt
             groupSlug={groupSlug}

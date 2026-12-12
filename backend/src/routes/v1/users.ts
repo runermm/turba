@@ -4,6 +4,7 @@ import type { DataContext } from "../../data/context.ts";
 import {
   authRepo,
   dmsRepo,
+  friendsRepo,
   groupsRepo,
   uploadsRepo,
   usersRepo,
@@ -671,6 +672,8 @@ export async function userRoutes(app: FastifyInstance): Promise<void> {
           }
 
           const block = await usersRepo.putBlock(ctx, user.id, target.id);
+          // TURBA: a block ends a friendship, and any ask either way.
+          await friendsRepo.remove(ctx, target.id);
 
           /**
            * DECLINE EVERY LIVE 1:1, not just the newest.
