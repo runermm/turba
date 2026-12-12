@@ -394,7 +394,7 @@ describe("a Messenger import", () => {
     expect(activation!.text).toContain(`?next=${encodeURIComponent(`/invitationer/messenger/${token}`)}`);
     // Nothing is claimed or joined by the form — whoever holds the link fills it in.
     const [row] = await admin<{ n: number }[]>`
-      SELECT count(*)::int AS n FROM memberships m JOIN users u ON u.id = m.user_id WHERE u.email = ${newcomer}`;
+      SELECT count(*)::int AS n FROM memberships m JOIN users u ON u.id = m.user_id WHERE u.email = ${newcomer} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = m.group_id AND pg.profile_user_id IS NOT NULL)`;
     expect(row!.n).toBe(0);
     // An address with an account is mailed the link itself.
     expect((await register(latecomer.email)).statusCode).toBe(202);

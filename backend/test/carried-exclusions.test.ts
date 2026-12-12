@@ -222,7 +222,7 @@ describe("a self-deleted person's exclusions come back with their MitID", () => 
     const b = await createUser();
     expect((await verify(b.id, sub)).statusCode).toBe(201);
     const [row] = await admin<{ n: number }[]>`
-      SELECT (SELECT count(*) FROM memberships WHERE user_id = ${b.id})
+      SELECT (SELECT count(*) FROM memberships WHERE user_id = ${b.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL))
            + (SELECT count(*) FROM dm_blocks WHERE blocked_user_id = ${b.id}) AS n`;
     expect(Number(row!.n)).toBe(0);
   });

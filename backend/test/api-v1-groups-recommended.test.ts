@@ -387,7 +387,7 @@ describe("GET /groups?sort=recommended", () => {
     await seed({ members: 46, extra: [me.id, ...crowd50] }); // exactly 50: knowing nobody
     const counts = await admin<{ n: number }[]>`
       SELECT app_group_member_count(m.group_id) AS n FROM memberships m
-       WHERE m.user_id = ${me.id} ORDER BY n`;
+       WHERE m.user_id = ${me.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = m.group_id AND pg.profile_user_id IS NOT NULL) ORDER BY n`;
     expect(counts.map((c) => c.n)).toEqual([5, 49, 50]);
 
     // Each twin has one member more, so it wins whenever nobody is known.

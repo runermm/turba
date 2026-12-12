@@ -52,7 +52,7 @@ async function setClaims(userId: number, claims: Record<string, unknown>) {
 
 async function memberships(userId: number) {
   const rows = await admin<{ group_id: string; status: string; source: string | null; role: string }[]>`
-    SELECT group_id, status, source, role FROM memberships WHERE user_id = ${userId} ORDER BY group_id`;
+    SELECT group_id, status, source, role FROM memberships WHERE user_id = ${userId} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL) ORDER BY group_id`;
   return new Map(rows.map((r) => [Number(r.group_id), r]));
 }
 
@@ -360,7 +360,7 @@ describe("two rule runs at once for one person", () => {
     const results = await Promise.all(Array.from({ length: 8 }, () => run(person.id)));
     const joined = results.flatMap((r) => r.joined).sort();
     expect(joined).toEqual(ids(national, hjoerring));
-    const rows = await admin`SELECT group_id FROM memberships WHERE user_id = ${person.id}`;
+    const rows = await admin`SELECT group_id FROM memberships WHERE user_id = ${person.id} AND NOT EXISTS (SELECT 1 FROM groups pg WHERE pg.id = group_id AND pg.profile_user_id IS NOT NULL)`;
     expect(rows).toHaveLength(2);
   });
 });

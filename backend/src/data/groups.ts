@@ -3305,6 +3305,8 @@ export async function listMoveTargets(
         ne(groups.id, groupId),
         sql`${groups.id} NOT IN ${descendantIds(sql`${groupId}::bigint`)}`,
         sql`${groups.id} IS DISTINCT FROM (SELECT mg.parent_id FROM groups mg WHERE mg.id = ${groupId})`,
+        // TURBA: nothing moves under a profile wall (drizzle/0205).
+        isNull(groups.profileUserId),
         sql`EXISTS (SELECT 1 FROM effective_memberships tem
                      WHERE tem.group_id = ${groups.id} AND tem.user_id = ${viewerId}
                        AND tem.effective_role = 'admin')`,

@@ -376,7 +376,7 @@ export async function collectDataExportForJob(
                'applicationQuestions', g.application_questions, 'applicationAnswers', m.application_answers,
                'bannedUntil', m.banned_until, 'banReason', m.ban_reason) AS row
         FROM memberships m JOIN groups g ON g.id = m.group_id
-       WHERE m.user_id = ${userId} ORDER BY lower(g.name)`),
+       WHERE m.user_id = ${userId} AND g.profile_user_id IS NULL ORDER BY lower(g.name)`),
     // OSO-1524: the public groups they follow, without being a member.
     "foelger.json": await all(sql`
       SELECT jsonb_build_object('group', g.name, 'groupId', g.id,
@@ -385,7 +385,7 @@ export async function collectDataExportForJob(
        WHERE f.user_id = ${userId} ORDER BY lower(g.name)`),
     "opslag.json": await all(sql`
       SELECT jsonb_build_object(
-               'id', p.id, 'group', CASE WHEN g.system_role IS NULL THEN g.name END, 'title', p.title, 'body', p.body_raw,
+               'id', p.id, 'group', CASE WHEN g.system_role IS NULL AND g.profile_user_id IS NULL THEN g.name END, 'title', p.title, 'body', p.body_raw,
                'anonymous', p.is_anonymous, 'createdAt', p.created_at, 'publishedAt', p.published_at,
                'editedAt', p.edited_at, 'deletedAt', p.deleted_at, 'hiddenAt', p.hidden_at,
                -- Each picture's description is the member's own words too (OSO-1339).
