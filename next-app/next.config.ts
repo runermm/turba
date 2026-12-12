@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
    * kept: only a device on the same network can answer to such a name.
    */
   allowedDevOrigins: [
+    "turba.no", // Turba: the demo runs next dev on the bare domain, which "*.turba.no" does not match
     "*.turba.no",
     "*.local",
     ...(process.env.THETA_DEV_ORIGINS?.split(",")
