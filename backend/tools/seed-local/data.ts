@@ -1,25 +1,24 @@
 /**
  * The fake world `pnpm db:seed` builds: who exists, which groups, what was
  * posted. Edit freely — `seed.ts` only reads this file. Everything is made up;
- * no name or address belongs to a real member.
+ * no name or address belongs to a real member. Turba: Norwegian people and places.
  *
  * `ago` is hours before the moment the script runs, so the feed always looks
  * recent. A body may name a person as `@{key}`; the script turns that into the
  * `@[id]` mention the app expects.
  */
 
-export const PASSWORD = "theta-test-1234";
+export const PASSWORD = "turba-test-1234";
 
 export const USERS = {
-  mette: { first: "Mette", last: "Jensen", email: "mette@theta.test" },
-  jens: { first: "Jens", last: "Nielsen", email: "jens@theta.test" },
-  anne: { first: "Anne", last: "Larsen", email: "anne@theta.test" },
-  ole: { first: "Ole", last: "Pedersen", email: "ole@theta.test" },
-  soeren: { first: "Søren", last: "Madsen", email: "soeren@theta.test" },
+  mette: { first: "Ingrid", last: "Hansen", email: "ingrid@turba.test" },
+  jens: { first: "Lars", last: "Johansen", email: "lars@turba.test" },
+  anne: { first: "Kari", last: "Olsen", email: "kari@turba.test" },
+  ole: { first: "Ole", last: "Berg", email: "ole@turba.test" },
+  soeren: { first: "Sindre", last: "Nilsen", email: "sindre@turba.test" },
   /** Site admin — a digital volunteer — so /admin has someone to show. */
-  karin: { first: "Karin", last: "Holm", email: "karin@theta.test", admin: true },
+  karin: { first: "Marit", last: "Haugen", email: "marit@turba.test", admin: true },
 } as const;
-
 export type UserKey = keyof typeof USERS;
 
 export interface GroupSeed {
@@ -34,52 +33,52 @@ export interface GroupSeed {
 
 export const GROUPS: Record<string, GroupSeed> = {
   have: {
-    name: "Haveklubben Østerbro",
+    name: "Hageklubben på Grünerløkka",
     description:
-      "Vi dyrker grøntsager, bytter stiklinger og hjælper hinanden med bedene i fælleshaven bag Sankt Kjelds Plads.",
+      "Vi dyrker grønnsaker, bytter stiklinger og hjelper hverandre med bedene i fellesparsellen ved Birkelunden.",
     privacy: "public_group",
     creator: "mette",
     members: ["jens", "anne", "ole", "soeren"],
   },
   bestyrelse: {
-    name: "Bestyrelsen",
-    description: "Bestyrelsens arbejdsrum: referater, budget og beslutninger.",
+    name: "Styret",
+    description: "Styrets arbeidsrom: referater, budsjett og vedtak.",
     privacy: "private_group",
     creator: "mette",
     parent: "have",
     members: ["jens"],
   },
   strik: {
-    name: "Strikkecafé i Aarhus",
-    description: "Hver tirsdag på biblioteket. Alle niveauer er velkomne — tag dit eget garn med.",
+    name: "Strikkekafé i Bergen",
+    description: "Hver tirsdag på biblioteket. Alle nivåer er velkomne – ta med eget garn.",
     privacy: "public_group",
     creator: "anne",
     members: ["mette", "karin"],
   },
   loeb: {
-    name: "Løbeklubben Valby",
-    description: "Rolige ture i Valbyparken og rundt om Damhussøen. Vi venter på hinanden.",
+    name: "Løpeklubben Sognsvann",
+    description: "Rolige turer rundt Sognsvann og i Nordmarka. Vi venter på hverandre.",
     privacy: "public_group",
     creator: "ole",
     members: ["mette", "jens", "soeren"],
   },
   sommerfest: {
-    name: "Planlægning af sommerfesten",
-    description: "Hemmelig gruppe — festen skal være en overraskelse for resten af klubben.",
+    name: "Planlegging av sommerfesten",
+    description: "Hemmelig gruppe – festen skal være en overraskelse for resten av klubben.",
     privacy: "secret_group",
     creator: "karin",
     members: ["mette"],
   },
   frivillige: {
     name: "Digitale frivillige",
-    description: "Vi hjælper medlemmerne i gang med Theta. Spørgsmål og erfaringer deles her.",
+    description: "Vi hjelper medlemmene i gang med Turba. Spørsmål og erfaringer deles her.",
     privacy: "private_group",
     creator: "karin",
     members: ["mette", "soeren"],
   },
   fugle: {
-    name: "Fuglekiggere på Amager",
-    description: "Ture på Vestamager og i Kalvebod Fælled. Kikkert kan lånes.",
+    name: "Fuglekikkere i Trondheim",
+    description: "Turer ved Gaulosen og på Leinstrandmarka. Kikkert kan lånes.",
     privacy: "public_group",
     creator: "soeren",
     members: ["ole"],
@@ -110,76 +109,76 @@ export const POSTS: PostSeed[] = [
     group: "have",
     author: "mette",
     ago: 3,
-    title: "Arbejdsdag i haven",
+    title: "Dugnad i hagen",
     body:
-      "Hej alle sammen! Foråret er på vej, og bedene trænger til en kærlig hånd.\n\n" +
-      "Vi mødes ved redskabsskuret og tager det i tre hold:\n\n" +
-      "- Lugning af krydderurtebedet\n- Beskæring af æbletræerne\n- Oprydning i kompostbunkerne\n\n" +
-      "Der er kaffe og kage bagefter. Stem på datoen herunder.",
-    poll: { name: "Hvilken dag passer dig?", options: ["Lørdag d. 12.", "Søndag d. 13.", "Lørdag d. 19."] },
+      "Hei alle sammen! Våren er på vei, og bedene trenger en kjærlig hånd.\n\n" +
+      "Vi møtes ved redskapsboden og deler oss i tre lag:\n\n" +
+      "- Luking av urtebedet\n- Beskjæring av epletrærne\n- Rydding i kompostbingene\n\n" +
+      "Det blir kaffe og vafler etterpå. Stem på datoen under.",
+    poll: { name: "Hvilken dag passer for deg?", options: ["Lørdag 12.", "Søndag 13.", "Lørdag 19."] },
     reactions: [["jens", "👍"], ["anne", "👍"], ["ole", "❤️"], ["soeren", "🌱"]],
     comments: [
       {
         author: "jens",
-        body: "Jeg tager gerne æbletræerne. Har nogen en ordentlig grensaks?",
+        body: "Jeg tar gjerne epletrærne. Har noen en skikkelig grensaks?",
         ago: 2.5,
         reactions: [["mette", "👍"]],
-        replies: [{ author: "ole", body: "Jeg har en, du kan låne. Den ligger i skuret.", ago: 2 }],
+        replies: [{ author: "ole", body: "Jeg har en du kan låne. Den ligger i boden.", ago: 2 }],
       },
-      { author: "anne", body: "Jeg kan desværre kun om søndagen, men så kommer jeg med kage 🍰", ago: 1 },
+      { author: "anne", body: "Jeg kan dessverre bare på søndag, men da tar jeg med kake 🍰", ago: 1 },
     ],
   },
   {
     group: "have",
     author: "soeren",
     ago: 20,
-    body: "Nogen der vil bytte squashplanter for tomatplanter? Jeg har sået alt for mange 😅",
+    body: "Noen som vil bytte squashplanter mot tomatplanter? Jeg har sådd altfor mange 😅",
     reactions: [["mette", "😂"], ["anne", "😂"]],
-    comments: [{ author: "mette", body: "Ja tak! Jeg har tre ekstra tomater af sorten Gardener's Delight.", ago: 18 }],
+    comments: [{ author: "mette", body: "Ja takk! Jeg har tre ekstra tomatplanter av sorten Gardener's Delight.", ago: 18 }],
   },
   {
     group: "have",
     author: "ole",
     ago: 70,
-    title: "Fællesspisningsarrangementet i juni",
+    title: "Fellesmiddag i hagen i juni",
     body:
-      "Vi gentager succesen fra sidste år med fællesspisning i haven. " +
-      "Alle tager en ret med, og vi sørger for borde, bænke og lys. " +
-      "Skriv hvis du vil hjælpe med opstilling — @{mette} har allerede sagt ja til at stå for musikken.",
+      "Vi gjentar suksessen fra i fjor med fellesmiddag i hagen. " +
+      "Alle tar med en rett, og vi sørger for bord, benker og lys. " +
+      "Si fra hvis du vil hjelpe med oppsett – @{mette} har allerede sagt ja til å ta seg av musikken.",
     reactions: [["mette", "🎉"], ["jens", "🎉"], ["anne", "❤️"]],
   },
   {
     group: "bestyrelse",
     author: "mette",
     ago: 30,
-    title: "Referat fra bestyrelsesmødet",
+    title: "Referat fra styremøtet",
     body:
-      "Kort referat:\n\n1. Budgettet for næste år er godkendt.\n2. Vi søger kommunen om et nyt redskabsskur.\n" +
-      "3. Næste møde er den første mandag i måneden.\n\nSig til, hvis I har rettelser.",
-    comments: [{ author: "jens", body: "Tak for referatet. Ingen rettelser herfra.", ago: 28 }],
+      "Kort referat:\n\n1. Budsjettet for neste år er godkjent.\n2. Vi søker kommunen om ny redskapsbod.\n" +
+      "3. Neste møte er første mandag i måneden.\n\nSi fra hvis dere har rettelser.",
+    comments: [{ author: "jens", body: "Takk for referatet. Ingen rettelser herfra.", ago: 28 }],
   },
   {
     group: "strik",
     author: "anne",
     ago: 8,
     body:
-      "Se lige den hue, Karin strikkede færdig i går! Mønsteret hedder \"Bølgen\" og er gratis — " +
-      "jeg tager en udskrift med på tirsdag.",
+      "Se på den luen Marit strikket ferdig i går! Mønsteret heter «Bølgen» og er gratis – " +
+      "jeg tar med en utskrift på tirsdag.",
     reactions: [["mette", "😍"], ["karin", "❤️"]],
     comments: [
-      { author: "karin", body: "Tak! Den tog kun tre aftener 🧶", ago: 7 },
-      { author: "mette", body: "Den er så fin. Jeg vil gerne have en kopi af mønsteret.", ago: 6 },
+      { author: "karin", body: "Takk! Den tok bare tre kvelder 🧶", ago: 7 },
+      { author: "mette", body: "Den er så fin. Jeg vil gjerne ha en kopi av mønsteret.", ago: 6 },
     ],
   },
   {
     group: "strik",
     author: "mette",
     ago: 50,
-    body: "Er der nogen, der kan hjælpe mig med at samle masker op langs kanten? Jeg får altid huller.",
+    body: "Er det noen som kan hjelpe meg med å plukke opp masker langs kanten? Jeg får alltid hull.",
     comments: [
       {
         author: "anne",
-        body: "Det viser jeg dig gerne på tirsdag. Tricket er at tage maskerne et halvt led inde.",
+        body: "Det viser jeg deg gjerne på tirsdag. Trikset er å ta maskene et halvt ledd inn.",
         ago: 48,
       },
     ],
@@ -188,33 +187,33 @@ export const POSTS: PostSeed[] = [
     group: "loeb",
     author: "ole",
     ago: 12,
-    body: "Godt løbet i morges, alle sammen! 7 km i regnvejr — I er seje. 💪",
+    body: "Godt løpt i morges, alle sammen! 7 km i regnvær – dere er råe. 💪",
     reactions: [["mette", "💪"], ["jens", "💪"], ["soeren", "👍"]],
-    comments: [{ author: "jens", body: "Mine sko er stadig ikke tørre 😄", ago: 11 }],
+    comments: [{ author: "jens", body: "Skoene mine er fortsatt ikke tørre 😄", ago: 11 }],
   },
   {
     group: "sommerfest",
     author: "karin",
     ago: 40,
-    title: "Hvem tager sig af hvad?",
-    body: "Vi skal finde ud af telt, mad og pynt. Skriv i kommentarerne, hvad du kan tage dig af.",
-    comments: [{ author: "mette", body: "Jeg tager pynten og laver en playliste.", ago: 39 }],
+    title: "Hvem tar seg av hva?",
+    body: "Vi må finne ut av telt, mat og pynt. Skriv i kommentarene hva du kan ta deg av.",
+    comments: [{ author: "mette", body: "Jeg tar pynten og lager en spilleliste.", ago: 39 }],
   },
   {
     group: "frivillige",
     author: "karin",
     ago: 26,
     body:
-      "Husk: når et medlem ringer og ikke kan logge ind, så spørg først, om de har opdateret appen. " +
-      "Det løser problemet i ni ud af ti tilfælde.",
+      "Husk: når et medlem ringer og ikke får logget inn, spør først om de har oppdatert appen. " +
+      "Det løser problemet i ni av ti tilfeller.",
     reactions: [["soeren", "👍"], ["mette", "👍"]],
   },
   {
     group: "fugle",
     author: "soeren",
     ago: 90,
-    title: "Tur til Kalvebod Fælled",
-    body: "Vi så både rørhøg og skeheje på søndagens tur. Næste tur bliver i maj — følg med her.",
+    title: "Tur til Gaulosen",
+    body: "Vi så både sivhauk og skjestork på søndagsturen. Neste tur blir i mai – følg med her.",
     reactions: [["ole", "🐦"]],
   },
 ];
@@ -225,7 +224,7 @@ export interface EventSeed {
   title: string;
   description: string;
   location: string;
-  /** Days from today, and the local (Copenhagen) start hour. */
+  /** Days from today, and the local (Oslo) start hour. */
   inDays: number;
   hour: number;
   durationHours: number;
@@ -236,9 +235,9 @@ export const EVENTS: EventSeed[] = [
   {
     group: "loeb",
     creator: "ole",
-    title: "Fælles løbetur rundt om Damhussøen",
-    description: "Vi løber i roligt tempo, ca. 5 km. Mødested ved Damhuskroen.",
-    location: "Damhuskroen, Roskildevej 339, 2610 Rødovre",
+    title: "Felles løpetur rundt Sognsvann",
+    description: "Vi løper i rolig tempo, ca. 3,3 km rundt vannet. Oppmøte ved T-banen.",
+    location: "Sognsvann stasjon, Sognsveien 400, 0890 Oslo",
     inDays: 4,
     hour: 10,
     durationHours: 1.5,
@@ -247,9 +246,9 @@ export const EVENTS: EventSeed[] = [
   {
     group: "strik",
     creator: "anne",
-    title: "Strik og kaffe",
-    description: "Vores faste tirsdagsaften. Kaffen er gratis, kagen koster 10 kr.",
-    location: "Dokk1, Hack Kampmanns Plads 2, 8000 Aarhus C",
+    title: "Strikk og kaffe",
+    description: "Vår faste tirsdagskveld. Kaffen er gratis, kaken koster 20 kr.",
+    location: "Bergen offentlige bibliotek, Strømgaten 6, 5015 Bergen",
     inDays: 8,
     hour: 19,
     durationHours: 2,
@@ -268,17 +267,17 @@ export const CONVERSATIONS: ConversationSeed[] = [
     from: "jens",
     to: ["mette"],
     messages: [
-      ["jens", "Hej Mette! Har du stadig den ekstra spade, du talte om?"],
-      ["mette", "Ja, den står i min opgang. Du kan hente den i aften."],
-      ["jens", "Super, tak! Jeg kommer forbi ved 19-tiden."],
+      ["jens", "Hei Ingrid! Har du fortsatt den ekstra spaden du snakket om?"],
+      ["mette", "Ja, den står i oppgangen min. Du kan hente den i kveld."],
+      ["jens", "Supert, takk! Jeg kommer innom ved sjutiden."],
     ],
   },
   {
     from: "karin",
     to: ["mette", "soeren"],
     messages: [
-      ["karin", "Kan I begge være med til introduktionen for nye frivillige på torsdag?"],
-      ["soeren", "Ja, jeg er der."],
+      ["karin", "Kan dere begge være med på introduksjonen for nye frivillige på torsdag?"],
+      ["soeren", "Ja, jeg kommer."],
     ],
   },
 ];

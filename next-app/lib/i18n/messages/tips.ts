@@ -62,4 +62,24 @@ export default defineMessages({
   },
   // NO GREENLANDIC YET, as the header says.
   kl: da,
+  nb: {
+    tips: (): readonly string[] => [
+      "Under Innstillinger, Utseende kan du gjøre teksten større eller mindre, slå på Ekstra tydelig tekst eller velge Høy kontrast.",
+      "Bjella øverst på en gruppes side bestemmer når du får varsler fra gruppen: ved alle nye innlegg, bare når det gjelder deg, eller aldri.",
+      "Skriv @ og et navn for å nevne noen i et innlegg eller en kommentar. Da får de beskjed.",
+      "Merk en tekst og trykk Ctrl+B for fet eller Ctrl+I for kursiv. Ctrl+K gjør teksten til en lenke. På Mac er det Cmd.",
+      "Du kan lime inn et bilde direkte i et innlegg, en kommentar eller en melding med Ctrl+V.",
+      "Begynner du på et innlegg og går fra siden, ligger teksten der fortsatt når du kommer tilbake.",
+      "Øverst i feeden velger du om du vil se de siste innleggene eller de siste kommentarene først.",
+      "I en gruppe du er medlem av, kan du søke bare i gruppens egne innlegg og arrangementer.",
+      "Hold musen over et navn, så ser du personens profilkort.",
+      "Under Varsler og Meldinger viser Uleste det du ikke har lest ennå.",
+      "Vil du lagre notater til deg selv? Søk på ditt eget navn under Ny melding. Bare du kan se den samtalen.",
+      "Under Innstillinger, Personvern bestemmer du om alle eller bare folk du deler en gruppe med, kan skrive til deg.",
+      "Under Innstillinger, Personvern kan du bestille en zip-fil med alt Turba har om deg.",
+      "Et arrangement kan legges inn i din egen kalender: bruk Legg til i kalender på arrangementets side.",
+      "Er du administrator eller moderator i en gruppe, kan du skrive @alle i et innlegg og gi hele gruppen beskjed.",
+      "Dobbelttrykk på et innlegg, en kommentar eller en melding på telefonen, så gir du det et hjerte.",
+    ],
+  },
 });

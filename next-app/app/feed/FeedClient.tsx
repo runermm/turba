@@ -15,6 +15,8 @@ import { FeedTabs, useFeedTab } from "@/experiments/news/FeedTabs";
 import { NewsPanel } from "@/experiments/news/NewsTab";
 import { SideMenu } from "@/components/SideMenu";
 import { FeedAside } from "@/components/FeedAside";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { FEED_AD_EVERY } from "@/lib/ads";
 import { Button } from "@/components/ui";
 import { SignInToSee } from "@/components/SignInToSee";
 import type { DayCounts } from "@/lib/changelog";
@@ -376,6 +378,8 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
               highlightUnread
               freshAfterMount={isFetchedAfterMount}
             />
+            {/* Turba: a sponsored card after every FEED_AD_EVERY posts (prototype, house ads). */}
+            {(i + 1) % FEED_AD_EVERY === 0 && <AdSlot placement="feed" index={(i + 1) / FEED_AD_EVERY - 1} />}
             </Fragment>
           ))}
           {welcomeHere(entries.length)}

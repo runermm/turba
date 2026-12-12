@@ -140,4 +140,20 @@ export default defineMessages({
   klPending: [
     "comment", "reaction",
   ],
+  nb: {
+    month: (month: number) => ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][month - 1],
+    weekday: (day: number) => ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"][day],
+    fullDate: (weekday: string, day: number, month: string, year: number) =>
+      `${weekday} ${day}. ${month} ${year}`,
+    monthYear: (month: number, year: number) => `${["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][month - 1]} ${year}`,
+    attendee: (n: number) => (n === 1 ? "deltaker" : "deltakere"),
+    interested: (n: number) => (n === 1 ? "interessert" : "interesserte"),
+    reaction: (n: number) => (n === 1 ? "reaksjon" : "reaksjoner"),
+    imageTooLarge: "Bildet er for stort",
+    tooLarge: (noun: string, size: string, limitMb: number) =>
+      `${noun} (${size}). Grensen er ${limitMb} MB.`,
+    wholeCountry: "Hele Norge",
+    municipality: (name: string) => `${name} kommune`,
+    tierRegion: "Fylke",
+  },
 });

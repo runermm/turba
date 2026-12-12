@@ -26,4 +26,12 @@ export default defineMessages({
     enabledBody: "Push-nalunaarutit maanna ikisimapput. E-mailinut inissiiffitit aamma takorusuppigit?",
     emailSettings: "E-mailinut inissiiffiit takukkit",
   },
+  nb: {
+    title: "Varsler",
+    body: "Få beskjed om svar og aktivitet i gruppene dine",
+    notNow: "Ikke nå",
+    yesPlease: "Ja takk",
+    enabledBody: "Du får nå push-varsler. Vil du også se hvilke e-poster du får?",
+    emailSettings: "Se e-postinnstillinger",
+  },
 });

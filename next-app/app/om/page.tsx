@@ -49,7 +49,10 @@ const WELCOME_GROUP_PATH = "/grupper/316305051440143";
 /** The group's own name, the same in every language. */
 const WELCOME_GROUP_NAME = "Velkommen til Turba"; // i18n-ignore: a group's name
 /** The user guide (OSO-1719), linked from the platform box and the help box. */
-const PRESS_EMAIL = "tine@osogdata.dk";
+const PRESS_EMAIL = "presse@turba.no";
+
+/** Turba: where Turba's own source is published (AGPL-3.0). Set NEXT_PUBLIC_SOURCE_URL once the repository exists. */
+const TURBA_SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/osogdata/theta";
 
 const LINK = "font-semibold text-primary hover:underline";
 const BODY = "text-[15px] leading-relaxed text-foreground";
@@ -150,7 +153,7 @@ export default async function OmPage() {
             <Help t={t} />
           </div>
           <Project t={t} />
-          <Questions t={t} locale={locale} />
+          {/* Turba: Theta's FAQ answers are about Theta, so they are not shown until Turba has its own. */}
           {/* On a phone the side boxes come last, after the questions (Thea, 2026-12-04/05);
               beside the page on a computer, in the column above. */}
           <div className="space-y-4 lg:hidden">
@@ -199,7 +202,6 @@ function Platform({ t }: { t: T }) {
           [t.privacyLink, PRIVACY_POLICY_PATH],
           [t.termsLink, TERMS_PATH],
           [t.accessibilityLink, ACCESSIBILITY_STATEMENT_PATH],
-          [t.linkInterop, `${PROJECT_SITE}/interoperabilitet/`],
         ]}
       />
     </Box>
@@ -210,16 +212,17 @@ function Project({ t }: { t: T }) {
   return (
     <Box className="lg:col-start-1">
       <div className="flex items-start gap-3">
-        <SectionIcon mark="osogdata" />
+        <SectionIcon mark="book" />
         <h2 className={H2}>{t.projectHeading}</h2>
       </div>
       <p className={`mt-2 ${BODY}`}>{t.projectOwners}</p>
       <p className={`mt-2.5 ${BODY}`}>{t.projectStart}</p>
       <LinkList
         links={[
-          [t.linkTeam, `${PROJECT_SITE}/holdet/`],
-          [t.linkSupport, `${PROJECT_SITE}/tilkendegivelser/`],
-          [t.linkDescription, `${PROJECT_SITE}/projektbeskrivelse/`],
+          // Turba: AGPL-3.0 §13 — every user of the network service is offered the source.
+          [t.linkTeam, TURBA_SOURCE_URL],
+          [t.linkDescription, "https://github.com/osogdata/theta"],
+          [t.linkSupport, "https://www.gnu.org/licenses/agpl-3.0.html"],
         ]}
       />
     </Box>

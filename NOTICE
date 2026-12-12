@@ -1,3 +1,15 @@
+Turba
+Turba is a modified version of Theta (github.com/osogdata/theta), adapted for
+Norway: Norwegian (bokmål) text, BankID instead of MitID, room for
+advertising, and its own name and mark. Turba is not Theta and is not
+affiliated with or endorsed by Os & Data FMBA. The Turba modifications are
+released under the same licence (AGPL-3.0-or-later).
+
+The "t." mark and the Turba name are not covered by the AGPL.
+
+The original notice follows.
+----------------------------------------------------------------------------
+
 Theta
 Copyright (C) 2026 Os & Data FMBA
 

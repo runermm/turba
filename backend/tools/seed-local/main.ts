@@ -25,7 +25,7 @@ try {
     console.log(
       `Test data ready: ${s.users} people, ${s.groups} groups, ${s.posts} posts, ` +
         `${s.events} events, ${s.conversations} conversations.\n` +
-        `Log in as ${USERS.mette.email} (or any other *@theta.test) with the password ${PASSWORD}.`,
+        `Log in as ${USERS.mette.email} (or any other *@turba.test) with the password ${PASSWORD}.`,
     );
   } finally {
     await app.close();

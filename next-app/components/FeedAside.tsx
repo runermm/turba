@@ -13,6 +13,7 @@ import { tipOfTheDay } from "@/lib/tips";
 import { ASIDE_COLUMN } from "@/components/pageColumns";
 import { cn } from "@/components/ui/cn";
 import { CHOSEN_FILL } from "@/components/ui/forcedColors";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 /**
  * THE FEED'S RIGHT-HAND COLUMN — OSO-621.
@@ -178,6 +179,8 @@ export function FeedAside({ days }: { days: DayCounts[] }) {
     <div className={ASIDE_COLUMN}>
       <div className="sticky top-[4.5625rem] space-y-4">
         <TipsAndChangesCard days={days} />
+        {/* Turba: an ad slot (prototype, house ads; lib/ads.ts). */}
+        <AdSlot placement="aside" />
         <FeedbackCard />
       </div>
     </div>

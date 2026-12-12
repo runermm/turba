@@ -328,4 +328,60 @@ export default defineMessages({
     "press",
     "newsDescription",
   ],
+  nb: {
+    tagline: "Finn ditt fellesskap",
+    description:
+      "Hva Turba er, hvem som står bak, og hvordan den er bygget.",
+    platformHeading: "Turba-plattformen",
+    lastUpdated: (when: string) => `Sist oppdatert ${when}`,
+    platformMission:
+      "Turba er et norsk sosialt nettverk for lokalsamfunn, lag og foreninger: et sted uten falske profiler og uten algoritmer som er laget for å holde på deg. Alle bekrefter seg med BankID, så du vet at det er ekte mennesker du snakker med.",
+    platformFeatures:
+      "På Turba møtes vi i grupper som kan være offentlige, private eller skjulte, og deler innlegg, kommentarer og dokumenter. Vi lager arrangementer og møtes utenfor skjermen, og vi skriver private meldinger til hverandre. Feeden holder deg oppdatert på gruppene dine uten å prøve å holde på deg.",
+    beta: "Turba er ikke ferdig. Det du ser her, er en prototype som vi viser til partnere, lag og foreninger for å utvikle tjenesten videre sammen.",
+    guideLink: "Brukerveiledning: Slik kommer du i gang",
+    privacyLink: "Les hvordan vi behandler dataene dine",
+    termsLink: "Les vilkårene for bruk",
+    accessibilityLink: "Følg arbeidet vårt med universell utforming",
+    projectHeading: "Turba-prosjektet",
+    projectOwners:
+      "Turba skal eies av en stiftelse, som eier et driftsselskap (AS) som driver plattformen og annonsesalget. Overskuddet går tilbake til tjenesten.",
+    projectStart:
+      "Turba er basert på Theta, fri programvare laget av Os & Data i Danmark og lisensiert under GNU Affero General Public License (AGPL-3.0). Turba er ikke Theta og er ikke tilknyttet Os & Data. Kildekoden til Turba er åpen under samme lisens.",
+    linkDescription: "Kildekoden til Theta (AGPL-3.0)",
+    linkTeam: "Kildekoden til Turba",
+    linkSupport: "Lisensen (AGPL-3.0)",
+    faqHeading: "Ofte stilte spørsmål",
+    faqIntro:
+      "Her finner du svar på det meste: hvem som står bak, hvordan det finansieres, hva vi gjør med dataene dine, og hvordan teknikken henger sammen.",
+    faqTopics: "Emner",
+    questionCount: (n: number) => `${n} spørsmål`,
+    appHeading: "Last ned appen",
+    appButton: "Slik laster du ned Turba-appen",
+    yourApp: "Din app",
+    updated: (when: string) => `oppdatert ${when}`,
+    whatsNew: "Se de siste endringene i Turba",
+    helpHeading: "Trenger du hjelp?",
+    helpBulb: (bulb: ReactNode): ReactNode => (
+      <>
+        Er det noe som ikke virker? Trykk på lyspæren {bulb} øverst til høyre,
+        og skriv hva som gikk galt. Da havner det rett hos teamet som
+        bygger Turba.
+      </>
+    ),
+    mailUs: "Send oss en e-post:",
+    getStarted: "Kom i gang:",
+    guideShort: "Brukerveiledning",
+    askUsers: "Spør brukerne:",
+    news: "Nyheter",
+    newsDescription: "Hva som er endret på Turba, dag for dag.",
+    newsIntro: "Siste endringer på plattformen",
+    category: (c: Category) =>
+      ({ tilfoejet: "Lagt til", aendret: "Endret", fikset: "Fikset" })[c],
+    showOlder: (days: number) =>
+      `Vis eldre endringer (${days} ${days === 1 ? "dag" : "dager"})`,
+    hideOlder: "Skjul eldre endringer",
+    unknown: "ukjent",
+    builtAt: (when: string) => `Bygget ${when}`,
+  },
 });

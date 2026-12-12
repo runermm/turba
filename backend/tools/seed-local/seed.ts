@@ -127,20 +127,20 @@ function withMentions(body: string, users: Record<UserKey, number>): string {
 }
 
 function copenhagenOffset(at: Date): string {
-  const name = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Copenhagen", timeZoneName: "longOffset" })
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Oslo", timeZoneName: "longOffset" })
     .formatToParts(at)
     .find((p) => p.type === "timeZoneName")!.value;
   return name.replace("GMT", "") || "+00:00";
 }
 
 /**
- * `inDays` from today at `hour` o'clock in Copenhagen. The offset is looked up
+ * `inDays` from today at `hour` o'clock in Oslo. The offset is looked up
  * twice — at a guess, then at the answer — so a daylight-saving change between
  * now and the event cannot move it an hour.
  */
 function copenhagenTime(inDays: number, hour: number): Date {
   const day = new Date(Date.now() + inDays * 86_400_000);
-  const local = `${day.toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" })}T${String(hour).padStart(2, "0")}:00:00`;
+  const local = `${day.toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" })}T${String(hour).padStart(2, "0")}:00:00`;
   const guess = new Date(`${local}${copenhagenOffset(day)}`);
   return new Date(`${local}${copenhagenOffset(guess)}`);
 }
