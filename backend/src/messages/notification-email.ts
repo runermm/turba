@@ -5,6 +5,10 @@ const DA_MONTHS = [
   "jan.", "feb.", "mar.", "apr.", "maj", "jun.",
   "jul.", "aug.", "sep.", "okt.", "nov.", "dec.",
 ];
+const NB_MONTHS = [
+  "jan.", "feb.", "mar.", "apr.", "mai", "jun.",
+  "jul.", "aug.", "sep.", "okt.", "nov.", "des.",
+];
 const EN_MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -138,5 +142,43 @@ export default defineMessages({
     audio: (n) => (n === 1 ? "nipip filia 1" : `nipip filii ${n}`),
     newCommentsOn: (name) => `${klCase(name, "-p", "-ip")} allagarsiussaanut oqaaseqaatit nutaat`,
     imageAlt: "Allagarsiussami asseq",
+  },
+  nb: {
+    seeInTheta: "Se i Turba",
+    bundleSubject: (n: number) => `Du har ${n} nye varsler`,
+    bundleIntro: "Her er det du har gått glipp av.",
+    seeAllNotifications: "Se alle varsler",
+    openTheta: "Åpne Turba",
+    openConversation: "Åpne samtalen",
+    newMessagesFrom: (names: string[], n: number) =>
+      `${nameList(names, "og", (k) => `${k} andre`)} har skrevet ${n === 1 ? "1 ny melding" : `${n} nye meldinger`}.`,
+    moreComments: (n: number) => `+ ${n} ${n === 1 ? "kommentar" : "kommentarer"} til`,
+    newEvents: (n: number) => `${n} ${n === 1 ? "nytt arrangement" : "nye arrangementer"}`,
+    newPosts: (n: number) => `${n} ${n === 1 ? "nytt innlegg" : "nye innlegg"}`,
+    newComments: (n: number) => `${n} ${n === 1 ? "ny kommentar" : "nye kommentarer"}`,
+    replyTo: (name: string, snippet: string) => `Svar på: ${name} · ${snippet}`,
+    digestSubject: (n: number) =>
+      n === 1 ? "Det har skjedd én ting i gruppene dine" : `Det har skjedd ${n} ting i gruppene dine`,
+    digestNewEvents: "Nye arrangementer",
+    digestUpcomingEvents: "Kommende arrangementer",
+    digestSomebody: "Noen",
+    digestCommented: (author: string) => `${author} kommenterte`,
+    digestWrote: (author: string) => `${author} skrev`,
+    digestPostOf: (name: string) => `innlegget til ${name}`,
+    digestToday: (clock: string) => `i dag ${clock}`,
+    digestYesterday: (clock: string) => `i går ${clock}`,
+    digestTomorrow: (clock: string) => `i morgen ${clock}`,
+    digestClock: (hh: string, mm: string) => `kl. ${hh}.${mm}`,
+    digestDate: (day: number, month: number, clock: string) =>
+      `${day}. ${NB_MONTHS[month - 1]} ${clock}`,
+    openInTheta: "Åpne i Turba",
+    images: (n: number) => (n === 1 ? "1 bilde" : `${n} bilder`),
+    moreImages: (n: number) => (n === 1 ? "+1 bilde til" : `+${n} bilder til`),
+    comments: (n: number) => (n === 1 ? "1 kommentar" : `${n} kommentarer`),
+    reactions: (n: number) => (n === 1 ? "1 reaksjon" : `${n} reaksjoner`),
+    videos: (n: number) => (n === 1 ? "1 video" : `${n} videoer`),
+    audio: (n: number) => (n === 1 ? "1 lydfil" : `${n} lydfiler`),
+    newCommentsOn: (name: string) => `Nye kommentarer til innlegget til ${name}`,
+    imageAlt: "Bilde fra innlegget",
   },
 });

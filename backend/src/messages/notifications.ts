@@ -656,4 +656,182 @@ export default defineMessages({
     "contentRemovedByTheta", "contentReportDismissed", "contentReportRemoved", "groupContentRemovedByTheta", "illegalCategory",
     "groupChatOptIn",
   ],
+  nb: {
+    somebody: "Noen",
+    andOthers: (names: string, n: number) => `${names} og ${n} ${n === 1 ? "annen" : "andre"}`,
+    and: (names: string, last: string) => `${names} og ${last}`,
+    reaction: (actors: string, onComment: boolean, emoji: string | null) =>
+      emoji
+        ? `${actors} reagerte med ${emoji} på ${onComment ? "kommentaren din" : "innlegget ditt"}`
+        : `${actors} reagerte på ${onComment ? "kommentaren din" : "innlegget ditt"}`,
+    membershipApproved: (group: string | null) =>
+      group ? `Du er godkjent i ${group}` : "Du er godkjent i gruppen",
+    membershipSuspended: (group: string | null, until: string | null, reason: string | null) =>
+      `Du er utestengt fra å skrive i ${group ?? "gruppen"}` +
+      (until ? ` til ${until}` : "") +
+      (reason ? `. Begrunnelse: ${reason}` : ""),
+    membershipSuspensionEnded: (group: string | null) =>
+      `Du kan skrive i ${group ?? "gruppen"} igjen`,
+    membershipSuspensionEndedRejoin: (group: string | null) =>
+      `Du kan bli medlem av ${group ?? "gruppen"} igjen`,
+    groupReportResolved: (group: string | null) =>
+      `Turbas team har sett på rapporten din om ${group ?? "gruppen"}`,
+    contentRemovedByTheta: (
+      isComment: boolean,
+      removal: string,
+      group: string | null,
+      category: string,
+      note: string | null,
+    ) =>
+      `Turba har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "kommentaren din" : "innlegget ditt"}` +
+      (group ? ` i ${group}` : "") +
+      `. Årsak: ${category}` +
+      (note ? `. Merknad fra Turba: ${note}` : ""),
+    groupContentRemovedByTheta: (
+      author: string,
+      isComment: boolean,
+      removal: string,
+      group: string | null,
+      category: string,
+      note: string | null,
+    ) =>
+      `Turba har ${removal === "deleted" ? "slettet" : "skjult"} ${isComment ? "en kommentar" : "et innlegg"} av ${author}` +
+      (group ? ` i ${group}` : "") +
+      `. Årsak: ${category}` +
+      (note ? `. Merknad fra Turba: ${note}` : ""),
+    contentReportRemoved: (isComment: boolean, group: string | null) =>
+      `Turba har fjernet ${isComment ? "kommentaren" : "innlegget"} du rapporterte` + (group ? ` i ${group}` : ""),
+    contentReportDismissed: (isComment: boolean, group: string | null) =>
+      `Turba har sett på rapporten din om ${isComment ? "en kommentar" : "et innlegg"}` +
+      (group ? ` i ${group}` : "") +
+      " og fjerner det ikke. Bryter det gruppens regler, kan du rapportere det til gruppens administratorer",
+    illegalCategory: (category: string) =>
+      ({
+        threats: "Trusler eller vold",
+        hate_speech: "Hatefulle ytringer",
+        child_sexual_material: "Seksuelt materiale med barn",
+        intimate_images: "Deling av intime bilder uten samtykke",
+        fraud: "Svindel",
+        other: "Annet ulovlig",
+      })[category] ?? category,
+    groupChatOptIn: (group: string | null) =>
+      `Chatten i ${group ?? "gruppen"} er nå frivillig. Bli med igjen når du vil`,
+    appNotification: (app: string, text: string) => `${app}: ${text}`,
+    membershipRequest: (actor: string, group: string | null) =>
+      group ? `${actor} ber om å bli med i ${group}` : `${actor} ber om å bli med i gruppen`,
+    groupMention: (actors: string, topic: string | null) =>
+      topic ? `${actors} nevnte deg i ${topic}` : `${actors} nevnte deg`,
+    replyToComment: (actors: string) => `${actors} svarte på kommentaren din`,
+    commentOnPost: (actors: string) => `${actors} kommenterte innlegget ditt`,
+    replySummary: (actors: string, onPost: number, onComment: number) =>
+      `${actors} ${[
+        ...(onPost > 0 ? ["kommenterte innlegget ditt"] : []),
+        ...(onComment > 0
+          ? [onComment > 1 ? "svarte på kommentarene dine" : "svarte på kommentaren din"]
+          : []),
+      ].join(" og ")}`,
+    coComment: (actors: string) => `${actors} kommenterte også et innlegg du har kommentert`,
+    postCreated: (actor: string, group: string | null) =>
+      group ? `${actor} skrev et nytt innlegg i ${group}` : `${actor} skrev et nytt innlegg`,
+    postShared: (actor: string, group: string | null) =>
+      group ? `${actor} delte et innlegg i ${group}` : `${actor} delte et innlegg`,
+    groupComment: (actors: string, group: string | null) =>
+      group ? `${actors} kommenterte i ${group}` : `${actors} kommenterte et innlegg`,
+    inviteAccepted: (actor: string) => `${actor} har godtatt invitasjonen din`,
+    inviteeJoined: (actor: string) => `${actor} kom til Turba via lenken din`,
+    inviteeJoinedGrouped: (actors: string) => `${actors} kom til Turba via invitasjonene dine`,
+    joinedViaSubGroup: (actor: string, group: string | null, sub: string | null) =>
+      `${actor} kom inn i ${group ?? "gruppen"} via ${sub ?? "en undergruppe"}`,
+    joinedViaSubGroupGrouped: (actors: string, group: string | null) =>
+      `${actors} kom inn i ${group ?? "gruppen"} via undergrupper`,
+    inviteReceived: (actor: string, group: string | null) =>
+      group ? `${actor} har invitert deg til ${group}` : `${actor} har invitert deg til en gruppe`,
+    contentFlaggedAutomatic: (group: string | null) =>
+      group ? `Innhold fanget opp av ordlisten i ${group}` : "Innhold fanget opp av ordlisten",
+    contentFlagged: (group: string | null) =>
+      group ? `Rapportert innhold i ${group}` : "Rapportert innhold",
+    pendingComment: (group: string | null) =>
+      group
+        ? `Ny kommentar venter på godkjenning i ${group}`
+        : "Ny kommentar venter på godkjenning",
+    pendingPost: (group: string | null) =>
+      group ? `Nytt innlegg venter på godkjenning i ${group}` : "Nytt innlegg venter på godkjenning",
+    dmReport: (group: string | null) => (group ? `Spamrapport i ${group}` : "Spamrapport"),
+    dmReportExcerpt: (reporter: string, reported: string) => `${reporter} har rapportert ${reported}`,
+    postRejected: (
+      isComment: boolean,
+      removal: string | null,
+      rule: { position: number; title: string } | null,
+      note: string | null,
+    ) => {
+      const subject = isComment ? "Kommentaren din" : "Innlegget ditt";
+      const verb =
+        removal === "hidden" ? "er skjult" : removal === "deleted" ? "er slettet" : "ble avvist";
+      const cited = rule ? `regel ${rule.position} (${rule.title})` : null;
+      return cited
+        ? note
+          ? `${subject} ${verb} med henvisning til ${cited}: ${note}`
+          : `${subject} ${verb} med henvisning til ${cited}`
+        : note
+          ? `${subject} ${verb}: ${note}`
+          : `${subject} ${verb} av en moderator`;
+    },
+    mediaFailedMessage: "Videoen i meldingen din kunne ikke behandles",
+    mediaFailedPost: "Videoen i innlegget ditt kunne ikke behandles",
+    dmAdded: (actor: string) => `${actor} la deg til i en samtale`,
+    dmGroup: (actor: string) => `${actor} skrev i en gruppesamtale`,
+    dmDirect: (actor: string) => `${actor} sendte deg en melding`,
+    dmReaction: (actor: string, emoji: string) => `${actor} reagerte med ${emoji} på meldingen din`,
+    dmLeft: (actor: string, group: boolean) => `${actor} forlot ${group ? "gruppesamtalen" : "samtalen"} deres`,
+    dmRejoined: (actor: string, group: boolean) =>
+      `${actor} kom tilbake til ${group ? "gruppesamtalen" : "samtalen"} deres`,
+    callStarted: (actor: string) => `${actor} startet en samtale`,
+    callRinging: (actor: string) => `${actor} ringer`,
+    callAudio: "Taleanrop",
+    callVideo: "Videoanrop",
+    callMissed: (video: boolean): string => (video ? "📹 Tapt videoanrop" : "📞 Tapt taleanrop"),
+    callMissedFrom: (actor: string, video: boolean) => `Tapt ${video ? "videoanrop" : "taleanrop"} fra ${actor}`,
+    dmPushOnlyYou: "Bare deg",
+    dmPushUnknown: "Ukjent",
+    dmPushNoText: "Sendte en melding",
+    dmPushReaction: (emoji: string, quote: string | null) =>
+      quote ? `Reagerte med ${emoji} på «${quote}»` : `Reagerte med ${emoji} på meldingen din`,
+    dmPushReactionBy: (actor: string, emoji: string, quote: string | null) =>
+      quote ? `${actor} reagerte med ${emoji} på «${quote}»` : `${actor} reagerte med ${emoji} på meldingen din`,
+    dmPushAdded: (actor: string) => `${actor} la deg til i samtalen`,
+    dmPushAddedYou: "La deg til i samtalen",
+    dmPushRequest: "Vil gjerne skrive med deg",
+    eventCreated: (actor: string, title: string) => `${actor} opprettet arrangementet «${title}»`,
+    eventSeriesCreated: (actor: string, title: string, when: string) =>
+      `${actor} opprettet serien «${title}», ${when}`,
+    seriesWhen: (repeat: string, weekday: string, nth: number, time: string) =>
+      repeat === "monthly"
+        ? `${nth}. ${weekday} i måneden kl. ${time}`
+        : `hver ${repeat === "biweekly" ? "2. " : repeat === "triweekly" ? "3. " : ""}${weekday} kl. ${time}`,
+    eventMention: (actor: string, title: string) => `${actor} nevnte deg i «${title}»`,
+    eventPost: (actor: string, title: string) => `${actor} skrev et nytt innlegg i «${title}»`,
+    eventReminder: (title: string) => `«${title}» starter om 1 time`,
+    eventUpdated: (title: string) => `«${title}» er oppdatert`,
+    eventCancelled: (title: string) => `«${title}» er avlyst`,
+    eventCancelledFrom: (title: string, from: string) => `«${title}» er avlyst fra ${from}`,
+    eventRsvp: (actor: string, title: string) => `${actor} deltar på «${title}»`,
+    eventFull: (title: string) => `«${title}» er nå fullt`,
+    eventEditorAdded: (actor: string, title: string) => `${actor} har gjort deg til redaktør av «${title}»`,
+    eventAttendanceRequested: (actors: string, title: string) => `${actors} ber om å delta på «${title}»`,
+    eventAttendanceApproved: (title: string) => `Forespørselen din om å delta på «${title}» ble godkjent`,
+    eventAttendanceDeclined: (title: string) => `Forespørselen din om å delta på «${title}» ble avslått`,
+    eventAttendanceDeclinedExcerpt: (message: string) => `Melding fra arrangørene: ${message}`,
+    sharedAttachments: (c: Shared) =>
+      `Delte ${listOf(
+        [
+          c.image ? (c.image === 1 ? "et bilde" : `${c.image} bilder`) : "",
+          c.video ? (c.video === 1 ? "en video" : `${c.video} videoer`) : "",
+          c.audio ? (c.audio === 1 ? "en lydfil" : `${c.audio} lydfiler`) : "",
+          c.file ? (c.file === 1 ? "en fil" : `${c.file} filer`) : "",
+        ].filter(Boolean),
+        "og",
+      )}`,
+    fallback: "Nytt varsel",
+    muteOptionUnavailable: "Den innstillingen kan ikke endres fra dette varselet",
+  },
 });
