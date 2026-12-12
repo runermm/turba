@@ -22,4 +22,10 @@ export default defineMessages({
     cannotReport: "Una nalunaarutigisinnaanngilat.",
     badLink: "Linki nalunaarutigineqarsinnaasumik tikkuussinngilaq.",
   },
+  nb: {
+    reportPost: "Rapporter innlegg",
+    reportComment: "Rapporter kommentar",
+    cannotReport: "Dette kan du ikke rapportere.",
+    badLink: "Lenken peker ikke på noe som kan rapporteres.",
+  },
 });

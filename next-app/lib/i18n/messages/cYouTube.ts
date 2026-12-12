@@ -24,4 +24,11 @@ export default defineMessages({
     more: (n) => `Allat ${n} takutikkit`,
     row: (title, i, n) => `YouTube-mit video isiginnaaruk${title ? `: ${title}` : ""}, video ${i}/${n}`,
   },
+  nb: {
+    iframeTitle: "YouTube-video",
+    play: "Spill av video fra YouTube",
+    brand: "YouTube",
+    more: (n: number) => `Vis ${n} til`,
+    row: (title: string | null, i: number, n: number) => `Spill av video fra YouTube${title ? `: ${title}` : ""}, video ${i} av ${n}`,
+  },
 });

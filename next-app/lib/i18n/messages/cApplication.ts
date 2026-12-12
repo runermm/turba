@@ -20,4 +20,10 @@ export default defineMessages({
     sendingDots: "Nassiunneqarpoq...",
     submit: "Qinnuteqaat nassiuguk",
   },
+  nb: {
+    title: "Søk om medlemskap",
+    intro: "Svar på spørsmålene nedenfor",
+    sendingDots: "Sender...",
+    submit: "Send søknad",
+  },
 });

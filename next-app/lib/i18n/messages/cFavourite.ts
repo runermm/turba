@@ -17,4 +17,9 @@ export default defineMessages({
     remove: "Piukkunnerusanit peeruk",
     add: "Piukkunnerusanut ilanngukkiuk",
   },
+  nb: {
+    notSaved: "Favoritten ble ikke lagret. Prøv igjen.",
+    remove: "Fjern fra favoritter",
+    add: "Legg til i favoritter",
+  },
 });

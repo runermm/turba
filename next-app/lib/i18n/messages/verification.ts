@@ -87,4 +87,29 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["removeConfirmBody", "failedOther"],
+  nb: {
+    requiresTitle: (shortName: string) => `Denne gruppen krever medlemskap i ${shortName}`,
+    requiresBody: (provider: string) =>
+      `Bekreft medlemskapet ditt i ${provider}, så blir du meldt inn med en gang. Er du ikke medlem ennå, kan du melde deg inn underveis.`,
+    verifiedAs: (shortName: string) => `Du er nå verifisert som medlem av ${shortName}`,
+    andJoined: (groups: string) => ` og meldt inn i ${groups}`,
+    and: "og",
+    failedCancelled: "Du avbrøt bekreftelsen. Du kan prøve igjen når du vil.",
+    failedTaken: "Medlemskapet er allerede knyttet til en annen Turba-konto.",
+    failedOther: "Bekreftelsen gikk ikke. Prøv igjen om litt.",
+    dismiss: "Lukk melding",
+    badgeTitle: (shortName: string) => `Bekreftet av ${shortName}`,
+    sectionHeading: "Medlemskap",
+    sectionIntro:
+      "Bekreft medlemskapet ditt i en forening. Da kan du bli meldt inn i foreningens grupper, og andre kan se medlemskapet ved navnet ditt.",
+    verifiedOn: (date: string) => `Bekreftet ${date}`,
+    memberOf: (groups: string) => `Medlem av ${groups} via medlemskapet`,
+    remove: "Fjern",
+    removing: "Fjerner …",
+    removeConfirmTitle: (provider: string) => `Fjerne medlemskapet i ${provider}?`,
+    removeConfirmBody:
+      "Bekreftelsen fjernes fra profilen din, og du meldes ut av gruppene du ble meldt inn i via medlemskapet. Grupper du har meldt deg inn i selv, beholder du.",
+    removeFailed: "Medlemskapet kunne ikke fjernes. Prøv igjen.",
+    loadFailed: "Medlemskapene kunne ikke hentes.",
+  },
 });

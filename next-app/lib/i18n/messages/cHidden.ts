@@ -33,4 +33,12 @@ export default defineMessages({
     approvalGroup: "Allagarsiussat saqqummertinnagit akuerineqartarput",
     approvalGroupHelp: "Ilaasortat allagarsiussaat oqaaseqaataallu aqutsisumit nakkutilliisumilluunniit akuerineqarnissaasa tungaanut allanit takuneqarsinnaanngillat.",
   },
+  nb: {
+    hidden: "Skjult",
+    whyTitle: "Hvorfor er det skjult?",
+    whoSees: "Bare forfatteren og gruppens administratorer og moderatorer kan se det.",
+    why: "Enten venter det på å bli godkjent, fordi gruppen godkjenner medlemmenes innlegg og kommentarer før de vises, eller så har en administrator eller moderator skjult det.",
+    approvalGroup: "Innlegg godkjennes før de vises",
+    approvalGroupHelp: "Medlemmenes innlegg og kommentarer er skjult for de andre til en administrator eller moderator har godkjent dem.",
+  },
 });

@@ -46,4 +46,15 @@ export default defineMessages({
     "anonymousRefused", "nameBody", "nameConfirm", "nameTitle", "postAuthor", "reactBody", "reactConfirm", "reactTitle",
     "writingAnonymously",
   ],
+  nb: {
+    postAuthor: "Forfatter av innlegget",
+    writingAnonymously: "Du skriver anonymt fordi innlegget er anonymt.",
+    nameTitle: "Kommentere med navnet ditt?",
+    nameBody: "Da kan andre se at du skrev innlegget.",
+    nameConfirm: "Bruk navnet mitt",
+    reactTitle: "Reagere med navnet ditt?",
+    reactBody: "Reaksjoner er ikke anonyme. Andre kan se at du har reagert.",
+    reactConfirm: "Reager",
+    anonymousRefused: "Gruppen tillater ikke lenger anonyme kommentarer. Kommentaren din vises med navnet ditt.",
+  },
 });

@@ -32,4 +32,14 @@ export default defineMessages({
     leave: "Qupperneq qimaguk",
     stay: "Allatat nangiguk",
   },
+  nb: {
+    unsaved: "Du har endringer som ikke er lagret",
+    undo: "Angre",
+    save: "Lagre",
+    saving: "Lagrer…",
+    leaveTitle: "Forlate siden uten å lagre?",
+    leaveBody: "Endringene dine er ikke lagret. Forlater du siden nå, mister du dem.",
+    leave: "Forlat siden",
+    stay: "Fortsett å redigere",
+  },
 });

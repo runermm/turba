@@ -20,4 +20,10 @@ export default defineMessages({
     errorBody: "Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.",
     home: "Saqqaanukarit",
   },
+  nb: {
+    notFoundTitle: "Siden finnes ikke",
+    notFoundBody: "Adressen er feil, eller siden er flyttet eller slettet.",
+    errorBody: "Siden kunne ikke vises. Prøv igjen, eller gå til forsiden.",
+    home: "Gå til forsiden",
+  },
 });

@@ -14,4 +14,8 @@ export default defineMessages({
     placeholder: "Malittarisassaq unioqqutippaa? (piumagaanni)",
     ariaLabel: "Malittarisassaq sorleq unioqqutinneqarpa?",
   },
+  nb: {
+    placeholder: "Bryter det en regel? (valgfritt)",
+    ariaLabel: "Hvilken regel bryter innholdet?",
+  },
 });

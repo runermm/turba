@@ -31,4 +31,13 @@ export default defineMessages({
     shareOrSave: "Siammaruk imaluunniit toqqoruk",
     download: "Aajuk",
   },
+  nb: {
+    open: (name: string) => `Åpne ${name}`,
+    fileFallback: "FIL",
+    loadingFile: "Henter filen",
+    fileFailed: "Filen kunne ikke hentes her.",
+    openFile: "Åpne filen",
+    shareOrSave: "Del eller lagre",
+    download: "Last ned",
+  },
 });

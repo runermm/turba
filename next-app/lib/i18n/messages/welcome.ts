@@ -32,4 +32,14 @@ export default defineMessages({
     explore: "Eqimattat misissukkit",
     continue: "Saqqaamut ingerlaqqigit",
   },
+  nb: {
+    title: "Velkommen til Turba",
+    intro: "Turba er fellesskap nær deg. Finn en gruppe å være med i, eller se deg rundt først.",
+    invitedBy: (name: string) => `${name} inviterte deg`,
+    recommends: (name: string) => `${name} anbefaler disse gruppene`,
+    findMore: "Finn flere fellesskap",
+    search: "Søk i Turba",
+    explore: "Utforsk grupper",
+    continue: "Videre til forsiden",
+  },
 });

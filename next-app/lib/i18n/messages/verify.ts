@@ -58,4 +58,22 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["cprAlreadyBound"],
+  nb: {
+    title: "Verifisering",
+    verified: "Identitet verifisert",
+    verifiedIntro: "Identiteten din er nå bekreftet med BankID.",
+    continue: "Fortsett",
+    cprAlreadyBound:
+      "BankID-en din er allerede knyttet til en annen konto på Turba. Logg inn på den kontoen i stedet. Trenger du å flytte den, skriv til support@turba.no.",
+    notConfirmed: "Svaret fra BankID kunne ikke bekreftes. Prøv igjen.",
+    signInFirst: "Du må være logget inn for å verifisere identiteten din.",
+    rateLimited: "For mange forsøk. Vent litt og prøv igjen.",
+    aborted: "Du avbrøt verifiseringen.",
+    mitidUnavailable: "BankID kunne ikke lastes. Vent litt og prøv igjen.",
+    unexpected: "Det oppsto en uventet feil. Prøv igjen eller kontakt support.",
+    failed: "Verifiseringen mislyktes",
+    tryAgain: "Prøv igjen",
+    abort: "Avbryt",
+    redirecting: "Sender deg videre til BankID...",
+  },
 });

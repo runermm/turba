@@ -23,4 +23,9 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["label", "help", "missing"],
+  nb: {
+    label: "Jeg har fylt 18 år",
+    help: "Turba er foreløpig bare for voksne. Vi jobber med en god måte å la barn og unge under 18 være med på, tilpasset dem.",
+    missing: "Kryss av hvis du har fylt 18 år.",
+  },
 });

@@ -14,4 +14,8 @@ export default defineMessages({
     clear: "Peeruk",
     searchPlaceholder: "Nunap immikkoortuanik, kommunimik imaluunniit allakkeriviup normuanik ujarlerit...",
   },
+  nb: {
+    clear: "Tøm",
+    searchPlaceholder: "Søk etter fylke, kommune eller postnummer…",
+  },
 });

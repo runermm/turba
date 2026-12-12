@@ -93,4 +93,31 @@ export default defineMessages({
   klPending: [
     "describeMedia",
   ],
+  nb: {
+    uploading: "Laster opp…",
+    uploadingPercent: (pct: number) => `Laster opp… ${pct} %`,
+    failed: "Mislyktes",
+    processing: "Behandles",
+    removeMedia: (kind: "video" | "image", n: number) => `Fjern ${kind === "video" ? "video" : "bilde"} ${n}`,
+    removeFile: (name: string) => `Fjern ${name}`,
+    moveLeft: (n: number) => `Flytt ${n} til venstre`,
+    moveLeftTitle: "Flytt til venstre",
+    moveRight: (n: number) => `Flytt ${n} til høyre`,
+    moveRightTitle: "Flytt til høyre",
+    addImage: "Legg til bilde",
+    describeMedia: (images: number, videos: number) =>
+      `Beskriv ${
+        images > 1 && videos > 1
+          ? "bildene og videoene dine"
+          : [images > 1 ? "bildene dine" : images ? "bildet ditt" : "", videos > 1 ? "videoene dine" : videos ? "videoen din" : ""]
+              .filter(Boolean)
+              .join(" og ")
+      }`,
+    describeMissing: (n: number) => `${n} mangler`,
+    describeDone: "alle beskrevet",
+    describeWhoImages: "Legg til en beskrivelse for personer med synshemming og alle med dårlig internettforbindelse.",
+    describeWhoVideos: "Legg til en beskrivelse for personer med synshemming eller hørselstap, døve og alle med dårlig internettforbindelse.",
+    imageNumber: (n: number) => `Bilde ${n}`,
+    videoNumber: (n: number) => `Video ${n}`,
+  },
 });

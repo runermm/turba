@@ -12,4 +12,7 @@ export default defineMessages({
   kl: {
     toSee: (what) => `${what} takuniarlugu.`,
   },
+  nb: {
+    toSee: (what: string) => `for å se ${what}.`,
+  },
 });

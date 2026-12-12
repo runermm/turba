@@ -21,4 +21,8 @@ export default defineMessages({
   klPending: [
     "foldIn", "foldOut",
   ],
+  nb: {
+    foldIn: (name: string) => `Skjul undergruppene i ${name}`,
+    foldOut: (name: string) => `Vis undergruppene i ${name}`,
+  },
 });

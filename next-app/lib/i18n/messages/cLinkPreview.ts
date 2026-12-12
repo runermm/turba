@@ -44,4 +44,18 @@ export default defineMessages({
     anonymous: "Ateqanngitsoq",
     removePreview: "Siumoortumik takutitaq peeruk",
   },
+  nb: {
+    publicGroup: "Offentlig gruppe",
+    privateGroup: "Privat gruppe",
+    secretGroup: "Skjult gruppe",
+    group: "Gruppe",
+    invitation: "Invitasjon",
+    invitedTo: (group: string) => `Du er invitert til ${group}`,
+    document: "Dokument",
+    profile: "Profil",
+    event: "Arrangement",
+    post: "Innlegg",
+    anonymous: "Anonym",
+    removePreview: "Fjern forhåndsvisning",
+  },
 });

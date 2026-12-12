@@ -11,4 +11,7 @@ export default defineMessages({
   kl: {
     previousPage: "Qupperneq siulianiittoq",
   },
+  nb: {
+    previousPage: "Forrige side",
+  },
 });

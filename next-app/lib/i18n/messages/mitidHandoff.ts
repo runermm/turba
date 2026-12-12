@@ -22,4 +22,10 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["title", "body", "open", "stuck"],
+  nb: {
+    title: "Tilbake til Turba",
+    body: "Trykk på knappen for å gå tilbake til Turba-appen og fullføre BankID-verifiseringen.",
+    open: "Åpne Turba",
+    stuck: "Skjer det ingenting når du trykker? Da kan du verifisere deg på turba.no i en annen nettleser, f.eks. Chrome eller Firefox.",
+  },
 });

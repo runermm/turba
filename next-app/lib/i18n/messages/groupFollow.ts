@@ -32,4 +32,12 @@ export default defineMessages({
     followingGroup: (group) => `${group}, malinnaaffigisat`,
     followFailed: "Iluatsinngilaq. Misileeqqigit.",
   },
+  nb: {
+    follow: "Følg gruppen",
+    unfollow: "Slutt å følge",
+    youFollow: "Du følger",
+    following: "Følger",
+    followingGroup: (group: string) => `${group}, følger`,
+    followFailed: "Det gikk ikke. Prøv igjen.",
+  },
 });

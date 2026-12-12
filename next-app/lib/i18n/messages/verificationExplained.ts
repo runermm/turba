@@ -130,4 +130,40 @@ export default defineMessages({
     "data4Body",
     "data1Body",
   ],
+  nb: {
+    whyHeading: "Hvorfor må man i det hele tatt verifisere seg?",
+    whyIntro:
+      "Turba skal være et sted der det sitter en medborger i den andre enden. Derfor ber vi alle vise at de er et ekte menneske før de skriver, reagerer eller blir medlem av en gruppe.",
+    why1Title: "Færre falske profiler",
+    why1Body:
+      "På andre plattformer er en stor del av profilene falske. De brukes til å så splid, spre ekstremt innhold, svindle og påvirke valg. Det er mye vanskeligere når hver konto hører til ett ekte menneske.",
+    why2Title: "Én person, én konto",
+    why2Body:
+      "Blir noen utestengt for å bryte reglene, kan de ikke bare opprette en ny konto og fortsette.",
+    why3Title: "Trygghet uten overvåking",
+    why3Body:
+      "Alternativet til å verifisere brukerne er å gå gjennom langt mer av det som skrives i fellesskapene. Det vil vi helst unngå.",
+    why4Title: "Vi vet ikke hvem du er",
+    why4Body:
+      "Verifisering betyr ikke at vi vet hvem du er. Vi vet bare at du er noen, og at du har én verifisert konto. Det gjelder med mindre du selv slår på Bekreftet navn.",
+    dataHeading: "Hva gjør vi med opplysningene dine?",
+    data1Title: "Når du bruker BankID",
+    data1Body:
+      "Du logger inn med BankID gjennom leverandøren vår Idura. Vi får ikke fødselsnummeret eller adressen din. Vi får et tilfeldig nummer som hører til BankID-en din, fødselsdatoen din og navnet ditt. Nummeret kan se slik ut: 59fe44f8-cfb7-4b8c-a335-e9dd4e08122e. Det lagrer vi ikke. Vi gjør det om til en enveiskode og lagrer bare koden. Fødselsdatoen bruker vi bare til å se at du har fylt 18 år, og den lagrer vi ikke. Navnet ditt lagrer vi bare hvis du selv slår på Bekreftet navn, og bare så lenge det er slått på.",
+    data2Title: "Hva er en enveiskode?",
+    data2Body:
+      "En enveiskode (også kalt hashing) er en regnemetode som gjør et nummer om til en lang rekke tegn. Det samme nummeret gir alltid den samme koden, men man kan ikke regne baklengs fra koden til nummeret. Det ligner et fingeravtrykk: Man kan se om to avtrykk er like, men man kan ikke se på avtrykket hvem det tilhører.",
+    data3Title: "Hva bruker vi koden til?",
+    data3Body:
+      "Bare til én ting. Prøver noen å verifisere en konto til med den samme BankID-en, kan vi se at koden finnes fra før, og si nei. Det skjer uten at vi vet hvem noen av personene er.",
+    data4Title: "Hvis du blir verifisert i et videomøte",
+    data4Body:
+      "I møtet ser en medarbeider hos Turba fødselsnummeret i passet eller førerkortet ditt. Nummeret gjøres om til en enveiskode med en gang, og vi lagrer bare koden. Selve nummeret lagres ikke, og du sender oss ikke et bilde av legitimasjonen din. Vi lagrer også begrunnelsen din for ikke å bruke BankID og tidspunktet for samtykket ditt.",
+    data5Title: "Hva kan andre se?",
+    data5Body:
+      "Et merke på profilen din som viser at du er verifisert. Slår du på Bekreftet navn, ser andre også et blått merke ved navnet ditt. Det fulle navnet ditt ser bare du.",
+    data6Title: "Hvis du angrer",
+    data6Body:
+      "BankID-en din hører til kontoen du verifiserte, og kan ikke flyttes til en annen konto av seg selv. Skal den flyttes, skriv til support@turba.no. Sletter du kontoen din, lagrer vi koden i 30 dager, så den ikke kan brukes på en ny konto med en gang, og deretter sletter vi den. Blir en verifisering fra Turba trukket tilbake, sletter vi koden med en gang.",
+  },
 });

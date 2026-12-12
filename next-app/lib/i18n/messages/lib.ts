@@ -3,6 +3,7 @@ import { defineMessages } from "../core";
 /** What `useContentModeration` moderates, as its error messages name it. */
 type Kind = "post" | "comment";
 const SUBJECT_DA: Record<Kind, string> = { post: "Opslaget", comment: "Kommentaren" };
+const SUBJECT_NB: Record<Kind, string> = { post: "Innlegget", comment: "Kommentaren" };
 const SUBJECT_KL: Record<Kind, string> = { post: "Allagarsiussaq", comment: "Oqaaseqaat" };
 
 /**
@@ -77,5 +78,23 @@ export default defineMessages({
 
     icsSeeEvent: (url) => `Pisussaq takuuk: ${url}`,
     icsFallbackName: "pisussaq",
+  },
+  nb: {
+    uploadFileFailed: "Filen kunne ikke lastes opp. Prøv igjen.",
+    uploadImageFailed: "Bildet kunne ikke lastes opp. Prøv igjen.",
+    uploadVideoFailed: "Videoen kunne ikke lastes opp. Prøv igjen.",
+    videoProcessingFailed: "Videoen kunne ikke behandles og kan ikke legges ved.",
+    removeVideoFailed: "Videoen kunne ikke fjernes. Prøv igjen.",
+    editLoadFailed: (kind: Kind) => `${SUBJECT_NB[kind]} kunne ikke hentes for redigering. Prøv igjen.`,
+    deleteFailed: (kind: Kind) => `${SUBJECT_NB[kind]} kunne ikke slettes. Prøv igjen.`,
+    hideFailed: (kind: Kind) => `${SUBJECT_NB[kind]} kunne ikke skjules. Prøv igjen.`,
+    unhideFailed: (kind: Kind) => `${SUBJECT_NB[kind]} kunne ikke vises igjen. Prøv igjen.`,
+    reportFailed: "Rapporten kunne ikke sendes. Prøv igjen.",
+    dmSharedGroupOnly: "Du kan bare sende meldinger til personer du deler en gruppe med",
+    openConversationFailed: "Samtalen kunne ikke åpnes. Prøv igjen.",
+    emojiNotImage: "Bare bildefiler er tillatt (PNG, JPG, GIF, WebP).",
+    emojiTooLarge: "Bildet er for stort. Maks 2 MB.",
+    icsSeeEvent: (url: string) => `Se arrangementet: ${url}`,
+    icsFallbackName: "arrangement",
   },
 });

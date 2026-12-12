@@ -23,4 +23,9 @@ export default defineMessages({
   klPending: [
     "heading", "onlyInApp", "use",
   ],
+  nb: {
+    heading: "Velg plassering",
+    use: "Bruk",
+    onlyInApp: "Nålen kan bare velges herfra i Turba-appen.",
+  },
 });

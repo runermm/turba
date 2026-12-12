@@ -35,4 +35,12 @@ export default defineMessages({
   klPending: [
     "unplayable",
   ],
+  nb: {
+    play: "Spill av",
+    pause: "Pause",
+    position: "Avspilt",
+    positionOf: (at: string, of: string) => `${at} av ${of}`,
+    speed: (x: string) => `Hastighet ${x}`,
+    unplayable: "Kan ikke spilles av",
+  },
 });

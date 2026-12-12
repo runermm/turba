@@ -53,4 +53,18 @@ export default defineMessages({
   klPending: [
     "title", "intro", "undo", "undoing", "doneHeading", "doneName", "signedOut", "verifiedNameOff", "linkGone", "logIn",
   ],
+  nb: {
+    title: "Angre navnebytte",
+    intro:
+      "Var det ikke du som byttet navnet ditt? Da kan du sette tilbake det gamle navnet her. Da får du også navnebyttet ditt tilbake.",
+    undo: "Angre endringen",
+    undoing: "Angrer …",
+    doneHeading: "Navnet ditt er satt tilbake",
+    doneName: (name: string) => `Navnet ditt er nå ${name}.`,
+    signedOut: "Du er logget ut på alle enheter for sikkerhets skyld.",
+    verifiedNameOff:
+      "Det blå merket kan slås på igjen med BankID under Innstillinger › Verifisering. Det teller ikke som et navnebytte.",
+    linkGone: "Lenken er brukt eller utløpt.",
+    logIn: "Logg inn",
+  },
 });

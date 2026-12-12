@@ -14,4 +14,8 @@ export default defineMessages({
     adminOfParent: (group) => `Eqimattat pingaarnerit ${klCase(group, "-mi", "-imi")} aqutsisuat`,
     adminOf: (group) => `${klCase(group, "-mi", "-imi")} aqutsisoq`,
   },
+  nb: {
+    adminOfParent: (group: string) => `Administrator i overgruppen ${group}`,
+    adminOf: (group: string) => `Administrator i ${group}`,
+  },
 });

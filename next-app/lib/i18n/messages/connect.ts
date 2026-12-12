@@ -60,4 +60,20 @@ export default defineMessages({
     "allow", "expired", "expiredHeading", "onTheWayTo", "returnAfter", "signInHeading",
     "signedInAs", "title", "wait", "wantsTo", "whySignIn",
   ],
+  nb: {
+    title: "Koble til app",
+    wantsTo: (app: string) => `${app} vil gjerne:`,
+    allow: "Tillat",
+    deny: "Avvis",
+    signedInAs: (name: string) => `Logget inn som ${name}`,
+    returnAfter: (app: string) => `Etterpå sendes du tilbake til ${app}.`,
+    wait: "Et øyeblikk …",
+    expiredHeading: "Forespørselen er utløpt",
+    expired: "Gå tilbake til appen og logg inn derfra igjen.",
+    failed: "Noe gikk galt. Prøv igjen.",
+    signInHeading: "Logg inn med Turba",
+    onTheWayTo: "Du er på vei til",
+    whySignIn: (app: string) =>
+      `${app} bruker Turba-kontoen din til å logge deg inn. Logg inn her, så sendes du videre til ${app}. Første gang blir du spurt hva ${app} får se.`,
+  },
 });

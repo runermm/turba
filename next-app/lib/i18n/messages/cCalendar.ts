@@ -51,4 +51,17 @@ export default defineMessages({
     noEventsThisDay: "Ullumi tassani pisussaqanngilaq.",
     public: "Tamanut ammasoq",
   },
+  nb: {
+    addToCalendar: "Legg til i kalender",
+    previousMonth: "Forrige måned",
+    nextMonth: "Neste måned",
+    today: "I dag",
+    dayNames: () => DAYS_DA,
+    dayNamesShort: () => DAYS_SHORT_DA,
+    more: (n: number) => `+${n} til`,
+    loadingEvents: "Laster arrangementer...",
+    dayAndMonth: (day: number, month: string) => `${day}. ${month}`,
+    noEventsThisDay: "Ingen arrangementer denne dagen.",
+    public: "Offentlig",
+  },
 });

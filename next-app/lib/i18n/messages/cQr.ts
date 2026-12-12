@@ -39,4 +39,14 @@ export default defineMessages({
   klPending: [
     "alt", "couldNotSave", "downloadPng", "downloadSvg", "formats", "help", "open", "title",
   ],
+  nb: {
+    open: "QR-kode",
+    title: "QR-kode til lenken",
+    help: "Sett koden på en plakat eller i et innlegg. Den som skanner den med telefonen, kommer til lenken din.",
+    alt: (name: string) => (name ? `QR-kode til ${name}` : "QR-kode til invitasjonslenken"),
+    downloadPng: "Last ned PNG",
+    downloadSvg: "Last ned SVG",
+    formats: "PNG til skjerm og innlegg. SVG til trykk, den kan skaleres fritt.",
+    couldNotSave: "Kunne ikke lagre bildet.",
+  },
 });

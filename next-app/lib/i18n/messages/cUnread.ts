@@ -26,4 +26,11 @@ export default defineMessages({
     showAll: "Tamarmik",
     showUnread: "Atuarneqanngitsut",
   },
+  nb: {
+    unread: "Ulest",
+    showAll: "Alle",
+    showUnread: "Uleste",
+    markRead: "Merk som lest",
+    markUnread: "Merk som ulest",
+  },
 });

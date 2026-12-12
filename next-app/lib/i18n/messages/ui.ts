@@ -18,4 +18,9 @@ export default defineMessages({
     confirm: "Uppernarsaruk",
     pleaseWait: "Utaqqilaarit…",
   },
+  nb: {
+    loading: "Laster",
+    confirm: "Bekreft",
+    pleaseWait: "Vent…",
+  },
 });

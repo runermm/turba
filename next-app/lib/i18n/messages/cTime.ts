@@ -26,4 +26,12 @@ export default defineMessages({
     weeks: (n) => `${n}s`,
     edited: "aaqqissorneqarpoq",
   },
+  nb: {
+    now: "nå",
+    minutes: (n: number) => `${n}m`,
+    hours: (n: number) => `${n}t`,
+    days: (n: number) => `${n}d`,
+    weeks: (n: number) => `${n}u`,
+    edited: "redigert",
+  },
 });

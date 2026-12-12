@@ -33,4 +33,14 @@ export default defineMessages({
     empty: "Oqaatsit allattorsimaffianni oqaaseqanngilaq",
     removeWord: (word) => `${word} peeruk`,
   },
+  nb: {
+    intro: "Innlegg som inneholder disse ordene, blir automatisk markert. Det matches på hele ord.",
+    addWordPlaceholder: "Legg til et ord...",
+    addWordLabel: "Legg til et ord",
+    alreadyListed: "Ordet står allerede på listen.",
+    addFailed: "Kunne ikke legge til ordet. Prøv igjen.",
+    loadingDots: "Laster...",
+    empty: "Ingen ord i ordlisten",
+    removeWord: (word: string) => `Fjern ${word}`,
+  },
 });

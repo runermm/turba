@@ -76,4 +76,23 @@ export default defineMessages({
     "withoutNameExplain",
     "nicknameNote",
   ],
+  nb: {
+    verify: "Verifiser",
+    verifyWithName: "Verifiser med navn",
+    verifyWithoutName: "Bekreft uten navn",
+    choiceTitle: "Velg med eller uten navn",
+    choiceIntro: "Begge veier bekrefter at du er en ekte person med én konto. Forskjellen er navnet ditt.",
+    withNameTitle: "Verifisert navn fra BankID",
+    withoutNameTitle: "Bekreftet uten navn",
+    previewLabel: "Slik vises navnet ditt med verifisering:",
+    previewLabelWithoutName: "Slik vises navnet ditt uten verifisering:",
+    previewWithName: "Anna Holm",
+    previewWithoutName: "Anna H.",
+    withNameExplain:
+      "Du velger selv hvilken del av navnet ditt fra BankID som vises, og andre ser et blått merke ved det.",
+    withoutNameExplain:
+      "Vi bruker ikke navnet ditt fra BankID. Du skriver navnet ditt selv og kan slå på bekreftet navn senere.",
+    nicknameNote:
+      "Trenger du et annet navn enn det i BankID, for eksempel av hensyn til sikkerheten din eller fordi du er i en kjønnsbekreftende prosess? Senere kan du få bekreftet et kallenavn på en annen måte.",
+  },
 });

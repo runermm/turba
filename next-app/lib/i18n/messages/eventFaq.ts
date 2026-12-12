@@ -51,6 +51,19 @@ const messages = defineMessages({
   klPending: [
     "answerOf", "answerPlaceholder", "editorHeading", "heading", "intro", "moveDown", "moveUp",
   ],
+  nb: {
+    heading: "Spørsmål og svar",
+    editorHeading: "Spørsmål og svar (FAQ)",
+    intro: "Svar på det folk pleier å spørre om. Vises under beskrivelsen.",
+    questionOf: (n: number) => `Spørsmål ${n}`,
+    answerOf: (n: number) => `Svar på spørsmål ${n}`,
+    questionPlaceholder: "Spørsmål",
+    answerPlaceholder: "Svar",
+    add: "+ Legg til spørsmål",
+    moveUp: (n: number) => `Flytt spørsmål ${n} opp`,
+    moveDown: (n: number) => `Flytt spørsmål ${n} ned`,
+    remove: (n: number) => `Fjern spørsmål ${n}`,
+  },
 });
 
 /**

@@ -7,6 +7,12 @@ const REASON_DA: Record<GroupReportReason, string> = {
   impersonation: "Udgiver sig for at være en anden",
   other: "Andet",
 };
+const REASON_NB: Record<GroupReportReason, string> = {
+  spam: "Spam eller svindel",
+  hateful: "Hatefullt eller ulovlig innhold",
+  impersonation: "Utgir seg for å være noen andre",
+  other: "Annet",
+};
 const REASON_EN: Record<GroupReportReason, string> = {
   spam: "Spam or scam",
   hateful: "Hateful or illegal content",
@@ -95,4 +101,25 @@ export default defineMessages({
   klPending: [
     "reason",
   ],
+  nb: {
+    reportGroup: "Rapporter gruppe",
+    shareGroup: "Del gruppe",
+    moreFor: (group: string) => `Flere valg for ${group}`,
+    intro: "Rapporten din går til Turbas eget team. Gruppens administratorer får ikke vite det.",
+    why: "Hvorfor rapporterer du gruppen?",
+    reason: (reason: GroupReportReason) => REASON_NB[reason],
+    more: "Fortell gjerne mer (valgfritt)",
+    send: "Send rapport",
+    sending: "Sender…",
+    failed: "Rapporten ble ikke sendt. Prøv igjen.",
+    already: "Du har allerede rapportert gruppen. Turbas team ser på det.",
+    thanks: "Takk for rapporten din",
+    receipt: "Turbas team ser på den. Du får beskjed i klokken når den er behandlet.",
+    messagesHeading: "Meldinger",
+    groupsHeading: "Grupper",
+    groupsIntro: "Grupper rapportert til Turbas team. Gruppens administratorer får ikke vite det.",
+    noGroupReports: "Ingen rapporterte grupper ennå",
+    reported: (reporter: string, group: string) => `${reporter} rapporterte ${group}`,
+    deletedGroup: "en slettet gruppe",
+  },
 });

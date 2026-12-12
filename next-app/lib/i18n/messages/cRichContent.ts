@@ -20,4 +20,10 @@ export default defineMessages({
     showImage: (n) => `Asseq ${n} takutiguk`,
     playVideo: (n) => `Video ${n} isiginnaaruk`,
   },
+  nb: {
+    showLess: "Vis mindre",
+    showMore: "Vis mer",
+    showImage: (n: number) => `Vis bilde ${n}`,
+    playVideo: (n: number) => `Spill av video ${n}`,
+  },
 });

@@ -39,4 +39,15 @@ export default defineMessages({
     hideDescription: "Videomi nassuiaat isertuuguk",
     descriptionHeading: "Videomi nassuiaat",
   },
+  nb: {
+    removeVideo: "Fjern video",
+    processing: "Videoen behandles…",
+    video: "Video",
+    processingFailed: "Videoen kunne ikke behandles",
+    removing: "Fjerner…",
+    cantPlay: "Videoen kan ikke spilles av akkurat nå",
+    showDescription: "Vis beskrivelsen av videoen",
+    hideDescription: "Skjul beskrivelsen av videoen",
+    descriptionHeading: "Beskrivelse av videoen",
+  },
 });

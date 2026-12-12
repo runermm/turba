@@ -22,4 +22,9 @@ export default defineMessages({
     canStillRead: "Suli atuarsinnaavutit pisussanullu nalunaarsinnaallutit.",
     suspendedUntilShort: (until) => `${until} tikillugu tunuartitaavoq`,
   },
+  nb: {
+    suspendedUntil: (until: string) => `Du er utestengt fra å skrive i gruppen til ${until}.`,
+    canStillRead: "Du kan fortsatt lese og melde deg på arrangementer.",
+    suspendedUntilShort: (until: string) => `Utestengt til ${until}`,
+  },
 });
