@@ -21,7 +21,7 @@ import { openDmExcerpts } from "./notifications.ts";
  *
  * WHAT IS LEFT OUT, ON PURPOSE: secrets that are not "data about you" but keys
  * to the account — the password hash and legacy salt, session token hashes,
- * push endpoint keys, the Expo push token, and the MitID CPR hash and UUID
+ * push endpoint keys, the Expo push token, and the BankID CPR hash and UUID
  * (`verified_at` is exported; the identifiers are what `data/users.ts`
  * promises never to hand out). The same for "Verificeret af Turba"
  * (OSO-1577): that it was given and when, never its CPR hash.

@@ -258,7 +258,7 @@ export default defineMessages({
     replySent: (date, by, subject) =>
       `Akissut nassiunneqarpoq ${date}${by ? ` — ${by}` : ""}${subject ? ` · ${subject}` : ""}`,
 
-    defaultSubject: "Theta-mut isummersorninnut akissut",
+    defaultSubject: "Turba-mut isummersorninnut akissut",
     replyTo: (name, address) => `Uunga: ${name} · ${address ?? "e-mailimik najugaqanngilaq"}`,
     subject: "Sammisaq",
     messagePlaceholder: "Oqariartuutit allaguk…",

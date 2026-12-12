@@ -65,19 +65,19 @@ export function PolicyEn({ updated }: { updated: string }) {
             </Item>
             <Item
               basisLabel={basis}
-              title="MitID verification"
+              title="BankID verification"
               basis="consent (point (a))"
             >
               You choose whether to verify yourself. When verification is
               required to take part on Turba, you must be verified to post,
               comment, react, join groups and send messages. You can always read
               along without it. We do not receive your CPR number. We store the
-              id the MitID service gives you, a one-way code (hash) of it, so
+              id the BankID service gives you, a one-way code (hash) of it, so
               the same person cannot verify several accounts, and when you were
-              verified. We read your date of birth from MitID to check that you
-              are 18 or older, but we do not store it. A MitID belongs to the
+              verified. We read your date of birth from BankID to check that you
+              are 18 or older, but we do not store it. A BankID belongs to the
               account it verified, so we also store which account the code
-              belongs to. If your MitID needs to move to another account, write
+              belongs to. If your BankID needs to move to another account, write
               to support@turba.no.
             </Item>
             <Item
@@ -86,21 +86,21 @@ export function PolicyEn({ updated }: { updated: string }) {
               basis="consent (point (a))"
             >
               You choose whether to turn on Confirmed name. If you do, we store
-              your full name as MitID gives it to us, or as a member of Turba&apos;s
+              your full name as BankID gives it to us, or as a member of Turba&apos;s
               staff copies it from your passport or driving licence in the
               verification meeting. Your shown name is one of your first names
               and a later name. Everyone who is logged in sees a blue badge by
               your name. Only you and Turba&apos;s support see your full name. We store the name
               while Confirmed name is on. If you turn it off, support moves your
-              MitID to another account, or a verification from Turba is
+              BankID to another account, or a verification from Turba is
               withdrawn, we delete it at once.
             </Item>
             <Item
               basisLabel={basis}
-              title="Verification without MitID (meeting with Turba)"
+              title="Verification without BankID (meeting with Turba)"
               basis="consent (point (a) and section 11 of the Danish Data Protection Act)"
             >
-              If you do not have MitID, you can ask to be verified in a video
+              If you do not have BankID, you can ask to be verified in a video
               meeting with us. We store your request and your reason. In the
               meeting you show a passport or driving licence with your photo and
               CPR number. We do not record the meeting and do not store a
@@ -258,7 +258,7 @@ export function PolicyEn({ updated }: { updated: string }) {
               the USA.
             </li>
             <li>
-              <strong>MitID:</strong> Idura, in Denmark.
+              <strong>BankID:</strong> Idura, in Denmark.
             </li>
             <li>
               <strong>Group bots:</strong> Berget AI, in Sweden.
@@ -346,23 +346,23 @@ export function PolicyEn({ updated }: { updated: string }) {
               <strong>Confirmed name:</strong> while it is on.
             </li>
             <li>
-              <strong>MitID information:</strong> as long as your account
-              exists, and until support moves your MitID to another account. If
+              <strong>BankID information:</strong> as long as your account
+              exists, and until support moves your BankID to another account. If
               you delete your account, we keep the code for 30 days, tied to no
               account, so it cannot be used on a new account straight away, and
               then we delete it.
             </li>
             <li>
-              <strong>Verification without MitID:</strong> the request, until it
+              <strong>Verification without BankID:</strong> the request, until it
               has been handled. The code of your CPR number, and who verified
               you, until the verification is removed or you delete your account.
             </li>
             <li>
               <strong>Exclusions and blocks:</strong> if you are excluded from a
               group, or someone has blocked you, when you delete your account,
-              we keep the code of your MitID (or of your CPR number, if Turba
+              we keep the code of your BankID (or of your CPR number, if Turba
               verified you) with that exclusion or block for as long as it
-              lasts. If you come back with the same MitID, it applies again.
+              lasts. If you come back with the same BankID, it applies again.
             </li>
             <li>
               <strong>Login sessions (IP and browser):</strong> 30 days after

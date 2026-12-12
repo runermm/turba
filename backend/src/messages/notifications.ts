@@ -3,7 +3,7 @@ import { defineMessages, klCase, klClock } from "../lib/i18n.ts";
 /**
  * Greenlandic case endings on a name that is content (a group, a person):
  * `-mi`/`-mut`/`-p` after a vowel, `-imi`/`-imut`/`-ip` after a consonant
- * (docs/i18n/glossary-kl.md, "Grammar traps"). Hyphenated, as on `Theta-mi`.
+ * (docs/i18n/glossary-kl.md, "Grammar traps"). Hyphenated, as on `Turba-mi`.
  */
 const klIn = (name: string) => `${klCase(name, "-mi", "-imi")}`;
 const klTo = (name: string) => `${klCase(name, "-mut", "-imut")}`;
@@ -441,19 +441,19 @@ export default defineMessages({
       `Thetami sulisuisa ${group ? klCase(group, "-mik", "-imik") : "eqimattamik"} nalunaaruteqarsimaneq misissorpaat`,
     // Unreviewed Greenlandic drafts (round 4): shown in Danish (`klPending`).
     contentRemovedByTheta: (isComment, removal, group, category, note) =>
-      `Theta-p ${isComment ? "oqaaseqaatit" : "allagarsiussat"} ` +
+      `Turba-p ${isComment ? "oqaaseqaatit" : "allagarsiussat"} ` +
       (group ? `${klIn(group)} ` : "") +
       `${removal === "deleted" ? "peerpaa" : "isertorpaa"}. Peqqutaa: ${category}` +
-      (note ? `. Theta-p oqaaseqaataa: ${note}` : ""),
+      (note ? `. Turba-p oqaaseqaataa: ${note}` : ""),
     groupContentRemovedByTheta: (author, isComment, removal, group, category, note) =>
-      `Theta-p ${klOf(author)} ${isComment ? "oqaaseqaataa" : "allagarsiussaa"} ` +
+      `Turba-p ${klOf(author)} ${isComment ? "oqaaseqaataa" : "allagarsiussaa"} ` +
       (group ? `${klIn(group)} ` : "") +
       `${removal === "deleted" ? "peerpaa" : "isertorpaa"}. Peqqutaa: ${category}` +
-      (note ? `. Theta-p oqaaseqaataa: ${note}` : ""),
+      (note ? `. Turba-p oqaaseqaataa: ${note}` : ""),
     contentReportRemoved: (isComment, group) =>
-      `Theta-p ${isComment ? "oqaaseqaat" : "allagarsiussaq"} ` + (group ? `${klIn(group)} ` : "") + "nalunaarutigisat peerpaa",
+      `Turba-p ${isComment ? "oqaaseqaat" : "allagarsiussaq"} ` + (group ? `${klIn(group)} ` : "") + "nalunaarutigisat peerpaa",
     contentReportDismissed: (isComment, group) =>
-      `Theta-p ${isComment ? "oqaaseqaammik" : "allagarsiussamik"} ` +
+      `Turba-p ${isComment ? "oqaaseqaammik" : "allagarsiussamik"} ` +
       (group ? `${klIn(group)} ` : "") +
       `nalunaarutiginninnerit misissorpaa, ${isComment ? "oqaaseqaalli" : "allagarsiussarli"} peerneqassanngilaq. ` +
       "Eqimattap malittarisassaanik unioqqutitsippat eqimattap aqutsisuinut nalunaarutigisinnaavat",
@@ -507,7 +507,7 @@ export default defineMessages({
         ? `${actors} ${klIn(group)} ${klVerb(actors, "oqaaseqarpoq", "oqaaseqarput")}`
         : `${actors} ilanngussamut ${klVerb(actors, "oqaaseqaateqarpoq", "oqaaseqaateqarput")}`,
     inviteAccepted: (actor) => `${actor} qaaqqusissutinnut akuersivoq`,
-    inviteeJoined: (actor) => `${actor} linkitigut Theta-mut iserpoq`,
+    inviteeJoined: (actor) => `${actor} linkitigut Turba-mut iserpoq`,
     inviteeJoinedGrouped: (actors) =>
       `${actors} Thetamut ${klVerb(actors, "pivoq", "pipput")} qaaqqusinitit aqqutigalugit`,
     joinedViaSubGroup: (actor, group, sub) =>

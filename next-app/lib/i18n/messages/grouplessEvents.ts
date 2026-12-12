@@ -71,14 +71,14 @@ export default defineMessages({
     groupEvent: "Eqimattami pisussaq",
     eventTypeInfo: "Qanoq assigiinngissuteqarpat?",
     personalExplained:
-      "Namminerisaq: Illit nammineq aaqqissuussisuuvutit, pisussarlu eqimattamut atanngilaq. Linkeqartut tamarmik takusinnaavaat nalunaarsinnaallutillu, Theta-milu aamma takutinneqassanersoq illit aalajangissavat.",
+      "Namminerisaq: Illit nammineq aaqqissuussisuuvutit, pisussarlu eqimattamut atanngilaq. Linkeqartut tamarmik takusinnaavaat nalunaarsinnaallutillu, Turba-milu aamma takutinneqassanersoq illit aalajangissavat.",
     groupEventExplained:
       "Eqimattami pisussaq: Pisussaq eqimattavit ilaannut atavoq, eqimattallu ilaasortaasa takusinnaavaat nalunaarsinnaallutillu.",
     groupSearch: "Eqimattamik ujarlerit",
     visibility: "Kikkut nassaarisinnaavaat?",
     linkOnly: "Linkeqartut kisimik",
-    showOnTheta: "Theta-mi takutiguk",
-    visibilityNote: "Linkeqartut kisimik pisussaq nassaarisinnaavaat, Theta-mi takutinngikkukku.",
+    showOnTheta: "Turba-mi takutiguk",
+    visibilityNote: "Linkeqartut kisimik pisussaq nassaarisinnaavaat, Turba-mi takutinngikkukku.",
     removeFromEvent: "Pisussamit peeruk",
     // The icon button's name: its title's words first (WCAG 2.5.3).
     removeNamed: (name) => `Pisussamit peeruk: ${name}`,

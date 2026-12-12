@@ -28,7 +28,7 @@ import { openVerificationSheet } from "@/lib/verificationSheet";
 /**
  * A NEW MEMBER'S TWO WELCOME POSTS (Figma "Post card" 235:7870 and
  * "Recommended groups" 235:7609, 2026-11-30): "Kom godt i gang" from Turba
- * Teamet, with the member's own profile card and the MitID ask, and three
+ * Teamet, with the member's own profile card and the BankID ask, and three
  * groups from Udforsk grupper's "Anbefalet" order.
  *
  * THEY LOOK LIKE POSTS ON PURPOSE, so the first thing a newcomer reads
@@ -62,7 +62,7 @@ function TeamAvatar() {
   );
 }
 
-/** "Kom godt i gang": who the post is from, the welcome, the profile card and MitID. */
+/** "Kom godt i gang": who the post is from, the welcome, the profile card and BankID. */
 function WelcomePost({ profile, at }: { profile: UserProfile; at: string }) {
   const t = useT(m);
   const { verification } = useVerificationGate();
@@ -115,7 +115,7 @@ export function ProfileCard({ profile }: { profile: UserProfile }) {
           <Avatar url={profile.avatar.medium} name={profile.name ?? ""} alt="" size="full" />
         </div>
         <p className="text-base font-semibold text-foreground">{profile.name}</p>
-        {/* The profile's own badge (ProfileClient): "Bekræftet person", by MitID or by Turba. */}
+        {/* The profile's own badge (ProfileClient): "Bekræftet person", by BankID or by Turba. */}
         <VerifiedBadge person={profile} className="mt-1.5" />
         {bio && <p className="mt-2 text-sm text-foreground line-clamp-3 wrap-anywhere">{bio}</p>}
         {ask && <p className="mt-2 text-sm italic text-subtle-foreground">{ask}</p>}
@@ -135,9 +135,9 @@ export function ProfileCard({ profile }: { profile: UserProfile }) {
 }
 
 /**
- * "Bekræft, at du er dig, med MitID": the whole box is the way to
- * Indstillinger → Verificering, which says why and offers MitID and the
- * meeting without it, rather than straight into MitID.
+ * "Bekræft, at du er dig, med BankID": the whole box is the way to
+ * Indstillinger → Verificering, which says why and offers BankID and the
+ * meeting without it, rather than straight into BankID.
  *
  * A group an invitation led to is kept until then (OSO-1577 `heldJoins`):
  * the box names it, the best reason there is to verify now.
@@ -188,7 +188,7 @@ type CardGroup = Pick<Group, "id" | "slug" | "name" | "privacyLevel" | "coverIma
  *
  * A GROUP THE MEMBER IS ALREADY IN IS LEFT OUT, by their own list: the posts
  * never expire, and the directory's first rows rarely hold the member's groups.
- * A join kept until they are verified is theirs too (the MitID box names it).
+ * A join kept until they are verified is theirs too (the BankID box names it).
  * Nothing is drawn until the invitation has answered, so the card does not
  * swap three directory groups for the inviter's under the reader.
  */

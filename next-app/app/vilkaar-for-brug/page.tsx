@@ -80,7 +80,7 @@ export default function VilkaarForBrugPage() {
             konto. Når du verificerer dig, tjekker vi, at du er fyldt 18 år.
           </p>
           <p>
-            Du kan skifte dit navn én gang. Din MitID-verificering hører til den konto, du
+            Du kan skifte dit navn én gang. Din BankID-verificering hører til den konto, du
             verificerede, og kan kun flyttes til en anden konto, hvis du skriver til
             support@turba.no.
           </p>
@@ -89,7 +89,7 @@ export default function VilkaarForBrugPage() {
             fra Turba.
           </p>
           <p>
-            Vi kan bede dig om at verificere dig, for eksempel med MitID, før du kan skrive,
+            Vi kan bede dig om at verificere dig, for eksempel med BankID, før du kan skrive,
             reagere, sende beskeder og blive medlem af grupper. Du har selv ansvaret for, at
             ingen andre logger ind på din konto.
           </p>

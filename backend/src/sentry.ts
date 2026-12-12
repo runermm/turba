@@ -71,7 +71,7 @@ export function startErrorTracking(role: ProcessRole): boolean {
      * REQUEST BODIES ARE NEVER CAPTURED (OSO-852). The SDK's default buffers
      * each incoming body ("medium") and attaches it to any event
      * raised while handling it — which on this service means a password, a
-     * MitID id token or authorization code. "none" keeps it out of memory;
+     * BankID id token or authorization code. "none" keeps it out of memory;
      * `scrubEvent` deletes it again in case a later default puts it back.
      */
     integrations: [Sentry.httpIntegration({ maxIncomingRequestBodySize: "none" })],
@@ -107,7 +107,7 @@ export function scrubEvent(event: Sentry.ErrorEvent): Sentry.ErrorEvent {
   delete event.request?.cookies;
   /**
    * AND THE BODY, for the same reason as the headers: it is where passwords,
-   * MitID id tokens (the CPR `sub`) and authorization codes travel. The
+   * BankID id tokens (the CPR `sub`) and authorization codes travel. The
    * integration above is told not to capture it; this makes that a property
    * of the event rather than of one setting (OSO-852).
    */

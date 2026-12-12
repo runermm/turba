@@ -12,12 +12,12 @@ import { appPlatform } from "./app-platform.ts";
  * what the first line had and four things neither had:
  *
  *   userId   the signed-in member, or absent. Without it a support case
- *            ("MitID fails every time") could only be matched by IP address.
+ *            ("BankID fails every time") could only be matched by IP address.
  *   route    the route TEMPLATE (`/api/v1/groups/:ref`), so a query can group
  *            by endpoint without parsing urls.
  *   ms       the same `elapsedTime` Fastify's line carried as `responseTime`.
  *   platform `ios` or `android` for a request from the app, absent otherwise
- *            (`appPlatform`), so a flow can be split by platform (MitID in the
+ *            (`appPlatform`), so a flow can be split by platform (BankID in the
  *            app: does Android finish as often as iOS?).
  *
  * `req` goes through the logger's own serializer (server.ts), so the url keeps

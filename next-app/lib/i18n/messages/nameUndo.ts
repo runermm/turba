@@ -17,7 +17,7 @@ export default defineMessages({
     doneName: (name: string) => `Dit navn er nu ${name}.`,
     signedOut: "Du er logget ud på alle enheder for en sikkerheds skyld.",
     verifiedNameOff:
-      "Det blå flueben kan slås til igen med MitID under Indstillinger › Verificering. Det tæller ikke som et navneskift.",
+      "Det blå flueben kan slås til igen med BankID under Indstillinger › Verificering. Det tæller ikke som et navneskift.",
     linkGone: "Linket er brugt eller udløbet.",
     logIn: "Log ind",
   },
@@ -31,7 +31,7 @@ export default defineMessages({
     doneName: (name) => `Your name is now ${name}.`,
     signedOut: "You have been signed out on all devices, to be safe.",
     verifiedNameOff:
-      "The blue check can be turned on again with MitID under Settings › Verification. It doesn't count as a name change.",
+      "The blue check can be turned on again with BankID under Settings › Verification. It doesn't count as a name change.",
     linkGone: "The link has been used or has expired.",
     logIn: "Log in",
   },
@@ -46,7 +46,7 @@ export default defineMessages({
     doneName: (name) => `Dit navn er nu ${name}.`,
     signedOut: "Du er logget ud på alle enheder for en sikkerheds skyld.",
     verifiedNameOff:
-      "Det blå flueben kan slås til igen med MitID under Indstillinger › Verificering. Det tæller ikke som et navneskift.",
+      "Det blå flueben kan slås til igen med BankID under Indstillinger › Verificering. Det tæller ikke som et navneskift.",
     linkGone: "Linket er brugt eller udløbet.",
     logIn: "Log ind",
   },

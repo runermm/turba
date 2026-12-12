@@ -23,7 +23,7 @@ import type { DataContext } from "./context.ts";
  * MANDATORY VERIFICATION (OSO-1577) — every read and write of its five tables
  * (drizzle/0152; none has RLS, see `src/db/schema/verification.ts`).
  *
- * WHO IS VERIFIED is written ONCE, in `verificationMethodOf` (src/db/verified.ts): MitID
+ * WHO IS VERIFIED is written ONCE, in `verificationMethodOf` (src/db/verified.ts): BankID
  * (`user_profiles.verified_at`), a live "Verificeret af Turba" grant, or a
  * bot. The session lookup, the `Me` document, the join holds and the
  * announcement's recipient list all build on that one expression.

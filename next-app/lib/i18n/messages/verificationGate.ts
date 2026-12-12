@@ -19,10 +19,10 @@ export default defineMessages({
     sheetTitle: "Bekræft, at du er dig",
     sheetWhyAnnounced: (date: string) =>
       `På Turba møder du rigtige mennesker. Fra den ${date} skal du være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder.`,
-    noMitid: "Har du ikke MitID?",
+    noMitid: "Har du ikke BankID?",
     whyLink: "Hvorfor skal jeg verificere mig?",
     mitidPromise:
-      "Vi bruger MitID til at tjekke, at du er en rigtig person, og at den samme person ikke opretter flere konti. Vi gemmer ikke dit CPR-nummer, og dit navn fra MitID gemmer vi kun, hvis du vælger at verificere med navn.",
+      "Vi bruger BankID til at tjekke, at du er en rigtig person, og at den samme person ikke opretter flere konti. Vi gemmer ikke dit CPR-nummer, og dit navn fra BankID gemmer vi kun, hvis du vælger at verificere med navn.",
     // True for a group you join straight into and for one whose admins must say yes.
     heldTitle: "Dit ønske om at blive medlem er gemt",
     heldBody:
@@ -30,13 +30,13 @@ export default defineMessages({
     // The meeting request
     requestTitle: "Bliv verificeret af Turba",
     requestIntro:
-      "Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Du viser et pas eller kørekort med dit CPR-nummer til kameraet. Du sender os ikke noget. Det kan tage op til 7 dage, før vi vender tilbage, men vi prøver at komme igennem anmodningerne så hurtigt som muligt.",
-    reasonLabel: "Hvorfor kan du ikke bruge MitID?",
+      "Kan du ikke bruge BankID, kan vi verificere dig i et kort videomøde. Du viser et pas eller kørekort med dit CPR-nummer til kameraet. Du sender os ikke noget. Det kan tage op til 7 dage, før vi vender tilbage, men vi prøver at komme igennem anmodningerne så hurtigt som muligt.",
+    reasonLabel: "Hvorfor kan du ikke bruge BankID?",
     consentLabel:
       "Jeg giver samtykke til, at Turba ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.",
     send: "Send anmodning",
     sending: "Sender…",
-    back: "Tilbage til MitID",
+    back: "Tilbage til BankID",
     requestFailed: "Anmodningen blev ikke sendt. Prøv igen.",
     sentTitle: "Anmodning sendt",
     sentBody: "Vi skriver til dig for at aftale et tidspunkt for videomødet. Det kan tage op til 7 dage, men vi prøver at svare så hurtigt som muligt.",
@@ -44,24 +44,24 @@ export default defineMessages({
     // The nudge, once a date is set
     announcedTitle: (date: string) => `Bliv verificeret inden den ${date}`,
     announcedBody: (date: string) =>
-      `Fra den ${date} skal du være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.`,
+      `Fra den ${date} skal du være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med BankID.`,
     enforcedTitle: "Du kan læse med, men ikke deltage endnu",
     enforcedBody:
-      "Du skal være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.",
+      "Du skal være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med BankID.",
     // Badge and status
     verifiedByTheta: "Verificeret af Turba",
     confirmedByTheta: (date: string) => `Bekræftet af Turba den ${date}`,
-    byThetaExplained: "Turba har bekræftet din identitet. Du kan også tilføje MitID; så står der MitID på dit mærke.",
+    byThetaExplained: "Turba har bekræftet din identitet. Du kan også tilføje BankID; så står der BankID på dit mærke.",
     // What is kept until then
     heldHeading: "Venter på, at du bliver verificeret",
     heldJoinsIntro: "Du bliver medlem af disse grupper, eller din anmodning bliver sendt, så snart du er verificeret:",
     heldGroupsIntro: "Disse fællesskaber bliver oprettet, så snart du er verificeret:",
-    meetingHeading: "Verificering uden MitID",
+    meetingHeading: "Verificering uden BankID",
     withdraw: "Fortryd",
     withdrawJoin: (group: string) => `Fortryd dit ønske om at blive medlem af ${group}`,
     withdrawGroup: (name: string) => `Fortryd oprettelsen af ${name}`,
     withdrawFailed: "Det kunne ikke fortrydes. Prøv igen.",
-    // After MitID
+    // After BankID
     joinedGroups: "Du er nu medlem af:",
     requestedGroups: "Din anmodning er sendt til:",
     createdGroups: "Dit fællesskab er oprettet:",
@@ -74,10 +74,10 @@ export default defineMessages({
     recipientReadOnly: (name: string) => `${name} er ikke verificeret endnu og kan først svare, når det er sket.`,
     launchTitle: "Ét skridt mangler: bekræft, at du er dig",
     launchBody: (name: string) =>
-      `Vi har gemt ${name}. Fællesskabet bliver oprettet, så snart du er verificeret. Det tager under et minut med MitID.`,
+      `Vi har gemt ${name}. Fællesskabet bliver oprettet, så snart du er verificeret. Det tager under et minut med BankID.`,
     launchMeeting:
-      "Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Turba har verificeret dig.",
-    launchHint: "Før fællesskabet bliver oprettet, skal du bekræfte, at du er dig, med MitID.",
+      "Kan du ikke bruge BankID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Turba har verificeret dig.",
+    launchHint: "Før fællesskabet bliver oprettet, skal du bekræfte, at du er dig, med BankID.",
     launchCreated: (name: string) => `Du er verificeret, og ${name} er oprettet.`,
     launchCreating: (name: string) => `Du er verificeret. ${name} bliver oprettet…`,
     launchSeeGroups: "Se dine grupper",
@@ -92,23 +92,23 @@ export default defineMessages({
     sheetTitle: "Confirm it's really you",
     sheetWhyAnnounced: (date) =>
       `On Turba you meet real people. From ${date} you need to be verified to post, comment, react, join groups and send messages.`,
-    noMitid: "Don't have MitID?",
+    noMitid: "Don't have BankID?",
     whyLink: "Why do I have to verify?",
     mitidPromise:
-      "We use MitID to check that you're a real person and that the same person doesn't create several accounts. We don't keep your CPR number, and we only keep your name from MitID if you choose to verify with name.",
+      "We use BankID to check that you're a real person and that the same person doesn't create several accounts. We don't keep your CPR number, and we only keep your name from BankID if you choose to verify with name.",
     heldTitle: "Your request to join is saved",
     heldBody:
       "We'll remember it for you. As soon as you're verified you become a member, or your request is sent to the group's admins.",
     // The meeting request
     requestTitle: "Get verified by Turba",
     requestIntro:
-      "If you can't use MitID, we can verify you in a short video meeting. You show a passport or driving licence with your CPR number to the camera. You don't send us anything. It can take up to 7 days before you hear from us, but we try to get through the requests as quickly as we can.",
-    reasonLabel: "Why can't you use MitID?",
+      "If you can't use BankID, we can verify you in a short video meeting. You show a passport or driving licence with your CPR number to the camera. You don't send us anything. It can take up to 7 days before you hear from us, but we try to get through the requests as quickly as we can.",
+    reasonLabel: "Why can't you use BankID?",
     consentLabel:
       "I consent to Turba seeing my CPR number in the meeting and storing only a one-way code of it, so the same number can't verify two accounts.",
     send: "Send request",
     sending: "Sending…",
-    back: "Back to MitID",
+    back: "Back to BankID",
     requestFailed: "The request wasn't sent. Please try again.",
     sentTitle: "Request sent",
     sentBody: "We'll write to you to arrange a time for the video meeting. It can take up to 7 days, but we try to answer as quickly as we can.",
@@ -116,24 +116,24 @@ export default defineMessages({
     // The nudge, once a date is set
     announcedTitle: (date) => `Get verified before ${date}`,
     announcedBody: (date) =>
-      `From ${date} you need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with MitID.`,
+      `From ${date} you need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with BankID.`,
     enforcedTitle: "You can read, but not take part yet",
     enforcedBody:
-      "You need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with MitID.",
+      "You need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with BankID.",
     // Badge and status
     verifiedByTheta: "Verified by Turba",
     confirmedByTheta: (date) => `Confirmed by Turba on ${date}`,
-    byThetaExplained: "Turba has confirmed your identity. You can add MitID as well; your badge then says MitID.",
+    byThetaExplained: "Turba has confirmed your identity. You can add BankID as well; your badge then says BankID.",
     // What is kept until then
     heldHeading: "Waiting for you to be verified",
     heldJoinsIntro: "You become a member of these groups, or your request is sent, as soon as you're verified:",
     heldGroupsIntro: "These communities are created as soon as you're verified:",
-    meetingHeading: "Verification without MitID",
+    meetingHeading: "Verification without BankID",
     withdraw: "Undo",
     withdrawJoin: (group) => `Undo your wish to join ${group}`,
     withdrawGroup: (name) => `Undo creating ${name}`,
     withdrawFailed: "That couldn't be undone. Try again.",
-    // After MitID
+    // After BankID
     joinedGroups: "You're now a member of:",
     requestedGroups: "Your request has been sent to:",
     createdGroups: "Your community has been created:",
@@ -145,10 +145,10 @@ export default defineMessages({
     recipientReadOnly: (name: string) => `${name} isn't verified yet and can't reply until they are.`,
     launchTitle: "One step left: confirm it's really you",
     launchBody: (name) =>
-      `We have saved ${name}. The community is created as soon as you're verified. It takes less than a minute with MitID.`,
+      `We have saved ${name}. The community is created as soon as you're verified. It takes less than a minute with BankID.`,
     launchMeeting:
-      "If you can't use MitID, we can verify you in a short video meeting. Your community is created as soon as Turba has verified you.",
-    launchHint: "Before the community is created, you confirm it's really you with MitID.",
+      "If you can't use BankID, we can verify you in a short video meeting. Your community is created as soon as Turba has verified you.",
+    launchHint: "Before the community is created, you confirm it's really you with BankID.",
     launchCreated: (name) => `You're verified, and ${name} has been created.`,
     launchCreating: (name) => `You're verified. ${name} is being created…`,
     launchSeeGroups: "See your groups",
@@ -165,24 +165,24 @@ export default defineMessages({
     // The sheet
     sheetTitle: "Illiunerit uppernarsaruk",
     sheetWhyAnnounced: (date) =>
-      `Theta-mi inuit piviusut naapittarpatit. Ulloq ${date} aallarnerfigalugu allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit.`,
-    noMitid: "MitID-mik peqanngilatit?",
+      `Turba-mi inuit piviusut naapittarpatit. Ulloq ${date} aallarnerfigalugu allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit.`,
+    noMitid: "BankID-mik peqanngilatit?",
     whyLink: "Sooq kinaassusera uppernarsartariaqarpara?",
     mitidPromise:
-      "Vi bruger MitID til at tjekke, at du er en rigtig person, og at den samme person ikke opretter flere konti. Vi gemmer ikke dit CPR-nummer, og dit navn fra MitID gemmer vi kun, hvis du vælger at verificere med navn.",
+      "Vi bruger BankID til at tjekke, at du er en rigtig person, og at den samme person ikke opretter flere konti. Vi gemmer ikke dit CPR-nummer, og dit navn fra BankID gemmer vi kun, hvis du vælger at verificere med navn.",
     heldTitle: "Ilaasortanngorusunnerit toqqorneqarpoq",
     heldBody:
       "Sinnerlutit eqqaamassavarput. Uppernarsarneqarniariaruit ilaasortanngussaatit imaluunniit qinnuteqaatit eqimattami aqutsisunut nassiunneqassaaq.",
     // The meeting request
-    requestTitle: "Theta-mit uppernarsartigit",
+    requestTitle: "Turba-mit uppernarsartigit",
     requestIntro:
-      "MitID atorsinnaanngikkukku videokkut sivikitsumik uppernarsaatissavatsigit. Passinni biilernermulluunniit allagartanni inuttut normut allassimasoq assiliissummut takutissavat. Nassissanngilatsigut. Ullut 7-it tikillugit ingerlasinnaapput utertigineqarnissannut, qinnuteqaatilli piaartumik suliariniartarpagut.",
-    reasonLabel: "Sooq MitID atorsinnaanngiliuk?",
+      "BankID atorsinnaanngikkukku videokkut sivikitsumik uppernarsaatissavatsigit. Passinni biilernermulluunniit allagartanni inuttut normut allassimasoq assiliissummut takutissavat. Nassissanngilatsigut. Ullut 7-it tikillugit ingerlasinnaapput utertigineqarnissannut, qinnuteqaatilli piaartumik suliariniartarpagut.",
+    reasonLabel: "Sooq BankID atorsinnaanngiliuk?",
     consentLabel:
       "Akueraara Thetap naapinnermi inuup normora takussagaa taamaallaallu taassuma kodia utertinneqarsinnaanngitsoq toqqussagaa, normu taanna kontonut marlunnut uppernarsaataannginniassammat.",
     send: "Qinnuteqaat nassiuguk",
     sending: "Nassiunneqarpoq…",
-    back: "MitID-mut uterit",
+    back: "BankID-mut uterit",
     requestFailed: "Qinnuteqaat nassiunneqanngilaq. Misileeqqigit.",
     sentTitle: "Qinnuteqaat nassiunneqarpoq",
     sentBody: "Videokkut ataatsimiinnissaq qaqugu pissanersoq isumaqatigiissutiginiarlugu allaffigaatsigit. Ullut 7-it tikillugit ingerlasinnaapput sapinngisamilli piaartumik akissuteqassaagut.",
@@ -190,24 +190,24 @@ export default defineMessages({
     // The nudge, once a date is set
     announcedTitle: (date) => `Kinaassutsit ${date} sioqqullugu uppernarsaruk`,
     announcedBody: (date) =>
-      `Ulloq ${date} aallarnerfigalugu allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. MitID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.`,
+      `Ulloq ${date} aallarnerfigalugu allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. BankID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.`,
     enforcedTitle: "Atuarsinnaavutit, kisianni suli peqataasinnaanngilatit",
     enforcedBody:
-      "Allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. MitID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.",
+      "Allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. BankID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.",
     // Badge and status
-    verifiedByTheta: "Theta-mit uppernarsarneqarpoq",
-    confirmedByTheta: (date) => `Theta-mit uppernarsarneqarpoq ${date}`,
-    byThetaExplained: "Theta-p kinaassutsit uppernarsarpaa. MitID aamma ilanngussinnaavat; taava ilisarnaatinni MitID allassimassaaq.",
+    verifiedByTheta: "Turba-mit uppernarsarneqarpoq",
+    confirmedByTheta: (date) => `Turba-mit uppernarsarneqarpoq ${date}`,
+    byThetaExplained: "Turba-p kinaassutsit uppernarsarpaa. BankID aamma ilanngussinnaavat; taava ilisarnaatinni BankID allassimassaaq.",
     // What is kept until then
     heldHeading: "Uppernarsarneqarnissat utaqqineqarpoq",
     heldJoinsIntro: "Uppernarsarneqariaruit eqimattanut makkununnga ilaasortanngussaatit, imaluunniit qinnuteqaatit nassiunneqassaaq:",
     heldGroupsIntro: "Peqatigiinnerit makku uppernarsarneqariaruit pilersinneqassapput:",
-    meetingHeading: "MitID atornagu uppernarsaaneq",
+    meetingHeading: "BankID atornagu uppernarsaaneq",
     withdraw: "Peqqissimigit",
     withdrawJoin: (group) => `Peqqissimigit: ${klCase(group, "-mut", "-imut")} ilaasortanngorniarnerit`,
     withdrawGroup: (name) => `Peqqissimigit: ${klCase(name, "-mik", "-imik")} pilersitsiniarneq`,
     withdrawFailed: "Peqqissimissutigineqarsinnaanngilaq. Misileeqqigit.",
-    // After MitID
+    // After BankID
     joinedGroups: "Maanna uani ilaasortaavutit:",
     requestedGroups: "Qinnuteqaatit uunga nassiunneqarpoq:",
     createdGroups: "Peqatigiinnerit pilersinneqarpoq:",
@@ -219,10 +219,10 @@ export default defineMessages({
     recipientReadOnly: (name: string) => `${name} suli uppernarsarneqanngilaq, uppernarsarneqareeruni aatsaat akisinnaassaaq.`,
     launchTitle: "Ataatsimik alloriarnissat amigaataavoq. Illiunerit uppernarsaruk",
     launchBody: (name) =>
-      `${name} toqqorparput. Uppernarsarneqariaruit peqatigiinneq pilersinneqassaaq. MitID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.`,
+      `${name} toqqorparput. Uppernarsarneqariaruit peqatigiinneq pilersinneqassaaq. BankID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.`,
     launchMeeting:
-      "MitID atorsinnaanngikkukku videokkut sivikitsumik kinaanerit uppernarsartissinnaavarput. Peqatigiinnerit pilersinneqassaaq Thetamit uppernarsarneqareeruit.",
-    launchHint: "Peqatigiinneq pilersinneqartinnagu MitID atorlugu illiunerit uppernarsassavat.",
+      "BankID atorsinnaanngikkukku videokkut sivikitsumik kinaanerit uppernarsartissinnaavarput. Peqatigiinnerit pilersinneqassaaq Thetamit uppernarsarneqareeruit.",
+    launchHint: "Peqatigiinneq pilersinneqartinnagu BankID atorlugu illiunerit uppernarsassavat.",
     launchCreated: (name) => `Uppernarsarneqarputit, aamma ${name} pilersinneqareerpoq.`,
     launchCreating: (name) => `Uppernarsarneqarputit. ${name} pilersinneqarpoq…`,
     launchSeeGroups: "Eqimattat peqataaffigisatit takukkit",

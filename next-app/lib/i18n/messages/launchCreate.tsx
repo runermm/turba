@@ -143,7 +143,7 @@ export default defineMessages({
 
     submit: "Eqimattamik pilersitsigit",
     submitting: "Pilersinneqarpoq…",
-    sameEmail: "Theta-mi profileqareerpit? Taava e-mail taanna atoruk.",
+    sameEmail: "Turba-mi profileqareerpit? Taava e-mail taanna atoruk.",
 
     firstNameMissing: "Atit allaguk.",
     lastNameMissing: "Naggatit allaguk.",

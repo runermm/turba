@@ -32,7 +32,7 @@ export function resetAuthEnv(): void {
   resetConfig();
 }
 
-/** The three MitID settings, or null when the feature is not configured. */
+/** The three BankID settings, or null when the feature is not configured. */
 export function mitidConfig(): {
   domain: string;
   clientId: string;
@@ -71,9 +71,9 @@ export function mitidConfig(): {
  * `src/config.ts` — so a deployment nobody has waived still shouts.
  */
 const MITID_MISSING_MESSAGE =
-  "MitID is not configured: IDURA_DOMAIN, IDURA_CLIENT_ID and IDURA_CPR_HMAC_SECRET must all be set";
+  "BankID is not configured: IDURA_DOMAIN, IDURA_CLIENT_ID and IDURA_CPR_HMAC_SECRET must all be set";
 
-/** Whether this deployment has declared that it will never have MitID. */
+/** Whether this deployment has declared that it will never have BankID. */
 function mitidWaived(): boolean {
   return config().MITID_OPTIONAL;
 }
@@ -82,7 +82,7 @@ function mitidWaived(): boolean {
  * Throw-ready config, or the 422 the catalogue reserves for this.
  *
  * The 422 is unconditional; only the Sentry report is waivable. A member who
- * presses "verificér" on a deployment without MitID gets the same answer
+ * presses "verificér" on a deployment without BankID gets the same answer
  * either way — the waiver is about whether WE are told, not about what THEY
  * see.
  */
@@ -104,7 +104,7 @@ export function requireMitidConfig(requestId: string | undefined): NonNullable<
 
 /**
  * Call once from the web entry point after the logger exists. Returns whether
- * MitID is on, for the boot line. `reportError` is a no-op without a DSN, so
+ * BankID is on, for the boot line. `reportError` is a no-op without a DSN, so
  * dev boxes and the test suite stay quiet without a flag of their own.
  */
 export function checkMitidAtBoot(log: {
@@ -112,13 +112,13 @@ export function checkMitidAtBoot(log: {
   warn(obj: object, msg: string): void;
 }): boolean {
   if (mitidConfig()) {
-    log.info("MitID enabled");
+    log.info("BankID enabled");
     return true;
   }
   const err = new Error(MITID_MISSING_MESSAGE);
   log.warn(
     { err },
-    "MitID DISABLED — POST /me/identity-verification answers 422 integrationNotConfigured",
+    "BankID DISABLED — POST /me/identity-verification answers 422 integrationNotConfigured",
   );
   // The warn above is unconditional: a boot line is read by whoever is looking
   // at THIS deployment, and it is the thing that answers "why is verification

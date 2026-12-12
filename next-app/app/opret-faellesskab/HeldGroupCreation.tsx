@@ -14,8 +14,8 @@ import { PAGE_TITLE } from "@/components/ui/PageHeader";
  *
  * The server answered `403 groupCreationHeld`: it did not create the community
  * but KEPT it, and creates it the moment its creator is verified. So nothing
- * typed is lost, and what is left is MitID (after which `/verificer` goes on
- * to the new community's "inviter" view) or, without MitID, the meeting with
+ * typed is lost, and what is left is BankID (after which `/verificer` goes on
+ * to the new community's "inviter" view) or, without BankID, the meeting with
  * Turba, after which the community is simply there.
  */
 export function HeldGroupCreation({ groupName }: { groupName: string }) {

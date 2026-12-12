@@ -112,7 +112,7 @@ export const UserSummarySchema = z
     isBot: z.boolean(),
     /**
      * The person shows a confirmed name ("Navn bekræftet", drizzle/0199):
-     * words of a legal name checked against MitID or an ID. `users.name_verified`,
+     * words of a legal name checked against BankID or an ID. `users.name_verified`,
      * threaded through every reader that names a person. Drives the blue badge.
      * The legal name itself is only on the owner's own `Me.verifiedName`.
      */
@@ -240,7 +240,7 @@ export const MeProfileSchema = z
     /**
      * "Verificeret af Turba" (OSO-1577): when a platform admin verified the
      * person, in a video meeting or by a note. `null` without a live grant.
-     * A client shows the MitID badge when `mitIdVerifiedAt` is set too.
+     * A client shows the BankID badge when `mitIdVerifiedAt` is set too.
      */
     thetaVerifiedAt: timestamp().nullable(),
   })
@@ -362,7 +362,7 @@ export const MeSchema = z
      */
     groupActivity: z.string().nullable(),
     /**
-     * OSO-1577: whether this person is verified (MitID or "Verificeret af
+     * OSO-1577: whether this person is verified (BankID or "Verificeret af
      * Turba"), and the rule. With `enforced` and not `isVerified` the account
      * is read-only: every write but a declared few answers `403
      * identityVerificationRequired`, and a client opens its verification
@@ -544,17 +544,17 @@ export const UserProfileSchema = z
      * caller this route used to serve — see "NO ANONYMOUS HALF" above.
      */
     createdAt: timestamp().nullable(),
-    /** MitID. `null` for an unverified account. */
+    /** BankID. `null` for an unverified account. */
     mitIdVerifiedAt: timestamp().nullable(),
     /**
      * "Verificeret af Turba" (OSO-1577): when a platform admin verified the
      * person, in a video meeting or by a note. `null` without a live grant.
-     * A client shows the MitID badge when `mitIdVerifiedAt` is set too.
+     * A client shows the BankID badge when `mitIdVerifiedAt` is set too.
      */
     thetaVerifiedAt: timestamp().nullable(),
     /**
      * "Navn bekræftet" (drizzle/0199): whose check the shown name stands on
-     * (MitID or Turba). `null` when off. NOT the legal name: that is the
+     * (BankID or Turba). `null` when off. NOT the legal name: that is the
      * owner's alone (`Me.verifiedName`).
      */
     verifiedName: VerifiedNameBadgeSchema.nullable(),

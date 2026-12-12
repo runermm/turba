@@ -230,7 +230,7 @@ export default defineMessages({
     dmUnavailable: "Oqariartuutit maannakkut takuneqarsinnaanngillat",
     placesUnavailable: "Adresseqarfiit ujaasineq maannakkut atorneqarsinnaanngilaq.",
     // Unreviewed Greenlandic (OSO-1117).
-    searchTimedOut: "Ujarlerneq sivisuallaarmat unitsipparput. Ujarlerneq sekundit 30-t qaangiunneranni unitsittarparput, ujarlerneq ataaseq arriitsoq Theta-mik tamanut arriitsunngortitsinngitsoq.",
+    searchTimedOut: "Ujarlerneq sivisuallaarmat unitsipparput. Ujarlerneq sekundit 30-t qaangiunneranni unitsittarparput, ujarlerneq ataaseq arriitsoq Turba-mik tamanut arriitsunngortitsinngitsoq.",
     rateLimited: "Apeqqutigaatit amerlavallaarput. Erniinnaq misileeqqikkina.",
     internalError: "Serverimi kukkusoqarpoq.",
     notImplemented: "Naanera una suli pilersinneqanngilaq.",

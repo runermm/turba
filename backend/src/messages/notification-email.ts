@@ -101,7 +101,7 @@ export default defineMessages({
     imageAlt: "Picture from the post",
   },
   kl: {
-    seeInTheta: "Theta-mi takuuk",
+    seeInTheta: "Turba-mi takuuk",
     bundleSubject: (n) => (n === 1 ? "Nalunaarut 1 nutaaq pigaat" : `Nalunaarutit ${klNum(n, "-t", "-it")} nutaat pigaatit`),
     bundleIntro: "Aaku arajutsisatit.",
     seeAllNotifications: "Nalunaarutit tamaasa takukkit",
@@ -129,7 +129,7 @@ export default defineMessages({
     digestTomorrow: (clock) => `aqagu ${clock}`,
     digestClock: (hh, mm) => `nal. ${hh}.${mm}`,
     digestDate: (day, month, clock) => `${day}. ${DA_MONTHS[month - 1]} ${clock}`,
-    openInTheta: "Theta-mi ammaruk",
+    openInTheta: "Turba-mi ammaruk",
     images: (n) => (n === 1 ? "asseq 1" : `assit ${n}`),
     moreImages: (n) => (n === 1 ? "+ aamma asseq 1" : `+ aamma assit ${n}`),
     comments: (n) => (n === 1 ? "oqaaseqaat 1" : `oqaaseqaatit ${n}`),

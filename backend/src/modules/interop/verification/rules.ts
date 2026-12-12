@@ -121,7 +121,7 @@ export async function applyVerificationRules(
 
   /**
    * OSO-1577: verification with a PROVIDER is not identity verification. While
-   * the person is held back (mandatory, and neither MitID nor "Verificeret af
+   * the person is held back (mandatory, and neither BankID nor "Verificeret af
    * Turba"), the rules join them nowhere; taking a membership away still
    * runs. `completeHeld` calls this again once they are verified.
    */
@@ -160,7 +160,7 @@ export async function applyVerificationRules(
       if (rulesAdmit(rules, claims)) {
         if (heldBack) continue;
         /**
-         * P15: never raise inside the MitID callback (the verification itself
+         * P15: never raise inside the BankID callback (the verification itself
          * would roll back). A members-only sub-group whose parent they are not
          * in — asked afresh, after the joins above — is skipped, not joined.
          */

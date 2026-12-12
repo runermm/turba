@@ -44,7 +44,7 @@ export function useScrollFloor<T extends HTMLElement>() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    // Something above the page changed height — the MitID banner arrives after
+    // Something above the page changed height — the BankID banner arrives after
     // the page, and can be dismissed — so where the page starts moved. Before
     // the paint, so the old floor never shows as a scroll.
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);

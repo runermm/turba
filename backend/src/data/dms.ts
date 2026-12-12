@@ -4166,7 +4166,7 @@ export interface ConversationV1View {
  *
  * Shared groups answer "who is this?" for a request from somebody you know.
  * With none, the card shows these instead: whether the sender proved who they
- * are with MitID, how long they have had an account, and the event the two of
+ * are with BankID, how long they have had an account, and the event the two of
  * you have in common, when there is one.
  */
 export interface SenderContext {

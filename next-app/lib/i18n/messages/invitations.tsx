@@ -34,7 +34,7 @@ export default defineMessages({
     acceptInvitation: "Accepter invitation",
     noThanks: "Nej tak",
     mitidRequiredTitle: "Gruppen kræver du er verificeret",
-    mitidRequiredBody: "Bekræft, at du er dig, med MitID",
+    mitidRequiredBody: "Bekræft, at du er dig, med BankID",
 
     // /invitationer/link/[token]
     invitedTo: (group: string) => `Du er inviteret til ${group}`,
@@ -107,7 +107,7 @@ export default defineMessages({
     acceptInvitation: "Accept invitation",
     noThanks: "No thanks",
     mitidRequiredTitle: "The group requires you to be verified",
-    mitidRequiredBody: "Confirm it's really you with MitID",
+    mitidRequiredBody: "Confirm it's really you with BankID",
 
     invitedTo: (group) => `You're invited to ${group}`,
     ogDescription: "Follow the link to join.",
@@ -172,13 +172,13 @@ export default defineMessages({
     // Unreviewed Greenlandic: built from this file's invitedTo, accept and auth's signIn/createAccount.
     youAreInvitedTo: "Uunga qaaqqusaavutit:",
     invitedBy: "Qaaqqusisoq:",
-    signInToTheta: "Theta-mut iserit",
-    newToTheta: "Theta-mi nutaajuvit? Kontomik pilersitsigit",
+    signInToTheta: "Turba-mut iserit",
+    newToTheta: "Turba-mi nutaajuvit? Kontomik pilersitsigit",
     acceptInvitation: "Qaaqqusissut akueriuk",
     noThanks: "Naamik, qujanaq",
-    // Unreviewed Greenlandic: *uppernarsaruk* as in the MitID texts.
+    // Unreviewed Greenlandic: *uppernarsaruk* as in the BankID texts.
     mitidRequiredTitle: "Eqimattap uppernarsarneqarsimanissat piumasaraa",
-    mitidRequiredBody: "Illiunerit MitID atorlugu uppernarsaruk",
+    mitidRequiredBody: "Illiunerit BankID atorlugu uppernarsaruk",
 
     invitedTo: (group) => `Uunga qaaqqusaavutit: ${group}`,
     ogDescription: "Ilaasortanngorniarlutit linki tooruk.",
@@ -203,10 +203,10 @@ export default defineMessages({
     createAccountToJoin: "Ilaasortanngorniarlutit kontomik pilersitsigit.",
     checkFields: "Immersugassat misissorlugit misileeqqigit.",
     passwordByEmail: "E-mailikkut nassiussissaagut, tassani isissutissamik toqqaassaatit.",
-    invitedToTheta: (name) => `${klCase(name, "-p", "-ip")} Theta-mut qaaqquvaatit`,
-    personalOgDescription: "Theta-mut ilanngunniarlutit linki tooruk.",
+    invitedToTheta: (name) => `${klCase(name, "-p", "-ip")} Turba-mut qaaqquvaatit`,
+    personalOgDescription: "Turba-mut ilanngunniarlutit linki tooruk.",
     recommends: (name) => `${klCase(name, "-p", "-ip")} eqimattat makku inassutigai`,
-    alreadyOnTheta: "Theta-mut ilaareerputit.",
+    alreadyOnTheta: "Turba-mut ilaareerputit.",
     goToFeed: "Saqqaanukarit",
     getTheApp: "App aajuk",
     getTheAppIntro: "Turba iPhonemi Android-imilu app-itut aamma pissarsiassaavoq.",

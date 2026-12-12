@@ -107,8 +107,8 @@ export function useGrantNameChange() {
 }
 
 /**
- * "Frigiv MitID" (drizzle/0201): the account loses its MitID verification and
- * confirmed name, and the MitID may then verify another account.
+ * "Frigiv BankID" (drizzle/0201): the account loses its BankID verification and
+ * confirmed name, and the BankID may then verify another account.
  */
 export function useReleaseMitid() {
   const queryClient = useQueryClient();

@@ -32,7 +32,7 @@ import auth from "@/lib/i18n/messages/auth";
  * "Opret konto" here and in the top bar is the open sign-up's own page, as
  * from a group's link (`signUpHref`, 2026-12-04): `?personlig=` sends the link
  * along with the code, so the new account records who invited it and they
- * are told. Open signup — no approval, no MitID (§3.4).
+ * are told. Open signup — no approval, no BankID (§3.4).
  *
  * The app opens `/invitationer/*` in a WebView, so this page serves app users
  * too; they are always signed in, so they only ever see the first branch.

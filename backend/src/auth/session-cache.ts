@@ -25,7 +25,7 @@ import type { AuthUser } from "./session.ts";
  *   · Keyed by the token's HMAC (`hashToken`), which the lookup computes
  *     anyway, so the raw token is never held here.
  *   · `GET /me` never reads it (`freshSession` on the route), so a client
- *     sees its MitID verification at once, whichever pod took the callback.
+ *     sees its BankID verification at once, whichever pod took the callback.
  *
  * THE REVOCATION WINDOW. A write in this process that changes what an entry
  * holds calls `forgetSessionsOf` for the account (the list is at

@@ -119,7 +119,7 @@ export async function apiV1Routes(app: FastifyInstance): Promise<void> {
   /**
    * §2.1 #3-#9 and #11 — the authentication surface: sign in, sign out, the
    * session list, password reset, signup, activation, password change and
-   * MitID. Registered next to `GET /me` because they are the same section of
+   * BankID. Registered next to `GET /me` because they are the same section of
    * the spec and the same viewer question; kept in two files because a session
    * and an account are different resources.
    *

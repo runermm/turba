@@ -34,7 +34,7 @@ export default defineMessages({
     columnInApp: "I appen",
     inAppFor: (category: string) => `I appen: ${category}`,
     /** OSO-1686: what each column means, above the table. */
-    pushMeans: "En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Turba ikke er åben.",
+    pushMeans: "En besked på skærmen fra din browser eller Turba-appen på telefonen, også når Turba ikke er åben.",
     emailMeans: "En mail i din indbakke.",
     inAppMeans: "Klokken i Turba og tallet på den.",
     allOffNote: "Slår du alle tre fra, får du slet ikke den slags notifikation.",
@@ -241,9 +241,9 @@ export default defineMessages({
     columnInApp: "App-imi",
     inAppFor: (category) => `App-imi: ${category}`,
     // OSO-1686: unreviewed Greenlandic, in klPending (shown in Danish).
-    pushMeans: "Nalunaarut isiginnaarummi saqqummertartoq, browserinnit imaluunniit oqarasuaatinni Theta-app-imit, Turba ammanngikkaluarpalluunniit.",
+    pushMeans: "Nalunaarut isiginnaarummi saqqummertartoq, browserinnit imaluunniit oqarasuaatinni Turba-app-imit, Turba ammanngikkaluarpalluunniit.",
     emailMeans: "E-mail illit e-mailinnut nassiunneqartoq.",
-    inAppMeans: "Theta-mi sianeq kisitsisaalu.",
+    inAppMeans: "Turba-mi sianeq kisitsisaalu.",
     allOffNote: "Pingasuusut tamaasa qamikkukkit, nalunaarutit taamaattut pissanngilatit.",
     activity: "Allagarsiussatinni pisut",
     activityHint: "Allagarsiussanut oqaaseqaatigisimasannut akissutit oqaaseqaatillu nutaat",

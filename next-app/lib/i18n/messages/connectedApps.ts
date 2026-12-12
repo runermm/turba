@@ -22,7 +22,7 @@ export default defineMessages({
     dismiss: "Luk besked",
     settingsTitle: "Forbundne apps",
     settingsIntro:
-      "Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.",
+      "Apps, du har givet lov til at logge dig ind med din Turba-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.",
     empty: "Du har ikke forbundet nogen apps endnu.",
     emptyHint: "Når du logger ind i en app med Turba, kommer den til at stå her.",
     grantedOn: (date: string) => `Forbundet ${date}`,
@@ -92,7 +92,7 @@ export default defineMessages({
     settingsTitle: "App-it atassusikkat",
     // Unreviewed Greenlandic (OSO-1207).
     settingsIntro:
-      "App-it Theta-mi kontunnik iserfigisinnaanngortitatit. Akuersissutigisatit takusinnaavaat, eqimattanilu ikkussuiffigisimasaanni atinnik allagarsiussanik oqaaseqaatinillu allassinnaapput (akuersissutigisimaguit).",
+      "App-it Turba-mi kontunnik iserfigisinnaanngortitatit. Akuersissutigisatit takusinnaavaat, eqimattanilu ikkussuiffigisimasaanni atinnik allagarsiussanik oqaaseqaatinillu allassinnaapput (akuersissutigisimaguit).",
     empty: "Suli app-imik atassusiisimanngilatit.",
     emptyHint: "App-imut Turba atorlugu iserukkuit, maani takuneqarsinnaalissaaq.",
     grantedOn: (date) => `Atassusiivoq ${date}`,

@@ -31,7 +31,7 @@ import auth from "@/lib/i18n/messages/auth";
  *
  *   signed in  -> "Gå med i samtalen", then into the chat. Already in it:
  *                 straight there (D6). Not verified: it says so first, the
- *                 seat is kept, and MitID from here ends in the chat (D7, D18).
+ *                 seat is kept, and BankID from here ends in the chat (D7, D18).
  *   a guest    -> "Log ind på Turba" (and come back here), or "Ny på Turba?
  *                 Opret konto": the ordinary open sign-up, which joins the
  *                 chat through this link once the account exists
@@ -125,7 +125,7 @@ export default function ConversationInviteClient() {
             </p>
           )}
           {held ? (
-            // Kept until verified. MitID from here comes back to the chat itself (`/verificer`).
+            // Kept until verified. BankID from here comes back to the chat itself (`/verificer`).
             <div className="space-y-3">
               <div role="status" className="rounded-lg bg-success-muted px-3 py-2 text-sm text-success-muted-foreground">
                 <p className="font-semibold">{t.heldTitle}</p>

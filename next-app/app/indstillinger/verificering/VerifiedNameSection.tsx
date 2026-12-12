@@ -46,13 +46,13 @@ function startingPick(words: string[], current: { firstName?: string | null; las
 /**
  * "BEKRÆFTET NAVN" in Indstillinger › Verificering (tier 2), for a verified
  * person only:
- *  - off, verified with MitID: "Vis bekræftet navn" runs MitID for the name
+ *  - off, verified with BankID: "Vis bekræftet navn" runs BankID for the name
  *    (`/verificer?formaal=navn`), which comes back with an offer of the name's
  *    words, and the picker;
  *  - off, verified by Turba: Turba confirms the name from an ID, so text only;
  *  - on: the legal name and the shown one, "Skift viste navn" (the picker over
  *    the stored name, which spends the one free name change, drizzle/0201),
- *    "Har du skiftet navn?" (MitID again: a NEW legal name is picked from for
+ *    "Har du skiftet navn?" (BankID again: a NEW legal name is picked from for
  *    free, the same one says so and is a re-pick), and "Slå fra" (free).
  *
  * With no free name change left (`Me.nameChangesLeft` 0) a re-pick is not
@@ -62,7 +62,7 @@ export function VerifiedNameSection({ method }: { method: "mitid" | "theta" }) {
   const t = useT(m);
   const { data: me } = useMe();
   const verifiedName = me?.verifiedName ?? null;
-  // The offer `/verificer` left: read once, as the page opens after MitID.
+  // The offer `/verificer` left: read once, as the page opens after BankID.
   const [offer, setOffer] = useState<VerifiedNameOffer | null>(readNameOffer);
   const [changing, setChanging] = useState(false);
   const [confirmingOff, setConfirmingOff] = useState(false);
@@ -89,7 +89,7 @@ export function VerifiedNameSection({ method }: { method: "mitid" | "theta" }) {
   /**
    * THE PICKER AND "NAVNESKIFT BRUGT" ARE DIALOGS (Figma "Skift viste navn"
    * and "1j · Navneskift brugt", PR #203), over the section as it stands:
-   * after MitID for the name (`offer`), or from "Skift viste navn".
+   * after BankID for the name (`offer`), or from "Skift viste navn".
    */
   let dialog = null;
   if (offer) {
@@ -159,7 +159,7 @@ export function VerifiedNameSection({ method }: { method: "mitid" | "theta" }) {
   let heading;
   let body;
   if (verifiedName) {
-    // As Figma's "Slået til · verificeret med MitID".
+    // As Figma's "Slået til · verificeret med BankID".
     heading = (
       <h3 id="bekraeftet-navn" className="flex items-center gap-2 text-base font-semibold text-info">
         <BadgeCheckIcon size={16} className="shrink-0" />
@@ -201,7 +201,7 @@ export function VerifiedNameSection({ method }: { method: "mitid" | "theta" }) {
             {t.turnOff}
           </Button>
         </div>
-        {/* A new legal name (marriage, a name change) is picked from for free; MitID again tells. */}
+        {/* A new legal name (marriage, a name change) is picked from for free; BankID again tells. */}
         {method === "mitid" && (
           <p className="text-sm">
             <Link href={NAME_MITID_HREF} className="text-primary hover:underline">
@@ -223,7 +223,7 @@ export function VerifiedNameSection({ method }: { method: "mitid" | "theta" }) {
       </div>
     );
   } else if (method === "mitid") {
-    // As Figma's "1a · Slået fra · verificeret med MitID".
+    // As Figma's "1a · Slået fra · verificeret med BankID".
     heading = (
       <h3 id="bekraeftet-navn" className="text-base font-semibold text-muted-foreground">
         {t.turnOn}
@@ -306,7 +306,7 @@ export function NamePicker({
 }: {
   words: string[];
   start: number[];
-  /** Above the words: what MitID showed ("det samme som før", a new name). */
+  /** Above the words: what BankID showed ("det samme som før", a new name). */
   notice?: string | null;
   /** Under the intro: the one free name change, when this pick spends it. */
   hint?: string | null;
@@ -314,7 +314,7 @@ export function NamePicker({
   error: string | null;
   onSave: (keep: number[]) => void;
   onCancel: () => void;
-  /** "Spring over" straight after MitID, where leaving stores nothing. */
+  /** "Spring over" straight after BankID, where leaving stores nothing. */
   cancelLabel?: string;
   /** In a `Dialog`: the fields in its body, Gem over Annuller in its footer. */
   inDialog?: boolean;
@@ -433,7 +433,7 @@ export function NamePicker({
 }
 
 /**
- * No free name change left, as Figma's "1j · Navneskift brugt": what MitID
+ * No free name change left, as Figma's "1j · Navneskift brugt": what BankID
  * showed, if anything, and where to ask for another.
  */
 function NoChangeLeft({ notice, onClose }: { notice: string | null; onClose: () => void }) {

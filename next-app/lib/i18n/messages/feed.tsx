@@ -77,4 +77,28 @@ export default defineMessages({
     ),
     loadingMore: "Allagarsiussat suli aaneqarput...",
   },
+  nb: {
+    title: "Feed",
+    newPosts: (n: number) => (n === 1 ? "1 nytt innlegg" : `${n} nye innlegg`),
+    noGroupsHeading: "Du er ikke med i noen grupper",
+    noGroupsIntro: "Finn fellesskapene som passer for deg, eller start ditt eget. Kom i gang med disse stegene:",
+    hideWelcome: "Skjul velkomsten",
+    editProfile: "Rediger profilen din",
+    editProfileHint: "Legg til et bilde og fortell litt om deg selv",
+    exploreGroups: "Utforsk grupper",
+    exploreGroupsHint: "Finn og bli medlem av grupper som interesserer deg",
+    createGroup: "Opprett en gruppe",
+    createGroupHint: "Start et nytt fellesskap hvis du ikke finner det du leter etter",
+    signInToSeeWhat: "feeden din",
+    loadFailed: "Feeden din kunne ikke hentes",
+    reloadHint: "Prøv å laste inn siden på nytt.",
+    emptyHeading: "Det er ingen innlegg å vise ennå",
+    emptyHint: (explore: (text: string) => ReactNode): ReactNode => (
+      <>
+        {explore("Utforsk grupper")}{" "}
+        og finn fellesskap å følge med i.
+      </>
+    ),
+    loadingMore: "Laster flere innlegg...",
+  },
 });

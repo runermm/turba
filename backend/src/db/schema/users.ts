@@ -125,7 +125,7 @@ export const users = pgTable(
      * A group bot's account, not a person's. The explicit signal — never
      * inferred from `password_hash IS NULL` or similar — because it drives
      * real behaviour: the AI badge on its posts/messages, and exemption from
-     * any MitID-verification expectation (`user_profiles.verified_at` stays
+     * any BankID-verification expectation (`user_profiles.verified_at` stays
      * permanently null for a bot, which is fine precisely because this column
      * says why). See `group_bots` in `db/schema/bots.ts` for the rest of a
      * bot's configuration.
@@ -430,10 +430,10 @@ export const userProfiles = pgTable(
     bioText: text(),
     coverImageId: fk().references(() => uploads.id, { onDelete: "set null" }),
 
-    /** MitID identity verification (see lib/theta/mitid). */
+    /** BankID identity verification (see lib/theta/mitid). */
     verifiedAt: ts(),
     /**
-     * HMAC of the MitID token's `sub` claim (routes/v1/registrations.ts) —
+     * HMAC of the BankID token's `sub` claim (routes/v1/registrations.ts) —
      * one stable code per verified identity, so the same person cannot verify
      * two accounts. Despite the column name, no CPR number is ever received,
      * hashed or stored.

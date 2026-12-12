@@ -7,7 +7,7 @@ import { isWebPushHost } from "./webpush-endpoint.ts";
  * EVERY OUTBOUND HTTP CALL, TIMED WITHOUT TOUCHING A CALL SITE.
  *
  * Node publishes the life of each client request on diagnostics channels:
- * `undici:request:*` for `fetch()` (OpenBao, Bunny, Expo, MitID via Idura,
+ * `undici:request:*` for `fetch()` (OpenBao, Bunny, Expo, BankID via Idura,
  * the LLM, syv.ai, Linear, link previews) and `http.client.*` for `node:http`/`node:https`
  * (the AWS SDK's S3 client against RGW, web-push). Verified on the image's
  * Node 22.23 on 2026-10-13. Subscribing here times all of them, and a new

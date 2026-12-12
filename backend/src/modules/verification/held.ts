@@ -7,7 +7,7 @@ import { isHeldBack } from "./policy.ts";
  *
  * Once verification is mandatory, somebody unverified cannot become a member
  * or create a group. But following an invitation is often the reason they
- * came, and the fallback to MitID is a video meeting days away, so the intent
+ * came, and the fallback to BankID is a video meeting days away, so the intent
  * is remembered server-side (`held_joins`, `held_group_creations`) and run
  * through the ORDINARY path the moment they are verified
  * (`routes/v1/verification-completion.ts`): an approval-required group gets

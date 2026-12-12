@@ -22,7 +22,7 @@ export default defineMessages({
     title: "Namminermut tunngasut – Inissiiffiit",
     heading: "Namminermut tunngasut",
     intro: (link) => (
-      <>Paasissutissat ilinnut tunngasut qanoq suliarisarnerivut {link("Theta-p namminermut paasissutissat pillugit politikkiani")} atuakkit.</>
+      <>Paasissutissat ilinnut tunngasut qanoq suliarisarnerivut {link("Turba-p namminermut paasissutissat pillugit politikkiani")} atuakkit.</>
     ),
     dataHeading: "Paasissutissaatitit",
   },

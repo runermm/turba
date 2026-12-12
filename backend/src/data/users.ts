@@ -413,7 +413,7 @@ export async function findUserSummaryById(
  * `GET /theta/users/:username/profile` called `ensureProfile()` first.
  * §1.6: "There is no GET with side effects anywhere in the surface." So this
  * LEFT JOINs and defaults instead, and the row is materialised by the WRITE
- * paths (`PATCH /me`, MitID verification) that actually need one.
+ * paths (`PATCH /me`, BankID verification) that actually need one.
  *
  * `mitidCprHash` and `mitidUuid` are NEVER selected here. They are the salted
  * identity binding; `verifiedAt` is the only part of it that is public.

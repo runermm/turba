@@ -4,7 +4,7 @@ import { appPlatform, type AppPlatform } from "../../http/app-platform.ts";
 /**
  * MITID FOR THE APP — OSO-846
  *
- * MitID refuses to run inside an embedded WebView, so the app runs the flow in
+ * BankID refuses to run inside an embedded WebView, so the app runs the flow in
  * the platform's auth session instead (ASWebAuthenticationSession / Custom
  * Tabs). That browser shares nothing with the app, so the website's own flow —
  * where the Criipto SDK keeps the PKCE verifier in the page's storage — cannot
@@ -70,15 +70,15 @@ export function deriveAppSecret(
 }
 
 /**
- * MITID APP SWITCH. Without it, the MitID app treats the login as a web one:
+ * MITID APP SWITCH. Without it, the BankID app treats the login as a web one:
  * after approval the member must find their own way back, and on iOS that is
  * often Safari, leaving the app's auth session behind (Thomas, 2026-11-25).
- * With `appswitch:<platform>` and a universal-link `resumeUrl`, the MitID app
+ * With `appswitch:<platform>` and a universal-link `resumeUrl`, the BankID app
  * reopens Turba first — the bare resume link, no parameters — and the auth
  * session then finishes in the foreground and returns `theta://verificer`.
  * https://docs.idura.app/verify/guides/appswitch/
  *
- * The platform comes from the app's own User-Agent (`Theta-app/1.0.9 (ios
+ * The platform comes from the app's own User-Agent (`Turba-app/1.0.9 (ios
  * 18.1)`, mobile/src/auth/http.ts), so installed apps get it without a new
  * build. Anything else — a browser, an unknown client — gets no app switch.
  *
@@ -87,13 +87,13 @@ export function deriveAppSecret(
  * reads "the app is active again" as the end of the session and closes the
  * Custom Tab, which still had to go on to /verificer with the code. Every
  * Android attempt then ended with nothing (2026-11-25 to 2026-12-06). Without
- * it the MitID app just closes after approval, Android goes back to the
+ * it the BankID app just closes after approval, Android goes back to the
  * Custom Tab, and the session finishes there.
  */
 export type AppSwitchPlatform = AppPlatform;
 
 /**
- * Where MitID reopens the app. Kept in step with mobile/src/shell/routes.ts
+ * Where BankID reopens the app. Kept in step with mobile/src/shell/routes.ts
  * `MITID_RESUME_PATH`: an app link both platforms already hand to the app.
  */
 export const MITID_RESUME_PATH = "/indstillinger/verificering";
@@ -109,7 +109,7 @@ export function appAuthorizeUrl(opts: {
   state: string;
   nonce: string;
   verifier: string;
-  /** MitID app switch: the caller's platform and the universal link MitID resumes. */
+  /** BankID app switch: the caller's platform and the universal link BankID resumes. */
   appSwitch?: { platform: AppSwitchPlatform; resumeUrl: string } | null;
 }): string {
   const url = new URL(`https://${opts.domain}/oauth2/authorize`);
@@ -118,7 +118,7 @@ export function appAuthorizeUrl(opts: {
     client_id: opts.clientId,
     redirect_uri: opts.redirectUri,
     scope: "openid",
-    acr_values: "urn:grn:authn:dk:mitid:substantial",
+    acr_values: "urn:grn:authn:no:bankid",
     state: opts.state,
     nonce: opts.nonce,
     code_challenge: createHash("sha256").update(opts.verifier).digest("base64url"),

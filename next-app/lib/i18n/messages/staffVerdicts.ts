@@ -142,8 +142,8 @@ export default defineMessages({
     hideHint:
       "Allattup kisimi suli takusinnaavaa. Eqimattap aqutsisuisa takuteqqissinnaanngilaat. Allattoq, eqimattap aqutsisui nalunaarutiginnittullu nalunaarfigineqassapput.",
     deleteHint:
-      "Tamanut peerneqassaaq. Assinga ataaniittoq Theta-p toqqortarissavaa. Allattoq, eqimattap aqutsisui nalunaarutiginnittullu nalunaarfigineqassapput.",
-    dismissHint: "Imarisaq peerneqassanngilaq. Nalunaarutiginnittut ilisimatinneqassapput Theta-p taanna peernianngikkaa.",
+      "Tamanut peerneqassaaq. Assinga ataaniittoq Turba-p toqqortarissavaa. Allattoq, eqimattap aqutsisui nalunaarutiginnittullu nalunaarfigineqassapput.",
+    dismissHint: "Imarisaq peerneqassanngilaq. Nalunaarutiginnittut ilisimatinneqassapput Turba-p taanna peernianngikkaa.",
     unhideHint: "Eqimattami takuneqarsinnaaleqqissaaq. Nalunaarfigineqartoqassanngilaq.",
     noteLabel: "Nalunaarsugaq (piumagaanni)",
     noteHint: "Allattup eqimattallu aqutsisuisa nalunaarsugaq takussavaat. Nalunaarutiginnittunit takuneqassanngilaq.",
@@ -158,17 +158,17 @@ export default defineMessages({
     author: (name) => `${klCase(name, "-mit", "-imit")} allanneqarpoq`,
     anonymousAuthor: "Ateqanngitsumit allanneqarpoq",
     reported: "Nalunaarutigineqartoq",
-    noCopy: "Assingaqanngilaq: Theta-p assinginik toqqorsilernera sioqqullugu imarisaq piujunnaarsimavoq.",
+    noCopy: "Assingaqanngilaq: Turba-p assinginik toqqorsilernera sioqqullugu imarisaq piujunnaarsimavoq.",
     state: (state) =>
       ({
         visible: "Eqimattami takuneqarsinnaavoq",
         hidden: "Eqimattamit isertorneqarpoq",
-        staffHidden: "Theta-mit isertorneqarpoq",
+        staffHidden: "Turba-mit isertorneqarpoq",
         deleted: "Peerneqarpoq",
         gone: "Eqimattaq peqatigalugu piujunnaarpoq",
       })[state],
     closed: (closed) =>
-      ({ hidden: "Theta-mit isertorneqarpoq", deleted: "Theta-mit peerneqarpoq", dismissed: "Itigartinneqarpoq" })[closed],
+      ({ hidden: "Turba-mit isertorneqarpoq", deleted: "Turba-mit peerneqarpoq", dismissed: "Itigartinneqarpoq" })[closed],
     noteShown: (note) => `Nalunaarsugaq: ${note}`,
     // The report page's filter and list. "Opslag i …" as cSearch's postInGroup, Vis mere/mindre as cRichContent's.
     filterLabel: "Nalunaarutiginninnerit takutikkit",

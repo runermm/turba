@@ -2,7 +2,7 @@ import { defineMessages } from "../core";
 
 /**
  * "Jeg er fyldt 18 år" on every form that makes an account: Turba is for
- * adults (vilkår for brug). MitID's birthdate is the proof, at verification;
+ * adults (vilkår for brug). BankID's birthdate is the proof, at verification;
  * this is the person's own word at the door. The app says the same.
  */
 export default defineMessages({

@@ -122,7 +122,7 @@ export function LaunchCreatePage() {
    * THE COMMUNITY THIS VISIT IS ABOUT, ONCE ONE HAS BEEN KEPT, and it stays
    * that for the rest of the visit: the form never comes back for it. A person
    * waiting on the step can become verified somewhere else (Turba grants it,
-   * or MitID in another tab); the list of what is kept then empties, and a
+   * or BankID in another tab); the list of what is kept then empties, and a
    * form filled with the same name would make a second community.
    */
   const [keptName, setKeptName] = useState<string | null>(null);
@@ -296,7 +296,7 @@ export function LaunchCreatePage() {
     return (
       <Page>
         {verified ? (
-          // Never the MitID step for somebody verified, and never the form again for this community.
+          // Never the BankID step for somebody verified, and never the form again for this community.
           <section role="status" className="flex flex-col gap-3 rounded-card border border-border bg-surface px-5 py-6">
             <p className="font-semibold text-foreground">
               {createdElsewhere && mine && !found ? tg.launchCreated(keptName) : tg.launchCreating(keptName)}
@@ -478,7 +478,7 @@ export function LaunchCreatePage() {
             {request.isPending || leaving ? t.submitting : t.submit}
           </Button>
           {/* Signed out the code makes the account (OSO-1390); signed in there is none to make. */}
-          {/* OSO-1577: said before the form is sent, so the MitID step is no surprise. */}
+          {/* OSO-1577: said before the form is sent, so the BankID step is no surprise. */}
           {rule?.enforced && !verified && <p className="text-center text-sm text-muted-foreground">{tg.launchHint}</p>}
           {anonymous && <SignupPrivacyNote />}
         </div>

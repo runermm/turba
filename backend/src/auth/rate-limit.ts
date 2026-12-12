@@ -232,7 +232,7 @@ import httpMessages from "../messages/http.ts";
  * alike),
  * `src/routes/v1/registrations.ts:135` (registration), `:236` (activation) and
  * `src/routes/v1/invite-links.ts` (registration again — the open-link signup,
- * OSO-409), `src/routes/v1/registrations.ts`'s MitID app-flow completion
+ * OSO-409), `src/routes/v1/registrations.ts`'s BankID app-flow completion
  * (mitidAppFlow — OSO-846), and `src/routes/v1/login-codes.ts` (loginCode,
  * loginCodeRedeem — OSO-866, and emailChange,
  * emailChangeConfirm — OSO-902, and accountCode — OSO-1081). Everything

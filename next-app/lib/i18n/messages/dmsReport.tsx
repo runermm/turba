@@ -70,7 +70,7 @@ export default defineMessages({
     thePerson: "Inuttaa",
     sendTo: "Nalunaarutiginninneq aqutsisunut nassiuguk, eqimattat:",
     chooseGroup: "Eqimattamik toqqaagit",
-    sendToStaff: "Nalunaarutiginninneq Theta-mut ingerlavoq",
+    sendToStaff: "Nalunaarutiginninneq Turba-mut ingerlavoq",
     staffNote: "Eqimattat avitseqatigiissutigineq ajorpasi, taamaammat eqimattap aqutsisui taarserlugit Thetami sulisut misissuissapput.",
     reason: "Pissutaasoq",
     reasonPlaceholder: "Pissutaasoq, kissaatigigukku...",

@@ -2326,7 +2326,7 @@ export async function runPurgeExpiredDataJob(
         batchSize,
       ),
     ),
-    // drizzle/0196, 0201: a MitID identity unbound 30 days ago is forgotten, and may verify a new account.
+    // drizzle/0196, 0201: a BankID identity unbound 30 days ago is forgotten, and may verify a new account.
     mitidBindings: await drain((ctx) =>
       supportActionsRepo.deleteUnboundMitidBindingsForJob(
         ctx,

@@ -34,7 +34,7 @@ import { NamePicker } from "@/app/indstillinger/verificering/VerifiedNameSection
 
 type Status = "loading" | "success" | "error";
 
-/** "Verificér med navn" (`?navn=ja`), kept through the MitID redirect as `returnTo` is. */
+/** "Verificér med navn" (`?navn=ja`), kept through the BankID redirect as `returnTo` is. */
 const WITH_NAME_KEY = "mitid_with_name";
 
 export default function VerificerPage() {
@@ -73,7 +73,7 @@ function VerificationFlow() {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState<Status>("loading");
   const [errorReason, setErrorReason] = useState<string | null>(null);
-  /** The server's own sentence, for the refusals only it can word (under 18, a banned MitID). */
+  /** The server's own sentence, for the refusals only it can word (under 18, a banned BankID). */
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const fail = (err: unknown) => {
     setErrorReason(isThetaError(err) ? err.code : "internalError");
@@ -99,7 +99,7 @@ function VerificationFlow() {
     return wanted;
   });
   /**
-   * "VERIFICÉR MED NAVN" (`?navn=ja` from `MitidChoice`): the same MitID also
+   * "VERIFICÉR MED NAVN" (`?navn=ja` from `MitidChoice`): the same BankID also
    * offers the legal name, and the person picks the shown words before going
    * on. Kept through the redirect in sessionStorage; a visit without the
    * parameter clears it.
@@ -169,7 +169,7 @@ function VerificationFlow() {
     if (result) return;
     const hasCode = new URLSearchParams(window.location.search).has("code");
     if (!hasCode) {
-      loginWithRedirect({ acrValues: "urn:grn:authn:dk:mitid:substantial" });
+      loginWithRedirect({ acrValues: "urn:grn:authn:no:bankid" });
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -178,7 +178,7 @@ function VerificationFlow() {
     if (forName) sessionStorage.removeItem(NAME_PURPOSE_KEY);
 
     if (!("id_token" in result)) {
-      // A MitID abort arrives as `access_denied` with the reason in the
+      // A BankID abort arrives as `access_denied` with the reason in the
       // description (Criipto's OAuth2Error), so the description is read first.
       // Prod also sends it as "User cancelled" (THETA-APP-S, 2026-10-06).
       const { error, error_description } = result as { error?: unknown; error_description?: unknown };
@@ -190,7 +190,7 @@ function VerificationFlow() {
             : "auth_failed";
       // TODO: this OIDC result handling is a state machine that wants modelling as
       // one reducer rather than status/errorReason set from an effect. Left as-is
-      // deliberately: it's the live MitID login path and has no test coverage yet.
+      // deliberately: it's the live BankID login path and has no test coverage yet.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setErrorReason(reason);
       setStatus("error");
@@ -201,7 +201,7 @@ function VerificationFlow() {
       /**
        * The name's words for the picker in /indstillinger/verificering, and a
        * sealed token for it to send back. Nothing is stored yet. A refusal
-       * (another MitID than the account's, a one-word name …) is the
+       * (another BankID than the account's, a one-word name …) is the
        * server's own sentence.
        */
       fetchNameOffer(result.id_token)
@@ -238,7 +238,7 @@ function VerificationFlow() {
            * vocabulary now, so this is `isThetaError`, never a string match on
            * a message.
            */
-          // A MitID bound to another account never moves here (drizzle/0201): `cprAlreadyBound` says so.
+          // A BankID bound to another account never moves here (drizzle/0201): `cprAlreadyBound` says so.
           fail(err);
         });
     }
@@ -296,7 +296,7 @@ function SuccessState({
 }: {
   returnTo: string;
   completed: VerificationCompleted | null;
-  /** "Med navn" was chosen, but MitID gave no name to pick from. */
+  /** "Med navn" was chosen, but BankID gave no name to pick from. */
   nameMissing?: boolean;
 }) {
   const t = useT(m);
@@ -306,7 +306,7 @@ function SuccessState({
   /**
    * WHERE THEY WERE GOING (OSO-1577). A community kept from the launch page
    * now exists: on to its "inviter" view, as creating it would have gone.
-   * Otherwise back where MitID was started, which for a kept join is the
+   * Otherwise back where BankID was started, which for a kept join is the
    * group's own page.
    */
   const created = completed?.createdGroups ?? [];
@@ -352,7 +352,7 @@ function SuccessState({
             ),
         )}
       </div>
-      {/* Turba's own button: going on is not a MitID step, so not MitID's blue. */}
+      {/* Turba's own button: going on is not a BankID step, so not BankID's blue. */}
       <Button asChild className="w-full">
         <Link href={continueHref}>{t.continue}</Link>
       </Button>
@@ -365,7 +365,7 @@ function SuccessState({
  *
  * KEYED ON THE PROBLEM CODE, not on a message. `cprAlreadyBound` is the only
  * one that says anything about another account, and it is the one case a user
- * genuinely has to act on: a MitID never moves between accounts, so they sign
+ * genuinely has to act on: a BankID never moves between accounts, so they sign
  * in to the other one, or write to support (drizzle/0201). Re-verifying an identity already bound to YOURSELF
  * SUCCEEDS — deliberately, so a phone retrying a request it never saw the
  * answer to is not told it failed — so there is no "already verified" arm any
@@ -373,12 +373,12 @@ function SuccessState({
  *
  * `user_aborted` is not a problem code: it is the BROKER's own reason, which
  * arrives on the OIDC result before any request is made, and is kept as a key
- * of its own. So are `server_error` and `temporarily_unavailable`: MitID's
- * own client did not load ("The MitID core client could not be loaded",
+ * of its own. So are `server_error` and `temporarily_unavailable`: BankID's
+ * own client did not load ("The BankID core client could not be loaded",
  * THETA-APP-S, 2026-11-01). Idura says that happens now and then in
  * production and trying again almost always works (OSO-1265), so the member
  * is told that rather than "uventet fejl". Still reported: a burst of them
- * is how a MitID outage would show.
+ * is how a BankID outage would show.
  */
 type BrokerReason = "user_aborted" | "server_error" | "temporarily_unavailable" | "name_refused";
 const VERIFY_MESSAGES: Partial<Record<ProblemCode | BrokerReason, keyof (typeof m)["da"]>> = {
@@ -394,11 +394,11 @@ const VERIFY_MESSAGES: Partial<Record<ProblemCode | BrokerReason, keyof (typeof 
 
 /**
  * Refusals the server words itself, because the sentence carries what only it
- * knows: under 18, a MitID Turba has shut out (`forbidden`), or a conflict
+ * knows: under 18, a BankID Turba has shut out (`forbidden`), or a conflict
  * only it can explain (`conflict`). The member's own situation, so not reported.
  */
 const SERVER_WORDED = new Set(["forbidden", "conflict"]);
-// `name_refused`: MitID for the confirmed name, refused in the server's words (another MitID, a one-word name).
+// `name_refused`: BankID for the confirmed name, refused in the server's words (another BankID, a one-word name).
 const MEMBER_REASONS = new Set(["user_aborted", "cprAlreadyBound", "rateLimited", "name_refused", ...SERVER_WORDED]);
 const KNOWN_REASONS = new Set([
   // Ours: problem codes this flow can meet, and the SDK's non-OAuth failure.
@@ -417,7 +417,7 @@ function ErrorState({
   reason: string | null;
   serverMessage: string | null;
   returnTo: string;
-  /** "Prøv igen" for MitID for the name, which keeps its purpose. */
+  /** "Prøv igen" for BankID for the name, which keeps its purpose. */
   retryHref?: string;
 }) {
   const t = useT(m);
@@ -430,7 +430,7 @@ function ErrorState({
   // and a URL must not be able to mint tag values.
   useEffect(() => {
     if (reason && MEMBER_REASONS.has(reason)) return;
-    Sentry.captureMessage("MitID verification failed", {
+    Sentry.captureMessage("BankID verification failed", {
       level: "error",
       tags: { mitid_reason: reason && KNOWN_REASONS.has(reason) ? reason : "other" },
     });

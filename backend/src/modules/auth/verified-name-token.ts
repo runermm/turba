@@ -3,9 +3,9 @@ import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "node:
 /**
  * THE LEGAL NAME, HELD BY THE CLIENT FOR TEN MINUTES, NOT BY US.
  *
- * Turning on a confirmed name is two steps: MitID, then picking which of the
+ * Turning on a confirmed name is two steps: BankID, then picking which of the
  * legal name's words to show. Nothing is stored until the pick is saved
- * (decision 2026-12-09), so the name MitID gave travels between the two steps
+ * (decision 2026-12-09), so the name BankID gave travels between the two steps
  * sealed (AES-256-GCM under a key derived from the CPR HMAC secret, its own
  * label), bound to the account that proved it. The client cannot read a name
  * it did not get from us, nor forge or reuse one for another account.
@@ -19,7 +19,7 @@ export interface VerifiedNameClaim {
   userId: number;
   legalName: string;
   /**
-   * MitID's legal name differs from the one the account's confirmed name
+   * BankID's legal name differs from the one the account's confirmed name
    * already stands on (drizzle/0201): the pick that follows replaces it and
    * is free. Absent (false) when the confirmed name was off, or the same.
    */

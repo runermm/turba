@@ -1938,7 +1938,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       reviewAccount: z.boolean(),
       /** "Må ikke skrive til fremmede" (OSO-1341): only people they share a group with. */
       dmStrangersRevoked: z.boolean(),
-      /** OSO-1577: MitID, "Verificeret af Turba" (who granted it, and the note), and an open request. */
+      /** OSO-1577: BankID, "Verificeret af Turba" (who granted it, and the note), and an open request. */
       verification: AdminUserVerificationSchema,
       /** A platform admin (`users.admin`): /admin/brugere offers neither suspending nor deleting one. */
       siteAdmin: z.boolean(),
@@ -2191,7 +2191,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       "Site admins only. Sets `suspended_at` and `suspended_till` and revokes " +
       "every session of the person, so web and app sign out at once; sign-in " +
       "refuses them until the suspension ends. Their content stays. Their " +
-      "MitID and CPR hashes are kept as barred for as long (`banned_identities`), " +
+      "BankID and CPR hashes are kept as barred for as long (`banned_identities`), " +
       "so a new account cannot take their place. Suspending again replaces the " +
       "end. `409 conflict` for a platform admin or yourself; 404 for an " +
       "unknown user. Answers with the person as `GET /admin/users/lookup` does.",
@@ -2306,7 +2306,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       "Site admins only. IMMEDIATE AND FINAL, with exactly the effect of the " +
       "person's own `DELETE /me`: their events and documents go, every post, " +
       "comment and message becomes a \"slettet\" placeholder, and the account " +
-      "row goes with every session. Their MitID and CPR hashes are kept as " +
+      "row goes with every session. Their BankID and CPR hashes are kept as " +
       "barred for good (`banned_identities`), so they cannot register again. " +
       "A receipt is mailed to their address. `409 lastAdmin` naming the " +
       "groups they are the only admin of (see " +

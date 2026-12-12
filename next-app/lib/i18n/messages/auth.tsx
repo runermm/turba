@@ -456,7 +456,7 @@ export default defineMessages({
     passwordChanged: "Isissutissaq allanngortinneqarpoq",
     passwordChangedIntro:
       "Isissutissat nutaanngortinneqarpoq, isersimavutillu. Attaveqaatit allat tamarmik anisinneqarput.",
-    continueToTheta: "Theta-mut nangiguk",
+    continueToTheta: "Turba-mut nangiguk",
     newPasswordHeading: "Isissutissaq nutaaq",
     newPasswordIntro: "Kontonnut isissutissamik nutaamik toqqaagit.",
     newPassword: "Isissutissaq nutaaq",
@@ -467,12 +467,12 @@ export default defineMessages({
     // Unreviewed Greenlandic (2026-11-27, the login redesign): built from the
     // glossary (kodi, Nangiguk, Uterit, Kontomik pilersitsigit, eqimattat,
     // pisussat); the pitch lines are machine-assisted and want a reviewer.
-    signInHeading: "Theta-mut iserit",
+    signInHeading: "Turba-mut iserit",
     sendCode: "Kodimik ataasiaannartakkamik nassitigit",
     askCodeHeading: "Kodimik e-mailikkut nassiussititsigit",
     askCodeIntro: "E-mailit allaguk, taava kodimik isernermut atorsinnaasannik nassitsissaagut.",
     sendCodeButton: "Kodimik ataasiaannartakkamik nassiussigit",
-    newHere: "Theta-mi nutaajuvit? Kontomik pilersitsigit",
+    newHere: "Turba-mi nutaajuvit? Kontomik pilersitsigit",
     codeSent: (email) => <>Najugaq taanna kontoqarfiuppat e-mailimik kodimik kisitsisinik arfinilinnik imalimmik uunga nassiussaqarpugut: {email}.</>,
     enterCode: "Kodi allaguk",
     continueWithCode: "Nangiguk",
@@ -482,7 +482,7 @@ export default defineMessages({
     pitchIntro: "Oqartussaaqataanerup digitalimi atuunnissaa atuutilerseqqitsigu",
     pitchOwned: "Turba piginneqatigiinnit Os & Data-mit sananeqarpoq. DTU Computerome-mit ingerlanneqartarpoq, danskit aningaasaateqarfiinit aningaasalersorneqarpoq piginnittuuppullu oqartussaaqataallutik danskit innuttaasut kattuffii.",
     pitchFeatures:
-      "Theta-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit.",
+      "Turba-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit.",
     pitchFeedback: "Turba suli ineriartortipparput iluarissaqaarpullu suut atorsinnaaneri suullu atorsinnaannginneri oqaluttuarisinnaasuugukkit.",
     // Unreviewed Greenlandic (2026-12-01, an old login mail's link).
     linkRetiredTitle: "Linki atorsinnaajunnaarpoq",
@@ -497,4 +497,146 @@ export default defineMessages({
     "signupCodeWrong", "signupCodeExpired", "signupCodeTooManyTries",
     "signupNewCodeSent", "signupPasswordAgain", "signupCodeHelp",
   ],
+  nb: {
+    loading: "Laster...",
+    email: "E-post",
+    password: "Passord",
+    showPassword: "Vis passord",
+    showCurrentPassword: "Vis nåværende passord",
+    showNewPassword: "Vis nytt passord",
+    showRepeatedPassword: "Vis gjentatt passord",
+    privacyPolicy: "Personvernerklæring",
+    checkEmail: "Sjekk e-posten din",
+    rateLimited: "For mange forsøk. Vent litt og prøv igjen.",
+    somethingWentWrong: "Noe gikk galt. Prøv igjen.",
+    passwordTooShort: "Passordet må være minst 10 tegn.",
+    signInTitle: "Logg inn",
+    forgotPassword: "Jeg har glemt passordet",
+    invalidCredentials: "Innloggingen mislyktes. Sjekk e-postadresse og passord.",
+    signingIn: "Logger inn...",
+    signIn: "Logg inn",
+    codeInvalid: "Koden er feil eller utløpt. Be om en ny kode.",
+    sentAgain: "Vi har sendt en ny e-post.",
+    signInHeading: "Logg inn på Turba",
+    sendCode: "Få tilsendt engangskode",
+    askCodeHeading: "Få tilsendt engangskode",
+    askCodeIntro: "Skriv inn e-postadressen din, så sender vi en kode du kan logge inn med.",
+    sendCodeButton: "Send engangskode",
+    newHere: "Ny på Turba? Opprett konto",
+    codeSent: (email: ReactNode): ReactNode => (
+      <>
+        Hvis det finnes en konto med den adressen, har vi sendt en e-post til {email} med en sekssifret kode.
+      </>
+    ),
+    enterCode: "Skriv inn kode",
+    continueWithCode: "Fortsett",
+    noMail: (again: LinkFn): ReactNode => (
+      <>
+        Har du ikke fått noen e-post? {again("Send på nytt")}
+      </>
+    ),
+    back: "Tilbake",
+    pitchHeadline: (br: ReactNode): ReactNode => (
+      <>
+        Et norsk sosialt nettverk{br}for fellesskap, lag og foreninger
+      </>
+    ),
+    pitchIntro: "Et trygt og åpent sted for det som skjer der du bor",
+    pitchOwned:
+      "Turba eies av en stiftelse og drives fra Norge. Med BankID vet du at de du snakker med, er ekte mennesker.",
+    pitchFeatures:
+      "På Turba kan vi lage grupper og arrangementer og skrive sammen, akkurat som på Facebook, Messenger eller WhatsApp.",
+    pitchFeedback:
+      "Turba er fortsatt under utvikling, og vi setter stor pris på at du forteller oss hva som virker og ikke virker.",
+    linkRetiredTitle: "Denne lenken virker ikke lenger",
+    linkRetiredIntro: "Logg inn med en kode fra e-posten din i stedet.",
+    forgotPasswordTitle: "Glemt passord",
+    resetSent:
+      "Hvis det finnes en konto med den opplysningen, har vi sendt en e-post med instruksjoner for å tilbakestille passordet ditt.",
+    resetPasswordHeading: "Tilbakestill passord",
+    resetIntro: "Skriv inn e-postadressen din, så sender vi en lenke for å tilbakestille passordet.",
+    sending: "Sender...",
+    sendResetLink: "Send lenke",
+    signUpTitle: "Opprett konto",
+    validatingInvite: "Sjekker invitasjonen...",
+    invalidInviteHeading: "Ugyldig invitasjon",
+    invalidInvite: "Denne invitasjonen er ugyldig eller allerede brukt. Du kan likevel opprette en konto uten den.",
+    confirmationSent: (email: ReactNode): ReactNode => (
+      <>
+        Vi har sendt en bekreftelse til {email}.
+        Klikk på lenken for å aktivere kontoen din.
+      </>
+    ),
+    createAccount: "Opprett konto",
+    signedInAsOtherHeading: "Du er logget inn som en annen",
+    signedInAsOther: (invited: ReactNode, name: ReactNode): ReactNode => (
+      <>
+        Invitasjonen er til {invited}, men du er logget inn som {name}. Logg ut for å opprette en konto for invitasjonen.
+      </>
+    ),
+    logOutAndSignUp: "Logg ut og opprett konto",
+    staySignedIn: "Forbli innlogget",
+    ownInviteHeading: "Invitasjonen er til deg",
+    ownInvite: "Du har allerede en konto med adressen invitasjonen er sendt til.",
+    seeInvite: "Se invitasjonen",
+    invitedTo: (group: ReactNode): ReactNode => (
+      <>
+        Du er invitert til {group}. Opprett en
+        konto for å bli medlem.
+      </>
+    ),
+    firstNames: "Fornavn",
+    lastNames: "Etternavn",
+    realNameHint: "Vi anbefaler at du bruker det ekte navnet ditt",
+    openSignupIntro: "Opprett en konto for å bli med. Du velger selv hvilke grupper du vil være med i.",
+    signupCodeSent: (email: ReactNode): ReactNode => (
+      <>
+        Vi har sendt en e-post til {email} med en sekssifret kode. Skriv den inn her for å gjøre kontoen ferdig.
+      </>
+    ),
+    signupCodeInvalid: "Koden er feil eller utløpt. Har du fått flere e-poster, bruk koden fra den nyeste. Ellers kan du be om en ny kode.",
+    signupCodeWrong: "Koden stemmer ikke. Sjekk de 6 sifrene og prøv igjen.",
+    signupCodeExpired: "Koden virker ikke lenger. Trykk «Send på nytt» for å få en ny.",
+    signupCodeTooManyTries: "For mange feil forsøk. Trykk «Send på nytt» for å få en ny kode.",
+    signupNewCodeSent: "Ny kode er sendt. Kodene fra de tidligere e-postene virker også til de utløper.",
+    signupPasswordAgain: "Skriv passordet ditt på nytt for å få en ny kode.",
+    signupCodeHelp: (mail: LinkFn, address: string): ReactNode => (
+      <>
+        Problemer med koden? {mail(`Skriv til ${address}`)}
+      </>
+    ),
+    creatingAccount: "Oppretter konto...",
+    privacyNote: (policy: LinkFn, terms: LinkFn): ReactNode => (
+      <>
+        Når du oppretter en konto, godtar du {terms("vilkårene for bruk")}, og vi
+        behandler opplysningene dine slik det står i {policy("personvernerklæringen")}.
+      </>
+    ),
+    haveAccount: "Har du allerede en konto?",
+    checkDetails: "Sjekk opplysningene du har skrevet inn.",
+    emailTaken: "Det finnes allerede en konto med denne e-postadressen.",
+    couldNotCreate: "Kunne ikke opprette konto. Prøv igjen.",
+    choosePassword: "Velg et passord",
+    choosePasswordIntro: "Så er kontoen din klar, og du er inne i gruppen.",
+    createAccountAgain: "Har du ikke en konto ennå, så opprett den på nytt via invitasjonslenken.",
+    newPasswordLabel: "Passord (minst 10 tegn)",
+    oneMoment: "Et øyeblikk...",
+    join: "Bli medlem",
+    continue: "Fortsett",
+    linkExpiredTitle: "Lenken er utløpt",
+    linkGoneTitle: "Lenken er utløpt eller allerede brukt",
+    linkExpiredIntro: "Lenken virker ikke lenger. Vi kan sende en ny til samme e-postadresse.",
+    sendNewLink: "Send en ny lenke",
+    newLinkSent: "Vi har sendt en ny lenke. Sjekk e-posten din, også søppelpost. Lenken virker i 48 timer.",
+    alreadyHaveAccount: "Du har allerede en konto",
+    alreadyHaveAccountIntro: "Logg inn med e-postadressen din.",
+    activateTitle: "Aktiver konto",
+    invalidActivationLink: "Ugyldig aktiveringslenke.",
+    linkGone: "Lenken er utløpt eller allerede brukt.",
+    couldNotActivate: "Kunne ikke aktivere kontoen. Prøv igjen.",
+    activating: "Aktiverer kontoen din...",
+    pleaseWait: "Vent litt.",
+    activationFailed: "Aktiveringen mislyktes",
+    goToLogin: "Gå til innlogging",
+  },
 });

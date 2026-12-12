@@ -43,4 +43,15 @@ export default defineMessages({
     loadingMore: "Suli aaneqarput…",
     quoted: (text) => `“${text}”`,
   },
+  nb: {
+    title: "Varsler",
+    markAllRead: "Merk alle som lest",
+    empty: "Ingen varsler ennå",
+    showLabel: "Vis varsler",
+    noUnread: "Ingen uleste varsler",
+    loadFailed: "Varslene kunne ikke hentes.",
+    loadingNotifications: "Laster varsler",
+    loadingMore: "Laster flere…",
+    quoted: (text: string) => `«${text}»`,
+  },
 });

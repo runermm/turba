@@ -57,7 +57,7 @@ export async function sessionRoutes(app: FastifyInstance): Promise<void> {
     method: "GET",
     url: "/me",
     visibility: VIEWER_SCOPED,
-    // Never from the session cache: verification shows the moment MitID is done.
+    // Never from the session cache: verification shows the moment BankID is done.
     freshSession: true,
     summary: "Den aktuelle bruger, eller null når man ikke er logget ind.",
     description:

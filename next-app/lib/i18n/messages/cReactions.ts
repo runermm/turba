@@ -67,4 +67,18 @@ export default defineMessages({
     pillTipOk: "OK",
     showMoreReactions: (n) => (n === 1 ? "Qisuariarneq suli 1 takutiguk" : `Qisuariarnerit suli ${n} takutikkit`),
   },
+  nb: {
+    addReaction: "Legg til reaksjon",
+    showMoreReactions: (n: number) => (n === 1 ? "Vis 1 reaksjon til" : `Vis ${n} flere reaksjoner`),
+    whoReacted: (emoji: string) => `Hvem reagerte med ${emoji}`,
+    noNames: "Det er ingen navn å vise.",
+    you: "Deg",
+    yours: "Din reaksjon",
+    removeYours: "Fjern reaksjonen din",
+    addYours: "Legg til",
+    unknownName: "Ukjent",
+    reactions: "Reaksjoner",
+    reactionCount: (n: number) => `${n} ${n === 1 ? "reaksjon" : "reaksjoner"}`,
+    pillTip: (touch: boolean) => `${touch ? "Dobbelttrykk" : "Dobbeltklikk"} på en reaksjon for å legge til eller fjerne din med en gang.`,
+  },
 });

@@ -8,7 +8,7 @@ import { buildVerificationAnnouncementEmail, sendEmail } from "../mail/index.ts"
  * THE ANNOUNCEMENT OF MANDATORY VERIFICATION (OSO-1577).
  *
  * ONE mail to everybody who is not verified: the date, how to verify, the
- * meeting for people without MitID, and a paragraph for group admins. An
+ * meeting for people without BankID, and a paragraph for group admins. An
  * admin sends it with a button (`POST /admin/verification/announcement`),
  * which claims the one send for the date and enqueues the job below; the job
  * writes one `theta.mail` job per person, each in that person's language.

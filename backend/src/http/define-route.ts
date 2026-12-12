@@ -224,7 +224,7 @@ interface CommonDefinition<
   /**
    * Resolve the caller's session from the database even on a GET, never from
    * the session cache (src/auth/session-cache.ts). For the read a client
-   * trusts to say who it is right now: `GET /me`, which has to show a MitID
+   * trusts to say who it is right now: `GET /me`, which has to show a BankID
    * verification the moment the flow ends, whichever pod handled it.
    */
   freshSession?: true;

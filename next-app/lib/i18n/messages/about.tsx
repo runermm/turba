@@ -30,7 +30,7 @@ export default defineMessages({
       "Hvad Turba er, hvem der står bag, og svar på de spørgsmål, vi oftest får.",
     heading: "Om Turba",
 
-    platformHeading: "Theta-platformen",
+    platformHeading: "Turba-platformen",
     lastUpdated: (when: string) => `Senest opdateret ${when}`,
     platformMission:
       "Turba er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Turba på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.",
@@ -43,7 +43,7 @@ export default defineMessages({
     termsLink: "Læs vilkårene for brug",
     accessibilityLink: "Følg vores arbejde med tilgængelighed",
 
-    projectHeading: "Theta-projektet",
+    projectHeading: "Turba-projektet",
     projectOwners:
       "Turba ejes af Foreningen Turba, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.",
     projectStart:
@@ -62,7 +62,7 @@ export default defineMessages({
     questionCount: (n: number) => `${n} spørgsmål`,
 
     appHeading: "Hent appen",
-    appButton: "Sådan henter du Theta-appen",
+    appButton: "Sådan henter du Turba-appen",
 
     versionHeading: "Version",
     versionWeb: "Web",
@@ -200,25 +200,25 @@ export default defineMessages({
       "Turba suua, kikkut tunuaniinnersut, apeqqutinullu akulikinnerpaamik apeqqutigineqartartunut akissutit.",
     heading: "Turba pillugu",
 
-    platformHeading: "Theta-platformi",
+    platformHeading: "Turba-platformi",
     lastUpdated: (when: string) => `Kingullermik nutarterneqarpoq ${when}`,
     platformMission:
       "Turba tassaavoq platformi iluanaarniutaanngitsoq demokratiskiusumillu pigineqartoq, peqatigiinnernut digitaliusunut tamanullu ammasumik oqallinnermut atugassaq: sumiiffik profilinik salloqittaatinik algoritminillu atuivallaalersitsisunik peqanngitsoq. Neriuppugut Turba piffissap ingerlanerani big tech-ip platformiinut taartaasinnaassasoq, danskit aaqqissuuffigisartagaattut pingaarnertut.",
     platformFeatures:
-      "Theta-mi eqimattani naapittarpugut, tamanut ammasuusinnaasuni, matoqqasuusinnaasuni toqqortaasinnaasuniluunniit, allagarsiussanillu, oqaaseqaatinik allakkianillu siammarterisarluta. Pisussanik pilersitsisarpugut isiginnaarutillu avataani naapittarluta, oqariartuutinillu matoqqasunik imminnut allaffigeqatigiittarpugut. Saqqaata eqimattatit pillugit malinnaatittarpaatit, tigummiinnarniarnak, Theta-milu profilit uppernarsarneqartarnerisa qulakkeerpaa inuit piviusut attaveqarfigigitit.",
+      "Turba-mi eqimattani naapittarpugut, tamanut ammasuusinnaasuni, matoqqasuusinnaasuni toqqortaasinnaasuniluunniit, allagarsiussanillu, oqaaseqaatinik allakkianillu siammarterisarluta. Pisussanik pilersitsisarpugut isiginnaarutillu avataani naapittarluta, oqariartuutinillu matoqqasunik imminnut allaffigeqatigiittarpugut. Saqqaata eqimattatit pillugit malinnaatittarpaatit, tigummiinnarniarnak, Turba-milu profilit uppernarsarneqartarnerisa qulakkeerpaa inuit piviusut attaveqarfigigitit.",
     beta: "Turba suli naammassinngilaq. Maani takusat tassaavoq versioni siulleq. Turba Beta-mik taasarparput. Maanna aningaasaateqarfiit, peqatigiiffiit, digitalikkut kajumissutsiminnik sulisut ilissilu platformimik atuisut tamassi peqatigalusi ineriartorteqqissavarput.",
     guideLink: "Atuisunut ilitsersuut: Aallartinneq",
     privacyLink: "Paasissutissatit qanoq suliarisarnerivut atuaruk",
     termsLink: "Atuinermut piumasaqaatit atuakkit (qallunaatut)",
     accessibilityLink: "Tikinneqarsinnaassutsimik suliarput malinnaaffigiuk",
 
-    projectHeading: "Theta-suliniut",
+    projectHeading: "Turba-suliniut",
     projectOwners:
-      "Turba Foreningen Theta-mit pigineqarpoq, tassanilu Røde Kors, Red Barnet aamma DGI siulersuisuni ilaasortaapput. Piginnittut 2028-mi minnerpaamik kattuffinnut 50-inut amerlisinneqassapput.",
+      "Turba Foreningen Turba-mit pigineqarpoq, tassanilu Røde Kors, Red Barnet aamma DGI siulersuisuni ilaasortaapput. Piginnittut 2028-mi minnerpaamik kattuffinnut 50-inut amerlisinneqassapput.",
     projectStart:
       "Suliniut Os & Data-mit aallartinneqarpoq, taassumalu ukiuni siullerni Turba aqullugulu ineriartortippaa, CAISA, Det Nationale Center for AI i Samfundet, Københavns Universitet-imiittoq, peqatigalugu. Danmarkimi aningaasaateqarfiit immikkoortoq siulleq, decembari 2026-imit decembari 2028-mut, akilerpaat.",
     linkDescription: "Suliniutip nassuiaataa atuaruk (qallunaatut)",
-    linkTeam: "Theta-p tunuani sulisut takukkit (qallunaatut)",
+    linkTeam: "Turba-p tunuani sulisut takukkit (qallunaatut)",
     linkSupport: "Kikkut tapersersuinersut takuuk (qallunaatut)",
     linkInterop: "Interoperabilitet pillugu atuarnerugit (qallunaatut)",
 
@@ -229,7 +229,7 @@ export default defineMessages({
     questionCount: (n) => (n === 1 ? "apeqqut 1" : `apeqqutit ${n}`),
 
     appHeading: "App aajuk",
-    appButton: "Theta-app ima aasinnaavat",
+    appButton: "Turba-app ima aasinnaavat",
 
     versionHeading: "Versioni",
     versionWeb: "Web",
@@ -238,14 +238,14 @@ export default defineMessages({
     versionAndroid: "Android",
     yourApp: "App-it",
     updated: (when) => `${when} nutarterneqarpoq`,
-    whatsNew: "Theta-p allannguutai kingulliit takukkit",
+    whatsNew: "Turba-p allannguutai kingulliit takukkit",
 
     helpHeading: "Ikiortissarsiorpit?",
     helpBulb: (bulb) => (
       <>
         Arlaannik atorsinnaanngitsoqarpa? Qulleq {bulb} qulaani talerpiup
         tungaaniittoq tooruk, sunalu ajutoorsimanersoq allallugu. Taava
-        Theta-mik sanasunut toqqaannartumik apuutissaaq.
+        Turba-mik sanasunut toqqaannartumik apuutissaaq.
       </>
     ),
     mailUs: "E-mailikkut allaffigitigut:",
@@ -255,7 +255,7 @@ export default defineMessages({
     press: "Tusagassiuutit:",
 
     news: "Nutaarsiassat",
-    newsDescription: "Theta-mi suut allanngortinneqarsimanersut, ullormiit ullormut.",
+    newsDescription: "Turba-mi suut allanngortinneqarsimanersut, ullormiit ullormut.",
     newsIntro: "Allannguutit kingulliit",
     changelogInDanish: "Allannguutit qallunaatut allassimapput.",
     dayHeading: (day, month, year) => `${day}. ${month} ${year}`,

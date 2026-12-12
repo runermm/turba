@@ -8,13 +8,13 @@ import { BadgeCheckIcon } from "./NameBadge";
 import { cn } from "./ui/cn";
 
 /**
- * "VERIFICÉR MED NAVN" OR "UDEN NAVN": one MitID either way. With the name,
- * `/verificer` asks for MitID's name in the same go and the person picks which
- * words are shown right after; without it, MitID's name is not used.
+ * "VERIFICÉR MED NAVN" OR "UDEN NAVN": one BankID either way. With the name,
+ * `/verificer` asks for BankID's name in the same go and the person picks which
+ * words are shown right after; without it, BankID's name is not used.
  *
  * As Figma's "2e · Med navn eller uden navn" (PR #203): a blue panel with the
  * two ways as radio cards, a line showing how an example name (the same for
- * everyone) will look with the one chosen, and ONE MitID button that says
+ * everyone) will look with the one chosen, and ONE BankID button that says
  * which. "Med navn" is chosen to start with, as in the design.
  */
 export function MitidChoice({ returnTo, compact = false }: {
@@ -75,7 +75,7 @@ export function MitidChoice({ returnTo, compact = false }: {
             );
           })}
 
-          {/* An example, not the member's name: the choice is made before MitID has told us anything. */}
+          {/* An example, not the member's name: the choice is made before BankID has told us anything. */}
           <p aria-live="polite" className="flex flex-wrap items-center justify-center gap-1 py-2 text-center text-xs">
             <span className="text-muted-foreground">{withName ? t.previewLabel : t.previewLabelWithoutName}</span>
             <span className="font-semibold text-foreground">

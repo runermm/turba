@@ -323,7 +323,7 @@ function ThreadStandIn({ conversationId }: { conversationId: number }) {
  * Size the shell to whatever vertical space is actually left below it.
  *
  * A fixed `100vh - 3.5rem` is wrong the moment anything else sits above the
- * layout — the MitID verification banner does, and it pushed the composer off
+ * layout — the BankID verification banner does, and it pushed the composer off
  * the bottom of the screen. Measuring instead survives that banner appearing,
  * being dismissed, and any future header change.
  *

@@ -110,19 +110,19 @@ export default async function PrivatlivspolitikPage() {
             </Item>
             <Item
               basisLabel="Grundlag"
-              title="MitID-verificering"
+              title="BankID-verificering"
               basis="samtykke (litra a)"
             >
               Du vælger selv, om du vil verificere dig. Når verificering er et
               krav for at deltage på Turba, skal du være verificeret for at
               skrive opslag, kommentere, reagere, blive medlem af grupper og
               sende beskeder. Du kan altid læse med uden. Vi får ikke dit
-              CPR-nummer. Vi gemmer det id, MitID-tjenesten giver dig, en
+              CPR-nummer. Vi gemmer det id, BankID-tjenesten giver dig, en
               envejs-kode (hash) af det, så samme person ikke kan verificere
               flere konti, og hvornår du blev verificeret. Vi læser din
-              fødselsdato fra MitID for at se, at du er fyldt 18 år, men vi
-              gemmer den ikke. Et MitID hører til den konto, det verificerede,
-              så vi gemmer også, hvilken konto koden hører til. Skal dit MitID
+              fødselsdato fra BankID for at se, at du er fyldt 18 år, men vi
+              gemmer den ikke. Et BankID hører til den konto, det verificerede,
+              så vi gemmer også, hvilken konto koden hører til. Skal dit BankID
               flyttes til en anden konto, så skriv til support@turba.no.
             </Item>
             <Item
@@ -131,21 +131,21 @@ export default async function PrivatlivspolitikPage() {
               basis="samtykke (litra a)"
             >
               Du vælger selv, om du vil slå Bekræftet navn til. Gør du, gemmer
-              vi dit fulde navn, som MitID giver os det, eller som en
+              vi dit fulde navn, som BankID giver os det, eller som en
               medarbejder hos Turba skriver det af fra dit pas eller kørekort i
               verificeringsmødet. Dit viste navn er et af dine fornavne og et
               senere navn. Alle, der er logget ind, ser et blåt mærke ved dit
               navn. Dit fulde navn ser kun du og Turbas support. Vi gemmer navnet, så længe
               Bekræftet navn er slået til. Slår du det fra, flytter support dit
-              MitID til en anden konto, eller trækkes en verificering fra Turba
+              BankID til en anden konto, eller trækkes en verificering fra Turba
               tilbage, sletter vi det med det samme.
             </Item>
             <Item
               basisLabel="Grundlag"
-              title="Verificering uden MitID (møde med Turba)"
+              title="Verificering uden BankID (møde med Turba)"
               basis="samtykke (litra a og databeskyttelseslovens § 11)"
             >
-              Har du ikke MitID, kan du bede om at blive verificeret i et
+              Har du ikke BankID, kan du bede om at blive verificeret i et
               videomøde med os. Vi gemmer din anmodning og din begrundelse. I
               mødet viser du et pas eller kørekort med billede og CPR-nummer. Vi
               optager ikke mødet og gemmer ikke et billede af dit ID. Vi gemmer
@@ -193,7 +193,7 @@ export default async function PrivatlivspolitikPage() {
               aktivitet i dine grupper med korte uddrag. Slår du push til i din
               browser, sendes beskederne krypteret gennem browserens
               push-tjeneste (fx Google eller Apple), som ikke kan læse dem.
-              Bruger du Theta-appen, sendes notifikationens titel og tekst i
+              Bruger du Turba-appen, sendes notifikationens titel og tekst i
               stedet gennem Expos push-tjeneste, som kan læse dem.
             </Item>
             <Item
@@ -297,13 +297,13 @@ export default async function PrivatlivspolitikPage() {
               leveret) og Resends logs gemmes i USA.
             </li>
             <li>
-              <strong>MitID:</strong> Idura, i Danmark.
+              <strong>BankID:</strong> Idura, i Danmark.
             </li>
             <li>
               <strong>Gruppebots:</strong> Berget AI, i Sverige.
             </li>
             <li>
-              <strong>Push-notifikationer i Theta-appen:</strong> Expo (USA).
+              <strong>Push-notifikationer i Turba-appen:</strong> Expo (USA).
             </li>
             <li>
               <strong>
@@ -386,23 +386,23 @@ export default async function PrivatlivspolitikPage() {
               <strong>Bekræftet navn:</strong> så længe det er slået til.
             </li>
             <li>
-              <strong>MitID-oplysninger:</strong> så længe din konto findes, og
-              indtil support flytter dit MitID til en anden konto. Sletter du
+              <strong>BankID-oplysninger:</strong> så længe din konto findes, og
+              indtil support flytter dit BankID til en anden konto. Sletter du
               din konto, gemmer vi koden i 30 dage uden forbindelse til nogen
               konto, så den ikke kan bruges på en ny konto med det samme, og
               derefter sletter vi den.
             </li>
             <li>
-              <strong>Verificering uden MitID:</strong> anmodningen, til den er
+              <strong>Verificering uden BankID:</strong> anmodningen, til den er
               behandlet. Koden af dit CPR-nummer, og hvem der verificerede dig,
               indtil verificeringen fjernes, eller du sletter din konto.
             </li>
             <li>
               <strong>Udelukkelser og blokeringer:</strong> er du udelukket fra
               en gruppe, eller har nogen blokeret dig, når du sletter din konto,
-              gemmer vi koden af dit MitID (eller af dit CPR-nummer, hvis Turba
+              gemmer vi koden af dit BankID (eller af dit CPR-nummer, hvis Turba
               har verificeret dig) sammen med udelukkelsen eller blokeringen, så
-              længe den varer. Kommer du tilbage med samme MitID, gælder den
+              længe den varer. Kommer du tilbage med samme BankID, gælder den
               igen.
             </li>
             <li>

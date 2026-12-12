@@ -411,7 +411,7 @@ export function DialogHeader({
   onClose?: () => void;
   /** The ‹ in the left corner: back to the step before. */
   onBack?: () => void;
-  /** The ‹'s name when "Tilbage" does not say where to ("Tilbage til MitID"). */
+  /** The ‹'s name when "Tilbage" does not say where to ("Tilbage til BankID"). */
   backLabel?: string;
   /** Holds the ✕ while the dialog's action runs. */
   closeDisabled?: boolean;

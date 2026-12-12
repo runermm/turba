@@ -25,7 +25,7 @@ import { requestMembership } from "./memberships.ts";
  * if the person had pressed the button now. Then the groups asked for on the
  * launch page are made.
  *
- * CALLED AFTER THE VERIFICATION HAS COMMITTED, by the MitID binding and by an
+ * CALLED AFTER THE VERIFICATION HAS COMMITTED, by the BankID binding and by an
  * admin's grant. Its own transactions, because each path decides from the
  * joiner's viewer and the grant runs as the admin. One transaction per item:
  * a join the group now refuses (the link was revoked, the person was banned

@@ -141,7 +141,7 @@ export default async function RootLayout({
     // recoverable hydration error on every page load.
     // INSIDE THE APP, marked by the server (the WebView's user agent): every
     // web page there sits under the app's own header and dock, so the site's
-    // header and its MitID banner are never drawn — not even for the moment
+    // header and its BankID banner are never drawn — not even for the moment
     // before the app's injected script (mobile/src/bridge.ts, which sets the
     // same attributes) has run, which on Android can be after the first paint.
     <html

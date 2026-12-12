@@ -442,7 +442,7 @@ export async function resendActivation(token: string, next?: string): Promise<vo
 }
 
 /**
- * Bind a MitID identity to my account.
+ * Bind a BankID identity to my account.
  *
  * THE FIELD IS `idToken` AND THE ROUTE IS `POST /me/identity-verification` —
  * the broker's RS256 id token, verified here against its JWKS with the
@@ -454,7 +454,7 @@ export async function resendActivation(token: string, next?: string): Promise<vo
  * a request it never saw the answer to is not told it failed.
  */
 export async function verifyIdentity(idToken: string, withName = false): Promise<IdentityVerification> {
-  // "Verificér med navn": the same MitID also offers the legal name for the pick (`nameOffer`).
+  // "Verificér med navn": the same BankID also offers the legal name for the pick (`nameOffer`).
   return dataOf<IdentityVerification>(
     await thetaApi.http.POST("/me/identity-verification", { body: withName ? { idToken, withName } : { idToken } }),
   );

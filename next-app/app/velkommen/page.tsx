@@ -54,7 +54,7 @@ export default function WelcomePage() {
   const locale = useLocale();
   const [lookingAround, setLookingAround] = useState(false);
   /**
-   * "Har du ikke MitID?" and "Hvorfor …?" open over the card, not the whole
+   * "Har du ikke BankID?" and "Hvorfor …?" open over the card, not the whole
    * verification sheet (which would say the card's text again) or the settings
    * page (which would leave the welcome behind).
    */

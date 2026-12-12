@@ -144,7 +144,7 @@ export default defineMessages({
     deactivate: "Linki peeruk",
     deactivating: "Peersivoq …",
     deactivateTitle: "Linki peerniarpiuk?",
-    deactivateBody: "Linki atorneqarsinnaajunnaassaaq. Isereersimasut Theta-miiginnassapput.",
+    deactivateBody: "Linki atorneqarsinnaajunnaassaaq. Isereersimasut Turba-miiginnassapput.",
     couldNotDeactivate: "Linki peerneqarsinnaanngilaq.",
     couldNotCreate: "Linki pilersinneqarsinnaanngilaq.",
     couldNotSave: "Linki toqqorneqarsinnaanngilaq.",

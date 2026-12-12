@@ -32,4 +32,14 @@ export default defineMessages({
     feedbackBody: "Iluatsinngitsoqarpa imaluunniit maqaasisaqarpit? Tamaasa atuartarpagut - allannguutillu kingulliit ilaat taamatut pinngorput.",
     sendFeedback: "Utertitsineq nassiuguk",
   },
+  nb: {
+    tipsAndChanges: "Tips og nye funksjoner",
+    tipsChip: "Tips",
+    changesChip: "Nye funksjoner",
+    nextTip: "Neste tips",
+    seeAllChanges: "Se alle endringer",
+    feedbackHeading: "Hva synes du om Turba?",
+    feedbackBody: "Noe som irriterer, eller noe du savner? Vi leser alt, og mye av det som er endret i det siste, kom nettopp den veien.",
+    sendFeedback: "Send tilbakemelding",
+  },
 });

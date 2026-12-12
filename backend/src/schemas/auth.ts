@@ -17,7 +17,7 @@ import authMessages from "../messages/auth.ts";
  * Authentication — spec §2.1 #3-#9 and #11.
  *
  * Sign in, sign out, the session list, password reset, signup, activation,
- * password change and MitID. Every one of them was designed in §2.1 and none
+ * password change and BankID. Every one of them was designed in §2.1 and none
  * of them existed on `/api/v1` until this slice; §4.1 Step 4 deletes
  * `/theta/*`, so without these nobody can log in after the cutover.
  *
@@ -469,7 +469,7 @@ export const DeleteAccountBodySchema = z
 export const IdentityVerificationBodySchema = z
   .strictObject({
     /**
-     * The OIDC id token from the MitID broker. §2.1 calls the field
+     * The OIDC id token from the BankID broker. §2.1 calls the field
      * `oidcResult`; it is the raw compact JWS, verified against the broker's
      * JWKS by `src/modules/auth/jwt.ts` — read that file's header before
      * touching anything near it.
@@ -479,9 +479,9 @@ export const IdentityVerificationBodySchema = z
   .meta({ id: "IdentityVerificationBody" });
 
 /**
- * "Verificér med navn": the same MitID also reads the legal name for
+ * "Verificér med navn": the same BankID also reads the legal name for
  * "Navn bekræftet", so the person picks their shown name straight after with
- * no second MitID. The name is sealed into `nameOffer`, never stored here.
+ * no second BankID. The name is sealed into `nameOffer`, never stored here.
  */
 const withName = z.boolean().optional();
 
@@ -490,7 +490,7 @@ export const VerifyIdentityBodySchema = IdentityVerificationBodySchema.extend({ 
 });
 
 /**
- * The result of a MitID verification.
+ * The result of a BankID verification.
  *
  * NOTHING IDENTIFYING IS ON IT, and that is the design rather than an
  * omission: the CPR number is never stored (only HMAC-SHA256(secret, sub) is,
@@ -509,14 +509,14 @@ export const IdentityVerificationSchema = z
     /**
      * With `withName`: the legal name's words and a sealed ten-minute token
      * for `PUT /me/verified-name`.
-     * `null` when not asked for, or when MitID sent no usable name (the
+     * `null` when not asked for, or when BankID sent no usable name (the
      * verification itself still stands).
      */
     nameOffer: VerifiedNameOfferSchema.nullable(),
   })
   .meta({ id: "IdentityVerification" });
 
-/** OSO-846: where the app sends the member to start MitID, and the state to hand back. */
+/** OSO-846: where the app sends the member to start BankID, and the state to hand back. */
 export const MitidAppFlowSchema = z
   .object({
     authorizeUrl: z.string(),

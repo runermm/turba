@@ -88,7 +88,7 @@ maskinlæsbart format, og kan åbnes i en teksteditor.
                         Turba, medmindre du bad om originalerne. Oplysningerne
                         i filer.json gælder altid den fil, du lagde op.
 
-Adgangskoder, loginnøgler og dit MitID-id er ikke med. Det er nøgler til
+Adgangskoder, loginnøgler og dit BankID-id er ikke med. Det er nøgler til
 kontoen, ikke oplysninger om dig.
 
 Spørgsmål: support@turba.no

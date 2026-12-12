@@ -7,8 +7,8 @@ import m from "@/lib/i18n/messages/cMitid";
 import { cn } from "./ui/cn";
 
 /**
- * MitID's mark as the feed's MitID card draws it (`WelcomePosts` `MitidAsk`):
- * the logo in MitID's own blue on a small white chip, in dark too. The blue is
+ * BankID's mark as the feed's BankID card draws it (`WelcomePosts` `MitidAsk`):
+ * the logo in BankID's own blue on a small white chip, in dark too. The blue is
  * the brand's, not a token. The file is a MASK over a fill rather than an
  * <img>: Windows high contrast leaves images alone, but recolours a fill.
  * Sized to the file's own 606×159, so it holds its room before the file loads.
@@ -21,11 +21,7 @@ export function MitidMark({ className }: { className?: string }) {
         className,
       )}
     >
-      <span
-        role="img"
-        aria-label="MitID" // i18n-ignore: a name
-        className="block h-3 aspect-[606/159] bg-[#0060e6] [mask:url(/mitid-logo.png)_center/contain_no-repeat] forced-colors:forced-color-adjust-none forced-colors:bg-[color:ButtonText]"
-      />
+      <span className="text-xs font-bold tracking-tight text-[#39134c] forced-colors:text-[color:ButtonText]">BankID{/* i18n-ignore: a name */}</span>
     </span>
   );
 }
@@ -34,7 +30,7 @@ interface MitidButtonProps {
   returnTo?: string;
   /**
    * "Verificér med navn" (true) or "uden navn" (false): the button says which,
-   * and `/verificer` asks MitID's name for the pick only with it. Left out, it
+   * and `/verificer` asks BankID's name for the pick only with it. Left out, it
    * is the plain "Verificér".
    */
   withName?: boolean;
@@ -42,7 +38,7 @@ interface MitidButtonProps {
 }
 
 /**
- * Starts MitID, as Figma's "MitID/Knap web" (PR #203): MitID's own blue with
+ * Starts BankID, as Figma's "BankID/Knap web" (PR #203): BankID's own blue with
  * its logo in white, and what happens. The blue is the brand's, not a token.
  */
 export function MitidButton({ returnTo, withName, className }: MitidButtonProps) {
@@ -57,18 +53,14 @@ export function MitidButton({ returnTo, withName, className }: MitidButtonProps)
     <Link
       href={href}
       className={cn(
-        "flex h-12 w-full items-center justify-center gap-2.5 rounded px-6 text-sm font-medium text-white no-underline bg-[#0060e6]",
+        "flex h-12 w-full items-center justify-center gap-2.5 rounded px-6 text-sm font-medium text-white no-underline bg-[#39134c]",
         "transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "forced-colors:border forced-colors:border-[color:ButtonText] forced-colors:text-[color:ButtonText]",
         className,
       )}
     >
-      <span
-        role="img"
-        aria-label="MitID" // i18n-ignore: a name
-        className="block h-3 aspect-[606/159] shrink-0 bg-white [mask:url(/mitid-logo.png)_center/contain_no-repeat] forced-colors:forced-color-adjust-none forced-colors:bg-[color:ButtonText]"
-      />
-      {/* A space, so the name reads "MitID Verificér …", not "MitIDVerificér …". */}
+      <span className="shrink-0 font-bold tracking-tight">BankID{/* i18n-ignore: a name */}</span>
+      {/* A space, so the name reads "BankID Verificér …", not "BankIDVerificér …". */}
       {" "}
       {label}
     </Link>

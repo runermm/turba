@@ -49,4 +49,12 @@ export default defineMessages({
     sharedGroups: (n) => (n === 1 ? "Eqimattaq ataatsimoorfik 1" : `Eqimattat ataatsimoorfiit ${n}`),
     peopleMinLength: "Inunnik nassaarniarlutit naqinnerit minnerpaamik marluk allakkit",
   },
+  nb: {
+    postInGroup: (group: string) => `Innlegg i ${group}`,
+    commentOn: (post: string) => `Kommentar til «${post}»`,
+    event: "Arrangement",
+    people: "Personer",
+    sharedGroups: (n: number) => (n === 1 ? "1 felles gruppe" : `${n} felles grupper`),
+    peopleMinLength: "Skriv minst 2 bokstaver for å finne personer",
+  },
 });

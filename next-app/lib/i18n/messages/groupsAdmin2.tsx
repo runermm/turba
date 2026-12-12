@@ -548,7 +548,7 @@ export default defineMessages({
     botNamePlaceholder: "Ass. Ikiorti",
     persona: "Kinaassuseq / ilitsersuutit",
     personaPlaceholder:
-      "Botti kinaanersoq qanorlu akisassaanersoq nassuiaruk. Theta-p nammineq malittarisassaanut aalajangersimasunut ilanngunneqarpoq - taakku maanngaanit allanngortinneqarsinnaanngillat.",
+      "Botti kinaanersoq qanorlu akisassaanersoq nassuiaruk. Turba-p nammineq malittarisassaanut aalajangersimasunut ilanngunneqarpoq - taakku maanngaanit allanngortinneqarsinnaanngillat.",
     saving: "Toqqorneqarpoq...",
     saveChanges: "Allannguutit toqqukkit",
     createBot: "Bottimik pilersitsigit",

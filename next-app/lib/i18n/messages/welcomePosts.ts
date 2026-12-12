@@ -14,13 +14,13 @@ export default defineMessages({
         ? `Hej ${firstName} - velkommen til Turba. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.`
         : "Hej og velkommen til Turba. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.",
     welcomeMitid:
-      "For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed. Dit navn fra MitID bruger vi kun, hvis du selv vælger det.",
+      "For at deltage i grupperne, skal du bekræftes med BankID. Det giver færre falske profiler, én konto per person og tryghed. Dit navn fra BankID bruger vi kun, hvis du selv vælger det.",
     /** The profile card's ask, for what is still missing: both, the picture, or the bio. */
     profileAddBoth: "Tilføj et billede og fortæl lidt om dig selv",
     profileAddPhoto: "Tilføj et billede",
     profileAddBio: "Fortæl lidt om dig selv",
     editProfile: "Rediger profil",
-    mitidTitle: "Bekræft, at du er dig, med MitID",
+    mitidTitle: "Bekræft, at du er dig, med BankID",
     mitidBody: "Det tager under et minut.",
     recommendedGroups: "Anbefalede grupper",
     /** The header's link, read out: where it goes. */
@@ -36,38 +36,38 @@ export default defineMessages({
         ? `Hi ${firstName} - welcome to Turba. We recommend filling in your profile, so other members can recognise you more easily.`
         : "Hi and welcome to Turba. We recommend filling in your profile, so other members can recognise you more easily.",
     welcomeMitid:
-      "To take part in the groups, you need to confirm who you are with MitID. It means fewer fake profiles, one account per person, and peace of mind. We only use your name from MitID if you choose to.",
+      "To take part in the groups, you need to confirm who you are with BankID. It means fewer fake profiles, one account per person, and peace of mind. We only use your name from BankID if you choose to.",
     profileAddBoth: "Add a photo and tell people a little about yourself",
     profileAddPhoto: "Add a photo",
     profileAddBio: "Tell people a little about yourself",
     editProfile: "Edit profile",
-    mitidTitle: "Confirm it's really you with MitID",
+    mitidTitle: "Confirm it's really you with BankID",
     mitidBody: "It takes less than a minute.",
     recommendedGroups: "Recommended groups",
     allRecommended: "See all recommended groups",
     and: "and",
   },
   kl: {
-    // Unreviewed Greenlandic: *Theta-mi sulisut* (Turba's staff).
-    team: "Theta-p sulisui",
+    // Unreviewed Greenlandic: *Turba-mi sulisut* (Turba's staff).
+    team: "Turba-p sulisui",
     // Unreviewed Greenlandic: *aallartigit* as in feed's noGroupsIntro.
     welcomeTitle: "Ajunngitsumik aallartigit",
     // Unreviewed Greenlandic: *tikilluarit* (welcome); the profile line is feed's editProfileHint's words.
     welcomeHello: (firstName) =>
       firstName
-        ? `Aluu ${firstName} - Theta-mut tikilluarit. Profilit immersussagit kaammattorpatsigit, ilaasortanit allanit ajornannginnerusumik ilisarineqarsinnaaqqullutit.`
-        : "Aluu, Theta-mut tikilluarit. Profilit immersussagit kaammattorpatsigit, ilaasortanit allanit ajornannginnerusumik ilisarineqarsinnaaqqullutit.",
-    // Unreviewed Greenlandic: *uppernarsaruk* as in the old MitID banner's title.
+        ? `Aluu ${firstName} - Turba-mut tikilluarit. Profilit immersussagit kaammattorpatsigit, ilaasortanit allanit ajornannginnerusumik ilisarineqarsinnaaqqullutit.`
+        : "Aluu, Turba-mut tikilluarit. Profilit immersussagit kaammattorpatsigit, ilaasortanit allanit ajornannginnerusumik ilisarineqarsinnaaqqullutit.",
+    // Unreviewed Greenlandic: *uppernarsaruk* as in the old BankID banner's title.
     welcomeMitid:
-      "For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed. Dit navn fra MitID bruger vi kun, hvis du selv vælger det.",
+      "For at deltage i grupperne, skal du bekræftes med BankID. Det giver færre falske profiler, én konto per person og tryghed. Dit navn fra BankID bruger vi kun, hvis du selv vælger det.",
     // feed's editProfileHint, already in use, and its two halves (unreviewed as halves).
     profileAddBoth: "Asseq ilannguguk ilinnullu oqaluttuarilaarlutit",
     profileAddPhoto: "Asseq ilannguguk",
     profileAddBio: "Ilinnut oqaluttuarilaarit",
     // feed's editProfile, without "your".
     editProfile: "Profili aaqqissoruk",
-    // the old MitID banner's title and body, as they were in use.
-    mitidTitle: "Illiunerit MitID atorlugu uppernarsaruk",
+    // the old BankID banner's title and body, as they were in use.
+    mitidTitle: "Illiunerit BankID atorlugu uppernarsaruk",
     mitidBody: "Minutsi ataaseq inorlugu sivisussuseqarpoq.",
     // Unreviewed Greenlandic: *innersuussutigineqartut* (recommended).
     recommendedGroups: "Eqimattat inassutigisat",
@@ -78,4 +78,22 @@ export default defineMessages({
   klPending: [
     "team", "welcomeTitle", "welcomeHello", "welcomeMitid", "profileAddBoth", "profileAddPhoto", "profileAddBio", "editProfile", "mitidTitle", "mitidBody", "recommendedGroups", "allRecommended", "and",
   ],
+  nb: {
+    team: "Turba-teamet",
+    welcomeTitle: "Kom godt i gang",
+    welcomeHello: (firstName: string | null) =>
+      firstName
+        ? `Hei ${firstName}, og velkommen til Turba! Vi anbefaler at du fyller ut profilen din, så andre medlemmer lettere kan kjenne deg igjen.`
+        : "Hei, og velkommen til Turba! Vi anbefaler at du fyller ut profilen din, så andre medlemmer lettere kan kjenne deg igjen.",
+    welcomeMitid:
+      "For å delta i gruppene må du bekrefte deg med BankID. Det gir færre falske profiler, én konto per person og trygghet. Navnet ditt fra BankID bruker vi bare hvis du selv velger det.",
+    profileAddBoth: "Legg til et bilde og fortell litt om deg selv",
+    profileAddPhoto: "Legg til et bilde",
+    profileAddBio: "Fortell litt om deg selv",
+    editProfile: "Rediger profil",
+    mitidTitle: "Bekreft at du er deg, med BankID",
+    mitidBody: "Det tar under ett minutt.",
+    recommendedGroups: "Anbefalte grupper",
+    allRecommended: "Se alle anbefalte grupper",
+  },
 });

@@ -11,7 +11,7 @@ import { isValidPick, legalNameWords, namesOfPick, normaliseLegalName, pickOf } 
  * name and a LATER word as the last name, so a middle name may stand as the
  * last name and a second given name as the first. The rules of the one free
  * name change (drizzle/0201, decision 2026-12-10): turning it on is free,
- * turning it off is free, putting a NEW legal name under it after MitID
+ * turning it off is free, putting a NEW legal name under it after BankID
  * shows one is free, and re-picking other words of the same legal name
  * spends the change.
  */
@@ -113,7 +113,7 @@ export async function turnOffVerifiedName(ctx: DataContext, userId: number): Pro
  * `verifiedNameOff`: the change undone was turning it off. That change left
  * the words as they were and spent nothing, so it is the one undo that finds
  * them unchanged, with the confirmed name still off; the page then says it
- * can be turned on again with MitID.
+ * can be turned on again with BankID.
  *
  * While the confirmed name IS on (still on after a re-pick, or turned on
  * again since), only words of that legal name may be put back:

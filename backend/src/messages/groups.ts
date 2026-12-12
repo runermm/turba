@@ -188,7 +188,7 @@ export default defineMessages({
   kl: {
     followPublicOnly: "Taamaallaat eqimattat tamanut ammasut malinnaaffigisinnaavatit.",
     followMember: "Eqimattami ilaasortaareerputit tamaasalu pisareerlugit.",
-    groupReportDuplicate: "Eqimattaq nalunaarutigereerpat. Theta-p sulisui misissuipput.",
+    groupReportDuplicate: "Eqimattaq nalunaarutigereerpat. Turba-p sulisui misissuipput.",
     memberToPost: "Ilanngussillutit allanniaruit eqimattamut ilaasortaasiaqarputit.",
     groupNotFound: "Eqimattaq nassaarineqanngilaq.",
     onlyParentAdminsCreateSubgroups:
@@ -271,7 +271,7 @@ export default defineMessages({
     // Drafts for the translator (OSO-1693); klPending, so readers get the Danish.
     onlyAdminsDeleteGroupChat: "Eqimattap aqutsisuisa kisimik eqimattami oqaloqatigiinneq peersinnaavaat.",
     groupChatInCall: "Maannakkut eqimattami oqaloqatigiinnermi sianertoqarpoq. Naammassippat eqimattami oqaloqatigiinneq peerneqarsinnaavoq.",
-    cannotInvite: "Maannakkut Theta-mut inunnik nutaanik qaaqqusisinnaanngilatit.",
+    cannotInvite: "Maannakkut Turba-mut inunnik nutaanik qaaqqusisinnaanngilatit.",
     recommendOwnGroupsOnly: "Eqimattat nammineq ilaasortaaffigisatit kisiisa inassutigisinnaavatit.",
     descriptionTooLong: (n) => `Nassuiaat naqinnernik ${n} sinnerlugit imaqarsinnaanngilaq.`,
     // Not yet through a kl review round (OSO-594).

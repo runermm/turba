@@ -56,7 +56,7 @@ export async function cardActionRoutes(app: FastifyInstance): Promise<void> {
     method: "GET",
     url: "/me/connected-apps",
     visibility: AUTHENTICATED,
-    summary: "De apps, jeg har givet adgang til min Theta-konto.",
+    summary: "De apps, jeg har givet adgang til min Turba-konto.",
     description:
       "The viewer's live consents, newest first. Revoked ones are not listed; " +
       "an app the operator switched off is, with `app.disabled`, so the consent can still be removed.",
@@ -85,7 +85,7 @@ export async function cardActionRoutes(app: FastifyInstance): Promise<void> {
     url: "/me/connected-apps/:slug",
     unverified: "allowed",
     visibility: AUTHENTICATED,
-    summary: "Fjern en apps adgang til min Theta-konto.",
+    summary: "Fjern en apps adgang til min Turba-konto.",
     description: "Revokes the viewer's consent. `404` when there is none to revoke.",
     schema: { params: ConnectedAppSlugParams },
     response: { noContent: true },

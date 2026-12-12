@@ -7,7 +7,7 @@ import type { DataContext } from "./context.ts";
  * ONE MITID, ONE ACCOUNT; ONE FREE NAME CHANGE (drizzle/0201), and what
  * Turba's support may do about either on /admin.
  *
- * A MitID identity never moves between accounts: the trigger on
+ * A BankID identity never moves between accounts: the trigger on
  * `user_profiles` refuses to bind an identity whose `mitid_bindings` row
  * names another account or a deleted one, and `mitidBoundElsewhere` is the
  * routes' pre-check of the same rule. Support frees an identity with
@@ -90,7 +90,7 @@ export async function grantNameChange(
 
 /**
  * The identity this account holds, or its binding row still names (an
- * unbind before drizzle/0201), or `null`: what "Frigiv MitID" would free.
+ * unbind before drizzle/0201), or `null`: what "Frigiv BankID" would free.
  */
 export async function mitidHashHeldBy(ctx: DataContext, userId: number): Promise<string | null> {
   const [profile] = await ctx.tx
@@ -108,8 +108,8 @@ export async function mitidHashHeldBy(ctx: DataContext, userId: number): Promise
 }
 
 /**
- * "FRIGIV MITID": the account loses its MitID verification, and with it a
- * confirmed name from MitID (the 0199 trigger), and the identity's row is
+ * "FRIGIV MITID": the account loses its BankID verification, and with it a
+ * confirmed name from BankID (the 0199 trigger), and the identity's row is
  * deleted, so the identity may bind to another account at once. Logged with
  * who and why. The caller has refused a staff-banned identity. `false`, and
  * nothing logged, when the account holds no identity. Platform admins only

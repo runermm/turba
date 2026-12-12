@@ -72,7 +72,7 @@ export default defineMessages({
     /** The resend to an unfinished link signup: names no link, see `signUpThroughLink`. */
     linkResumeBody: "Du er ved at oprette en konto på Turba. Vælg en adgangskode, så er du inde.",
 
-    activationSubject: "Aktivér din Theta-konto",
+    activationSubject: "Aktivér din Turba-konto",
     activationHeading: "Aktivér din konto",
     activationBody: "Velkommen til Turba. Bekræft din e-mailadresse for at aktivere din konto.",
     activationCta: "Aktivér konto",
@@ -80,7 +80,7 @@ export default defineMessages({
     resetSubject: "Nulstil din adgangskode",
     resetHeading: "Nulstil din adgangskode",
     resetBody: (hours: number) =>
-      "Vi har modtaget en anmodning om at nulstille adgangskoden til din Theta-konto. " +
+      "Vi har modtaget en anmodning om at nulstille adgangskoden til din Turba-konto. " +
       `Linket virker i ${hours} timer og kan kun bruges én gang.`,
     resetCta: "Vælg ny adgangskode",
     resetFine:
@@ -118,7 +118,7 @@ export default defineMessages({
     eventSignupNewBody: (event: string) =>
       `Tryk på knappen for at bekræfte din tilmelding til ${event}. Så opretter vi samtidig din konto på Turba, og du bliver logget ind.`,
     eventSignupExistingBody: (event: string) =>
-      `Tryk på knappen for at bekræfte din tilmelding til ${event}. Du bliver logget ind på din Theta-konto.`,
+      `Tryk på knappen for at bekræfte din tilmelding til ${event}. Du bliver logget ind på din Turba-konto.`,
     eventSignupCta: "Bekræft tilmelding",
     eventSignupNewFine: (hours: number) =>
       `Linket virker i ${hours} timer. Har du ikke selv tilmeldt dig, kan du roligt ignorere denne e-mail. Så sker der ingenting.`,
@@ -166,7 +166,7 @@ export default defineMessages({
     emailChangedSubject: "Din e-mailadresse på Turba er ændret",
     emailChangedHeading: "Din e-mailadresse er ændret",
     emailChangedBody:
-      "Din Theta-konto bruger ikke længere denne e-mailadresse. Mails fra Turba går nu " +
+      "Din Turba-konto bruger ikke længere denne e-mailadresse. Mails fra Turba går nu " +
       "til den nye adresse.",
     emailChangedNotYou: "Var det ikke dig, der skiftede adressen, så skriv til support@turba.no.",
 
@@ -203,10 +203,10 @@ export default defineMessages({
     verificationAnnouncementPassedAdmins:
       "Administrerer du en gruppe? Indtil du er verificeret, kan du ikke godkende medlemmer, fjerne " +
       "indhold eller ændre gruppens indstillinger.",
-    verificationAnnouncementHow: "Det tager under et minut med MitID.",
+    verificationAnnouncementHow: "Det tager under et minut med BankID.",
     verificationAnnouncementCta: "Verificer din bruger",
     verificationAnnouncementFallback:
-      "Har du ikke MitID? Så kan du samme sted bede om et kort videomøde med os, hvor du viser " +
+      "Har du ikke BankID? Så kan du samme sted bede om et kort videomøde med os, hvor du viser " +
       "billedlegitimation med dit CPR-nummer. Også der gemmer vi kun en envejskode af nummeret, ikke " +
       "selve nummeret.",
     verificationAnnouncementAdmins: (date: string) =>
@@ -221,14 +221,14 @@ export default defineMessages({
     verificationAnnouncementDataTitle: "Hvad gør vi med dine oplysninger?",
     verificationAnnouncementData:
       "Verificering betyder ikke, at vi ved, hvem du er. Vi ved bare, at du er nogen. Når du bruger " +
-      "MitID, får vi ikke dit navn, din adresse eller dit CPR-nummer. Vi får kun et tilfældigt nummer, " +
-      "der hører til dit MitID. Det nummer gemmer vi ikke. Vi laver det om til en envejskode og gemmer " +
+      "BankID, får vi ikke dit navn, din adresse eller dit CPR-nummer. Vi får kun et tilfældigt nummer, " +
+      "der hører til dit BankID. Det nummer gemmer vi ikke. Vi laver det om til en envejskode og gemmer " +
       "kun koden.",
     verificationAnnouncementHash:
       "En envejskode (også kaldet envejskryptering eller hashing) er en regnemetode, der laver et " +
       "nummer om til en lang række tegn. Det samme nummer giver altid den samme kode, men man kan " +
       "ikke regne baglæns fra koden til nummeret. Vi bruger kun koden til én ting: Prøver nogen at " +
-      "verificere en konto mere med det samme MitID, kan vi se, at koden findes i forvejen, og sige nej.",
+      "verificere en konto mere med det samme BankID, kan vi se, at koden findes i forvejen, og sige nej.",
     verificationAnnouncementMore: "Du kan læse det hele samme sted, som du verificerer dig.",
     verificationAnnouncementFine:
       "Du får denne e-mail, fordi din konto på Turba ikke er verificeret endnu.",
@@ -251,10 +251,10 @@ export default defineMessages({
       `Koden virker i ${minutes} minutter og kan kun bruges én gang.`,
     accountCodeFine: "Har du ikke selv bedt om koden, så ignorer denne mail.",
 
-    deletedSubject: "Din Theta-konto er slettet",
+    deletedSubject: "Din Turba-konto er slettet",
     deletedHeading: "Din konto er slettet",
     deletedBody:
-      "Din Theta-konto er slettet. Dine opslag, kommentarer og beskeder er " +
+      "Din Turba-konto er slettet. Dine opslag, kommentarer og beskeder er " +
       "erstattet af \"slettet\", og dine dokumenter, begivenheder og filer er " +
       "fjernet. Du kan ikke logge ind med kontoen igen.",
     deletedNotYou: "Var det ikke dig, der slettede kontoen, så skriv til support@turba.no.",
@@ -441,10 +441,10 @@ export default defineMessages({
     verificationAnnouncementPassedAdmins:
       "Do you administer a group? Until you are verified, you can't approve members, remove " +
       "content or change the group's settings.",
-    verificationAnnouncementHow: "It takes less than a minute with MitID.",
+    verificationAnnouncementHow: "It takes less than a minute with BankID.",
     verificationAnnouncementCta: "Verify your account",
     verificationAnnouncementFallback:
-      "Don't have MitID? Then, in the same place, you can ask for a short video meeting with us, where " +
+      "Don't have BankID? Then, in the same place, you can ask for a short video meeting with us, where " +
       "you show photo ID carrying your CPR number. There too we keep only a one-way code of the " +
       "number, not the number itself.",
     verificationAnnouncementAdmins: (date) =>
@@ -459,14 +459,14 @@ export default defineMessages({
     verificationAnnouncementDataTitle: "What do we do with your information?",
     verificationAnnouncementData:
       "Verifying doesn't mean we know who you are. We only know that you are somebody. When you use " +
-      "MitID we don't get your name, your address or your CPR number. We only get a random number " +
-      "that belongs to your MitID. We don't keep that number. We turn it into a one-way code and keep " +
+      "BankID we don't get your name, your address or your CPR number. We only get a random number " +
+      "that belongs to your BankID. We don't keep that number. We turn it into a one-way code and keep " +
       "only the code.",
     verificationAnnouncementHash:
       "A one-way code (also called one-way encryption, or hashing) is a calculation that turns a " +
       "number into a long row of characters. The same number always gives the same code, but nobody " +
       "can work backwards from the code to the number. We use the code for one thing only: if " +
-      "somebody tries to verify another account with the same MitID, we can see that the code is " +
+      "somebody tries to verify another account with the same BankID, we can see that the code is " +
       "already there and say no.",
     verificationAnnouncementMore: "You can read all of it in the same place you verify.",
     verificationAnnouncementFine:
@@ -514,7 +514,7 @@ export default defineMessages({
   },
   kl: {
     htmlLang: "kl",
-    sentFromTheta: "E-mail una Theta-mit nassiunneqarpoq",
+    sentFromTheta: "E-mail una Turba-mit nassiunneqarpoq",
     changeEmailSettings: "E-mailinut inissiiffitit allanngortikkit",
     changeEmailSettingsText: (url) => `E-mailinut inissiiffitit allanngortikkit: ${url}`,
     buttonNotWorking: "Attataasaq atorsinnaanngila? Linki una assiliguk:",
@@ -532,7 +532,7 @@ export default defineMessages({
     linkActivationSubject: (group) => `Isissutissamik toqqaagit ilaasortanngorlutillu ${klCase(group, "-mi", "-imi")}`,
     linkActivationHeading: "Isissutissaq kisiat amigaataagaat",
     linkActivationBody: (group) =>
-      `Theta-mi eqimattamut uunga ilaasortanngulerputit: ${group}. Isissutissamik toqqaagit, taava isissaatit.`,
+      `Turba-mi eqimattamut uunga ilaasortanngulerputit: ${group}. Isissutissamik toqqaagit, taava isissaatit.`,
     linkActivationCta: "Isissutissamik toqqaagit",
     linkActivationFine: (hours) =>
       `Linki nalunaaquttap akunnerini ${hours} atorsinnaavoq. Kontomik nammineq pilersitsisimanngikkuit e-mail una soqutigissanngilat.`,
@@ -540,7 +540,7 @@ export default defineMessages({
     linkExistingSubject: (group) => `Ilaasortanngorit: ${group}`,
     linkExistingHeading: "Kontoqareerputit",
     linkExistingBody: (group) =>
-      `Arlaata e-mailit atorlugu Theta-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk ${klCase(group, "-milu", "-imilu")} ilaasortanngorlutit.`,
+      `Arlaata e-mailit atorlugu Turba-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk ${klCase(group, "-milu", "-imilu")} ilaasortanngorlutit.`,
     linkExistingCta: "Ilaasortanngorit",
     linkExistingFine: "Illiunngiuguit iliuuseqartariaqanngilatit. Kontot allannguuteqanngilaq.",
 
@@ -549,41 +549,41 @@ export default defineMessages({
     conversationLinkActivationSubject: (name) =>
       `Isissutissamik toqqaagit peqataalerlutillu: ${name ?? "eqimattami oqaloqatigiinneq"}`,
     conversationLinkActivationBody: (name) =>
-      `Theta-mi ${name === null ? "eqimattami oqaloqatigiinnermut qaaqqusaavutit" : `oqaloqatigiinnermut uunga qaaqqusaavutit: ${name}`}. Kontot pilersinniarlugu isissutissamik toqqaagit.`,
+      `Turba-mi ${name === null ? "eqimattami oqaloqatigiinnermut qaaqqusaavutit" : `oqaloqatigiinnermut uunga qaaqqusaavutit: ${name}`}. Kontot pilersinniarlugu isissutissamik toqqaagit.`,
     conversationLinkExistingSubject: (name) => `Peqataalerit: ${name ?? "eqimattami oqaloqatigiinneq"}`,
     conversationLinkExistingBody: (name) =>
-      `Arlaata e-mailit atorlugu Theta-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk ${name === null ? "eqimattami oqaloqatigiinnermut peqataalerniarlutit" : `oqaloqatigiinnermut uunga peqataalerniarlutit: ${name}`}.`,
+      `Arlaata e-mailit atorlugu Turba-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk ${name === null ? "eqimattami oqaloqatigiinnermut peqataalerniarlutit" : `oqaloqatigiinnermut uunga peqataalerniarlutit: ${name}`}.`,
     conversationLinkExistingCta: "Oqaloqatigiinnermut peqataagit",
     conversationLinkExistingFine: "Illiunngiuguit iliuuseqartariaqanngilatit. Kontot allannguuteqanngilaq.",
 
     // The name goes into a case ending only in the subject: the body receives
     // it wrapped in <strong>, where `klCase` would read the tag, not the name.
-    personalLinkActivationSubject: (inviter) => `${klCase(inviter, "-p", "-ip")} Theta-mut qaaqquvaatit`,
-    personalLinkActivationBody: () => "Theta-mut qaaqqusaavutit. Isissutissamik toqqaagit, taava isissaatit.",
-    personalLinkExistingSubject: (inviter) => `${klCase(inviter, "-p", "-ip")} Theta-mut qaaqquvaatit`,
+    personalLinkActivationSubject: (inviter) => `${klCase(inviter, "-p", "-ip")} Turba-mut qaaqquvaatit`,
+    personalLinkActivationBody: () => "Turba-mut qaaqqusaavutit. Isissutissamik toqqaagit, taava isissaatit.",
+    personalLinkExistingSubject: (inviter) => `${klCase(inviter, "-p", "-ip")} Turba-mut qaaqquvaatit`,
     personalLinkExistingBody: () =>
-      "Arlaata e-mailit atorlugu Theta-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk.",
+      "Arlaata e-mailit atorlugu Turba-mi kontomik pilersitsiniarsimavoq, kontoqareerputilli. Iserlutit linki ataaniittoq maliguk.",
     personalLinkExistingCta: "Qaaqqusissut takuuk",
-    linkResumeBody: "Theta-mi kontomik pilersitsilerputit. Isissutissamik toqqaagit, taava isissaatit.",
+    linkResumeBody: "Turba-mi kontomik pilersitsilerputit. Isissutissamik toqqaagit, taava isissaatit.",
 
-    activationSubject: "Theta-mi kontot aallartiguk",
+    activationSubject: "Turba-mi kontot aallartiguk",
     activationHeading: "Kontot aallartiguk",
-    activationBody: "Theta-mut tikilluarit. Kontot aallartinniarlugu e-mailit uppernarsaruk.",
+    activationBody: "Turba-mut tikilluarit. Kontot aallartinniarlugu e-mailit uppernarsaruk.",
     activationCta: "Konto aallartiguk",
 
     resetSubject: "Isissutissat atorunnaarsiguk",
     resetHeading: "Isissutissat atorunnaarsiguk",
     resetBody: (hours) =>
-      "Theta-mi kontonnut isissutissap nutaanngortinnissaanik qinnuteqaammik pivugut. " +
+      "Turba-mi kontonnut isissutissap nutaanngortinnissaanik qinnuteqaammik pivugut. " +
       `Linki nalunaaquttap akunnerini ${hours}-ni atorsinnaavoq, ataasiaannarluni atugassaq.`,
     resetCta: "Isissutissamik nutaamik toqqaagit",
     resetFine:
       "Qinnuteqarsimanngikkuit e-mail una soqutigissanngilat. Isissutissat allanngunngilaq.",
 
-    deletedSubject: "Theta-mi kontot peerneqarpoq",
+    deletedSubject: "Turba-mi kontot peerneqarpoq",
     deletedHeading: "Kontot peerneqarpoq",
     deletedBody:
-      "Theta-mi kontot peerneqarpoq. Allagarsiussatit, oqaaseqaatitit oqariartuutitillu " +
+      "Turba-mi kontot peerneqarpoq. Allagarsiussatit, oqaaseqaatitit oqariartuutitillu " +
       "\"slettet\"-imik taarserneqarput, allagaatitit, pisussatullu nalunaarsukkatit filiutitillu " +
       "peerneqarput. Konto atorlugu iseqqissinnaanngilatit.",
     deletedNotYou: "Konto illit peersimanngikkukku support@turba.no-mut allagit.",
@@ -603,8 +603,8 @@ export default defineMessages({
     replyOriginal: "Oqariartuutit siulleq:",
     replyHeading: "Isummersuutinnut akissut",
     replyNoName: "illit",
-    loginSubject: "Theta-mut iserit",
-    loginHeading: "Theta-mut iserit",
+    loginSubject: "Turba-mut iserit",
+    loginHeading: "Turba-mut iserit",
     // Unreviewed Greenlandic (2026-12-01, code-only login mail): built from the sign-up mail's lines.
     loginBody: "Iserfissanni quppernermi kodi allaguk:",
     loginLifetime: (minutes) => `Kodi ${klNum(minutes, "-mi", "-imi")} minuttini atuussinnaavoq ataasiaannartagaallunilu.`,
@@ -612,23 +612,23 @@ export default defineMessages({
       "Isernissamut qinnuteqarsimanngikkuit e-mail una soqutiginngiinnarsinnaavat. Kodeqanngitsut isersinnaanngillat.",
 
     // Unreviewed Greenlandic draft (2026-12-08): klPending shows the Danish.
-    signupCodeSubject: (hour, minute) => `Theta-mut e-mailit uppernarsaruk (nal. ${hour}.${minute})`,
+    signupCodeSubject: (hour, minute) => `Turba-mut e-mailit uppernarsaruk (nal. ${hour}.${minute})`,
     signupCodeHeading: "E-mailit uppernarsaruk",
-    signupCodeBody: "Theta-mi kontomik pilersitsiffinni quppernermi kodi allaguk:",
+    signupCodeBody: "Turba-mi kontomik pilersitsiffinni quppernermi kodi allaguk:",
     // Unreviewed Greenlandic draft (OSO-1741, round 4): klPending shows the Danish.
-    signupCodeNoReply: "E-mail una akissanngilat: kodi Theta-mi allaguk.",
+    signupCodeNoReply: "E-mail una akissanngilat: kodi Turba-mi allaguk.",
     signupCodeLifetime: (minutes) => `Kodi ${klNum(minutes, "-mi", "-imi")} minuttini atuussinnaavoq ataasiaannartagaallunilu.`,
     // Unreviewed Greenlandic drafts (2026-12-08): klPending shows the Danish.
     signupCodeTrouble:
-      "Kodi atorsinnaanngila? Theta-mut uterit 'Nassiuteqqiguk'-lu tooruk. E-mailinik arlalinnik tigusaqarsimaguit kodi e-mailimi nutaanerpaamiittoq atoruk.",
+      "Kodi atorsinnaanngila? Turba-mut uterit 'Nassiuteqqiguk'-lu tooruk. E-mailinik arlalinnik tigusaqarsimaguit kodi e-mailimi nutaanerpaamiittoq atoruk.",
     signupCodeHelp: (address) => `Ikiorteqarusuppit? ${address}-mut allagit.`,
     signupCodeFine:
-      "Theta-mi kontomik nammineq pilersitsisimanngikkuit e-mail una soqutiginngiinnarsinnaavat. Kodeqanngitsumik kontomik pilersitsisoqarsinnaanngilaq.",
+      "Turba-mi kontomik nammineq pilersitsisimanngikkuit e-mail una soqutiginngiinnarsinnaavat. Kodeqanngitsumik kontomik pilersitsisoqarsinnaanngilaq.",
 
     eventSignupSubject: (event) => `Nalunaarnerit ${klCase(event, "-mi", "-imi")} uppernarsaruk`,
     eventSignupHeading: "Nalunaarnerit uppernarsaruk",
     eventSignupNewBody: (event) =>
-      `Pisussamut nalunaarnerit uppernarsarniarlugu ${klCase(event, "-mi", "-imi")} attataasaq tooruk. Taava Theta-mi kontot pilersinneqassaaq isertinneqassaatillu.`,
+      `Pisussamut nalunaarnerit uppernarsarniarlugu ${klCase(event, "-mi", "-imi")} attataasaq tooruk. Taava Turba-mi kontot pilersinneqassaaq isertinneqassaatillu.`,
     eventSignupExistingBody: (event) =>
       `Pisussamut nalunaarnerit uppernarsarniarlugu attataasaq ${klCase(event, "-moortoq", "-imoortoq")} toorlugu uppernarsaagit. Thetami kontonnut isertitaassaatit.`,
     eventSignupCta: "Nalunaarneq uppernarsaruk",
@@ -652,20 +652,20 @@ export default defineMessages({
     emailChangeSubject: "E-mailit nutaaq uppernarsaruk.",
     emailChangeHeading: "Kodit uppernarsaasussaq",
     emailChangeBody: (minutes) =>
-      "E-mail-najukkat uunga taarserniarlugu kodi Theta-mi allaguk. " +
+      "E-mail-najukkat uunga taarserniarlugu kodi Turba-mi allaguk. " +
       `Minutsini ${minutes}-ni atorsinnaavoq, ataasiarlunilu kisimi atorneqarsinnaalluni.`,
     emailChangeFine:
       "Qinnuteqarsimanngikkuit e-mail una soqutiginnginnarsinnaavat. Kodi atorneqanngippat allannguuteqassanngilaq.",
 
-    contentRemovedSubject: (isComment) => (isComment ? "Theta-p oqaaseqaatit peerpaa" : "Theta-p allagarsiussat peerpaa"),
+    contentRemovedSubject: (isComment) => (isComment ? "Turba-p oqaaseqaatit peerpaa" : "Turba-p allagarsiussat peerpaa"),
     contentRemovedHeading: (isComment, removal) =>
       `${isComment ? "Oqaaseqaatit" : "Allagarsiussat"} ${removal === "deleted" ? "peerneqarpoq" : "isertorneqarpoq"}`,
     contentRemovedBody: (isComment, removal, group) =>
       `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} ${group ? `${klCase(group, "-mi", "-imi")} ` : ""}allassimasat imarisami inatsisinik ` +
-      `unioqqutitsinertut Theta-mut nalunaarutigineqarpoq. Theta-p sulisuisa misissoreerpaat ` +
+      `unioqqutitsinertut Turba-mut nalunaarutigineqarpoq. Turba-p sulisuisa misissoreerpaat ` +
       `${removal === "deleted" ? "peerlugulu" : "isertorlugulu"}, allanit takuneqarsinnaajunnaarlugu.`,
     contentRemovedCategory: (category) => `Peqqutaa: ${category}`,
-    contentRemovedNote: (note) => `Theta-p oqaaseqaataa: ${note}`,
+    contentRemovedNote: (note) => `Turba-p oqaaseqaataa: ${note}`,
     contentRemovedExcerpt: "Peerneqartoq:",
     contentRemovedCta: "Aalajangiineq takuuk",
     contentRemovedReply: "Kukkunerusimappat e-mail una akiuk. Kia nalunaarutiginnissimanersoq oqaatigisanngisaannarparput.",
@@ -688,11 +688,11 @@ export default defineMessages({
     nameChangedCta: "Fortryd ændringen",
     nameChangedFine: "Linket virker i 30 dage, eller indtil du skifter navn igen.",
 
-    staffDmReportSubject: "Theta-mut oqariartuummik nalunaarutiginninneq nutaaq",
+    staffDmReportSubject: "Turba-mut oqariartuummik nalunaarutiginninneq nutaaq",
     staffDmReportHeading: "Nalunaarutiginninneq utaqqivoq",
     staffDmReportBody: "Ilaasortamit nalunaarutigineqarpoq oqariartuut, inummit eqimattami peqatiginngisaanit nassiunneqarsimasoq. Nalunaarutiginninnerit taamaattut Thetamukartarput eqimattap aqutsisui taarserlugit.",
     staffDmReportCta: "Nalunaarutiginninnerit ammakkit",
-    staffDmReportFine: "E-mail una pivat Theta-mi aqutsisuugavit.",
+    staffDmReportFine: "E-mail una pivat Turba-mi aqutsisuugavit.",
 
     // A first draft (2026-11-30) for the translator; Danish to readers until reviewed (klPending).
     verificationAnnouncementSubject: (date) =>
@@ -702,18 +702,18 @@ export default defineMessages({
       `${klCase(date, "-mit", "-imit")} Thetami kinaaneri uppernarsarsimasussaapput tamarmik ilanngussamik, ` +
       "oqaaseqaammik, qisuariaammik oqariartuummillu allassagunik eqimattamilu ilaasortanngorlutik. Uppernarsarneqanngikkaluarlutit suli atuarsinnaavutit.",
     // Placeholders for the translator (OSO-1577): klPending, so readers get the Danish.
-    verificationAnnouncementPassedSubject: "Theta-mi peqataaniaruit maanna uppernarsarneqarsimasariaqarputit",
+    verificationAnnouncementPassedSubject: "Turba-mi peqataaniaruit maanna uppernarsarneqarsimasariaqarputit",
     verificationAnnouncementPassedHeading: "Uppernarsaaneq maanna piumasaqaataavoq",
     verificationAnnouncementPassedBody: (date) =>
-      `Ulloq ${date} aallarnerfigalugu Theta-mi kikkut tamarmik allagarsiussanik allanniarunik, oqaaseqarniarunik, ` +
+      `Ulloq ${date} aallarnerfigalugu Turba-mi kikkut tamarmik allagarsiussanik allanniarunik, oqaaseqarniarunik, ` +
       "qisuariarniarunik, oqariartuutinik nassiussiniarunik eqimattanulluunniit ilaasortanngorniarunik kinaassutsiminnik uppernarsaasimasariaqarput. Suli atuarsinnaavutit.",
     verificationAnnouncementPassedAdmins:
       "Eqimattamik aqutsisuuvit? Uppernarsarneqarnissavit tungaanut ilaasortanik akuersisinnaanngilatit, " +
       "imarisat peersinnaanngilatit eqimattallu inissiiffiinik allanngortitsisinnaanngilatit.",
-    verificationAnnouncementHow: "MitID atorlugu minutti ataallugu sivisussuseqarpoq.",
-    verificationAnnouncementCta: "Kinaassutsit MitID atorlugu uppernarsaruk",
+    verificationAnnouncementHow: "BankID atorlugu minutti ataallugu sivisussuseqarpoq.",
+    verificationAnnouncementCta: "Kinaassutsit BankID atorlugu uppernarsaruk",
     verificationAnnouncementFallback:
-      "MitID-qanngilatit? Sumiiffinniit videokkut sivikitsumik naapikkumasinnaavatsigut takutillugulu " +
+      "BankID-qanngilatit? Sumiiffinniit videokkut sivikitsumik naapikkumasinnaavatsigut takutillugulu " +
       "kinaassutsippit uppernarsaataa inuttut normortalik. Tassani aamma normup kodia utertinneqarsinnaanngitsoq kisiat toqqortarparput, " +
       "normutaviaanngitsoq.",
     verificationAnnouncementAdmins: (date) =>
@@ -728,20 +728,20 @@ export default defineMessages({
     verificationAnnouncementDataTitle: "Paasissutissat ilinnut tunngasut qanoq atortarpavut?",
     verificationAnnouncementData:
       "Uppernarsarneqarsimaneq isumaqanngilaq kinaanerit ilisimagipput. Nalunngiinnarparput peqataasutit. Atuiguit " +
-      "MitID-mik atit, najukkat imaluunniit inuttut normut pissarsiarineq ajorparput. Normu nalaatsornikkut takkuttoq pisarparput " +
-      "MitID-mut atasoq. Normu taanna toqqorneq ajorparput. Kodimut utertinneqarsinnaanngitsumut allanngortittarparput toqqorlugulu " +
+      "BankID-mik atit, najukkat imaluunniit inuttut normut pissarsiarineq ajorparput. Normu nalaatsornikkut takkuttoq pisarparput " +
+      "BankID-mut atasoq. Normu taanna toqqorneq ajorparput. Kodimut utertinneqarsinnaanngitsumut allanngortittarparput toqqorlugulu " +
       "kodi kisiat.",
     verificationAnnouncementHash:
       "Kodi utertinneqarsinnaanngitsoq (ilisarnarunnaarsagaq iml. hashing) kisitseriaasiuvoq " +
       "naqinnerit arlalippassuit atorlugit normumik allanngortitsisartoq. Normup taassuma kodi taanna tamatigut pilersittarpaa, " +
-      "utimulli kodimit normumut kisinneqarsinnaanngitsoq. Kodi taamaallaat uunga atortarparput: MitID taannarpiaq atorlugu " +
+      "utimulli kodimit normumut kisinneqarsinnaanngitsoq. Kodi taamaallaat uunga atortarparput: BankID taannarpiaq atorlugu " +
       "konto uppernarsartinniarneqarpat takusinnaavarput kodi pigineqareersuusoq itigartitsillutalu.",
     verificationAnnouncementMore: "Tamaasa uppernarsaaffimmi atuarsinnaavatit.",
     verificationAnnouncementFine:
       "Emailimik pissarsivutit kontot Thetamit suli uppernarsarneqarsimanngimmat.",
 
     // A first draft (2026-11-30) for the translator; Danish to readers until reviewed (klPending).
-    thetaVerifiedSubject: "Maanna Theta-mit uppernarsarneqarputit",
+    thetaVerifiedSubject: "Maanna Turba-mit uppernarsarneqarputit",
     thetaVerifiedHeading: "Uppernarsarneqarputit",
     thetaVerifiedBody:
       "Kinaanerit uppernarsarparput. Ilanngussassamik, oqaaseqaammik, qisuariaammik oqariartuutinillu maanna allassinnaavutit eqimattamut aamma ilaasortanngorsinnaavutit.",
@@ -750,8 +750,8 @@ export default defineMessages({
     thetaVerifiedCreated: (groups) => `${klCase(groups, "-mi", "-imi")} peqatigiinnerit pilersinneqarpoq.`,
     thetaVerifiedCta: "Turba ammaruk",
 
-    accountCodeSubject: "Theta-mit kodit",
-    accountCodeHeading: "Theta-mit kodit",
+    accountCodeSubject: "Turba-mit kodit",
+    accountCodeHeading: "Turba-mit kodit",
     accountCodeBody: "Kodi atorlugu illiunerit uppernarsaruk:",
     accountCodeLifetime: (minutes) =>
       `Kodi ${klNum(minutes, "-mi", "-imi")} minuttinik atuuttarpoq ataasiaannarlunilu atortagaalluni.`,

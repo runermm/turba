@@ -8,7 +8,7 @@ import { users } from "./users.ts";
  *
  * One row per account per Copenhagen day: the member-list rows served to it
  * from groups it does not moderate. A member list is a list of people with
- * real, often MitID-confirmed names, and which groups a person is in can say
+ * real, often BankID-confirmed names, and which groups a person is in can say
  * their politics, health or faith; on 2026-12-11 one account read 90,504
  * memberships of 15 groups through the public API. The count is what
  * `GET /groups/{ref}/members` holds to `PEOPLE_ROWS_PER_DAY`.

@@ -12,7 +12,7 @@ export type VerifiedNameOffer = components["schemas"]["VerifiedNameOffer"];
  * "BEKRÆFTET NAVN" (tier 2): a verified person shows words of their legal
  * name, with the blue check beside it everywhere.
  *
- * The MitID round trip leaves through `/verificer?formaal=navn` and comes back
+ * The BankID round trip leaves through `/verificer?formaal=navn` and comes back
  * there; `/verificer` trades the id token for an OFFER (`POST
  * /me/verified-name/mitid`: the name's words and a sealed ten-minute token,
  * nothing stored) and keeps it here, in this tab's sessionStorage, for
@@ -20,9 +20,9 @@ export type VerifiedNameOffer = components["schemas"]["VerifiedNameOffer"];
  * are the person's legal name.
  */
 export const NAME_OFFER_KEY = "theta_verified_name_offer";
-/** Set before MitID is started for the name, read by `/verificer` on its way back. */
+/** Set before BankID is started for the name, read by `/verificer` on its way back. */
 export const NAME_PURPOSE_KEY = "mitid_purpose";
-/** `?formaal=navn` on `/verificer`: MitID is for the confirmed name, not for verifying. */
+/** `?formaal=navn` on `/verificer`: BankID is for the confirmed name, not for verifying. */
 export const NAME_PURPOSE = "navn";
 
 export function readNameOffer(): VerifiedNameOffer | null {
@@ -64,7 +64,7 @@ function refresh(queryClient: QueryClient) {
   void queryClient.invalidateQueries({ queryKey: ["v1", "user"] });
 }
 
-/** `POST /me/verified-name/mitid`: MitID's id token for an offer of the name's words. */
+/** `POST /me/verified-name/mitid`: BankID's id token for an offer of the name's words. */
 export async function fetchNameOffer(idToken: string): Promise<VerifiedNameOffer> {
   return dataOf<VerifiedNameOffer>(await thetaApi.http.POST("/me/verified-name/mitid", { body: { idToken } }));
 }
@@ -96,12 +96,12 @@ export function useRemoveVerifiedName() {
   });
 }
 
-/** Where the picker is: a whole page load, as the MitID round trip that led here was. */
+/** Where the picker is: a whole page load, as the BankID round trip that led here was. */
 export function goToNamePicker() {
   window.location.replace(NAME_SETTINGS_PATH);
 }
 
 export const NAME_SETTINGS_PATH = "/indstillinger/verificering";
 
-/** "Vis bekræftet navn": MitID for the name, and back to the settings after. */
+/** "Vis bekræftet navn": BankID for the name, and back to the settings after. */
 export const NAME_MITID_HREF = `/verificer?formaal=${NAME_PURPOSE}&return=${encodeURIComponent(NAME_SETTINGS_PATH)}`;

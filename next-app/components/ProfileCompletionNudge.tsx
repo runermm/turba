@@ -34,7 +34,7 @@ import { useVerificationGate } from "@/lib/hooks/useVerification";
  *
  * NO ENDPOINT WAS ADDED. `name` and `avatar` ride on `GET /me`; `bioText`
  * comes from `GET /users/{id}` on the SAME query key the profile page and the
- * MitID banner already use (`["v1", "user", id]`), so the card is a third
+ * BankID banner already use (`["v1", "user", id]`), so the card is a third
  * reader of a cache entry rather than a third request.
  */
 
@@ -79,7 +79,7 @@ export function shouldNudge(gaps: ProfileGap[]): boolean {
 }
 
 /**
- * A NEW KEY FOR THE MERGED CARD (2026-11-30): it asks for MitID now too, in
+ * A NEW KEY FOR THE MERGED CARD (2026-11-30): it asks for BankID now too, in
  * the banner's place, and closing the old profile-only card was no answer to
  * that. Everybody sees it once more, and its ✕ is for good again.
  */
@@ -153,7 +153,7 @@ export function ProfileCompletionNudge() {
     avatarUrl: profile.avatar?.large ?? null,
     bioText: profile.bioText,
   });
-  // MitID is asked here now, not in a banner across the site (2026-11-30).
+  // BankID is asked here now, not in a banner across the site (2026-11-30).
   const verified = !!profile.mitIdVerifiedAt || !!profile.thetaVerifiedAt || !!verification?.isVerified;
   if (!shouldNudge(gaps) && verified) return null;
 
@@ -201,7 +201,7 @@ export function ProfileCompletionNudge() {
 
         {/* The welcome post's two boxes (WelcomePosts): the profile as others
             meet it, with its own "Rediger profil" straight into the profile
-            page's editor, and MitID until the member is verified. */}
+            page's editor, and BankID until the member is verified. */}
         <div className="mt-4 flex flex-col gap-1">
           <ProfileCard profile={profile} />
           {!verified && <MitidAsk />}

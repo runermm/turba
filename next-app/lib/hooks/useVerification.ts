@@ -60,7 +60,7 @@ export function useMyVerification(enabled = true) {
   });
 }
 
-/** Ask for the meeting with Turba: the route for people without MitID. */
+/** Ask for the meeting with Turba: the route for people without BankID. */
 export function useRequestVerificationMeeting() {
   const queryClient = useQueryClient();
   return useMutation({

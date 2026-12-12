@@ -4,7 +4,7 @@ import m from "./i18n/messages/mitidHandoff";
 /**
  * THE MITID RESULT, FROM THE BROWSER BACK TO THE APP (OSO-846, middleware.ts).
  *
- * The app runs MitID in the system's auth session; Idura sends the result to
+ * The app runs BankID in the system's auth session; Idura sends the result to
  * /verificer with a state starting "app.", and the middleware hands it to
  * `theta://verificer`. A server redirect does that in one step, and is kept
  * everywhere but Android: on iOS the auth session catches the scheme itself.
@@ -25,7 +25,7 @@ import m from "./i18n/messages/mitidHandoff";
  *
  * IT JUMPS BY ITSELF ONCE (2026-12-08). The tab stays on this page after the
  * jump, and Chrome loads it again when it brings the tab back, as it does when
- * the member taps MitID once more. Every load jumped again with the old link,
+ * the member taps BankID once more. Every load jumped again with the old link,
  * which ended the new attempt in two seconds with `stateMismatch`, on every
  * tap (THETA-MOBILE-12). The tab's sessionStorage remembers the jump, so a
  * load after the first leaves it to the button.

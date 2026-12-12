@@ -22,7 +22,7 @@ export const VerificationRequestSchema = z
 
 export const CreateVerificationRequestBodySchema = z
   .strictObject({
-    /** Why MitID is not an option, in the person's own words. */
+    /** Why BankID is not an option, in the person's own words. */
     reason: z.string().trim().min(1).max(1000),
     /**
      * The consent, and it must be given: Turba sees the CPR number in the
@@ -186,16 +186,16 @@ export const AdminUserVerificationSchema = z
      */
     nameChangesLeft: z.number().int(),
     /**
-     * The MitID this account holds (or last held) is barred by a staff
-     * suspension or deletion: "Frigiv MitID" is refused for it.
+     * The BankID this account holds (or last held) is barred by a staff
+     * suspension or deletion: "Frigiv BankID" is refused for it.
      */
     mitidBanned: z.boolean(),
     /**
-     * Whether the account holds a MitID identity "Frigiv MitID" would free:
+     * Whether the account holds a BankID identity "Frigiv BankID" would free:
      * bound now, or still named by its binding row.
      */
     mitidReleasable: z.boolean(),
-    /** What support did for the person (an extra name change, a released MitID), newest first, the last 20. */
+    /** What support did for the person (an extra name change, a released BankID), newest first, the last 20. */
     supportLog: z.array(
       z
         .object({
@@ -211,7 +211,7 @@ export const AdminUserVerificationSchema = z
   })
   .meta({ id: "AdminUserVerification" });
 
-/** "Giv et ekstra navneskift" and "Frigiv MitID": why, kept with who did it. Optional. */
+/** "Giv et ekstra navneskift" and "Frigiv BankID": why, kept with who did it. Optional. */
 export const SupportActionBodySchema = z
   .strictObject({
     note: z.string().trim().max(1000).optional(),

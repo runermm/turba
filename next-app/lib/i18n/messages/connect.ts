@@ -21,7 +21,7 @@ export default defineMessages({
     signInHeading: "Log ind med Turba",
     onTheWayTo: "Du er på vej til",
     whySignIn: (app: string) =>
-      `${app} bruger din Theta-konto til at logge dig ind. Log ind her, så sendes du videre til ${app}. Første gang bliver du spurgt, hvad ${app} må se.`,
+      `${app} bruger din Turba-konto til at logge dig ind. Log ind her, så sendes du videre til ${app}. Første gang bliver du spurgt, hvad ${app} må se.`,
   },
   en: {
     title: "Connect app",
@@ -53,7 +53,7 @@ export default defineMessages({
     signInHeading: "Turba atorlugu iserit",
     onTheWayTo: "Uunga ingerlavutit:",
     whySignIn: (app) =>
-      `${app} Theta-mi kontot atorlugu iserteqqissaatit. Maani iserit, taava ${klCase(app, "-mut", "-imut")} ingerlaqqissaatit. Siullermeerluni aperineqassaatit ${app} suut takusinnaanerai.`,
+      `${app} Turba-mi kontot atorlugu iserteqqissaatit. Maani iserit, taava ${klCase(app, "-mut", "-imut")} ingerlaqqissaatit. Siullermeerluni aperineqassaatit ${app} suut takusinnaanerai.`,
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: [

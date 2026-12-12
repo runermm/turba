@@ -1,6 +1,6 @@
 /**
  * THETA IS FOR PEOPLE AGED 18 AND OVER (vilkår for brug). Checked when an
- * identity is proved: the MitID token's `birthdate` claim, or the birthdate in
+ * identity is proved: the BankID token's `birthdate` claim, or the birthdate in
  * a CPR number staff type in for "Verificeret af Turba". The birthdate is
  * used for this comparison and never stored or logged.
  */
@@ -45,7 +45,7 @@ function ageOn(birth: Ymd, now: Date): number {
 }
 
 /**
- * Is the holder of this ISO `YYYY-MM-DD` birthdate (the MitID `birthdate`
+ * Is the holder of this ISO `YYYY-MM-DD` birthdate (the BankID `birthdate`
  * claim) 18 or older on `now`? `null` when it is not such a date: the caller
  * refuses rather than guesses.
  */

@@ -116,7 +116,7 @@ export function RequestBanner({
 
 /**
  * WHO THE STRANGER IS (OSO-1341), in place of the shared-group chips when
- * there are none: MitID or not, "I deler ingen grupper", how long they have had
+ * there are none: BankID or not, "I deler ingen grupper", how long they have had
  * an account, and the event the two have in common when there is one. The
  * server sends `senderContext` only for that case, so its presence is the
  * whole test.
@@ -135,7 +135,7 @@ function SenderFacts({ context }: { context: NonNullable<Conversation["senderCon
             {t.mitIdVerified}
           </span>
         ) : context.thetaVerified ? (
-          // OSO-1577: verified by Turba in a meeting. MitID wins when a sender has both.
+          // OSO-1577: verified by Turba in a meeting. BankID wins when a sender has both.
           <span className="inline-flex items-center rounded-full bg-primary-muted/50 px-1.5 py-0.5 font-medium text-primary-muted-foreground">
             {tg.verifiedByTheta}
           </span>

@@ -111,7 +111,7 @@ export async function tellInviterOfActivation(request: FastifyRequest, userId: n
  *
  * The operations that create or bind an ACCOUNT, as opposed to the sessions
  * and credentials in `sessions.ts`. `POST /me/identity-verification` and its
- * DELETE are here rather than there because MitID binds a real-world identity
+ * DELETE are here rather than there because BankID binds a real-world identity
  * to the account — it is the same question signup answers, asked again with
  * the state's answer attached — while `/me/password` is about a credential.
  *
@@ -680,7 +680,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     },
   });
 
-  /* #11 MitID identity */
+  /* #11 BankID identity */
 
   defineRoute(app, {
     method: "POST",
@@ -688,7 +688,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Bekræft din identitet med MitID.",
+    summary: "Bekræft din identitet med BankID.",
     description:
       "Verifies an RS256 id token against the broker's JWKS " +
       "(src/modules/auth/jwt.ts: `alg` comes from OUR list and never from the " +
@@ -698,14 +698,14 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
       "accounts works without the service ever holding the identifier. " +
       "An identity already bound to SOMEBODY ELSE, or kept for an account " +
       "that deleted itself in the last 30 days, is `409 cprAlreadyBound`: a " +
-      "MitID never moves between accounts (drizzle/0201), only support frees " +
+      "BankID never moves between accounts (drizzle/0201), only support frees " +
       "one. " +
       "re-verifying an identity already bound to YOU succeeds, because a " +
       "phone retrying a request it never saw the answer to must not be told " +
       "it failed. D5 killed the machine-code error body the legacy endpoint " +
       "had (quirk A5) — every endpoint has codes now. With `withName` " +
       "(\"Verificér med navn\"), the same token's `name` comes back as " +
-      "`nameOffer` for `PUT /me/verified-name`, so one MitID does both; " +
+      "`nameOffer` for `PUT /me/verified-name`, so one BankID does both; " +
       "nothing of it is stored here.",
     schema: { body: VerifyIdentityBodySchema },
     response: { data: IdentityVerificationSchema },
@@ -724,7 +724,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     },
   });
 
-  /* #11b MitID in the app — OSO-846, see src/modules/auth/mitid-app-flow.ts */
+  /* #11b BankID in the app — OSO-846, see src/modules/auth/mitid-app-flow.ts */
 
   defineRoute(app, {
     method: "POST",
@@ -732,9 +732,9 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Start MitID-verificering fra appen.",
+    summary: "Start BankID-verificering fra appen.",
     description:
-      "MitID refuses embedded WebViews, so the app opens `authorizeUrl` in " +
+      "BankID refuses embedded WebViews, so the app opens `authorizeUrl` in " +
       "the platform's auth session and hands the returned code and `state` " +
       "to `/app-flow/complete`. The redirect URI is the website's own " +
       "`/verificer`, which passes a callback whose state starts `app.` on " +
@@ -774,7 +774,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     unverified: "allowed",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Afslut MitID-verificering fra appen.",
+    summary: "Afslut BankID-verificering fra appen.",
     description:
       "Exchanges the code at the broker with the verifier derived for THIS " +
       "caller (a code from another member's flow is refused there), then " +
@@ -800,21 +800,21 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     },
   });
 
-  /* #11c "Navn bekræftet" (drizzle/0199): MitID's legal name, picked from */
+  /* #11c "Navn bekræftet" (drizzle/0199): BankID's legal name, picked from */
 
   defineRoute(app, {
     method: "POST",
     url: "/me/verified-name/mitid",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Hent dit navn fra MitID til Bekræftet navn.",
+    summary: "Hent dit navn fra BankID til Bekræftet navn.",
     description:
       "Verifies the id token as `POST /me/identity-verification` does, and " +
       "requires that it is the identity THIS account is verified with. " +
-      "Answers the words of MitID's `name` and a sealed ten-minute token " +
+      "Answers the words of BankID's `name` and a sealed ten-minute token " +
       "carrying it for `PUT /me/verified-name`. Also while the confirmed " +
       "name is on (\"Har du skiftet navn?\"): `sameLegalName` says whether " +
-      "MitID's name is the one it already stands on. Nothing is stored here.",
+      "BankID's name is the one it already stands on. Nothing is stored here.",
     schema: { body: IdentityVerificationBodySchema },
     response: { data: VerifiedNameOfferSchema },
     handler: async (request) => {
@@ -830,7 +830,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     url: "/me/verified-name/app-flow/complete",
     visibility: AUTHENTICATED,
     status: 201,
-    summary: "Hent dit navn fra MitID til Bekræftet navn, fra appen.",
+    summary: "Hent dit navn fra BankID til Bekræftet navn, fra appen.",
     description:
       "The app's variant of `POST /me/verified-name/mitid`: the flow is " +
       "started by `POST /me/identity-verification/app-flow`, and the code " +
@@ -856,7 +856,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
     summary: "Slå Bekræftet navn til, eller vis andre dele af dit navn.",
     description:
       "With `token` (from an offer): turns the confirmed name on, free. " +
-      "While it is on, a `token` whose legal name is NEW (MitID shows " +
+      "While it is on, a `token` whose legal name is NEW (BankID shows " +
       "another name than the one it stands on, `sameLegalName: false`) puts " +
       "that name under it and shows the picked words, also free; a `token` " +
       "with the same legal name is a re-pick. Without `token`: shows other " +
@@ -880,7 +880,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
           if (!claim || claim.userId !== viewer.id) {
             throw new Problem("validationFailed", { message: t(userMessages).verifiedNameExpired, expected: true });
           }
-          // On, and MitID showed the same name: nothing new to put under it.
+          // On, and BankID showed the same name: nothing new to put under it.
           repick = on !== null && !(claim.newLegalName === true && legalNameChanged(on, claim.legalName));
           if (!repick) {
             const words = legalNameWords(claim.legalName);
@@ -983,7 +983,7 @@ export async function registrationRoutes(app: FastifyInstance): Promise<void> {
 }
 
 /**
- * A MitID identity Turba's staff suspended or deleted (`banned_identities`,
+ * A BankID identity Turba's staff suspended or deleted (`banned_identities`,
  * drizzle/0187) binds to no account while the ban lasts. Asked before the
  * holder is, so the refusal is the same whoever holds it, and it says
  * nothing about why.
@@ -998,7 +998,7 @@ async function refuseBannedIdentity(ctx: DataContext, cprHash: string): Promise<
  * A MITID NEVER MOVES BETWEEN ACCOUNTS (drizzle/0201). Bound to another
  * account now, or kept for one that deleted itself (until the nightly purge
  * forgets it, 30 days on): refused, with where to go instead. Only support
- * frees an identity ("Frigiv MitID" on /admin). The trigger on
+ * frees an identity ("Frigiv BankID" on /admin). The trigger on
  * `user_profiles` keeps the same rule for the race this read cannot see.
  */
 async function refuseBoundElsewhere(ctx: DataContext, cprHash: string, userId: number): Promise<void> {
@@ -1014,7 +1014,7 @@ function boundElsewhereProblem(): Problem {
 }
 
 /**
- * Verify a MitID id token and bind its identity to `viewerId`; resolves to
+ * Verify a BankID id token and bind its identity to `viewerId`; resolves to
  * the new `verifiedAt`. Shared by `POST /me/identity-verification` (the
  * website, whose SDK exchanged the code in the browser) and
  * `POST /me/identity-verification/app-flow/complete` (the app, whose code we
@@ -1031,7 +1031,7 @@ async function verifyAndBind(
   const { cprHash, claims } = await verifyMitidToken(request, cfg, idToken, opts.nonce);
   /**
    * "Verificér med navn": the name is read from this same token and sealed
-   * for the pick, so no second MitID. A missing or one-word name does not
+   * for the pick, so no second BankID. A missing or one-word name does not
    * undo the verification; the person is verified, with no offer.
    */
   const legalName = opts.withName ? usableLegalName(request, claims) : null;
@@ -1039,12 +1039,12 @@ async function verifyAndBind(
   return { verifiedAt, nameOffer: legalName === null ? null : await nameOfferFor(request, cfg, viewerId, legalName) };
 }
 
-/** MitID's `name`, normalised, when it has at least two words; otherwise `null` (a missing one reported). */
+/** BankID's `name`, normalised, when it has at least two words; otherwise `null` (a missing one reported). */
 function usableLegalName(request: FastifyRequest, claims: Record<string, unknown>): string | null {
   const legalName = typeof claims.name === "string" ? normaliseLegalName(claims.name) : "";
   if (legalName === "") {
     // Which claims came, never their values: how a missing `name` is debugged.
-    reportError(new Error(`MitID token without a name (claims: ${Object.keys(claims).sort().join(",")})`), {
+    reportError(new Error(`BankID token without a name (claims: ${Object.keys(claims).sort().join(",")})`), {
       requestId: request.id,
       where: "mitid-name",
     });
@@ -1054,7 +1054,7 @@ function usableLegalName(request: FastifyRequest, claims: Record<string, unknown
 }
 
 /**
- * MitID's legal name sealed for the pick, and whether it is the one the
+ * BankID's legal name sealed for the pick, and whether it is the one the
  * confirmed name already stands on (drizzle/0201): a NEW legal name is put
  * under it for free, the same one is a re-pick like any other.
  */
@@ -1074,7 +1074,7 @@ async function nameOfferFor(
 }
 
 /**
- * MitID's legal name for the account verified with this identity, sealed for
+ * BankID's legal name for the account verified with this identity, sealed for
  * the pick. The token is checked as for binding (18+ included); then it must
  * be THIS account's identity, and `name` must have at least two words.
  */
@@ -1097,7 +1097,7 @@ async function verifiedNameOffer(
   const legalName = typeof claims.name === "string" ? normaliseLegalName(claims.name) : "";
   if (legalName === "") {
     // Which claims came, never their values: how a missing `name` is debugged.
-    reportError(new Error(`MitID token without a name (claims: ${Object.keys(claims).sort().join(",")})`), {
+    reportError(new Error(`BankID token without a name (claims: ${Object.keys(claims).sort().join(",")})`), {
       requestId: request.id,
       where: "mitid-name",
     });
@@ -1130,7 +1130,7 @@ async function appFlowIdToken(
   }
   if (freshness === "unrecognised") {
     // We never mint a state like this: an app or contract bug.
-    reportError(new Error("MitID app flow: unrecognised state"), {
+    reportError(new Error("BankID app flow: unrecognised state"), {
       requestId: request.id,
       where: "mitid-app-state",
     });
@@ -1178,7 +1178,7 @@ async function verifyMitidToken(
   const jwks = await fetchJwks(cfg.domain);
   // Idura's keys unreachable is an upstream fault, not the member's token.
   if (!jwks) {
-    reportError(new Error("MitID JWKS could not be fetched"), {
+    reportError(new Error("BankID JWKS could not be fetched"), {
       requestId: request.id,
       where: "mitid-jwks",
     });
@@ -1220,7 +1220,7 @@ async function verifyMitidToken(
    */
   const adult = isAdultByBirthdate(claims.birthdate);
   if (adult === null) {
-    reportError(new Error("MitID token without a usable birthdate"), {
+    reportError(new Error("BankID token without a usable birthdate"), {
       requestId: request.id,
       where: "mitid-birthdate",
     });
@@ -1238,7 +1238,7 @@ async function verifyMitidToken(
 
 async function bindMitid(request: FastifyRequest, viewerId: number, cprHash: string): Promise<string> {
   /**
-   * ONLY THE HMAC IS KEPT (OSO-1577). A token may also carry `uuid`, the MitID
+   * ONLY THE HMAC IS KEPT (OSO-1577). A token may also carry `uuid`, the BankID
    * number in the clear; it was stored beside the hash, read by nothing. The
    * settings page and the announcement mail now promise that the number is not
    * kept, so it is not.
@@ -1265,7 +1265,7 @@ async function bindMitid(request: FastifyRequest, viewerId: number, cprHash: str
       });
     } catch (error) {
       /**
-       * THE RACE THE PRE-CHECK ABOVE CANNOT WIN. Two MitID flows finishing
+       * THE RACE THE PRE-CHECK ABOVE CANNOT WIN. Two BankID flows finishing
        * at the same instant both read "nobody holds it"; the unique index
        * and the binding trigger are what stop the second, and this turns
        * their refusal into the same `409` the pre-check produces instead of

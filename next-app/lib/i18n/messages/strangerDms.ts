@@ -16,8 +16,8 @@ export default defineMessages({
     /** Under a disabled "Send besked", and on "Ny besked" when that is why it cannot be sent. */
     onlySharedGroups: (name: string) => `${name} modtager kun beskeder fra folk i fælles grupper.`,
     // The request card, for a request from somebody you share no group with.
-    mitIdVerified: "MitID-verificeret",
-    notMitIdVerified: "Ikke MitID-verificeret",
+    mitIdVerified: "BankID-verificeret",
+    notMitIdVerified: "Ikke BankID-verificeret",
     noGroupsInCommon: "I deler ingen grupper",
     organizerOf: (title: string) => `Arrangør af ${title}`,
     askedToJoin: (title: string) => `Har anmodet om at deltage i ${title}`,
@@ -29,8 +29,8 @@ export default defineMessages({
     whoCanMessageHelp:
       "A first message from someone you haven't written with before arrives as a request you can accept or decline, without them being told which you chose. Choose “Only people I share a group with”, and people you share no group with can neither start a conversation with you nor find you in search.",
     onlySharedGroups: (name) => `${name} only takes messages from people in a shared group.`,
-    mitIdVerified: "MitID verified",
-    notMitIdVerified: "Not MitID verified",
+    mitIdVerified: "BankID verified",
+    notMitIdVerified: "Not BankID verified",
     noGroupsInCommon: "You share no groups",
     organizerOf: (title) => `Organizer of ${title}`,
     askedToJoin: (title) => `Has asked to join ${title}`,
@@ -41,8 +41,8 @@ export default defineMessages({
     whoCanMessageSharedGroups: "Taamaallaat eqimattami peqatigisakka",
     whoCanMessageHelp: "Inuup siornatigut allaqatigisimanngisavit oqariartuutaa siulleq qinnuteqaatitut takkuttarpoq. Akuerisinnaavat itigartissinnaavalluunniit, nassiussisorlu sumik toqqaasimanerit nalunaarfigineqassanngilaq. „Taamaallaat eqimattami peqatigisakka“ toqqarukku, inuit eqimattamik avitseqatiginngisavit oqaloqatigiinneq ilinnut aallartissinnaanngilaat ujaasinermilu nassaarisinnaanngilaatsit.",
     onlySharedGroups: (name) => `${klCase(name, "-mi", "-imi")} taamaallaat tiguneqartarput eqimattanut ataatsimoorfiusunut ilaasut oqariartuutaat.`,
-    mitIdVerified: "MitID-ikkut uppernarsagaq",
-    notMitIdVerified: "MitID-ikkut uppernarsarneqanngitsoq",
+    mitIdVerified: "BankID-ikkut uppernarsagaq",
+    notMitIdVerified: "BankID-ikkut uppernarsarneqanngitsoq",
     noGroupsInCommon: "Eqimattanik avitseqateqanngilasi",
     organizerOf: (title) => `${klCase(title, "-mik", "-imik")} aaqqissuussisoq`,
     askedToJoin: (title) => `${klCase(title, "-mi", "-imi")} peqataaniarluni qinnuteqarsimavoq`,

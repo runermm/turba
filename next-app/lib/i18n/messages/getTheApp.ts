@@ -10,7 +10,7 @@ export default defineMessages({
     title: "Hent Turba",
     intro:
       "Turba findes som app til iPhone og Android og som web-app på din hjemmeskærm eller computer. Vælg det, der passer til dig.",
-    otherWays: "Hent Theta-appen",
+    otherWays: "Hent Turba-appen",
     appStoreTitle: "Fra App Store",
     appStoreFor: "Til iPhone og iPad. Appen opdaterer sig selv.",
     googlePlayTitle: "Fra Google Play",
@@ -93,7 +93,7 @@ export default defineMessages({
       "Android-imut. Periaaseq oqinnerpaaq, app-ilu imminut nutartertarpoq.",
     apkTitle: "Google Play atornagu",
     apkFor:
-      "Android-oqarasuaatinut Google Play-mik atuisinnaanngitsunut, soorlu /e/OS-imik GrapheneOS-imilluunniit atuisunut. App Theta-mit toqqaannartumik aassavat.",
+      "Android-oqarasuaatinut Google Play-mik atuisinnaanngitsunut, soorlu /e/OS-imik GrapheneOS-imilluunniit atuisunut. App Turba-mit toqqaannartumik aassavat.",
     apkButton: "APK aajuk",
     apkSteps:
       "**APK aajuk** tooruk.\nFili aaneqareerpat ammaruk.\nOqarasuaatip aperippatit browseri app-inik ikkussuisinnaatitaanersoq, **Indstillinger** tooruk, taava **Tillad fra denne kilde** ikiguk.\nUterit, taava **Installer** tooruk.",
@@ -115,7 +115,7 @@ export default defineMessages({
     webAppComputer: "PC",
     webAppComputerSteps:
       "Chrome-mi Edge-imiluunniit: adressimut immersugassap talerpiatungaani ikkussuinermut ikoni tooruk, imaluunniit browserip menuani **Installer Turba** toqqaruk.\nMac-imi Safari-mi: **Arkiv** toqqaruk, taava **Føj til Dock** toqqaruk.",
-    moreWays: "Theta-mik pissarsinissamut periaatsit allat",
+    moreWays: "Turba-mik pissarsinissamut periaatsit allat",
     aboutBody:
       "App Store-mit Google Play-milluunniit app aajuk, Google Play atornagu aajuk, imaluunniit Turba web-app-itut atoruk.",
   },

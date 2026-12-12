@@ -211,7 +211,7 @@ async function requireVerification(ctx: DataContext, groupId: number): Promise<v
  *
  * On 2026-12-11 one signed-in account read 90,504 memberships of 15 large
  * groups through this route, and published an analysis of who is in which
- * group. Names here are real and often MitID-confirmed, and which groups a
+ * group. Names here are real and often BankID-confirmed, and which groups a
  * person is in can say their politics, health or faith. Three limits, for
  * everybody but the group's moderators and admins and platform staff:
  *

@@ -1,6 +1,6 @@
 import { defineMessages } from "../lib/i18n.ts";
 
-/** Sign-in, sign-up, activation, password reset and MitID. */
+/** Sign-in, sign-up, activation, password reset and BankID. */
 export default defineMessages({
   da: {
     accountNotActivated: "Kontoen er ikke aktiveret endnu.",
@@ -25,17 +25,17 @@ export default defineMessages({
     choosePasswordToActivate: "Vælg en adgangskode for at aktivere din konto.",
     choosePassword: "Vælg en adgangskode.",
     activationLinkInvalid: "Aktiveringslinket er ugyldigt eller udløbet.",
-    mitidUnverifiable: "MitID-svaret kunne ikke bekræftes.",
-    mitidNoIdentity: "MitID-svaret indeholder ingen identitet.",
-    identityBanned: "Dette MitID kan ikke bruges på Turba.",
+    mitidUnverifiable: "BankID-svaret kunne ikke bekræftes.",
+    mitidNoIdentity: "BankID-svaret indeholder ingen identitet.",
+    identityBanned: "Dette BankID kan ikke bruges på Turba.",
     mitidUnderage: "Du skal være fyldt 18 år for at blive verificeret på Turba.",
-    mitidNoBirthdate: "MitID-svaret indeholder ingen fødselsdato, så vi kan ikke se, om du er fyldt 18. Prøv igen.",
+    mitidNoBirthdate: "BankID-svaret indeholder ingen fødselsdato, så vi kan ikke se, om du er fyldt 18. Prøv igen.",
     mitidBoundElsewhere:
-      "Dit MitID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. " +
+      "Dit BankID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. " +
       "Har du brug for at flytte det, så skriv til support@turba.no.",
-    mitidNotConfigured: "MitID er ikke sat op på denne installation.",
-    mitidFlowExpired: "MitID-forløbet er udløbet. Prøv igen.",
-    mitidFlowUnrecognised: "MitID-forløbet kunne ikke genkendes. Prøv igen.",
+    mitidNotConfigured: "BankID er ikke sat op på denne installation.",
+    mitidFlowExpired: "BankID-forløbet er udløbet. Prøv igen.",
+    mitidFlowUnrecognised: "BankID-forløbet kunne ikke genkendes. Prøv igen.",
     alreadyVerified: "Du er allerede verificeret.",
     verificationRequestOpen: "Vi har allerede modtaget din anmodning. Du hører fra os på e-mail.",
     verificationReasonHasCpr:
@@ -68,17 +68,17 @@ export default defineMessages({
     choosePasswordToActivate: "Choose a password to activate your account.",
     choosePassword: "Choose a password.",
     activationLinkInvalid: "The activation link is invalid or has expired.",
-    mitidUnverifiable: "The MitID response couldn't be verified.",
-    mitidNoIdentity: "The MitID response contains no identity.",
-    identityBanned: "This MitID cannot be used on Turba.",
+    mitidUnverifiable: "The BankID response couldn't be verified.",
+    mitidNoIdentity: "The BankID response contains no identity.",
+    identityBanned: "This BankID cannot be used on Turba.",
     mitidUnderage: "You must be 18 or older to be verified on Turba.",
-    mitidNoBirthdate: "The MitID response has no date of birth, so we can't tell whether you're 18. Try again.",
+    mitidNoBirthdate: "The BankID response has no date of birth, so we can't tell whether you're 18. Try again.",
     mitidBoundElsewhere:
-      "Your MitID is already linked to another account on Turba. Sign in to that account instead. " +
+      "Your BankID is already linked to another account on Turba. Sign in to that account instead. " +
       "If you need to move it, write to support@turba.no.",
-    mitidNotConfigured: "MitID isn't set up on this installation.",
-    mitidFlowExpired: "The MitID session has expired. Try again.",
-    mitidFlowUnrecognised: "The MitID session wasn't recognised. Try again.",
+    mitidNotConfigured: "BankID isn't set up on this installation.",
+    mitidFlowExpired: "The BankID session has expired. Try again.",
+    mitidFlowUnrecognised: "The BankID session wasn't recognised. Try again.",
     alreadyVerified: "You're already verified.",
     verificationRequestOpen: "We've already received your request. You'll hear from us by email.",
     verificationReasonHasCpr:
@@ -105,17 +105,17 @@ export default defineMessages({
     choosePasswordToActivate: "Kontot aallartinniarlugu isissutissamik toqqaagit.",
     choosePassword: "Isissutissamik toqqaagit.",
     activationLinkInvalid: "Aallartitsinissamut linki atorsinnaanngilaq imaluunniit atorunnaareerpoq.",
-    mitidUnverifiable: "MitID-mit akissut uppernarsarneqarsinnaanngilaq.",
-    mitidNoIdentity: "MitID-mit akissut kinaassusermik imaqanngilaq.",
-    identityBanned: "Dette MitID kan ikke bruges på Turba.",
+    mitidUnverifiable: "BankID-mit akissut uppernarsarneqarsinnaanngilaq.",
+    mitidNoIdentity: "BankID-mit akissut kinaassusermik imaqanngilaq.",
+    identityBanned: "Dette BankID kan ikke bruges på Turba.",
     mitidUnderage: "Du skal være fyldt 18 år for at blive verificeret på Turba.",
-    mitidNoBirthdate: "MitID-svaret indeholder ingen fødselsdato, så vi kan ikke se, om du er fyldt 18. Prøv igen.",
+    mitidNoBirthdate: "BankID-svaret indeholder ingen fødselsdato, så vi kan ikke se, om du er fyldt 18. Prøv igen.",
     mitidBoundElsewhere:
-      "Dit MitID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. " +
+      "Dit BankID er allerede knyttet til en anden konto på Turba. Log ind på den konto i stedet. " +
       "Har du brug for at flytte det, så skriv til support@turba.no.",
-    mitidNotConfigured: "MitID uani aaqqissuunneqarsimanngilaq.",
-    mitidFlowExpired: "MitID-kkut ingerlatsineq atorunnaareerpoq. Misileeqqigit.",
-    mitidFlowUnrecognised: "MitID-kkut ingerlatsineq ilisarineqarsinnaanngilaq. Misileeqqigit.",
+    mitidNotConfigured: "BankID uani aaqqissuunneqarsimanngilaq.",
+    mitidFlowExpired: "BankID-kkut ingerlatsineq atorunnaareerpoq. Misileeqqigit.",
+    mitidFlowUnrecognised: "BankID-kkut ingerlatsineq ilisarineqarsinnaanngilaq. Misileeqqigit.",
     // English until translated: no guessed Greenlandic.
     alreadyVerified: "Uppernarsarneqareerputit.",
     verificationRequestOpen: "Qinnuteqaatit tigoreerparput. E-mailikkut akineqassaatit.",

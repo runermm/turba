@@ -3,7 +3,7 @@ import { sql, type SQL } from "drizzle-orm";
 /**
  * WHO IS VERIFIED (OSO-1577), as SQL, written ONCE.
  *
- * An account is verified when it has `user_profiles.verified_at` (MitID), a
+ * An account is verified when it has `user_profiles.verified_at` (BankID), a
  * live row in `theta_verifications` ("Verificeret af Turba"), or is a bot or
  * an app-store review account (`users.review_account`, drizzle/0112).
  * The session lookup, the `Me` document, the join holds and the announcement's
@@ -34,7 +34,7 @@ export function thetaVerifiedAtOf(userId: SQL): SQL<Date | null> {
 }
 
 /**
- * THE RULE. MitID wins when both exist (it is what the badge then says). A
+ * THE RULE. BankID wins when both exist (it is what the badge then says). A
  * bot and an app-store review account are never asked to verify: neither is
  * a person with a CPR number. Both come out as `"bot"`, which the wire shows
  * as verified with no method, so no badge.

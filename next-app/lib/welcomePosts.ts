@@ -2,7 +2,7 @@
  * WHO IS WELCOMED BY THE TWO WELCOME POSTS (`components/WelcomePosts.tsx`,
  * the app's src/screens/WelcomePosts.tsx): the members who signed up from the
  * day they came (designer's call, 2026-11-30). An older member has met the
- * feed already and keeps the prompts they knew — the MitID banner, "Gør din
+ * feed already and keeps the prompts they knew — the BankID banner, "Gør din
  * profil færdig" and the no-groups card — rather than finding "Kom godt i
  * gang" dated years back. Plain, so the app can share it.
  */

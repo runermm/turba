@@ -24,7 +24,7 @@ import type { Appearance } from "../lib/theme.ts";
 
 /**
  * THE AUTH DOMAIN'S REPOSITORY — accounts, email tokens, invites, profiles,
- * MitID.
+ * BankID.
  *
  * Same three rules as every repository (src/data/README.md): `ctx` first,
  * content reads go through `src/db/visibility.ts`, invisible reads as absent.
@@ -1422,7 +1422,7 @@ export async function countProfilePosts(
   return rows[0] ?? { topics: 0, comments: 0 };
 }
 
-// MitID
+// BankID
 
 /**
  * Which account, if any, this verified identity is already bound to.
@@ -1462,11 +1462,11 @@ export async function findUserIdByCprHash(
  * first, so opening anybody's profile page materialised it. `/api/v1`'s
  * `usersRepo.findUserProfileById` LEFT JOINs and defaults instead — §1.6:
  * "there is no GET with side effects anywhere in the surface" — so profile
- * rows stop being created on read, and a bare UPDATE here would make MitID
+ * rows stop being created on read, and a bare UPDATE here would make BankID
  * verification a no-op for every account that never edited its profile.
  *
  * `ON CONFLICT (user_id)` rather than `ensureProfile()`-then-UPDATE: two tabs
- * finishing the same MitID flow would otherwise race on
+ * finishing the same BankID flow would otherwise race on
  * `user_profiles_user_id_key`.
  */
 /**
@@ -1475,7 +1475,7 @@ export async function findUserIdByCprHash(
  *
  * `POST /me/identity-verification` asks `findUserIdByCprHash` first, so the
  * ordinary case is a clean `409 cprAlreadyBound` with a sentence. That check
- * is an AFFORDANCE, not the invariant: two MitID flows finishing at the same
+ * is an AFFORDANCE, not the invariant: two BankID flows finishing at the same
  * instant both read "nobody holds it" and both write, and only
  * `user_profiles_mitid_cpr_hash_key` stops the second. Without this class the
  * loser of that race gets a 500 — one identity, two accounts, avoided by an
@@ -1519,7 +1519,7 @@ export async function setMitidVerification(
   const verification = {
     verifiedAt: new Date(),
     mitidCprHash: input.cprHash,
-    // The MitID number in the clear is not kept; an older row's is erased when it verifies again.
+    // The BankID number in the clear is not kept; an older row's is erased when it verifies again.
     mitidUuid: null,
   };
   try {

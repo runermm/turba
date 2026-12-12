@@ -30,12 +30,12 @@ export default function VerificeringPage() {
   /**
    * BY ID, which is the only way to address a profile (O-21a). `verified_at`
    * became `mitIdVerifiedAt` — the field says which scheme verified it, since
-   * MitID is not the only thing that could.
+   * BankID is not the only thing that could.
    *
    * ON THE SAME KEY AS EVERY OTHER READ OF THIS DOCUMENT. This was
    * `["v1","profile", id]` while `ProfileClient` and `MitidVerificationBanner`
    * key the IDENTICAL `GET /users/{id}` as `["v1","user", id]` — a second
-   * cache entry that nothing in the tree invalidates. Verifying with MitID
+   * cache entry that nothing in the tree invalidates. Verifying with BankID
    * lands on /profil/<id>?mitid=verified, which drops `["v1","user", id]`;
    * this page then went on serving its own stale copy for the global 60s
    * `staleTime` and told a verified account "Ikke verificeret endnu", having
@@ -53,7 +53,7 @@ export default function VerificeringPage() {
   const verifiedAt = profile?.mitIdVerifiedAt ?? null;
   const isVerified = !!verifiedAt;
   /**
-   * OSO-1577: verified by Turba in a meeting, for somebody without MitID. MitID
+   * OSO-1577: verified by Turba in a meeting, for somebody without BankID. BankID
    * wins when a person has both, so this only shows without it.
    */
   const thetaVerifiedAt = profile?.thetaVerifiedAt ?? null;
@@ -88,14 +88,14 @@ export default function VerificeringPage() {
 
       <div className="bg-surface rounded-2xl border border-border p-6 shadow-sm">
         {isVerified ? (
-          // As Figma's "1a · Slået fra · verificeret med MitID" (PR #203).
+          // As Figma's "1a · Slået fra · verificeret med BankID" (PR #203).
           <div className="space-y-4">
             <p className="flex items-center gap-2 text-base font-semibold text-success-muted-foreground">
               <ShieldCheckIcon />
               {t.confirmedWithMitid}
             </p>
             <p className="text-sm text-muted-foreground">{t.badgeExplained}</p>
-            {/* A MitID never moves between accounts by itself (drizzle/0201); support moves it. */}
+            {/* A BankID never moves between accounts by itself (drizzle/0201); support moves it. */}
             <p className="border-t border-border pt-4 text-sm text-muted-foreground">{t.moveViaSupport}</p>
           </div>
         ) : thetaVerifiedAt ? (
@@ -215,7 +215,7 @@ export default function VerificeringPage() {
         </div>
       )}
 
-      {/* The meeting with Turba, for somebody without MitID: the request, or that it is sent. */}
+      {/* The meeting with Turba, for somebody without BankID: the request, or that it is sent. */}
       {dated && !isLoading && me && !isVerified && !thetaVerifiedAt && (
         <div className="bg-surface rounded-2xl border border-border p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">{tg.meetingHeading}</h3>
@@ -249,7 +249,7 @@ export default function VerificeringPage() {
   );
 }
 
-/** Lucide `shield-check` (ISC): verified, beside "Bekræftet med MitID". */
+/** Lucide `shield-check` (ISC): verified, beside "Bekræftet med BankID". */
 function ShieldCheckIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">

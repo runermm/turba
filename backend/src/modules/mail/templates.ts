@@ -1723,7 +1723,7 @@ export function buildOperatorDigestEmail(args: {
     text.push(`ANMODNINGER OM VERIFICERING (${args.verificationRequests.length})`);
     html += sectionHeading(`Anmodninger om verificering (${args.verificationRequests.length})`);
     for (const item of args.verificationRequests.slice(0, DIGEST_ITEM_LIMIT)) {
-      const intro = `${who(item.requesterName, item.requesterEmail)} har ikke MitID og beder om et videomøde. Begrundelse:`;
+      const intro = `${who(item.requesterName, item.requesterEmail)} har ikke BankID og beder om et videomøde. Begrundelse:`;
       const cut = excerpt(item.reason);
       text.push(`${intro}\n${cut.text}`);
       html += paragraph(intro) + quoteHtml(cut.text);

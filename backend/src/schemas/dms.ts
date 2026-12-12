@@ -387,7 +387,7 @@ export const ConversationSchema = z
      */
     senderContext: z
       .object({
-        /** The sender has verified their identity with MitID. */
+        /** The sender has verified their identity with BankID. */
         mitIdVerified: z.boolean(),
         /** The sender holds "Verificeret af Turba" (OSO-1577). Either counts as verified. */
         thetaVerified: z.boolean(),

@@ -158,7 +158,7 @@ export default defineMessages({
     reportUnsharedGroup: "Inuk taanna eqimattami peqatiginngilat.",
     reportChooseGroup: "Eqimattani ataatsimoorfigisassi arlaat toqqaruk",
     // English until translated: no guessed Greenlandic.
-    reportIllegalNoGroup: "Inatsisinut unioqqutitsinermik nalunaarutiginninneq Theta-mut ingerlavoq, eqimattamuunngitsoq",
+    reportIllegalNoGroup: "Inatsisinut unioqqutitsinermik nalunaarutiginninneq Turba-mut ingerlavoq, eqimattamuunngitsoq",
     reportIllegalOtherNeedsText: "Inatsisinut unioqqutitsineq alla toqqarukku, suna inatsisinut unioqqutitsinersoq naatsumik allaguk",
     reportNoEvidence: "Oqaloqatigiinnermi allannikkut taamaallaat nalunaarutigisinnaavatit",
     oneCursor: "?cursor=, ?before= imaluunniit ?after= ataaseq kisiat atoruk.",

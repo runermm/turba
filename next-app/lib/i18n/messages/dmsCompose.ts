@@ -142,7 +142,7 @@ export default defineMessages({
         offline: "Internettimut attaveqanngilaq",
         theta: "Kukkuneq Thetameersuuvoq ajuusaarutigaarpullu. Kingusinnerusukkut misileeqqikkina.",
         noAccess: "Eqimattamut isersinnaajunnaarputit.",
-        signedOut: "Theta-mit anivutit",
+        signedOut: "Turba-mit anivutit",
       })[why],
     typeMore: "Inernerit amerlavallaartut nassaaraagut. Atermi allannerulaarit, inernerit eqikkaamisinniassavagut.",
 

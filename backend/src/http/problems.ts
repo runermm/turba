@@ -107,7 +107,7 @@ const CATALOGUE = {
    */
   /**
    * OSO-1577: verification is mandatory and the caller is not verified
-   * (MitID, "Verificeret af Turba"). Every write but the declared few answers
+   * (BankID, "Verificeret af Turba"). Every write but the declared few answers
    * this (`defineRoute`'s `unverified`); a client opens its verification
    * sheet on it. NOT `verificationRequired`, which is a GROUP's rule over an
    * external provider.

@@ -303,7 +303,7 @@ function Person({
       )}
       {verification.request && <p className="text-muted-foreground">{t.openRequest}</p>}
       <Support user={user} verification={verification} />
-      {/* "Bekræft navn": only Turba's own grant. A MitID-verified person turns it on themself. */}
+      {/* "Bekræft navn": only Turba's own grant. A BankID-verified person turns it on themself. */}
       {theta && !verification.verifiedName && <ConfirmNameForm user={user} />}
       {theta ? (
         <Button type="button" variant="destructive" disabled={revoke.isPending} onClick={() => setConfirming(true)}>
@@ -459,7 +459,7 @@ function GrantForm({
 
 /**
  * WHAT SUPPORT MAY DO (drizzle/0201): give one more free name change, and
- * free a MitID so it can verify another account (it never moves by itself).
+ * free a BankID so it can verify another account (it never moves by itself).
  * Each is kept with who did it, and an optional why.
  */
 function Support({ user, verification }: { user: { id: number; name: string }; verification: AdminUserVerification }) {

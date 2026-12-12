@@ -480,7 +480,7 @@ const schema = z.object({
   THETA_TRANSCRIPTION_MODEL: z.string().default(TRANSCRIPTION_MODEL),
   THETA_TRANSCRIPTION_VOCAB: z
     .string()
-    .default("Turba, Os & Data, MitID, Admin, Gruppeadmin"),
+    .default("Turba, Os & Data, BankID, Admin, Gruppeadmin"),
 
   /**
    * A group's bot talks to ONE fixed, platform-wide, self-hosted model
@@ -841,20 +841,20 @@ const schema = z.object({
   DATAFORSYNINGEN_TOKEN: z.string().optional(),
   BIFROST_URL: z.string().url().default("https://bifrost.dataforsyningen.dk"),
 
-  // MitID (Criipto/Idura OIDC).
+  // BankID (Criipto/Idura OIDC).
   /**
-   * All three, or MitID verification is unavailable: `POST
+   * All three, or BankID verification is unavailable: `POST
    * /me/identity-verification` answers 422 `integrationNotConfigured` and the
    * boot check warns and reports it (OSO-567 — it used to be a 501 that
-   * nothing logged, and production ran without MitID for five days unnoticed).
+   * nothing logged, and production ran without BankID for five days unnoticed).
    * The plugin read them with `ENV.fetch` at the point of use
    * (`mitid_controller.rb:17,44,45`), so a missing one raised mid-request; a
-   * service that cannot verify MitID should still boot and serve everything
+   * service that cannot verify BankID should still boot and serve everything
    * else.
    */
   IDURA_DOMAIN: z.string().optional(),
   IDURA_CLIENT_ID: z.string().optional(),
-  /** HMAC key over the MitID subject. The CPR itself is never stored. */
+  /** HMAC key over the BankID subject. The CPR itself is never stored. */
   IDURA_CPR_HMAC_SECRET: z.string().optional(),
   /**
    * SAYS THE ABSENCE ABOVE IS DELIBERATE, so this deployment stops paging.
@@ -876,7 +876,7 @@ const schema = z.object({
    * It silences the report, NOT the behaviour: the boot log still warns, and
    * `POST /me/identity-verification` still answers 422
    * `integrationNotConfigured`. Setting it on a deployment that is supposed to
-   * verify MitID buys back exactly the five-day outage it was written for.
+   * verify BankID buys back exactly the five-day outage it was written for.
    */
   MITID_OPTIONAL: booleanish.default(false),
 
@@ -886,7 +886,7 @@ const schema = z.object({
    *   unset     nothing changes.
    *   future    announced: the clients' nudge names the date.
    *   reached   enforced, from 00:00 Danish time that day: an account that is
-   *             not verified (MitID, "Verificeret af Turba", or a bot) is
+   *             not verified (BankID, "Verificeret af Turba", or a bot) is
    *             read-only. See `src/modules/verification/policy.ts`.
    *
    * Clearing it, or moving it forward, is the rollback. Anything that is not
@@ -907,7 +907,7 @@ const schema = z.object({
   THETA_LATEST_APP_ANDROID: z.string().trim().regex(/^(\d+(\.\d+)*)?$/, "a version like 1.0.13").optional(),
   /**
    * HMAC key over a CPR number an admin types into the "Verificeret af Turba"
-   * grant. ITS OWN KEY, not `IDURA_CPR_HMAC_SECRET`: that one hashes the MitID
+   * grant. ITS OWN KEY, not `IDURA_CPR_HMAC_SECRET`: that one hashes the BankID
    * subject, and the two hashes are never compared. Without it a grant with a
    * CPR number answers 422 `integrationNotConfigured`; a note-only grant works.
    */
@@ -984,7 +984,7 @@ export type Config = z.infer<typeof schema> & {
     /** `THETA_APNS_BUNDLE_IDS`, or null when unset (no bundle id is stored). */
     bundleIds: string[] | null;
   } | null;
-  /** The three MitID settings, or null when the feature is not configured. */
+  /** The three BankID settings, or null when the feature is not configured. */
   mitid: { domain: string; clientId: string; cprHmacSecret: string } | null;
   /**
    * `THETA_VERIFICATION_REQUIRED_FROM`: the date as written, and the instant

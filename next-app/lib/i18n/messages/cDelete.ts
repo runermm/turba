@@ -79,7 +79,7 @@ export default defineMessages({
         : "Eqimattat peerneqarnissaat uppernarsarniarlugu qulaani ammassaq toqqaruk.",
     enterPassword: "Isissutissat allaguk.",
     enterCode: "Kodi e-mailimeersoq atorlugu uppernarsaruk.",
-    lastSiteAdmin: "Theta-mi aqutsisuuvutit kingulleq. Siullertut alla aqutsisunngortiguk.",
+    lastSiteAdmin: "Turba-mi aqutsisuuvutit kingulleq. Siullertut alla aqutsisunngortiguk.",
     immediate: "Kontot ingerlaannaq peerneqassaaq. Peqqissimisoqarsinnaanngilaq.",
     postsAndMessages: (posts, messages) =>
       `Allagarsiussatit oqaaseqaatitillu ${posts} oqariartuutitillu ${messages} "slettet"-imik taarserneqassapput. Allat akissutaat uninngassapput.`,

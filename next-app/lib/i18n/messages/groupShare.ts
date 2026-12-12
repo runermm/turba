@@ -27,7 +27,7 @@ export default defineMessages({
      * and is signed with the creator's first name.
      */
     draft: (group: string, url: string, name: string) =>
-      `Hej med jer!\n\nSkal vi ikke få vores data og fællesskaber ud af big techs klør? Jeg har oprettet "${group}" på Turba, det nye danske sociale medie.\n\nTheta er non-profit og bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.\n\nPå Turba kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal. Så kan vi få alle med.\n\nKom med her: ${url}\n\n${name}`.trimEnd(),
+      `Hej med jer!\n\nSkal vi ikke få vores data og fællesskaber ud af big techs klør? Jeg har oprettet "${group}" på Turba, det nye danske sociale medie.\n\nTurba er non-profit og bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.\n\nPå Turba kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal. Så kan vi få alle med.\n\nKom med her: ${url}\n\n${name}`.trimEnd(),
     qr: "Vis QR-kode",
     tipsTitle: "Sådan får du dem med",
     tip1Title: "Del det, hvor I allerede er",
@@ -58,7 +58,7 @@ export default defineMessages({
     makeLink: "Make a link",
     textLabel: "A message to send with it",
     draft: (group, url, name) =>
-      `Hi everyone!\n\nShall we get our data and our communities out of big tech's claws? I've created "${group}" on Turba, the new Danish social network.\n\nTheta is non-profit and built by the cooperative Os & Data. It's hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.\n\nOn Turba we can make groups and events and talk to each other, just like on Facebook, Messenger, WhatsApp or Signal. That way we can bring everyone along.\n\nJoin here: ${url}\n\n${name}`.trimEnd(),
+      `Hi everyone!\n\nShall we get our data and our communities out of big tech's claws? I've created "${group}" on Turba, the new Danish social network.\n\nTurba is non-profit and built by the cooperative Os & Data. It's hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.\n\nOn Turba we can make groups and events and talk to each other, just like on Facebook, Messenger, WhatsApp or Signal. That way we can bring everyone along.\n\nJoin here: ${url}\n\n${name}`.trimEnd(),
     qr: "Show QR code",
     tipsTitle: "How to get them in",
     tip1Title: "Share it where you already are",
@@ -88,7 +88,7 @@ export default defineMessages({
     makeLink: "Linkiliorit",
     textLabel: "Allagaq ilanngullugu nassiussinnaasat",
     draft: (group, url, name) =>
-      `Inuulluaqqusivunga!\n\nPaasissutissavut ataqatigiissutivullu big tech-ip kukiinit peersinnaanngilagut? "${group}" Theta-mi pilersippara, Danmarkimi inunnut attaveqaatit nutaat.\n\nTheta iluanaarniutaanngilaq, suleqatigiiffimmillu Os & Data-mit sanaajuvoq. DTU Computerome-mi toqqorneqarpoq, Danmarkimi aningaasaateqarfinnit aningaasalersorneqarpoq, Danmarkimilu innuttaasut kattuffiinit oqartussaaqataanikkut pigineqarluni.\n\nTheta-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit. Taamaalilluta tamatta peqataasinnaavugut.\n\nUani peqataagit: ${url}\n\n${name}`.trimEnd(),
+      `Inuulluaqqusivunga!\n\nPaasissutissavut ataqatigiissutivullu big tech-ip kukiinit peersinnaanngilagut? "${group}" Turba-mi pilersippara, Danmarkimi inunnut attaveqaatit nutaat.\n\nTurba iluanaarniutaanngilaq, suleqatigiiffimmillu Os & Data-mit sanaajuvoq. DTU Computerome-mi toqqorneqarpoq, Danmarkimi aningaasaateqarfinnit aningaasalersorneqarpoq, Danmarkimilu innuttaasut kattuffiinit oqartussaaqataanikkut pigineqarluni.\n\nTurba-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit. Taamaalilluta tamatta peqataasinnaavugut.\n\nUani peqataagit: ${url}\n\n${name}`.trimEnd(),
     qr: "QR-kodi takuuk",
     tipsTitle: "Qanoq peqataatissinnaavatit",
     tip1Title: "Sumiikkussi siammarteruk",

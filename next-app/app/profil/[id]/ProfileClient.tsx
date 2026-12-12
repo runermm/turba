@@ -263,13 +263,13 @@ export default function ProfileClient({
     }
   }, [toast]);
 
-  // Show toast and invalidate cache after MitID callback
+  // Show toast and invalidate cache after BankID callback
   useEffect(() => {
     if (!mitidParam) return;
     if (mitidParam === "verified") {
       localStorage.removeItem("mitid_banner_dismissed");
       queryClient.invalidateQueries({ queryKey: profileKey });
-      // Reacting to having arrived back from the MitID redirect, alongside a
+      // Reacting to having arrived back from the BankID redirect, alongside a
       // localStorage write and a cache invalidation — a side effect of the
       // navigation, which is what an effect is for.
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -838,7 +838,7 @@ export default function ProfileClient({
             </div>
           )}
 
-          {/* The MitID ask (own, unverified profile only): the feed card's box (WelcomePosts' MitidAsk), one look for one question. */}
+          {/* The BankID ask (own, unverified profile only): the feed card's box (WelcomePosts' MitidAsk), one look for one question. */}
           {isOwn && !editing && !profile.mitIdVerifiedAt && !profile.thetaVerifiedAt && (
             <div className="mt-5">
               <MitidAsk />

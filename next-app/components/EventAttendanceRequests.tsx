@@ -330,7 +330,7 @@ function RequestRow({
 
 /**
  * WHO IS ASKING (OSO-1340): what the requester's profile would tell the
- * organiser — the MitID badge, how long they have been on Turba and the groups
+ * organiser — the BankID badge, how long they have been on Turba and the groups
  * the two share — so a stranger's request is not a bare name.
  */
 function RequesterContext({ request, locale }: { request: AttendanceRequest; locale: ReturnType<typeof useLocale> }) {

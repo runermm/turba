@@ -6,7 +6,7 @@ import type { DataContext } from "./context.ts";
  * THE IDENTITIES OF PEOPLE THETA'S STAFF SUSPENDED OR DELETED (drizzle/0187).
  *
  * `banned_identities` holds hashes only, no user id, so a person shut out
- * cannot come back on a new account with the same MitID or CPR number. The
+ * cannot come back on a new account with the same BankID or CPR number. The
  * hashes never pass through here: the two writers copy them from the person's
  * profile and live grant inside SQL, and the reader answers yes or no.
  */

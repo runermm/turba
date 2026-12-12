@@ -113,7 +113,7 @@ function dropKeys(store: Storage, prefix: string): void {
 /**
  * The forms of someone not signed in (`useSignupDraft`, the login's address):
  * once anyone is signed in, in whatever way (a mailed link in another tab,
- * MitID), they are not kept for the next person at this computer (OSO-1923).
+ * BankID), they are not kept for the next person at this computer (OSO-1923).
  */
 const SIGNED_OUT_SCOPES = ["signup:", "login:"];
 

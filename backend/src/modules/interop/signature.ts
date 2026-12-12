@@ -8,7 +8,7 @@ import { appUrl } from "../mail/templates.ts";
  *   X-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>
  *
  * The format is the dn-demo repo's `docs/contracts.md` §1, and this file is the
- * Theta-side twin of that repo's `packages/interop`. The two are tested against
+ * Turba-side twin of that repo's `packages/interop`. The two are tested against
  * the same vectors (`test/fixtures/interop-vectors.json`), so neither side can
  * drift on its own. The semantics are deliberately identical, including the
  * ORDER of the checks: the MAC first, then the clock — a forged request is

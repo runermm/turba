@@ -114,7 +114,7 @@ export function VerificationWall({ children }: { children?: ReactNode }) {
 }
 
 /**
- * The request for a meeting with Turba, for somebody without MitID, and its
+ * The request for a meeting with Turba, for somebody without BankID, and its
  * "sendt" state once one is open. Shared by the sheet and
  * `/indstillinger/verificering`.
  */
@@ -170,16 +170,16 @@ export function VerificationRequestForm() {
 /**
  * THE VERIFICATION SHEET, ONCE, IN THE ROOT LAYOUT.
  *
- * Why Turba verifies, the MitID button, and "Har du ikke MitID?" for the
+ * Why Turba verifies, the BankID button, and "Har du ikke BankID?" for the
  * meeting. `lib/verificationSheet.ts` says who opens it. It closes when the
- * page changes, which is also what pressing the MitID button does.
+ * page changes, which is also what pressing the BankID button does.
  */
 export function VerificationSheetHost() {
   const view = useSyncExternalStore(subscribeToVerificationSheet, verificationSheetView, () => null);
   const pathname = usePathname();
   useEffect(() => closeVerificationSheet, [pathname]);
   useKeptJoinsSync();
-  // A component of its own, so the "Har du ikke MitID?" step starts over each time the sheet opens.
+  // A component of its own, so the "Har du ikke BankID?" step starts over each time the sheet opens.
   return view ? <Sheet held={view === "held"} /> : null;
 }
 
@@ -207,13 +207,13 @@ function Sheet({ held }: { held: boolean }) {
   const locale = useLocale();
   const ts = useT(settingsVerification);
   const { verification: rule } = useVerificationGate();
-  // Asked for as the sheet opens, so "Har du ikke MitID?" knows about a request already sent.
+  // Asked for as the sheet opens, so "Har du ikke BankID?" knows about a request already sent.
   useMyVerification();
 
   return (
     <Dialog open onClose={closeVerificationSheet} className="max-w-lg">
-      {/* The top carries MitID's mark, its title the content's heading; on
-          "Har du ikke MitID?" the ‹ back, the title stepping down under it
+      {/* The top carries BankID's mark, its title the content's heading; on
+          "Har du ikke BankID?" the ‹ back, the title stepping down under it
           (ui/Dialog, Figma 2026-12-03). */}
       <DialogHeader onClose={closeVerificationSheet} onBack={asking ? () => go(false) : undefined} backLabel={t.back}>
         {asking ? (
@@ -223,8 +223,10 @@ function Sheet({ held }: { held: boolean }) {
         ) : (
           <span
             aria-hidden="true"
-            className="mt-1.5 block h-3 aspect-[606/159] bg-[#0060e6] [mask:url(/mitid-logo.png)_center/contain_no-repeat] forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]"
-          />
+            className="mt-1 block text-sm font-bold tracking-tight text-[#39134c] dark:text-white forced-colors:text-[color:CanvasText]"
+          >
+            BankID{/* i18n-ignore: a name */}
+          </span>
         )}
       </DialogHeader>
       <DialogBody className="space-y-4">
@@ -250,7 +252,7 @@ function Sheet({ held }: { held: boolean }) {
               </p>
             </DialogDescription>
             {/* In the app's WebViews this link never loads: the shell takes `/verificer`
-                over and runs MitID itself, then reloads the page (mobile Shell.tsx, OSO-846). */}
+                over and runs BankID itself, then reloads the page (mobile Shell.tsx, OSO-846). */}
             <MitidChoice compact />
             <div className="flex flex-col">
               <Button variant="ghost" className="w-full" onClick={() => go(true)}>

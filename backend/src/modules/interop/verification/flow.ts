@@ -8,7 +8,7 @@ import { appUrl } from "../../mail/templates.ts";
  * EXTERNAL VERIFICATION — THETA AS AN OIDC CLIENT (contracts §6)
  *
  * A verification provider is an OIDC provider whose ID token says something
- * about a Turba user ("member of X"). The flow is MitID's for the app
+ * about a Turba user ("member of X"). The flow is BankID's for the app
  * (`modules/auth/mitid-app-flow.ts`) made generic: authorization code + PKCE
  * (S256), with the flow's secrets held by the server WITHOUT storing them.
  *
@@ -21,7 +21,7 @@ import { appUrl } from "../../mail/templates.ts";
  * `k` is `purposeKey("verification-flow", kid)` from the master ring, so the
  * state rotates with the ring like every other derived secret.
  *
- * WHY THE STATE IS SIGNED HERE, when MitID's is not: it CARRIES the return
+ * WHY THE STATE IS SIGNED HERE, when BankID's is not: it CARRIES the return
  * path, which the callback redirects to. PKCE alone would authenticate the
  * user and the issued-at (change them and the verifier no longer matches the
  * challenge the provider holds), but a forged return path would be followed

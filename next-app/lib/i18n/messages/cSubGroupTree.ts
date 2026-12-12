@@ -200,9 +200,9 @@ export default defineMessages({
       `${parent ? klCase(parent, "-mi", "-imi") : "Eqimattani pingaarnerni"} ilaasortat, akuerineqareerunik`,
     whoMembersApprovalHelp:
       "Taakku eqimattaq nassaarisinnaavaat ilaasortanngornissamullu qinnuteqarsinnaallutik. Ilaasortat kisimik atuarsinnaavaat.",
-    whoEveryone: "Theta-mi tamarmik",
+    whoEveryone: "Turba-mi tamarmik",
     whoEveryoneHelp: "Kikkut tamarmik eqimattaq Misissuinermi nassaarisinnaavaat, atuarsinnaallugu ilaasortanngorsinnaallutillu.",
-    whoEveryoneApproval: "Theta-mi tamarmik, akuerineqareerunik",
+    whoEveryoneApproval: "Turba-mi tamarmik, akuerineqareerunik",
     whoEveryoneApprovalHelp:
       "Kikkut tamarmik eqimattaq nassaarisinnaavaat ilaasortanngornissamullu qinnuteqarsinnaallutik. Ilaasortat kisimik atuarsinnaavaat.",
     whoInvited: "Qaaqqusaasimasut kisimik",

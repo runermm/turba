@@ -9,7 +9,7 @@ import { welcomedByPosts } from "@/lib/welcomePosts";
 
 /**
  * The signed-in member's profile, and the moment their welcome posts stand at
- * in the feed: their sign-up. ON THE SAME QUERY KEY the MitID banner, the
+ * in the feed: their sign-up. ON THE SAME QUERY KEY the BankID banner, the
  * profile nudge and the profile page read (`["v1", "user", id]`), so this is
  * no extra request.
  *

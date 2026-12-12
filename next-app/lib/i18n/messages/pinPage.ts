@@ -6,7 +6,7 @@ export default defineMessages({
     /** The page's heading, for a screen reader only (OSO-1339). */
     heading: "Vælg placering",
     use: "Brug",
-    onlyInApp: "Nålen kan kun vælges herfra i Theta-appen.",
+    onlyInApp: "Nålen kan kun vælges herfra i Turba-appen.",
   },
   en: {
     heading: "Choose a location",
@@ -17,7 +17,7 @@ export default defineMessages({
     // Unreviewed Greenlandic (OSO-1339): glossary *sumiiffik* (place), *Toqqaruk* (choose).
     heading: "Sumiiffik toqqaruk",
     use: "Atoruk",
-    onlyInApp: "Nalunaarut tassaniit Theta-app-imi kisimi toqqarneqarsinnaavoq.",
+    onlyInApp: "Nalunaarut tassaniit Turba-app-imi kisimi toqqarneqarsinnaavoq.",
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: [

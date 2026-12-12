@@ -5,8 +5,8 @@ export default defineMessages({
   da: {
     title: "Ofte stillede spørgsmål",
     pageTitle: "Ofte stillede spørgsmål",
-    description: "Her har vi samlet de spørgsmål, med deres svar, som vi oftest finder gennem de feedback og emails der lander hos Theta-teamet.",
-    intro: "Her har vi samlet de spørgsmål, med deres svar, som vi oftest finder gennem de feedback og emails der lander hos Theta-teamet.",
+    description: "Her har vi samlet de spørgsmål, med deres svar, som vi oftest finder gennem de feedback og emails der lander hos Turba-teamet.",
+    intro: "Her har vi samlet de spørgsmål, med deres svar, som vi oftest finder gennem de feedback og emails der lander hos Turba-teamet.",
     topics: "Emner",
     questionCount: (n: number) => `${n} spørgsmål`,
     empty: "Der er ingen svar endnu.",

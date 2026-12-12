@@ -19,7 +19,7 @@ import { users } from "./users.ts";
 /**
  * MANDATORY VERIFICATION (OSO-1577, drizzle/0152).
  *
- * An account is VERIFIED when it has `user_profiles.verified_at` (MitID), a
+ * An account is VERIFIED when it has `user_profiles.verified_at` (BankID), a
  * live row in `theta_verifications` ("Verificeret af Turba"), or is a bot.
  * That rule is written once, in `src/db/verified.ts`.
  * From `THETA_VERIFICATION_REQUIRED_FROM` on, an unverified account is
@@ -38,7 +38,7 @@ import { users } from "./users.ts";
  * account, an App Store review account, a member without a Danish CPR).
  *
  * `cpr_hash` is an HMAC of the CPR number under its OWN key
- * (`THETA_VERIFICATION_CPR_HMAC_SECRET`), never the MitID one: the MitID hash
+ * (`THETA_VERIFICATION_CPR_HMAC_SECRET`), never the BankID one: the BankID hash
  * is of the token's subject, so the two could not be compared anyway. The
  * number itself is never stored. One CPR backs one live grant.
  *
@@ -224,7 +224,7 @@ export const verificationAnnouncements = pgTable(
 /**
  * A PERSON THETA'S STAFF SUSPENDED OR DELETED, BY IDENTITY ONLY (drizzle/0187).
  *
- * The hash a MitID verification keeps (`user_profiles.mitid_cpr_hash`, kind
+ * The hash a BankID verification keeps (`user_profiles.mitid_cpr_hash`, kind
  * `mitid`) or a "Verificeret af Turba" grant keeps (`theta_verifications.cpr_hash`,
  * kind `cpr`), so the person cannot come back with a new account. No user id,
  * no name, no email: the row outlives the account on purpose, including a
@@ -321,10 +321,10 @@ export const carriedDmBlocks = pgTable(
 /**
  * WHICH ACCOUNT EACH MITID IDENTITY IS BOUND TO (drizzle/0196, 0201).
  *
- * A MitID never moves between accounts: binding an identity whose row names
+ * A BankID never moves between accounts: binding an identity whose row names
  * another account, or one that deleted itself (`userId` NULL), is refused by
  * the trigger on `user_profiles`, which alone writes this table. Only support
- * frees an identity, by deleting its row ("Frigiv MitID"). The row outlives
+ * frees an identity, by deleting its row ("Frigiv BankID"). The row outlives
  * its account's own deletion and is forgotten by the nightly purge 30 days
  * after `unboundAt`. `movedAt` is the 30-day move wait of 0196, no longer
  * written. RLS admits platform admins alone; the routes ask
@@ -341,7 +341,7 @@ export const mitidBindings = pgTable("mitid_bindings", {
 /**
  * WHAT SUPPORT DID FOR A PERSON on /admin, and why (drizzle/0196, 0201):
  * `kind` 'name' gave an extra name change (before 0201: lifted the name
- * wait), 'mitid_release' freed their MitID for another account, and
+ * wait), 'mitid_release' freed their BankID for another account, and
  * 'mitid_move' (0196 only) lifted the move wait. Who did it, and an
  * optional note. Platform admins only.
  */
@@ -364,10 +364,10 @@ export const cooldownResets = pgTable(
 );
 
 /**
- * "NAVN BEKRÆFTET" (drizzle/0199): the person's legal name, from MitID's
+ * "NAVN BEKRÆFTET" (drizzle/0199): the person's legal name, from BankID's
  * `name` claim or typed by Turba staff from an ID, ONLY WHILE THE CONFIRMED
  * NAME IS ON. Their shown name is words picked from it. Triggers delete the
- * row when its source goes (MitID unbound or moved; Turba grant revoked) and
+ * row when its source goes (BankID unbound or moved; Turba grant revoked) and
  * keep `users.name_verified` in step.
  */
 export const verifiedNames = pgTable(

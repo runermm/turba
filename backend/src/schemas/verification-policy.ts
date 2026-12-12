@@ -21,9 +21,9 @@ export const VerificationPolicySchema = z
 
 export const MeVerificationSchema = z
   .object({
-    /** MitID, or "Verificeret af Turba". */
+    /** BankID, or "Verificeret af Turba". */
     isVerified: z.boolean(),
-    /** Which of the two; MitID when both. `null` when unverified. */
+    /** Which of the two; BankID when both. `null` when unverified. */
     method: z.enum(["mitid", "theta"]).nullable(),
     requiredFrom: requiredFrom(),
     enforced: z.boolean(),

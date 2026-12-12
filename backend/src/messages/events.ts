@@ -140,7 +140,7 @@ export default defineMessages({
       "Fili allakkani taamaallaat taaneqarsimasoq kakkiunneqarneq ajorpoq. " +
       "Immersugassakkut `attachments`-ikkut nassiuguk.",
     externalImage:
-      "Najugaq Theta-p angusinnaanngilaa. Asseq ilannguguk " +
+      "Najugaq Turba-p angusinnaanngilaa. Asseq ilannguguk " +
       "filitut `uploadId`-ia nassiullugu `attachments`-imi.",
     cannotEdit: "Pisussaq una allaffigisinnaanngilat.",
     groupsNotFound: "Eqimattaq ataaseq arlallilluunniit nassaassaanngillat.",
@@ -151,7 +151,7 @@ export default defineMessages({
     groupsRequired: "Eqimattamik minnerpaamik ataatsimik toqqaagit, imaluunniit pisussaq eqimattaqanngitsoq pilersiguk.",
     grouplessShape:
       "Pisussaq eqimattaqanngitsoq linkeqartunut tamanut ammavoq. Matoqqasuusinnaanngilaq, uteqqiattuusinnaanngilaq, eqimattamillu aaqqissuussisoqarsinnaanani nalunaartunullu eqimattaqarsinnaanani.",
-    listedNeedsGroupless: "Pisussaq eqimattaqanngitsoq kisimi Theta-mi takutinneqarsinnaavoq.",
+    listedNeedsGroupless: "Pisussaq eqimattaqanngitsoq kisimi Turba-mi takutinneqarsinnaavoq.",
     cannotRemoveAttendees: "Pisussami uani peqataasut peersinnaanngilatit.",
     cannotRemoveAuthor: "Pisussamik pilersitsisoq peerneqarsinnaanngilaq.",
     removedFromEvent: "Aaqqissuussisut pisussamit peerpaatsit.",

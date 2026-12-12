@@ -4,9 +4,9 @@ import { defineMessages } from "../core";
  * The two badges a verified person can wear, and "Bekræftet navn" in
  * Indstillinger › Verificering:
  *  - "Bekræftet person" (tier 1): a real person stands behind the profile,
- *    verified with MitID or by Turba;
+ *    verified with BankID or by Turba;
  *  - "Navn bekræftet" (tier 2): the shown name is part of the person's legal
- *    name, from MitID or read off an ID by Turba. The small blue check
+ *    name, from BankID or read off an ID by Turba. The small blue check
  *    beside a name, and a pill on the profile and the hover card.
  *
  * THE SAME PROMISES AS THE APP'S: reword one, reword the other.
@@ -15,15 +15,15 @@ export default defineMessages({
   da: {
     // The badges
     verifiedPerson: "Bekræftet person",
-    verifiedWithMitid: "Bekræftet med MitID",
+    verifiedWithMitid: "Bekræftet med BankID",
     verifiedByTheta: "Bekræftet af Turba i et videomøde",
     personPromise: "Turba har tjekket, at der står en rigtig person på 18 år eller mere bag profilen, og at personen kun har én bekræftet konto. Det betyder ikke, at navnet er tjekket, eller at Turba ved, hvem personen er.",
     nameConfirmed: "Navn bekræftet",
     /** After a name, read out as part of it: "Arne Kristensen, navn bekræftet". */
     nameConfirmedSpoken: ", navn bekræftet",
     namePromise:
-      "Navnet er tjekket mod MitID eller legitimation. Det viste navn er en del af personens fulde navn.",
-    nameSourceMitid: "Navnet er bekræftet med MitID.",
+      "Navnet er tjekket mod BankID eller legitimation. Det viste navn er en del af personens fulde navn.",
+    nameSourceMitid: "Navnet er bekræftet med BankID.",
     nameSourceTheta: "Navnet er bekræftet af Turba ud fra legitimation.",
     readMore: "Læs mere",
     aboutVerifiedPerson: "Om Bekræftet person",
@@ -32,7 +32,7 @@ export default defineMessages({
     // Settings: Bekræftet navn
     heading: "Bekræftet navn",
     offIntro:
-      "Med Bekræftet navn står der et lille blåt flueben ved dit navn. Det viser andre, at dit navn er en del af dit rigtige, fulde navn fra MitID.",
+      "Med Bekræftet navn står der et lille blåt flueben ved dit navn. Det viser andre, at dit navn er en del af dit rigtige, fulde navn fra BankID.",
     turnOn: "Vis bekræftet navn",
     thetaOff:
       "Turba kan bekræfte dit navn ud fra din legitimation. Skriv til admin@turba.no, eller spørg ved dit næste møde med Turba.",
@@ -47,7 +47,7 @@ export default defineMessages({
     saving: "Gemmer…",
     cancel: "Annuller",
     onIntro: "Det blå flueben står ved dit navn overalt på Turba.",
-    onHeadingMitid: "Verificeret navn fra MitID",
+    onHeadingMitid: "Verificeret navn fra BankID",
     usedTitle: "Du har brugt dit gratis navneskift",
     usedBody: "Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     legalName: "Fulde navn",
@@ -58,35 +58,35 @@ export default defineMessages({
     turnOffTitle: "Slå Bekræftet navn fra?",
     turnOffBody:
       "Dit navn bliver almindelig tekst igen, som du selv skriver. Det koster ikke dit navneskift.",
-    reverify: "Har du skiftet navn? Bekræft med MitID igen",
-    sameLegalName: "Dit navn i MitID er det samme som før.",
-    newLegalName: "Dit navn i MitID er ændret. Vælg, hvilke dele af det nye navn der skal vises. Det koster ikke dit navneskift.",
+    reverify: "Har du skiftet navn? Bekræft med BankID igen",
+    sameLegalName: "Dit navn i BankID er det samme som før.",
+    newLegalName: "Dit navn i BankID er ændret. Vælg, hvilke dele af det nye navn der skal vises. Det koster ikke dit navneskift.",
     nameChangeOnce: "Du kan skifte navn én gang. Vi sender en mail, så du kan fortryde, hvis det ikke var dig.",
     nameChangeUsed: "Du har brugt dit gratis navneskift. Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     failed: "Det lykkedes ikke. Prøv igen.",
     saved: "Dit viste navn er gemt.",
 
-    // /verificer, when MitID was started for the name
-    fetching: "Henter dit navn fra MitID…",
+    // /verificer, when BankID was started for the name
+    fetching: "Henter dit navn fra BankID…",
     backToSettings: "Tilbage til indstillinger",
 
     // The profile editor, while the name is confirmed
     nameLockedVerified: "Dit navn er bekræftet, så du skifter det under",
     nameLockedVerifiedLink: "Bekræftet navn",
     skip: "Spring over",
-    pickAfterVerify: "Vælg nu, hvilke dele af dit navn fra MitID der skal vises. Du kan også springe over; så gemmer vi ikke dit navn.",
-    noNameOffer: "Du er verificeret, men vi kunne ikke hente dit navn fra MitID. Du kan prøve igen under Indstillinger.",
+    pickAfterVerify: "Vælg nu, hvilke dele af dit navn fra BankID der skal vises. Du kan også springe over; så gemmer vi ikke dit navn.",
+    noNameOffer: "Du er verificeret, men vi kunne ikke hente dit navn fra BankID. Du kan prøve igen under Indstillinger.",
   },
   en: {
     verifiedPerson: "Confirmed person",
-    verifiedWithMitid: "Confirmed with MitID",
+    verifiedWithMitid: "Confirmed with BankID",
     verifiedByTheta: "Confirmed by Turba in a video meeting",
     personPromise: "Turba has checked that a real person aged 18 or over is behind this profile, and that they have only one confirmed account. It doesn't mean the name has been checked, or that Turba knows who the person is.",
     nameConfirmed: "Name confirmed",
     nameConfirmedSpoken: ", name confirmed",
     namePromise:
-      "The name has been checked against MitID or an ID. The name shown is part of the person's full legal name.",
-    nameSourceMitid: "The name was confirmed with MitID.",
+      "The name has been checked against BankID or an ID. The name shown is part of the person's full legal name.",
+    nameSourceMitid: "The name was confirmed with BankID.",
     nameSourceTheta: "The name was confirmed by Turba from an ID.",
     readMore: "Read more",
     aboutVerifiedPerson: "About Confirmed person",
@@ -94,7 +94,7 @@ export default defineMessages({
 
     heading: "Confirmed name",
     offIntro:
-      "With a confirmed name, a small blue check appears by your name. It shows others that your name is part of your real, full name from MitID.",
+      "With a confirmed name, a small blue check appears by your name. It shows others that your name is part of your real, full name from BankID.",
     turnOn: "Show confirmed name",
     thetaOff:
       "Turba can confirm your name from your ID. Write to admin@turba.no, or ask at your next meeting with Turba.",
@@ -109,7 +109,7 @@ export default defineMessages({
     saving: "Saving…",
     cancel: "Cancel",
     onIntro: "The blue check appears by your name everywhere on Turba.",
-    onHeadingMitid: "Confirmed name from MitID",
+    onHeadingMitid: "Confirmed name from BankID",
     usedTitle: "You have used your free name change",
     usedBody: "Write to support@turba.no if you need to change your name again.",
     legalName: "Full name",
@@ -120,34 +120,34 @@ export default defineMessages({
     turnOffTitle: "Turn off confirmed name?",
     turnOffBody:
       "Your name becomes ordinary text again, which you write yourself. It doesn't use your name change.",
-    reverify: "Changed your name? Confirm with MitID again",
-    sameLegalName: "Your name in MitID is the same as before.",
-    newLegalName: "Your name in MitID has changed. Choose which parts of the new name to show. It doesn't use your name change.",
+    reverify: "Changed your name? Confirm with BankID again",
+    sameLegalName: "Your name in BankID is the same as before.",
+    newLegalName: "Your name in BankID has changed. Choose which parts of the new name to show. It doesn't use your name change.",
     nameChangeOnce: "You can change your name once. We'll send you an email so you can undo it if it wasn't you.",
     nameChangeUsed: "You have used your free name change. Write to support@turba.no if you need to change your name again.",
     failed: "That didn't work. Please try again.",
     saved: "Your shown name is saved.",
 
-    fetching: "Getting your name from MitID…",
+    fetching: "Getting your name from BankID…",
     backToSettings: "Back to settings",
 
     nameLockedVerified: "Your name is confirmed, so you change it under",
     nameLockedVerifiedLink: "Confirmed name",
     skip: "Skip",
-    pickAfterVerify: "Now choose which parts of your name from MitID to show. You can also skip; then we don't keep your name.",
-    noNameOffer: "You're verified, but we couldn't get your name from MitID. You can try again under Settings.",
+    pickAfterVerify: "Now choose which parts of your name from BankID to show. You can also skip; then we don't keep your name.",
+    noNameOffer: "You're verified, but we couldn't get your name from BankID. You can try again under Settings.",
   },
   kl: {
     verifiedPerson: "Bekræftet person",
-    verifiedWithMitid: "Bekræftet med MitID",
+    verifiedWithMitid: "Bekræftet med BankID",
     verifiedByTheta: "Bekræftet af Turba i et videomøde",
     personPromise: "Turba har tjekket, at der står en rigtig person på 18 år eller mere bag profilen, og at personen kun har én bekræftet konto. Det betyder ikke, at navnet er tjekket, eller at Turba ved, hvem personen er.",
     nameConfirmed: "Navn bekræftet",
     /** After a name, read out as part of it: "Arne Kristensen, navn bekræftet". */
     nameConfirmedSpoken: ", navn bekræftet",
     namePromise:
-      "Navnet er tjekket mod MitID eller legitimation. Det viste navn er en del af personens fulde navn.",
-    nameSourceMitid: "Navnet er bekræftet med MitID.",
+      "Navnet er tjekket mod BankID eller legitimation. Det viste navn er en del af personens fulde navn.",
+    nameSourceMitid: "Navnet er bekræftet med BankID.",
     nameSourceTheta: "Navnet er bekræftet af Turba ud fra legitimation.",
     readMore: "Læs mere",
     aboutVerifiedPerson: "Om Bekræftet person",
@@ -155,7 +155,7 @@ export default defineMessages({
 
     heading: "Bekræftet navn",
     offIntro:
-      "Med Bekræftet navn står der et lille blåt flueben ved dit navn. Det viser andre, at dit navn er en del af dit rigtige, fulde navn fra MitID.",
+      "Med Bekræftet navn står der et lille blåt flueben ved dit navn. Det viser andre, at dit navn er en del af dit rigtige, fulde navn fra BankID.",
     turnOn: "Vis bekræftet navn",
     thetaOff:
       "Turba kan bekræfte dit navn ud fra din legitimation. Skriv til admin@turba.no, eller spørg ved dit næste møde med Turba.",
@@ -170,7 +170,7 @@ export default defineMessages({
     saving: "Gemmer…",
     cancel: "Annuller",
     onIntro: "Det blå flueben står ved dit navn overalt på Turba.",
-    onHeadingMitid: "Verificeret navn fra MitID",
+    onHeadingMitid: "Verificeret navn fra BankID",
     usedTitle: "Du har brugt dit gratis navneskift",
     usedBody: "Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     legalName: "Fulde navn",
@@ -181,22 +181,22 @@ export default defineMessages({
     turnOffTitle: "Slå Bekræftet navn fra?",
     turnOffBody:
       "Dit navn bliver almindelig tekst igen, som du selv skriver. Det koster ikke dit navneskift.",
-    reverify: "Har du skiftet navn? Bekræft med MitID igen",
-    sameLegalName: "Dit navn i MitID er det samme som før.",
-    newLegalName: "Dit navn i MitID er ændret. Vælg, hvilke dele af det nye navn der skal vises. Det koster ikke dit navneskift.",
+    reverify: "Har du skiftet navn? Bekræft med BankID igen",
+    sameLegalName: "Dit navn i BankID er det samme som før.",
+    newLegalName: "Dit navn i BankID er ændret. Vælg, hvilke dele af det nye navn der skal vises. Det koster ikke dit navneskift.",
     nameChangeOnce: "Du kan skifte navn én gang. Vi sender en mail, så du kan fortryde, hvis det ikke var dig.",
     nameChangeUsed: "Du har brugt dit gratis navneskift. Skriv til support@turba.no, hvis du har brug for at skifte navn igen.",
     failed: "Det lykkedes ikke. Prøv igen.",
     saved: "Dit viste navn er gemt.",
 
-    fetching: "Henter dit navn fra MitID…",
+    fetching: "Henter dit navn fra BankID…",
     backToSettings: "Tilbage til indstillinger",
 
     nameLockedVerified: "Dit navn er bekræftet, så du skifter det under",
     nameLockedVerifiedLink: "Bekræftet navn",
     skip: "Spring over",
-    pickAfterVerify: "Vælg nu, hvilke dele af dit navn fra MitID der skal vises. Du kan også springe over; så gemmer vi ikke dit navn.",
-    noNameOffer: "Du er verificeret, men vi kunne ikke hente dit navn fra MitID. Du kan prøve igen under Indstillinger.",
+    pickAfterVerify: "Vælg nu, hvilke dele af dit navn fra BankID der skal vises. Du kan også springe over; så gemmer vi ikke dit navn.",
+    noNameOffer: "Du er verificeret, men vi kunne ikke hente dit navn fra BankID. Du kan prøve igen under Indstillinger.",
   },
   klPending: [
     "onHeadingMitid", "usedTitle", "usedBody",

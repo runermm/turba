@@ -56,7 +56,7 @@ export function pickOf(words: string[], name: { firstName: string | null; lastNa
 }
 
 /**
- * Is `legalName` (from MitID) another name than the one the confirmed name
+ * Is `legalName` (from BankID) another name than the one the confirmed name
  * stands on? Compared after the same normalisation `legalNameWords` uses, so
  * spacing is not a new name. `false` when it is off: there is nothing to
  * differ from, and turning it on is free anyway.

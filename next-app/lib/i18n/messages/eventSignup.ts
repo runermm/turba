@@ -11,8 +11,8 @@ export default defineMessages({
     // The form
     formHeading: "Tilmeld dig",
     formIntro:
-      "Du behøver ikke at have en bruger på Turba i forvejen. Når du har bekræftet din email er du både tilmeldt begivenheden og du har fået oprettet en Theta-bruger.",
-    haveThetaUser: "Har du allerede en Theta-bruger?",
+      "Du behøver ikke at have en bruger på Turba i forvejen. Når du har bekræftet din email er du både tilmeldt begivenheden og du har fået oprettet en Turba-bruger.",
+    haveThetaUser: "Har du allerede en Turba-bruger?",
     submit: "Tilmeld",
     full: "Begivenheden er fuld",
     emailSent: (email: string) =>
@@ -116,8 +116,8 @@ export default defineMessages({
   kl: {
     formHeading: "Nalunaarit",
     formIntro:
-      "Theta-mi kontoqareertariaqanngilatit. E-mailit uppernarsarukku pisussamut nalunaarsimassaatit Theta-milu kontoqalissallutit.",
-    haveThetaUser: "Theta-mi kontoqareerpit?",
+      "Turba-mi kontoqareertariaqanngilatit. E-mailit uppernarsarukku pisussamut nalunaarsimassaatit Turba-milu kontoqalissallutit.",
+    haveThetaUser: "Turba-mi kontoqareerpit?",
     submit: "Nalunaarit",
     full: "Pisussami inissat tamarmik atorneqareerput",
     emailSent: (email) =>
@@ -130,7 +130,7 @@ export default defineMessages({
     rateLimited: "Maangaanniit nalunaarnerit amerlavallaarput. Kingusinnerusukkut misileeqqigit.",
 
     confirmTitle: "Nalunaarnerit uppernarsaruk",
-    confirmIntro: "Nalunaarnerit uppernarsarniarlugu attataasaq tooruk. Taava aamma Theta-mut isissaatit.",
+    confirmIntro: "Nalunaarnerit uppernarsarniarlugu attataasaq tooruk. Taava aamma Turba-mut isissaatit.",
     confirm: "Nalunaarneq uppernarsaruk",
     confirming: "Uppernarsarneqarpoq…",
     linkGone: "Linki atorunnaarpoq imaluunniit atorneqareerpoq. Pisussap quppernerani nalunaaqqissinnaavutit.",
@@ -139,11 +139,11 @@ export default defineMessages({
     toEvent: "Pisussamukarit",
     toFeed: "Saqqaanukarit",
 
-    signedUpWelcome: "Nalunaarsimavutit. Theta-mut tikilluarit!",
+    signedUpWelcome: "Nalunaarsimavutit. Turba-mut tikilluarit!",
     signedUp: "Nalunaarsimavutit",
     becameFull: "Pisussami inissat tamakkerput, taamaattumik soqutiginnittutut nalunaarsorneqarputit",
     closedNotice: "Nalunaartussanut matuvoq, taamaammat allatsissinnaanngilatit.",
-    welcome: "Theta-mut tikilluarit.",
+    welcome: "Turba-mut tikilluarit.",
     getStarted: "Aallartigit",
     dismiss: "Matujuk",
 
@@ -152,13 +152,13 @@ export default defineMessages({
     youAreInterested: "Soqutiginnittutut nalunaarsorneqarputit",
     signUpInterested: "Soqutiginnittutut nalunaarsoringa",
     signingUpAs: "Ateq una atorlugu nalunaarniarputit:",
-    seeEvent: "Pisussaq Theta-mi takuuk",
+    seeEvent: "Pisussaq Turba-mi takuuk",
     notFound: "Pisussaq peqanngilaq, imaluunniit tamanut ammasuunngilaq.",
     poweredBy: "Nalunaarneq Turba aqqutigalugu pivoq, tassani peqatigiiffiit peqatigiinnerillu naapittarput.",
     browserCannot:
       "Qupperneq takussaanngila? Taava browserippit takutissinnaasimanngilaa. Browseri allat nutaanerluunniit atorlugu linki ammaruk imaluunniit oqarasuaatit atorlugu.",
     pageHeading: "Nalunaarfissaq",
-    pageHint: "Qupperneq pisussamik nalunaarnermillu taamaallaat imalik, Theta-miinngitsunut siammarniarlugu.",
+    pageHint: "Qupperneq pisussamik nalunaarnermillu taamaallaat imalik, Turba-miinngitsunut siammarniarlugu.",
     sharePage: "Nalunaarfissaq siammarteruk",
     openPage: "Ammaruk",
   },

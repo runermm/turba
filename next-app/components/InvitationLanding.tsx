@@ -148,7 +148,7 @@ export function InvitationChatHero({
  * "Gruppen kræver du er verificeret": shown to a signed-in reader who is not
  * verified while verification is required (OSO-1577). Accepting still works —
  * the join is kept until they are verified — this says so before they press.
- * The MitID chip goes to `/verificer` and back here.
+ * The BankID chip goes to `/verificer` and back here.
  */
 export function InvitationMitidAsk({ title }: { /** In place of "Gruppen kræver …": a chat's page says "Samtalen". */ title?: string }) {
   const t = useT(m);
@@ -159,7 +159,7 @@ export function InvitationMitidAsk({ title }: { /** In place of "Gruppen kræver
         <p className="text-sm font-normal text-muted-foreground">{t.mitidRequiredBody}</p>
       </div>
       {/* Opens the choice, "med navn" or "uden navn" (the verification sheet,
-          which comes back here), rather than starting MitID without it. */}
+          which comes back here), rather than starting BankID without it. */}
       <button
         type="button"
         onClick={() => openVerificationSheet()}

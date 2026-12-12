@@ -13,7 +13,7 @@ import m from "@/lib/i18n/messages/cGroupNotifications";
 type MessageKey = Extract<keyof (typeof m)["da"], `toggle${string}`>;
 
 /**
- * "Hvornår vil du have Theta-notifikationer?" — one body, two surfaces.
+ * "Hvornår vil du have Turba-notifikationer?" — one body, two surfaces.
  *
  * The bell in the group header and the "Gruppespecifik indstilling" dialog on
  * /indstillinger/notifikationer ask the same question and write the same row,

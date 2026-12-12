@@ -3,7 +3,7 @@ import { defineMessages } from "../core";
 /** `GroupNotificationBell` and `GroupNotificationSettings`. */
 export default defineMessages({
   da: {
-    whenQuestion: "Hvornår vil du have Theta-notifikationer?",
+    whenQuestion: "Hvornår vil du have Turba-notifikationer?",
     togglePostsLabel: "Ved alle nye opslag",
     togglePostsHint: "Når nogen skriver et nyt opslag",
     toggleCommentsLabel: "Ved alle nye kommentarer",
@@ -51,7 +51,7 @@ export default defineMessages({
     loadingSettings: "Loading settings …",
   },
   kl: {
-    whenQuestion: "Qaqugukkut Theta-mit nalunaarfigineqarusuppit?",
+    whenQuestion: "Qaqugukkut Turba-mit nalunaarfigineqarusuppit?",
     togglePostsLabel: "Allagarsiussat nutaat tamaasa",
     togglePostsHint: "Allagarsiussamik nutaamik allattoqaraangat",
     toggleCommentsLabel: "Oqaaseqaatini nutaani tamani",

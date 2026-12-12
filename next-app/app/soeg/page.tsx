@@ -156,7 +156,7 @@ function SearchPageContent() {
 
   /**
    * THE PAGE DOES NOT SCROLL — THE RESULTS DO. It is exactly the screen you
-   * see under the header and the MitID banner (`h-below-header`), the field
+   * see under the header and the BankID banner (`h-below-header`), the field
    * stays at its top, and only the list scrolls, inside its card with the
    * site's own scrollbar.
    * Scrolling the whole page took the field away with it and, on a phone,

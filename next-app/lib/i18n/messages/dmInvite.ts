@@ -41,7 +41,7 @@ export default defineMessages({
 
     // Ny besked with nobody picked
     newGroupTitle: "Vil du skrive med nogen der ikke er på Turba endnu?",
-    newGroupBody: "Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.",
+    newGroupBody: "Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Turba-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.",
     newGroupName: "Samtalens navn (valgfrit)",
     linkStartsNewChat: (name: string) =>
       `Et link starter en ny gruppesamtale med dig og ${name}. Din samtale med ${name} forbliver privat.`,
@@ -62,7 +62,7 @@ export default defineMessages({
     fullBody: "Du kan ikke komme med lige nu. Skriv til den, der inviterede dig.",
     mitidRequiredTitle: "Samtalen kræver, at du er verificeret",
     heldTitle: "Din plads i samtalen er gemt",
-    heldBody: "Du kommer med i samtalen, så snart du er verificeret med MitID.",
+    heldBody: "Du kommer med i samtalen, så snart du er verificeret med BankID.",
     ogDescription: "Følg linket for at komme med i samtalen på Turba.",
 
     // Verification: a seat kept until then, and where it led
@@ -121,7 +121,7 @@ export default defineMessages({
     fullBody: "You can't join right now. Write to the person who invited you.",
     mitidRequiredTitle: "The conversation requires you to be verified",
     heldTitle: "Your place in the conversation is saved",
-    heldBody: "You join the conversation as soon as you're verified with MitID.",
+    heldBody: "You join the conversation as soon as you're verified with BankID.",
     ogDescription: "Follow the link to join the conversation on Turba.",
 
     heldConversationsIntro: "You join these conversations as soon as you're verified:",
@@ -135,8 +135,8 @@ export default defineMessages({
   // Every line is an unreviewed draft (OSO-1713): see `klPending`.
   kl: {
     shareLink: "Linki siammaruk",
-    shareLinkIntro: "Linkimik pigisaqartut tamarmik oqaloqatigiinnermut peqataalersinnaapput allassimasullu atuarsinnaallugit. Aamma suli Theta-mik atuisuunngitsut.",
-    addPeopleOnTheta: "Theta-mi inunnik ilanngussigit",
+    shareLinkIntro: "Linkimik pigisaqartut tamarmik oqaloqatigiinnermut peqataalersinnaapput allassimasullu atuarsinnaallugit. Aamma suli Turba-mik atuisuunngitsut.",
+    addPeopleOnTheta: "Turba-mi inunnik ilanngussigit",
     linkLabel: "Oqaloqatigiinnermut linki",
     joinCount: (n) => (n === 1 ? "Inuk 1 linki atorlugu peqataalerpoq." : `Inuit ${n} linki atorlugu peqataalerput.`),
     newLink: "Qaaqqusissummut linki taarseruk",
@@ -160,8 +160,8 @@ export default defineMessages({
     removing: "Peerneqarpoq…",
     removeFailed: "Inuk peerneqarsinnaanngilaq. Misileeqqigit.",
 
-    newGroupTitle: "Inuit suli Theta-miinngitsut allaffigerusuppigit?",
-    newGroupBody: "Oqaloqatigiinneq aallartiguk, linkilu QR-kodiluunniit atorlugu qaaqqukkit. Theta-mi kontoqareerpata taanna atorlugu peqataaginnassapput. Piumaguit oqaloqatigiinneq atsersinnaavat.",
+    newGroupTitle: "Inuit suli Turba-miinngitsut allaffigerusuppigit?",
+    newGroupBody: "Oqaloqatigiinneq aallartiguk, linkilu QR-kodiluunniit atorlugu qaaqqukkit. Turba-mi kontoqareerpata taanna atorlugu peqataaginnassapput. Piumaguit oqaloqatigiinneq atsersinnaavat.",
     newGroupName: "Oqaloqatigiinnerup aqqa (piumagaanni)",
     linkStartsNewChat: (name) =>
       `Linkip eqimattami oqaloqatigiinneq nutaaq aallartissavaa, illit aamma ${name} peqataaffigisassarsi. Illit aamma ${name} marluullusi oqaloqatigiinnersi matoqqaannassaaq.`,
@@ -181,8 +181,8 @@ export default defineMessages({
     fullBody: "Maanna peqataasinnaanngilatit. Qaaqqusisut allaffigiuk.",
     mitidRequiredTitle: "Oqaloqatigiinnerup uppernarsarneqarsimanissat piumasaraa",
     heldTitle: "Oqaloqatigiinnermi inissat toqqorneqarpoq",
-    heldBody: "MitID atorlugu uppernarsarneqariaruit oqaloqatigiinnermut peqataalissaatit.",
-    ogDescription: "Theta-mi oqaloqatigiinnermut peqataarusukkuit linki maliguk.",
+    heldBody: "BankID atorlugu uppernarsarneqariaruit oqaloqatigiinnermut peqataalissaatit.",
+    ogDescription: "Turba-mi oqaloqatigiinnermut peqataarusukkuit linki maliguk.",
 
     heldConversationsIntro: "Uppernarsarneqariaruit oqaloqatigiinnernut makkununnga peqataalissaatit:",
     joinedConversations: "Maanna uani peqataavutit:",

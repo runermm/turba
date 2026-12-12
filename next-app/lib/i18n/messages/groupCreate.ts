@@ -809,8 +809,8 @@ export default defineMessages({
     inviteCopy: "Kopeeruk",
     inviteCopied: "Kopeerneqarpoq",
     inviteCopyFailed: "Linki assilineqarsinnaanngilaq.",
-    inviteMembersTitle: "Theta-mi ilisarisimasatit qaaqqukkit",
-    inviteMembersText: "[Tassunga tooruk] Theta-mi atuisunut imaluunniit e-mailimut eqimattannut qaaqqusissutinik nassiussinissamut.",
+    inviteMembersTitle: "Turba-mi ilisarisimasatit qaaqqukkit",
+    inviteMembersText: "[Tassunga tooruk] Turba-mi atuisunut imaluunniit e-mailimut eqimattannut qaaqqusissutinik nassiussinissamut.",
     inviteFirstPostTitle: "Allagarsiussamik siullermik allagit",
     inviteFirstPostText: "Tikilluaqqusigit eqimattarlu sumut atugassaanersoq oqaluttuarisigit. Taava ilaasortat siullit tikikkunik takusassaqassaaq. [Eqimattap allaaserisaanut ingerlagit.]",
 

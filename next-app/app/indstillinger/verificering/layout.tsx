@@ -12,7 +12,7 @@ const t = m.da;
  *
  * `page.tsx` here is `"use client"`, and a client component cannot export
  * `metadata`. This route is the one from the report: somebody pasted
- * `/indstillinger/verificering` into a group post to tell members MitID was
+ * `/indstillinger/verificering` into a group post to tell members BankID was
  * back up, and the card read "Turba · Find dit fællesskab".
  *
  * IT DESCRIBES THE PAGE, NOT THE VIEWER. Nothing here depends on who is

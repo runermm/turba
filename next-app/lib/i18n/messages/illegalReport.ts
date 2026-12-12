@@ -95,7 +95,7 @@ export default defineMessages({
     routeRulesHint: "Eqimattap aqutsisuinut ingerlavoq.",
     routeRulesHintDm: "Eqimattami avitseqatigisartakkassinni aqutsisunut ingerlavoq.",
     routeIllegal: "Imarisap inatsisinik unioqqutitsinertaa",
-    routeIllegalHint: "Theta-mut ingerlavoq. Eqimattap aqutsisui ilisimatinneqassanngillat.",
+    routeIllegalHint: "Turba-mut ingerlavoq. Eqimattap aqutsisui ilisimatinneqassanngillat.",
     categoryLegend: "Imarisami inatsisinik unioqqutitsineq sumut tunngasoq?",
     category: (category: IllegalContentCategory) =>
       ({
@@ -109,8 +109,8 @@ export default defineMessages({
     more: "Annertunerusumik oqaluttuarit (piumagaanni)",
     moreRequired: "Suna inerteqqutaanersoq pillugu naatsumik allagit",
     thanks: "Nalunaarutiginninninnut qujanaq",
-    receipt: "Theta-p sulisuisa misissussavaat. Eqimattap aqutsisui ilisimatinneqassanngillat.",
-    already: "Una Theta-mut nalunaarutigereerpat. Sulisut misissorpaat.",
+    receipt: "Turba-p sulisuisa misissussavaat. Eqimattap aqutsisui ilisimatinneqassanngillat.",
+    already: "Una Turba-mut nalunaarutigereerpat. Sulisut misissorpaat.",
     failed: "Nalunaarutiginninneq nassiunneqanngilaq. Misileeqqigit.",
     onlyIllegal: "Imarisap inatsisinik unioqqutitsisuunera pillugu nalunaarutiginninneq Thetamut ingerlassaaq. Eqimattap aqutsisui ilisimatinneqassanngillat.",
     dmReportedAdmins: "Inuttaa eqimattami aqutsisunut nalunaarutigereerpat. Imarisanik inatsisinik unioqqutitsisunik Thetamut suli nalunaarutiginnissinnaavutit.",

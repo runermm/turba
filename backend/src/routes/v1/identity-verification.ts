@@ -57,7 +57,7 @@ import { defaultPick, legalNameWords } from "../../modules/users/legal-name.ts";
  *
  * THE ADMIN ROUTES ARE OPEN TO AN UNVERIFIED ADMIN (`unverified: "allowed"`),
  * the one place staff are excepted from the write gate: somebody has to be
- * able to grant the first verification on a deployment that has no MitID
+ * able to grant the first verification on a deployment that has no BankID
  * (stage), and an admin who may verify anybody gains nothing by being allowed
  * to verify themselves.
  */
@@ -218,7 +218,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     status: 201,
     summary: "Bed om et videomøde for at blive verificeret af Turba.",
     description:
-      "OSO-1577: for somebody without MitID. `reason` says why; `consent` " +
+      "OSO-1577: for somebody without BankID. `reason` says why; `consent` " +
       "must be `true` (Turba sees the CPR number in the meeting and stores " +
       "only a one-way code of it) and its time is recorded. The operator is " +
       "told in the weekday morning mail and arranges the meeting by e-mail. One open request per " +
@@ -354,7 +354,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
       "Site admins only (OSO-1577). Every open request, oldest first, with " +
       "who asks, their address (the meeting is arranged by e-mail) and their " +
       "reason. A request closes when the person is granted, verifies with " +
-      "MitID, or the request is dismissed.",
+      "BankID, or the request is dismissed.",
     response: { data: z.array(AdminVerificationRequestSchema) },
     handler: async (request) => {
       requireAdmin(request);
@@ -555,15 +555,15 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     visibility: STAFF,
     tier: "internal",
     status: 201,
-    summary: "Frigiv en brugers MitID, så det kan bruges på en anden konto.",
+    summary: "Frigiv en brugers BankID, så det kan bruges på en anden konto.",
     description:
-      "Site admins only (drizzle/0201). A MitID never moves between " +
+      "Site admins only (drizzle/0201). A BankID never moves between " +
       "accounts by itself; this is support's way to free one, when a person " +
-      "asks to have it on another account. The account loses its MitID " +
-      "verification and, with it, a confirmed name from MitID, and the " +
+      "asks to have it on another account. The account loses its BankID " +
+      "verification and, with it, a confirmed name from BankID, and the " +
       "identity's binding is deleted, so it may verify another account at " +
       "once. `note` (optional) is kept with who did it, in the person card's " +
-      "`supportLog`. `404` when the account holds no MitID; `409 conflict` " +
+      "`supportLog`. `404` when the account holds no BankID; `409 conflict` " +
       "for an identity Turba's staff barred by suspending or deleting the " +
       "person. Answers the person's verification as `GET /admin/users/lookup` " +
       "shows it.",
@@ -605,7 +605,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
       "ID shown, at least two words. Turns the confirmed name on at once, " +
       "showing the first and the last word; the person can pick other words " +
       "in their settings. Free: it spends none of the person's name changes. " +
-      "A MitID-verified person turns it on themself. " +
+      "A BankID-verified person turns it on themself. " +
       "Answers the person's verification as `GET /admin/users/lookup` shows it.",
     schema: { params: AdminUserIdParams, body: AdminVerifiedNameBodySchema },
     response: { data: AdminUserVerificationSchema },
@@ -650,7 +650,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
       "Site admins only (OSO-1577). The grant is kept as revoked, with who " +
       "revoked it and when, but WITHOUT its CPR hash, which is erased; the " +
       "number is free to verify an account again. The person is unverified from the next request on (read-only, " +
-      "once verification is mandatory) unless they are verified with MitID. " +
+      "once verification is mandatory) unless they are verified with BankID. " +
       "Their memberships are left as they are. 404 when they hold no grant.",
     schema: { params: AdminUserIdParams },
     response: { data: AdminUserVerificationSchema },
@@ -678,7 +678,7 @@ export async function identityVerificationRoutes(app: FastifyInstance): Promise<
     description:
       "Site admins only (OSO-1577). ONE mail to every live, activated " +
       "person who is not verified, in their language: the date, how to " +
-      "verify, the meeting for people without MitID, and a paragraph for " +
+      "verify, the meeting for people without BankID, and a paragraph for " +
       "group admins. A service mail: it goes whatever their notification " +
       "settings say. Sent ONCE per `requiredFrom`: again is `409 conflict` " +
       "(moving the date allows one more). `409 conflict` with no date set; " +

@@ -587,7 +587,7 @@ function SignupForm() {
   }
 
   // Signed out until the mail is answered (a copied invitation link, OSO-2228):
-  // MitID and the feed need a session, so they come after the activation.
+  // BankID and the feed need a session, so they come after the activation.
   if (success) {
     return (
       <AuthCard key="sent" back={back}>
