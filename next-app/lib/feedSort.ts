@@ -17,3 +17,19 @@ export const FEED_SORTS: readonly FeedSort[] = ["newest", "recent_comments"];
 export function feedSortLabel(t: { sortNewest: string; sortRecentComments: string; sortPopular: string }, sort: FeedSort): string {
   return { newest: t.sortNewest, recent_comments: t.sortRecentComments, popular: t.sortPopular }[sort];
 }
+
+/**
+ * TURBA: THE HOME FEED'S ORDERS. "For deg" (`for_you`, the ranked feed) comes
+ * first and is the default; the time orders stay as alternatives. A group's
+ * feed keeps `FEED_SORTS`.
+ */
+export type HomeFeedSort = FeedSort | "for_you";
+export const HOME_FEED_SORTS: readonly HomeFeedSort[] = ["for_you", "newest", "recent_comments"];
+
+export function homeFeedSortLabel(
+  t: { sortNewest: string; sortRecentComments: string; sortPopular: string },
+  forYou: string,
+  sort: HomeFeedSort,
+): string {
+  return sort === "for_you" ? forYou : feedSortLabel(t, sort);
+}

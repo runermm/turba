@@ -112,6 +112,9 @@ export type PostComment = Schemas["PostComment"];
 export type Comment = Schemas["Comment"];
 export type CommentCapabilities = Schemas["CommentCapabilities"];
 export type FeedEntry = Schemas["FeedEntry"];
+/** TURBA: why a post is in "For deg", and "Nytt siden sist" (`GET /feed/summary`). */
+export type FeedReason = Schemas["FeedReason"];
+export type FeedSummary = Schemas["FeedSummary"];
 
 /** Nyhedsfeed — one ingested article, one outlet the ingest polls, a reader's settings and their categories (and the superseded chips). */
 export type NewsItem = Schemas["NewsItem"];
@@ -142,6 +145,8 @@ export type GroupAttachment = Schemas["GroupAttachment"];
 
 /** The named sorts a group feed accepts. Not composed — server-owned (§1.4). */
 export type GroupFeedSort = "newest" | "recent_comments" | "popular";
+/** TURBA: the home feed takes one more, `for_you` ("For deg"). */
+export type HomeFeedSort = GroupFeedSort | "for_you";
 
 /**
  * A group is addressed by its numeric id OR its slug in the path (D8), so the

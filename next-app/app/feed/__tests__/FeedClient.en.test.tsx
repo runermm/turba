@@ -19,6 +19,7 @@ vi.mock("@/lib/hooks/useTitle", () => ({ useTitle: (t?: string | null) => titles
 vi.mock("@/lib/hooks/useSignedIn", () => ({ useSignedIn: () => true }));
 vi.mock("@/lib/hooks/useMyGroups", () => ({ useMyGroups: () => ({ data: [], isLoading: false }) }));
 vi.mock("@/lib/hooks/useHomeFeed", () => ({
+  useFeedSummary: () => ({ data: undefined }),
   useHomeFeed: () => ({
     data: undefined,
     isFetchedAfterMount: true,

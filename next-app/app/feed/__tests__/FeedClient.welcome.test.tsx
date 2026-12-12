@@ -48,6 +48,7 @@ vi.mock("@/lib/hooks/useMyGroups", () => ({
 let mockFeedError = false;
 let mockFeedLoading = false;
 vi.mock("@/lib/hooks/useHomeFeed", () => ({
+  useFeedSummary: () => ({ data: undefined }),
   useHomeFeed: () => ({
     data: undefined,
     isFetchedAfterMount: true,

@@ -2,15 +2,16 @@
 
 import { Fragment, useRef, useEffect, useState } from "react";
 import Link from "next/link";
-import type { GroupFeedSort } from "@theta/api-client";
 import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
 import { useTitle } from "@/lib/hooks/useTitle";
-import { useHomeFeed } from "@/lib/hooks/useHomeFeed";
+import { useFeedSummary, useHomeFeed } from "@/lib/hooks/useHomeFeed";
 import { useMyGroups } from "@/lib/hooks/useMyGroups";
 import { useSignedIn } from "@/lib/hooks/useSignedIn";
 import { useFrozenFeedOrder } from "@/lib/hooks/useFrozenFeedOrder";
 import { PostCard } from "@/components/PostCard";
-import { FeedSortMenu } from "@/components/FeedSortMenu";
+import { HomeFeedSortMenu } from "@/components/FeedSortMenu";
+import { CaughtUpCard, FeedReasonRow, FeedSummaryCard } from "@/components/turba/ForYou";
+import { HOME_FEED_SORTS, type HomeFeedSort } from "@/lib/feedSort";
 import { FeedTabs, useFeedTab } from "@/experiments/news/FeedTabs";
 import { NewsPanel } from "@/experiments/news/NewsTab";
 import { SideMenu } from "@/components/SideMenu";
@@ -64,6 +65,26 @@ function readWelcomeDismissed(): boolean {
   }
 }
 
+/** TURBA: the reader's last chosen order, so "Siste innlegg" stays picked. */
+const FEED_SORT_KEY = "turba_home_feed_sort";
+
+function readFeedSort(): HomeFeedSort {
+  try {
+    const saved = localStorage.getItem(FEED_SORT_KEY);
+    return (HOME_FEED_SORTS as readonly string[]).includes(saved ?? "") ? (saved as HomeFeedSort) : "for_you";
+  } catch {
+    return "for_you";
+  }
+}
+
+function rememberFeedSort(sort: HomeFeedSort): void {
+  try {
+    localStorage.setItem(FEED_SORT_KEY, sort);
+  } catch {
+    // Quota or privacy mode: the choice holds for this visit.
+  }
+}
+
 function rememberWelcomeDismissed(): void {
   try {
     localStorage.setItem(WELCOME_DISMISSED_KEY, "true");
@@ -88,15 +109,29 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
    */
   const newsExperiment = useExperiment("news").active;
   const tab = useFeedTab();
-  // The group feed's three orders, from the same menu at the top right.
-  const [sort, setSort] = useState<GroupFeedSort>("newest");
+  // TURBA: "For deg" first, then the time orders, from the menu at the top
+  // right. The reader's last pick is remembered (`FEED_SORT_KEY`).
+  const [sort, setSort] = useState<HomeFeedSort>("for_you");
   // Whether the reader has changed the sort on this visit (see `postsReady`).
   const [sortSwitched, setSortSwitched] = useState(false);
-  function chooseSort(next: GroupFeedSort) {
+  function chooseSort(next: HomeFeedSort) {
     if (next === sort) return;
     setSortSwitched(true);
     setSort(next);
+    rememberFeedSort(next);
   }
+  // Read after mount: `localStorage` does not exist during SSR, and reading
+  // it in render would be a hydration mismatch.
+  useEffect(() => {
+    const saved = readFeedSort();
+    if (saved !== "for_you") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSortSwitched(true);
+      setSort(saved);
+    }
+  }, []);
+  const forYou = sort === "for_you";
+  const { data: summary } = useFeedSummary(forYou && signedIn !== false);
   const {
     data,
     // NOT `dataUpdatedAt`: that stamp bumps on every poll completion, and a
@@ -254,7 +289,7 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
           <div hidden={newsExperiment && tab !== "groups"}>
           {/* The page's title and the feed's order, scrolling away with the posts. */}
           <PageHeader title={t.title} titleClassName={`${SECTION_PAGE_TITLE} native:sr-only`}>
-            <FeedSortMenu sort={sort} onChange={chooseSort} />
+            <HomeFeedSortMenu sort={sort} onChange={chooseSort} />
           </PageHeader>
           {/* "Nye opslag": the frozen order's release valve (OSO-622). Sticky at
               the same offset as the sidebar so it rides above the cards while
@@ -360,6 +395,9 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
           {/* TURBA: friend requests waiting for an answer (backend drizzle/0206). */}
           <FriendRequestsCard />
 
+          {/* TURBA: "Nytt siden sist" on top of "For deg". */}
+          {forYou && gate.show && summary && <FeedSummaryCard summary={summary} />}
+
           {!gate.show && <Loader />}
 
           {gate.show && entries.length > 0 && (
@@ -376,12 +414,16 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
                so the unread baseline waits for the first post-mount fetch,
                exactly as the frozen order above does — a warm remount's cached
                `viewerLastSeenAt` predates the marks the last visit wrote. */}
+            {/* TURBA: "Hvorfor ser jeg dette?" — `for_you` entries only. */}
+            <div>
+            {forYou && entry.reason && <FeedReasonRow reason={entry.reason} />}
             <PostCard
               post={entry.post}
               showGroup
               highlightUnread
               freshAfterMount={isFetchedAfterMount}
             />
+            </div>
             {/* Turba: a sponsored card after every FEED_AD_EVERY posts (prototype, house ads). */}
             {(i + 1) % FEED_AD_EVERY === 0 && <AdSlot placement="feed" index={(i + 1) / FEED_AD_EVERY - 1} />}
             </Fragment>
@@ -427,6 +469,11 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
                 </>
               )}
             </Card>
+          )}
+
+          {/* TURBA: "For deg" ends. Older posts are a click away, in time order. */}
+          {forYou && gate.show && entries.length > 0 && !hasNextPage && !isError && (
+            <CaughtUpCard onOlder={() => chooseSort("newest")} />
           )}
 
           {hasNextPage && <div ref={observerRef} className="h-10" />}

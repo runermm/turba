@@ -15401,6 +15401,49 @@
         ],
         "additionalProperties": false
       },
+      "FeedReason": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "own",
+              "friend",
+              "followed_person",
+              "group",
+              "followed_group",
+              "fof",
+              "friends_group",
+              "discover"
+            ]
+          },
+          "degree": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "byFriend": {
+            "type": "boolean"
+          },
+          "boosted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "degree",
+          "byFriend",
+          "boosted"
+        ],
+        "additionalProperties": false
+      },
       "FeedEntry": {
         "type": "object",
         "properties": {
@@ -15411,11 +15454,47 @@
           },
           "post": {
             "$ref": "#/components/schemas/PostCard"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/FeedReason"
           }
         },
         "required": [
           "sortedAt",
           "post"
+        ],
+        "additionalProperties": false
+      },
+      "FeedSummary": {
+        "type": "object",
+        "properties": {
+          "friends": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "friendNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "groups": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "events": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "friends",
+          "friendNames",
+          "groups",
+          "events"
         ],
         "additionalProperties": false
       },
@@ -48690,6 +48769,149 @@
         }
       }
     },
+    "/feed/summary": {
+      "get": {
+        "summary": "Nytt siden sist: usette innlegg fra venner, grupper og arrangementer.",
+        "description": "Counts of the viewer's unseen posts from the last 7 days in their own circle: from friends (with up to three names), from groups, and events.",
+        "x-theta-visibility": "authenticated",
+        "x-theta-tier": "stable",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FeedSummary"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMeta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/feed": {
       "get": {
         "summary": "Dit hjemmefeed. Kan pollet med ?ifChanged=.",
@@ -48699,6 +48921,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "for_you",
                 "newest",
                 "recent_comments",
                 "popular"
