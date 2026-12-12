@@ -76,5 +76,6 @@ cat <<DONE
 
 $(printf '\033[1m==> Turba demo is at https://%s\033[0m' "$DOMAIN")
   Log in as ingrid@turba.test with the password turba-test-1234.
-  Update later:  sudo -iu turba bash -c 'cd turba && git pull && bash scripts/setup-demo.sh $DOMAIN'
+  Update later (as root, in /root/turba):  git pull && bash scripts/setup-demo.sh $DOMAIN
+  Restart the web app:  sudo -u turba XDG_RUNTIME_DIR=/run/user/\$(id -u turba) systemctl --user restart theta-dev-nextjs
 DONE
