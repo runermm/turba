@@ -52,7 +52,7 @@ const WELCOME_GROUP_NAME = "Velkommen til Turba"; // i18n-ignore: a group's name
 const PRESS_EMAIL = "presse@turba.no";
 
 /** Turba: where Turba's own source is published (AGPL-3.0). Set NEXT_PUBLIC_SOURCE_URL once the repository exists. */
-const TURBA_SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL;
+const TURBA_SOURCE_URL = process.env.NEXT_PUBLIC_SOURCE_URL || "https://github.com/runermm/turba";
 
 const LINK = "font-semibold text-primary hover:underline";
 const BODY = "text-[15px] leading-relaxed text-foreground";
