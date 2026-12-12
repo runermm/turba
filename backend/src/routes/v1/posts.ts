@@ -184,8 +184,8 @@ export async function postRoutes(app: FastifyInstance): Promise<void> {
     visibility: AUTHENTICATED,
     summary: "Tilføj en reaktion på et opslag.",
     description:
-      "Adds the emoji to the viewer's reactions (several per person since " +
-      "OSO-1242), and is idempotent. 409 `conflict` when the post " +
+      "Sets the viewer's reaction: TURBA allows one per person, so another " +
+      "emoji of theirs on the post is replaced. Idempotent. 409 `conflict` when the post " +
       "already holds 100 different emojis and this is not one of them. The " +
       "response is the complete, authoritative reaction summary — splice it, " +
       "do not recompute it.",

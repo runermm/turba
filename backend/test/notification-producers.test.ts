@@ -1381,7 +1381,7 @@ describe("reactions", () => {
     expect(queue.for(QUEUES.badgeSync)).toEqual([{ userId: alice.id }]);
   });
 
-  it("follows the reactor's latest remaining emoji when one of several is taken back", async () => {
+  it("follows the reactor's swap to another emoji, and goes when it is taken back (TURBA: one per person)", async () => {
     const root = await createPost(alice, group.id, "Opslag");
     for (const emoji of ["👍", "❤️"]) {
       await as(bob, {
@@ -1390,14 +1390,15 @@ describe("reactions", () => {
         payload: JSON.stringify({ emoji }),
       });
     }
+    const swapped = await stored(NOTIFICATION_TYPES.reaction);
+    expect(swapped).toHaveLength(1);
+    expect(swapped[0]!.data.reaction).toBe("❤️");
+
     await as(bob, {
       method: "DELETE",
       url: `/api/v1/posts/${root}/reaction?emoji=${encodeURIComponent("❤️")}`,
     });
-
-    const rows = await stored(NOTIFICATION_TYPES.reaction);
-    expect(rows).toHaveLength(1);
-    expect(rows[0]!.data.reaction).toBe("👍");
+    expect(await stored(NOTIFICATION_TYPES.reaction)).toHaveLength(0);
   });
 
   it("leaves another person's reaction row alone when one reactor takes theirs back", async () => {

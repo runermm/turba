@@ -1030,49 +1030,41 @@ describe("PUT /api/v1/posts/{id}/reaction", () => {
   type Summary = { counts: { emoji: string; count: number; mine: boolean }[]; mine: string | null };
   const summaryOf = (res: { json: <T>() => T }) => res.json<Envelope<{ reactions: Summary }>>().data.reactions;
 
-  it("accumulates: several emojis per person, in the order first used (OSO-1242)", async () => {
+  it("keeps one reaction per person: a new emoji replaces the old (TURBA)", async () => {
     await admin`DELETE FROM reactions WHERE post_id = ${publicPostId}`;
     await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "owner", { emoji: "🎉" });
     await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "👍" });
     await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "🎉" });
-    // The same emoji again is nothing: idempotent, and it does not move the
-    // pill or make it the most recent.
-    const res = await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "👍" });
+    // The same emoji again is nothing: idempotent.
+    const res = await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "🎉" });
 
     expect(res.statusCode).toBe(200);
     expect(summaryOf(res)).toEqual({
-      counts: [
-        { emoji: "🎉", count: 2, url: null, mine: true },
-        { emoji: "👍", count: 1, url: null, mine: true },
-      ],
+      counts: [{ emoji: "🎉", count: 2, url: null, mine: true }],
       mine: "🎉",
     });
   });
 
-  it("serialises two quick taps on one post: the later answer carries both emojis", async () => {
+  it("serialises two quick taps on one post: one reaction is left, and both answers say so", async () => {
     await admin`DELETE FROM reactions WHERE post_id = ${publicPostId}`;
     const answers = await Promise.all(
       ["❤️", "👍"].map((emoji) => write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji })),
     );
-    // Whichever ran second saw the first's committed row (lockPostReactions);
-    // without the lock each answered only its own.
-    expect(answers.map((a) => summaryOf(a).counts.length).sort()).toEqual([1, 2]);
+    expect(answers.map((a) => summaryOf(a).counts.length)).toEqual([1, 1]);
+    const left = await admin<{ n: number }[]>`SELECT count(*)::int AS n FROM reactions WHERE post_id = ${publicPostId}`;
+    expect(left[0]!.n).toBe(1);
   });
 
-  it("DELETE ?emoji= takes back that one; without it, the most recent (an old app build)", async () => {
+  it("DELETE takes the reaction back, with or without ?emoji=", async () => {
     await admin`DELETE FROM reactions WHERE post_id = ${publicPostId}`;
-    for (const emoji of ["👍", "🎉", "❤️"]) {
-      await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji });
-    }
-
-    const one = await write("DELETE", `/api/v1/posts/${publicPostId}/reaction?emoji=${encodeURIComponent("🎉")}`, "member");
+    await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "👍" });
+    const one = await write("DELETE", `/api/v1/posts/${publicPostId}/reaction?emoji=${encodeURIComponent("👍")}`, "member");
     expect(one.statusCode).toBe(200);
-    expect(summaryOf(one).counts.map((c) => c.emoji)).toEqual(["👍", "❤️"]);
-    expect(summaryOf(one).mine).toBe("❤️");
+    expect(summaryOf(one)).toEqual({ counts: [], mine: null });
 
+    await write("PUT", `/api/v1/posts/${publicPostId}/reaction`, "member", { emoji: "❤️" });
     const latest = await write("DELETE", `/api/v1/posts/${publicPostId}/reaction`, "member");
-    expect(summaryOf(latest).counts.map((c) => c.emoji)).toEqual(["👍"]);
-    expect(summaryOf(latest).mine).toBe("👍");
+    expect(summaryOf(latest)).toEqual({ counts: [], mine: null });
   });
 
   it("refuses an emoji with nothing visible in it, a lone U+FE0F (OSO-1242)", async () => {
