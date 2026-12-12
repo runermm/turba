@@ -7,7 +7,7 @@
  * They are content, not UI text, so this file is in `i18nIgnoreFiles` and the
  * names stay in the language the group is named in.
  */
-export const BACKDROP_GROUPS: readonly string[
+export const BACKDROP_GROUPS: readonly string[] = [
   "Speidergruppa",
   "Barselgruppa",
   "Håndballklubben",
@@ -90,7 +90,7 @@ export const BACKDROP_GROUPS: readonly string[
  * What Turba stands for, spread among the names and lit in havgrøn instead of
  * violet. Same rules as `BACKDROP_GROUPS`.
  */
-export const BACKDROP_VALUES: readonly string[
+export const BACKDROP_VALUES: readonly string[] = [
   "Åpen kildekode",
   "Verifisering med BankID",
   "Arrangementer",
