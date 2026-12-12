@@ -1279,6 +1279,9 @@ export async function accountDeletionPreview(
      WHERE m.user_id = ${userId}
        AND m.role = 'admin' AND m.status = 'active'
        AND g.deleted_at IS NULL
+       -- TURBA: the person's own profile wall goes with the account (its
+       -- profile_user_id cascades when app_delete_account deletes the row).
+       AND g.profile_user_id IS NULL
        AND NOT EXISTS (
          -- OSO-1375 (D6): another admin of the group or of ANY ancestor, asked
          -- REGARDLESS OF THE VIEWER (app_group_admin_ids, drizzle/0013): the

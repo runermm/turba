@@ -949,6 +949,8 @@ export async function countGroupsCreatedSince(
         eq(memberships.role, "admin"),
         eq(memberships.createdAt, groups.createdAt),
         gte(groups.createdAt, since),
+        // TURBA: the profile wall made with the account is not a group they created.
+        isNull(groups.profileUserId),
       ),
     );
   return { listed: rows[0]?.listed ?? 0, hidden: rows[0]?.hidden ?? 0 };

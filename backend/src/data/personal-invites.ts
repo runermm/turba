@@ -310,7 +310,10 @@ export async function invitationOf(
       welcomePending: sql<boolean>`CASE WHEN users.welcomed_at IS NOT NULL THEN false
         ELSE NOT EXISTS (
           SELECT 1 FROM memberships m
-           WHERE m.user_id = users.id AND m.status = 'active') END`,
+           WHERE m.user_id = users.id AND m.status = 'active'
+             -- TURBA: not their own profile wall (drizzle/0205).
+             AND NOT EXISTS (SELECT 1 FROM groups pg
+                              WHERE pg.id = m.group_id AND pg.profile_user_id IS NOT NULL)) END`,
     })
     .from(users)
     .where(eq(users.id, userId))

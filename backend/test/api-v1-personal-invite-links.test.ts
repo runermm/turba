@@ -317,7 +317,8 @@ describe("4–6. signing up through a link", () => {
     expect(Number(told[0]!.actor_id)).toBe(Number(created!.id));
 
     // A recommendation is a suggestion: no membership of any kind.
-    expect(await admin`SELECT 1 FROM memberships WHERE user_id = ${created!.id}`).toHaveLength(0);
+    // TURBA: not counting the account's own profile wall (drizzle/0205).
+    expect(await admin`SELECT 1 FROM memberships m JOIN groups g ON g.id = m.group_id WHERE m.user_id = ${created!.id} AND g.profile_user_id IS NULL`).toHaveLength(0);
 
     // And the bell row reads and links as the spec says.
     const bell = dataOf(await req("GET", "/notifications", "mette"));
