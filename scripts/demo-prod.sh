@@ -19,6 +19,7 @@ UNITS=/home/$APP_USER/.config/systemd/user
 MODE="${1:-prod}"
 
 if [ "$(id -u)" = "0" ]; then
+  [ -f "$APP_DIR/scripts/demo-prod.sh" ] || { echo "$APP_DIR is not up to date: run  bash scripts/setup-demo.sh turba.no  first" >&2; exit 1; }
   exec sudo -iu "$APP_USER" env XDG_RUNTIME_DIR="/run/user/$(id -u "$APP_USER")" \
     bash "$APP_DIR/scripts/demo-prod.sh" "$@"
 fi
