@@ -62,4 +62,24 @@ export default defineMessages({
     deleteBody: (position, title) =>
       `"${position}. ${title}" peerneqassaaq, malittarisassallu sinneri qummut nuussapput.`,
   },
+  nb: {
+    saveFailed: "Endringen kunne ikke lagres. Prøv igjen.",
+    rules: "Regler",
+    intro: "Nummererte enkeltregler som moderatorer kan vise til når innhold skjules eller slettes.",
+    titleOf: (n: number) => `Tittel på regel ${n}`,
+    bodyOf: (n: number) => `Utdyping av regel ${n}`,
+    bodyPlaceholder: "Utdyping (valgfritt)",
+    cancel: "Avbryt",
+    moveUp: (n: number) => `Flytt regel ${n} opp`,
+    moveDown: (n: number) => `Flytt regel ${n} ned`,
+    edit: "Rediger",
+    noRulesYet: "Ingen regler ennå.",
+    newTitlePlaceholder: (n: number) => `Regel ${n}, kort og konkret`,
+    newTitleLabel: "Tittel på ny regel",
+    newBodyLabel: "Utdyping av ny regel",
+    addRule: "+ Legg til regel",
+    deleteTitle: "Slette regel?",
+    deleteBody: (position: number, title: string) =>
+      `«${position}. ${title}» slettes, og de andre reglene rykker opp.`,
+  },
 });

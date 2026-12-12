@@ -193,4 +193,58 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["leaveGroupChat", "chatNotifications", "chatMutedUntil", "postCardPush", "postCardPushNotInEffect"],
+  nb: {
+    menuLabel: "Samtaleinnstillinger",
+    aboutConversation: "Om samtalen",
+    muteFailed: "Innstillingen kunne ikke lagres. Prøv igjen.",
+    unblockFailed: "Blokkeringen kunne ikke fjernes. Prøv igjen.",
+    leaveFailed: "Du kunne ikke forlate samtalen. Prøv igjen.",
+    blockFailed: "Personen kunne ikke blokkeres. Prøv igjen.",
+    renameFailed: "Navnet kunne ikke lagres. Prøv igjen.",
+    addFailed: "Deltakerne kunne ikke legges til. Prøv igjen.",
+    whomToReport: "Hvem vil du rapportere?",
+    unmute: "Slå på lyd",
+    mute: "Slå av lyd",
+    unmuteUntil: (time: string, weekday: string | null) =>
+      `Slå på lyd (slått av til ${weekday ? `${weekday} ` : ""}${time})`,
+    muteFor: (hours: number | null) =>
+      hours === null ? "Til jeg slår den på igjen" : hours === 1 ? "I 1 time" : `I ${hours} timer`,
+    rowActions: (title: string) => `Handlinger for samtalen: ${title}`,
+    chatNotifications: "Varsler fra chatten",
+    chatMutedUntil: (time: string, weekday: string | null) =>
+      `Lyd slått av til ${weekday ? `${weekday} ` : ""}${time}`,
+    postCardPush: "Varsler om innlegg delt i chatten",
+    postCardPushNotInEffect: "Gjelder når varsler fra chatten er slått på.",
+    rename: "Endre navnet på samtalen",
+    giveName: "Gi samtalen et navn",
+    addParticipants: "Legg til deltakere",
+    unblock: "Fjern blokkering",
+    blockUser: "Blokker bruker",
+    reportParticipant: "Rapporter en deltaker",
+    reportSpam: "Rapporter som spam",
+    leaveConversation: "Forlat samtalen",
+    leaveGroupChat: "Forlat chatten",
+    nameDialog: "Gi samtalen navn",
+    nameIntro: "Alle i samtalen ser navnet. La feltet stå tomt for å bruke deltakernes navn igjen.",
+    nameField: "Navn på samtalen",
+    adding: "Legger til…",
+    selectAllFrom: (group: string) => `Velg alle fra ${group}`,
+    addSeesHistory: (names: string[]) => `${joinList(names, "og")} kan se alle tidligere meldinger i samtalen.`,
+    addAnyway: "Legg til likevel",
+    newGroupChatInstead: "Opprett ny gruppechat i stedet",
+    addAsRequest: (names: string[]) =>
+      `${joinList(names, "og")} får samtalen som en forespørsel, fordi dere ikke har skrevet sammen før.`,
+    blockTitle: (name: string | null) => `Blokkere ${name ?? "personen"}?`,
+    blockBody: (name: string | null) =>
+      `${name ?? "Personen"} kan ikke lenger sende deg meldinger, og samtalen forsvinner fra innboksen din. Du kan fjerne blokkeringen igjen fra denne menyen.`,
+    leaveTitle: "Forlate samtalen?",
+    leaveBody:
+      "Samtalen forsvinner fra meldingene dine, og du får ingen varsler fra den. Skriver du til de samme personene på nytt, kommer du tilbake til samtalen.",
+    leaveBodyDirect:
+      "Samtalen forsvinner fra meldingene dine, og du får ingen varsler fra den. Skriver du til personen på nytt, kommer du tilbake til samtalen.",
+    block: "Blokker",
+    leave: "Forlat",
+    blocking: "Blokkerer…",
+    leaving: "Forlater…",
+  },
 });

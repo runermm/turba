@@ -45,4 +45,16 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish.
   klPending: ["onlyMembersSeeAll", "memberListsToday"],
+  nb: {
+    roleAdmin: "Admin",
+    roleModerator: "Moderator",
+    roleMember: "Medlem",
+    theGroupsMembers: "gruppens medlemmer",
+    inTotal: (count: string) => `${count} totalt`,
+    searchMembers: "Søk etter medlemmer...",
+    theGroupsBot: "Gruppens KI-bot",
+    loadingDots: "Laster...",
+    onlyMembersSeeAll: "Bare gruppens medlemmer kan se hele listen. Søk etter et navn for å finne en bestemt person.",
+    memberListsToday: "Du har sett mange medlemslister i dag. Prøv igjen i morgen.",
+  },
 });

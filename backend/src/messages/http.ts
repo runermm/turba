@@ -38,4 +38,16 @@ export default defineMessages({
     tooManyAttempts: (seconds) =>
       `Misiliinerit amerlavallaarput. Sekundit ${klNum(seconds, "-t", "-it")} qaangiuppata misileeqqikkina.`,
   },
+  nb: {
+    clientHeaderMissing: "Forespørselen mangler X-Theta-Client.",
+    unknownOrigin: "Forespørselen kommer fra et ukjent sted.",
+    idempotencyKeyMissing: "Idempotency-Key mangler på denne forespørselen.",
+    idempotencyKeyLength: (min: number, max: number) =>
+      `Idempotency-Key må være mellom ${min} og ${max} tegn.`,
+    nulByte: "Ugyldige tegn i forespørselen.",
+    tooManyRequests: (seconds: number) =>
+      `For mange forespørsler. Prøv igjen om ${seconds} sekunder.`,
+    tooManyAttempts: (seconds: number) =>
+      `For mange forsøk. Prøv igjen om ${seconds} sekunder.`,
+  },
 });

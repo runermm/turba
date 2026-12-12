@@ -49,4 +49,17 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["whoCanMessageHelp"],
+  nb: {
+    whoCanMessageHeading: "Hvem kan skrive til deg",
+    whoCanMessageEveryone: "Alle",
+    whoCanMessageSharedGroups: "Bare folk jeg deler en gruppe med",
+    whoCanMessageHelp:
+      "Den første meldingen fra noen du ikke har skrevet med før, kommer som en forespørsel som du kan godta eller avslå, uten at avsenderen får vite hva du velger. Velger du «Bare folk jeg deler en gruppe med», kan folk du ikke deler en gruppe med, verken starte en samtale med deg eller finne deg i søket.",
+    onlySharedGroups: (name: string) => `${name} tar bare imot meldinger fra folk i felles grupper.`,
+    mitIdVerified: "BankID-verifisert",
+    notMitIdVerified: "Ikke BankID-verifisert",
+    noGroupsInCommon: "Dere har ingen felles grupper",
+    organizerOf: (title: string) => `Arrangør av ${title}`,
+    askedToJoin: (title: string) => `Har bedt om å bli med i ${title}`,
+  },
 });

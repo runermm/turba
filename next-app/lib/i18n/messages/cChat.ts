@@ -23,4 +23,11 @@ export default defineMessages({
     minimise: "Oqaloqatigiinneq sivikilliuk",
     close: "Oqaloqatigiinneq matujuk",
   },
+  nb: {
+    unread: (n: number) => `${n} uleste`,
+    openFullView: "Åpne i full visning",
+    expand: "Utvid samtale",
+    minimise: "Minimer samtale",
+    close: "Lukk samtale",
+  },
 });

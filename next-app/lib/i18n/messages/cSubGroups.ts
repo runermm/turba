@@ -51,4 +51,19 @@ export default defineMessages({
   klPending: [
     "addSubGroup",
   ],
+  nb: {
+    createSubGroup: "Opprett undergruppe",
+    name: "Navn",
+    namePlaceholder: "F.eks. Herrelaget, Styret...",
+    descriptionOptional: "Beskrivelse (valgfritt)",
+    visibility: "Synlighet",
+    creating: "Oppretter...",
+    createFailed: "Kunne ikke opprette undergruppe. Prøv igjen.",
+    public: "Offentlig",
+    private: "Privat",
+    secret: "Skjult",
+    addSubGroup: "+ Opprett undergruppe",
+    loadingDots: "Laster...",
+    noneYet: "Ingen undergrupper ennå. Opprett en for å organisere gruppen.",
+  },
 });

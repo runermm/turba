@@ -156,4 +156,44 @@ export default defineMessages({
         ? `Allagarsiussap allattua oqaaseqarsimasullu — siulliit 99. ${leftOut} ilanngunneqarsinnaanngillat, oqaloqatigiinnermi peqataasut 100-t sinnersinnaanngimmata.`
         : "Allagarsiussap allattua oqaaseqarsimasullu.",
   },
+  nb: {
+    title: "Ny melding",
+    heading: "Ny melding",
+    to: "Til",
+    pickRecipient: "Velg minst én mottaker",
+    sendFailed: "Meldingen kunne ikke sendes. Prøv igjen.",
+    alreadyHaveConversation: "Dere har allerede en samtale",
+    goToConversation: "Gå til samtalen",
+    returnToConversation: "Bli med i samtalen igjen",
+    rejoinFailed: "Du kom ikke tilbake til samtalen. Prøv igjen.",
+    cantWriteTo: (name: string) => `Du kan ikke skrive til ${name}`,
+    noSharedGroup: "Meldinger går bare mellom folk som deler minst én gruppe, og det gjør ikke dere.",
+    requestNotice: (name: string) => `Den første meldingen din er en forespørsel. ${name} må si ja før dere kan skrive videre.`,
+    attachLater: "Bilder og filer kan du legge ved når samtalen er godtatt.",
+    groupRequestNotice: (names: string[]) =>
+      `${joinList(names, "og")} får meldingen som en forespørsel, fordi dere ikke har skrevet sammen før.`,
+    searchPlaceholder: "Søk etter en person…",
+    removePerson: (name: string) => `Fjern ${name}`,
+    addPeople: "Legg til deltakere",
+    tooMany: "Du kan ha høyst 100 deltakere i en samtale",
+    suggestions: "Forslag",
+    noneFound: "Fant ingen personer",
+    sharedGroups: (names: string[]) => `Felles: ${names.join(", ")}`,
+    searchFailed: (why: SearchFailure): string =>
+      ({
+        offline: "Ingen internettforbindelse",
+        theta: "Det er en feil på Turba, beklager. Prøv igjen senere.",
+        noAccess: "Du har ikke lenger tilgang til gruppen.",
+        signedOut: "Du er logget ut av Turba",
+      })[why],
+    typeMore: "Vi fant altfor mange treff. Skriv litt mer av navnet, så vi kan snevre inn treffene",
+    groupMembers: (group: string) => `Medlemmer av ${group}`,
+    selectAll: "Velg alle",
+    membersOnlyUnavailable: "Bare gruppens medlemmer kan se innlegget, og dem finner vi ikke akkurat nå. Prøv igjen senere.",
+    shareRefused: "Lenken kan ikke deles herfra.",
+    postParticipants: (leftOut: number) =>
+      leftOut > 0
+        ? `Forfatteren av innlegget og de som har kommentert, de første 99. ${leftOut} til fikk ikke plass, for en samtale kan ha høyst 100 deltakere.`
+        : "Forfatteren av innlegget og de som har kommentert.",
+  },
 });

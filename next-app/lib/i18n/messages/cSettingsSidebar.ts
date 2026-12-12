@@ -32,4 +32,14 @@ export default defineMessages({
     connectedApps: "App-it atassusikkat",
     experimental: "Misiliutit",
   },
+  nb: {
+    settings: "Innstillinger",
+    account: "Konto",
+    notifications: "Varsler",
+    appearance: "Utseende",
+    privacy: "Personvern",
+    verification: "Verifisering",
+    connectedApps: "Tilkoblede apper",
+    experimental: "Eksperimentelt",
+  },
 });

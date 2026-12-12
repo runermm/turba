@@ -37,4 +37,14 @@ export default defineMessages({
     anonymous: "Ateqanngitsoq",
     unnamedUser: (id) => `Atuisoq ${id}`,
   },
+  nb: {
+    fileNotFoundOrNotOwned: "Filen finnes ikke eller tilhører en annen bruker.",
+    fileNotOwned: "Filen tilhører en annen bruker.",
+    fieldReadOnly: "Feltet kan ikke endres.",
+    noAccessToGroup: "Du har ikke tilgang til denne gruppen.",
+    chooseEmoji: "Velg en emoji",
+    emojiNoColons: "Skriv emoji-navnet uten kolon, f.eks. smil i stedet for :smil:",
+    commentEmpty: "Kommentaren er tom.",
+    unnamedUser: (id: number) => `Bruker ${id}`,
+  },
 });

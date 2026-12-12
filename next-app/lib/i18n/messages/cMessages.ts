@@ -39,4 +39,16 @@ export default defineMessages({
     searchMessages: "Oqariartuutini ujarlerit",
     closeSearch: "Ujaasineq matujuk",
   },
+  nb: {
+    messages: "Meldinger",
+    newMessage: "Ny melding",
+    fetching: "Henter…",
+    noMessagesYet: "Ingen meldinger ennå",
+    requestPreview: "Ny melding · åpne for å godta",
+    noMessages: "Ingen meldinger",
+    openFullView: "Åpne i full visning",
+    seeAll: "Se alle",
+    searchMessages: "Søk i meldinger",
+    closeSearch: "Lukk søk",
+  },
 });

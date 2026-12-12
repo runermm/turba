@@ -97,4 +97,34 @@ export default defineMessages({
     "groupsDeleted", "soleAdminDeleted", "confirmGroupsDeleted", "confirmGroupsFirst", "enterPassword",
     "enterCode",
   ],
+  nb: {
+    checkPassword: "Sjekk passordet ditt og prøv igjen.",
+    deleteFailed: "Kunne ikke slette kontoen. Prøv igjen.",
+    title: "Slett kontoen din",
+    loading: "Henter…",
+    loadFailed: "Kunne ikke hente opplysningene. Prøv igjen senere.",
+    blocked: "Du kan ikke slette kontoen din ennå.",
+    groupsDeleted: (n: number) => (n === 1 ? "Gruppen blir også slettet" : "Gruppene blir også slettet"),
+    soleAdminDeleted:
+      "Du er den eneste administratoren av disse gruppene, så de blir slettet sammen med kontoen din, med alle innlegg, dokumenter og medlemmer. Vil du beholde en gruppe, må du gjøre noen andre til administrator først:",
+    confirmGroupsDeleted: (n: number) => (n === 1 ? "Ja, slett også gruppen" : "Ja, slett også gruppene"),
+    confirmGroupsFirst: (n: number) =>
+      n === 1
+        ? "Kryss av ovenfor for å bekrefte at gruppen skal slettes."
+        : "Kryss av ovenfor for å bekrefte at gruppene skal slettes.",
+    enterPassword: "Skriv inn passordet ditt.",
+    enterCode: "Bekreft med koden fra e-posten din.",
+    lastSiteAdmin: "Du er den siste administratoren av Turba. Gjør noen andre til administrator først.",
+    immediate: "Kontoen din slettes med en gang. Det kan ikke angres.",
+    postsAndMessages: (posts: number, messages: number) =>
+      `De ${posts} innleggene og kommentarene dine og ${messages} meldinger blir erstattet av «slettet». Andres svar blir stående.`,
+    documentsAndEvents: (documents: number, events: number) =>
+      `De ${documents} dokumentene og ${events} arrangementene dine blir slettet helt, også andres påmeldinger.`,
+    filesRemoved: "Bildene og filene dine fjernes innen et døgn.",
+    confirmPassword: "Bekreft med passordet ditt",
+    deleting: "Sletter...",
+    deleteMyAccount: "Slett kontoen min",
+    codeIntro: (email: string) => `Du har ikke passord, så du bekrefter med en kode vi sender til ${email}.`,
+    checkCode: "Sjekk koden og prøv igjen.",
+  },
 });
