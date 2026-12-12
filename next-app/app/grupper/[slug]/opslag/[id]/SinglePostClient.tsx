@@ -156,7 +156,7 @@ export default function SinglePostClient({
     <SinglePostLayout
       back={moderationReturn && <BackToModeration ret={moderationReturn} />}
       // The group's boxes come with it; their room is kept meanwhile.
-      sidebar={group ? <GroupInfoSidebar group={group} /> : <div />}
+      sidebar={group && !group.profileUserId ? <GroupInfoSidebar group={group} /> : <div />}
       className={gate.fade ? "animate-arrive" : undefined}
     >
       {/* The thread is the card's own read now (OSO-563) — one query

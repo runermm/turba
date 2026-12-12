@@ -15,6 +15,7 @@ by Os & Data. This branch is a demo prototype. See `NOTICE` for licensing.
 | Ads | none | `components/ads/AdSlot.tsx`, house ads in `lib/ads.ts`: one in the feed's right column ("Annonse"), one sponsored card after every 4th post ("Sponset") |
 | Legal pages | Os & Data's | Placeholders (`components/turba/PlaceholderPage.tsx`) until Turba's own exist |
 | Seed data | Danish | Norwegian people, groups and places (`backend/tools/seed-local/data.ts`) |
+| Profile posts | none: every post is in a group | Posts on your own profile, outside any group. Each account has a hidden profile group (`groups.profile_user_id`, drizzle/0205: trigger on `users` plus a backfill) whose only member is the owner. Following a person follows that group, so their posts reach the follower's home feed. `groupListed` keeps these groups out of every listing. UI: `components/turba/ProfileWall.tsx` |
 
 ## Still Danish / follow-up
 

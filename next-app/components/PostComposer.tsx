@@ -105,6 +105,7 @@ export function PostComposer({
   onDirtyChange,
   renderTrigger,
   prefillPath,
+  prompt,
 }: ComposerTarget & {
   groupId: number | undefined;
   allowAnonymous?: boolean;
@@ -142,6 +143,8 @@ export function PostComposer({
    * and `/opslag/1 KØB BILLIGE PILLER` is a path too.
    */
   prefillPath?: string;
+  /** TURBA: the closed box's text, in place of "Lav et nyt opslag i gruppen" (a profile wall's own). */
+  prompt?: string;
 }) {
   const t = useT(m);
   const [open, setOpen] = useState(page);
@@ -807,7 +810,7 @@ export function PostComposer({
             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
             <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
           </svg>
-          {event ? t.eventPrompt : t.newPostInGroup}
+          {prompt ?? (event ? t.eventPrompt : t.newPostInGroup)}
         </button>
       )}
       </VerificationGate>

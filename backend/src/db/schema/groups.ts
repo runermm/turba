@@ -168,12 +168,29 @@ export const groups = pgTable(
      */
     systemRole: text(),
 
+    /**
+     * TURBA: THE PERSON WHOSE PROFILE THIS GROUP IS. Every account has one
+     * (drizzle/0205: an AFTER INSERT trigger on `users`, and a backfill), and
+     * it is how a person posts "on their own profile", outside any group,
+     * like on Facebook or LinkedIn. Reusing a group keeps every rule a post
+     * already has: RLS on `group_id`, comments, reactions, moderation by the
+     * owner (an admin member), and the home feed, which reads the groups a
+     * viewer is in or follows. Following a person IS following this group.
+     *
+     * Public, top-level, and never LISTED (`groupListed` leaves it out), so it
+     * shows up in no group listing, search or count. NULL for every real group.
+     */
+    profileUserId: fk().references((): AnyPgColumn => users.id, { onDelete: "cascade" }),
+
     deletedAt: ts(),
 
     ...timestamps,
   },
   (t) => [
     uniqueIndex("groups_legacy_slug_key").on(t.legacySlug),
+    uniqueIndex("groups_profile_user_id_key")
+      .on(t.profileUserId)
+      .where(sql`${t.profileUserId} IS NOT NULL`),
     // Media authorization: a group cover follows the SHELL rule. drizzle/0009.
     index("groups_cover_image_id_idx")
       .on(t.coverImageId)

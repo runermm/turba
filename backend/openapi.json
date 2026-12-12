@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Theta API",
+    "title": "Turba API",
     "version": "1.0.0",
-    "description": "The Theta platform API. Every response is enveloped (`{data, page?, meta}`), every collection is cursor-paged, every error is `{error: {code, message, fields?}}` with a Danish `message` and a machine-readable `code`, and a denied read is a 404 that is byte-identical to a missing one. See theta-internal/port/api-design/20-SPEC.md."
+    "description": "The Turba platform API. Every response is enveloped (`{data, page?, meta}`), every collection is cursor-paged, every error is `{error: {code, message, fields?}}` with a Danish `message` and a machine-readable `code`, and a denied read is a 404 that is byte-identical to a missing one. See theta-internal/port/api-design/20-SPEC.md."
   },
   "components": {
     "schemas": {
@@ -6510,6 +6510,12 @@
           "name": {
             "type": "string"
           },
+          "profileUserId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "x-theta-entity": "user"
+          },
           "description": {
             "anyOf": [
               {
@@ -7246,6 +7252,12 @@
           },
           "name": {
             "type": "string"
+          },
+          "profileUserId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "x-theta-entity": "user"
           },
           "description": {
             "anyOf": [
@@ -8448,6 +8460,19 @@
             "minimum": 0,
             "maximum": 9007199254740991
           },
+          "profileGroupId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "x-theta-entity": "group"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "groups": {
             "type": "array",
             "items": {
@@ -9488,6 +9513,9 @@
           "discussionEvent": {
             "$ref": "#/components/schemas/DiscussionEvent"
           },
+          "onProfile": {
+            "type": "boolean"
+          },
           "author": {
             "anyOf": [
               {
@@ -9838,6 +9866,9 @@
           },
           "discussionEvent": {
             "$ref": "#/components/schemas/DiscussionEvent"
+          },
+          "onProfile": {
+            "type": "boolean"
           },
           "author": {
             "anyOf": [
@@ -15026,6 +15057,9 @@
           },
           "discussionEvent": {
             "$ref": "#/components/schemas/DiscussionEvent"
+          },
+          "onProfile": {
+            "type": "boolean"
           },
           "author": {
             "anyOf": [
@@ -23915,7 +23949,7 @@
     "/admin/feedbacks/{id}/linear-issue": {
       "post": {
         "summary": "Opret en Linear-sag ud fra en feedback.",
-        "description": "ONE ISSUE PER SUBMISSION, ENFORCED BY THE DATABASE. A submission that already carries a `linearIssueUrl` is returned untouched and no second issue is created; a submission whose issue is BEING created right now — by another admin, by a double-click, or by a repeat of this same request — is `409 linearIssueInFlight`, which is safe to retry and answers 200 with the issue once the first request lands. The row is CLAIMED before Linear is called, so the guarantee does not depend on the caller's `Idempotency-Key`: that header is REQUIRED (D13) and gives a repeat of the same request the same answer, but it can only ever serialise requests that share a key, and a client that mints one per POST sends two. The issue body carries the submitter, the message and every attachment COPIED into Linear's own asset store (a Theta media URL needs a Theta session), with the transcript folded in when there is one — so transcribe first. Linear refusing or timing out is `502 linearUnavailable`, writes nothing, and releases both the claim and the key.",
+        "description": "ONE ISSUE PER SUBMISSION, ENFORCED BY THE DATABASE. A submission that already carries a `linearIssueUrl` is returned untouched and no second issue is created; a submission whose issue is BEING created right now — by another admin, by a double-click, or by a repeat of this same request — is `409 linearIssueInFlight`, which is safe to retry and answers 200 with the issue once the first request lands. The row is CLAIMED before Linear is called, so the guarantee does not depend on the caller's `Idempotency-Key`: that header is REQUIRED (D13) and gives a repeat of the same request the same answer, but it can only ever serialise requests that share a key, and a client that mints one per POST sends two. The issue body carries the submitter, the message and every attachment COPIED into Linear's own asset store (a Turba media URL needs a Turba session), with the transcript folded in when there is one — so transcribe first. Linear refusing or timing out is `502 linearUnavailable`, writes nothing, and releases both the claim and the key.",
         "parameters": [
           {
             "schema": {
@@ -24390,7 +24424,7 @@
     "/admin/feedbacks/{id}/reply": {
       "post": {
         "summary": "Send et svar til afsenderen.",
-        "description": "`repliedAt` MEANS QUEUED, NOT DELIVERED — the field's own description says so on the wire, which is where a client can read it. This service has no synchronous send: the composed message is put on `theta.mail` in the same transaction that records the reply, and a job delivers it with retries, which is better than the plugin's `deliver_now` for a transient failure and worse for a permanently undeliverable address. `Idempotency-Key` is REQUIRED (D13): an email cannot be unsent, and 'I clicked send once and it sent twice' is the failure that rule exists for. The reply goes FROM the Theta identity with the admin's address as `Reply-To`, never as the person. `422 noRecipientAddress` when the submitter's account carries no address (or has been erased), `422 emailDisabled` while the mail kill switch is off — said here, where the admin can still do something about it, rather than dropped silently by the transport. Every reply is LOGGED (`replies`) and, when the row has a Linear issue, posted to it as a comment after the mail is queued — best-effort: a reply Linear did not take is posted by the next reply or link.",
+        "description": "`repliedAt` MEANS QUEUED, NOT DELIVERED — the field's own description says so on the wire, which is where a client can read it. This service has no synchronous send: the composed message is put on `theta.mail` in the same transaction that records the reply, and a job delivers it with retries, which is better than the plugin's `deliver_now` for a transient failure and worse for a permanently undeliverable address. `Idempotency-Key` is REQUIRED (D13): an email cannot be unsent, and 'I clicked send once and it sent twice' is the failure that rule exists for. The reply goes FROM the Turba identity with the admin's address as `Reply-To`, never as the person. `422 noRecipientAddress` when the submitter's account carries no address (or has been erased), `422 emailDisabled` while the mail kill switch is off — said here, where the admin can still do something about it, rather than dropped silently by the transport. Every reply is LOGGED (`replies`) and, when the row has a Linear issue, posted to it as a comment after the mail is queued — best-effort: a reply Linear did not take is posted by the next reply or link.",
         "requestBody": {
           "required": true,
           "content": {
@@ -26040,7 +26074,7 @@
     "/admin/users/{id}/suspension": {
       "put": {
         "summary": "Suspender en bruger i 7 dage, 30 dage eller til det ophæves.",
-        "description": "Site admins only. Sets `suspended_at` and `suspended_till` and revokes every session of the person, so web and app sign out at once; sign-in refuses them until the suspension ends. Their content stays. Their MitID and CPR hashes are kept as barred for as long (`banned_identities`), so a new account cannot take their place. Suspending again replaces the end. `409 conflict` for a platform admin or yourself; 404 for an unknown user. Answers with the person as `GET /admin/users/lookup` does.",
+        "description": "Site admins only. Sets `suspended_at` and `suspended_till` and revokes every session of the person, so web and app sign out at once; sign-in refuses them until the suspension ends. Their content stays. Their BankID and CPR hashes are kept as barred for as long (`banned_identities`), so a new account cannot take their place. Suspending again replaces the end. `409 conflict` for a platform admin or yourself; 404 for an unknown user. Answers with the person as `GET /admin/users/lookup` does.",
         "requestBody": {
           "required": true,
           "content": {
@@ -26516,7 +26550,7 @@
     "/admin/users/{id}": {
       "delete": {
         "summary": "Slet en brugers konto.",
-        "description": "Site admins only. IMMEDIATE AND FINAL, with exactly the effect of the person's own `DELETE /me`: their events and documents go, every post, comment and message becomes a \"slettet\" placeholder, and the account row goes with every session. Their MitID and CPR hashes are kept as barred for good (`banned_identities`), so they cannot register again. A receipt is mailed to their address. `409 lastAdmin` naming the groups they are the only admin of (see `GET /admin/users/{id}/deletion-preview`); `409 conflict` for a platform admin or yourself; 404 for an unknown user.",
+        "description": "Site admins only. IMMEDIATE AND FINAL, with exactly the effect of the person's own `DELETE /me`: their events and documents go, every post, comment and message becomes a \"slettet\" placeholder, and the account row goes with every session. Their BankID and CPR hashes are kept as barred for good (`banned_identities`), so they cannot register again. A receipt is mailed to their address. `409 lastAdmin` naming the groups they are the only admin of (see `GET /admin/users/{id}/deletion-preview`); `409 conflict` for a platform admin or yourself; 404 for an unknown user.",
         "parameters": [
           {
             "schema": {
@@ -29825,8 +29859,8 @@
     },
     "/me/identity-verification": {
       "post": {
-        "summary": "Bekræft din identitet med MitID.",
-        "description": "Verifies an RS256 id token against the broker's JWKS (src/modules/auth/jwt.ts: `alg` comes from OUR list and never from the token, the issuer is exact, the audience must contain our client id). THE CPR IS NEVER STORED — what is stored is HMAC-SHA256(secret, sub), so the uniqueness constraint that stops one identity backing two accounts works without the service ever holding the identifier. An identity already bound to SOMEBODY ELSE, or kept for an account that deleted itself in the last 30 days, is `409 cprAlreadyBound`: a MitID never moves between accounts (drizzle/0201), only support frees one. re-verifying an identity already bound to YOU succeeds, because a phone retrying a request it never saw the answer to must not be told it failed. D5 killed the machine-code error body the legacy endpoint had (quirk A5) — every endpoint has codes now. With `withName` (\"Verificér med navn\"), the same token's `name` comes back as `nameOffer` for `PUT /me/verified-name`, so one MitID does both; nothing of it is stored here.",
+        "summary": "Bekræft din identitet med BankID.",
+        "description": "Verifies an RS256 id token against the broker's JWKS (src/modules/auth/jwt.ts: `alg` comes from OUR list and never from the token, the issuer is exact, the audience must contain our client id). THE CPR IS NEVER STORED — what is stored is HMAC-SHA256(secret, sub), so the uniqueness constraint that stops one identity backing two accounts works without the service ever holding the identifier. An identity already bound to SOMEBODY ELSE, or kept for an account that deleted itself in the last 30 days, is `409 cprAlreadyBound`: a BankID never moves between accounts (drizzle/0201), only support frees one. re-verifying an identity already bound to YOU succeeds, because a phone retrying a request it never saw the answer to must not be told it failed. D5 killed the machine-code error body the legacy endpoint had (quirk A5) — every endpoint has codes now. With `withName` (\"Verificér med navn\"), the same token's `name` comes back as `nameOffer` for `PUT /me/verified-name`, so one BankID does both; nothing of it is stored here.",
         "requestBody": {
           "required": true,
           "content": {
@@ -29979,8 +30013,8 @@
     },
     "/me/identity-verification/app-flow": {
       "post": {
-        "summary": "Start MitID-verificering fra appen.",
-        "description": "MitID refuses embedded WebViews, so the app opens `authorizeUrl` in the platform's auth session and hands the returned code and `state` to `/app-flow/complete`. The redirect URI is the website's own `/verificer`, which passes a callback whose state starts `app.` on to `theta://verificer`. The PKCE verifier and the nonce are derived from the state, the caller's id and a server secret, so nothing is stored and nothing secret travels through the device.",
+        "summary": "Start BankID-verificering fra appen.",
+        "description": "BankID refuses embedded WebViews, so the app opens `authorizeUrl` in the platform's auth session and hands the returned code and `state` to `/app-flow/complete`. The redirect URI is the website's own `/verificer`, which passes a callback whose state starts `app.` on to `theta://verificer`. The PKCE verifier and the nonce are derived from the state, the caller's id and a server secret, so nothing is stored and nothing secret travels through the device.",
         "x-theta-visibility": "authenticated",
         "x-theta-tier": "stable",
         "x-theta-unverified": "allowed",
@@ -30123,7 +30157,7 @@
     },
     "/me/identity-verification/app-flow/complete": {
       "post": {
-        "summary": "Afslut MitID-verificering fra appen.",
+        "summary": "Afslut BankID-verificering fra appen.",
         "description": "Exchanges the code at the broker with the verifier derived for THIS caller (a code from another member's flow is refused there), then verifies and binds the id token exactly as `POST /me/identity-verification` does, plus the nonce. A malformed, expired (15 minutes) or future state, a refused exchange, an invalid token and a wrong nonce are all `422 validationFailed`; an identity bound to somebody else is `409 cprAlreadyBound`.",
         "requestBody": {
           "required": true,
@@ -30277,8 +30311,8 @@
     },
     "/me/verified-name/mitid": {
       "post": {
-        "summary": "Hent dit navn fra MitID til Bekræftet navn.",
-        "description": "Verifies the id token as `POST /me/identity-verification` does, and requires that it is the identity THIS account is verified with. Answers the words of MitID's `name` and a sealed ten-minute token carrying it for `PUT /me/verified-name`. Also while the confirmed name is on (\"Har du skiftet navn?\"): `sameLegalName` says whether MitID's name is the one it already stands on. Nothing is stored here.",
+        "summary": "Hent dit navn fra BankID til Bekræftet navn.",
+        "description": "Verifies the id token as `POST /me/identity-verification` does, and requires that it is the identity THIS account is verified with. Answers the words of BankID's `name` and a sealed ten-minute token carrying it for `PUT /me/verified-name`. Also while the confirmed name is on (\"Har du skiftet navn?\"): `sameLegalName` says whether BankID's name is the one it already stands on. Nothing is stored here.",
         "requestBody": {
           "required": true,
           "content": {
@@ -30430,7 +30464,7 @@
     },
     "/me/verified-name/app-flow/complete": {
       "post": {
-        "summary": "Hent dit navn fra MitID til Bekræftet navn, fra appen.",
+        "summary": "Hent dit navn fra BankID til Bekræftet navn, fra appen.",
         "description": "The app's variant of `POST /me/verified-name/mitid`: the flow is started by `POST /me/identity-verification/app-flow`, and the code and state come back here instead of to its `/complete`.",
         "requestBody": {
           "required": true,
@@ -30584,7 +30618,7 @@
     "/me/verified-name": {
       "put": {
         "summary": "Slå Bekræftet navn til, eller vis andre dele af dit navn.",
-        "description": "With `token` (from an offer): turns the confirmed name on, free. While it is on, a `token` whose legal name is NEW (MitID shows another name than the one it stands on, `sameLegalName: false`) puts that name under it and shows the picked words, also free; a `token` with the same legal name is a re-pick. Without `token`: shows other words of the legal name already on. A re-pick that changes the shown name spends the account's free name change (`Me.nameChangesLeft`, drizzle/0201; `422` with none left) and mails a link that undoes it (`POST /name-changes/undo`). `keep` lists the words shown, at least two, in the name's order; the last is the last name.",
+        "description": "With `token` (from an offer): turns the confirmed name on, free. While it is on, a `token` whose legal name is NEW (BankID shows another name than the one it stands on, `sameLegalName: false`) puts that name under it and shows the picked words, also free; a `token` with the same legal name is a re-pick. Without `token`: shows other words of the legal name already on. A re-pick that changes the shown name spends the account's free name change (`Me.nameChangesLeft`, drizzle/0201; `422` with none left) and mails a link that undoes it (`POST /name-changes/undo`). `keep` lists the words shown, at least two, in the name's order; the last is the last name.",
         "requestBody": {
           "required": true,
           "content": {
@@ -31160,8 +31194,8 @@
     },
     "/me/verification-request": {
       "post": {
-        "summary": "Bed om et videomøde for at blive verificeret af Theta.",
-        "description": "OSO-1577: for somebody without MitID. `reason` says why; `consent` must be `true` (Theta sees the CPR number in the meeting and stores only a one-way code of it) and its time is recorded. The operator is told in the weekday morning mail and arranges the meeting by e-mail. One open request per account: a second is `409 conflict`, as is asking when already verified.",
+        "summary": "Bed om et videomøde for at blive verificeret af Turba.",
+        "description": "OSO-1577: for somebody without BankID. `reason` says why; `consent` must be `true` (Turba sees the CPR number in the meeting and stores only a one-way code of it) and its time is recorded. The operator is told in the weekday morning mail and arranges the meeting by e-mail. One open request per account: a second is `409 conflict`, as is asking when already verified.",
         "requestBody": {
           "required": true,
           "content": {
@@ -31742,7 +31776,7 @@
     "/admin/verification-requests": {
       "get": {
         "summary": "Åbne anmodninger om et verificeringsmøde.",
-        "description": "Site admins only (OSO-1577). Every open request, oldest first, with who asks, their address (the meeting is arranged by e-mail) and their reason. A request closes when the person is granted, verifies with MitID, or the request is dismissed.",
+        "description": "Site admins only (OSO-1577). Every open request, oldest first, with who asks, their address (the meeting is arranged by e-mail) and their reason. A request closes when the person is granted, verifies with BankID, or the request is dismissed.",
         "x-theta-visibility": "staff",
         "x-theta-tier": "internal",
         "responses": {
@@ -32028,8 +32062,8 @@
     },
     "/admin/users/{id}/theta-verification": {
       "put": {
-        "summary": "Giv en bruger \"Verificeret af Theta\".",
-        "description": "Site admins only (OSO-1577). `cpr`: the CPR number read off the person's photo ID in the meeting; an HMAC of it is stored, never the number, and a number that already verifies ANOTHER account is `409 cprAlreadyBound`, naming that account. Without `cpr`, a `note` is required and says why (a test account, an App Store review account, somebody with no Danish CPR). Theta is 18+: an under-18 CPR is `422`, and without a CPR that holds a birthdate `confirmedAdult` must be true. Either way the grant records who gave it and when, never expires, and closes the person's open request. What was kept for them (joins, launch-page groups) is run at once. `409 conflict` when they already hold a grant; `422 integrationNotConfigured` for a `cpr` on a deployment without `THETA_VERIFICATION_CPR_HMAC_SECRET`. Answers the person's verification as `GET /admin/users/lookup` shows it.",
+        "summary": "Giv en bruger \"Verificeret af Turba\".",
+        "description": "Site admins only (OSO-1577). `cpr`: the CPR number read off the person's photo ID in the meeting; an HMAC of it is stored, never the number, and a number that already verifies ANOTHER account is `409 cprAlreadyBound`, naming that account. Without `cpr`, a `note` is required and says why (a test account, an App Store review account, somebody with no Danish CPR). Turba is 18+: an under-18 CPR is `422`, and without a CPR that holds a birthdate `confirmedAdult` must be true. Either way the grant records who gave it and when, never expires, and closes the person's open request. What was kept for them (joins, launch-page groups) is run at once. `409 conflict` when they already hold a grant; `422 integrationNotConfigured` for a `cpr` on a deployment without `THETA_VERIFICATION_CPR_HMAC_SECRET`. Answers the person's verification as `GET /admin/users/lookup` shows it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -32193,8 +32227,8 @@
         }
       },
       "delete": {
-        "summary": "Tilbagekald en brugers \"Verificeret af Theta\".",
-        "description": "Site admins only (OSO-1577). The grant is kept as revoked, with who revoked it and when, but WITHOUT its CPR hash, which is erased; the number is free to verify an account again. The person is unverified from the next request on (read-only, once verification is mandatory) unless they are verified with MitID. Their memberships are left as they are. 404 when they hold no grant.",
+        "summary": "Tilbagekald en brugers \"Verificeret af Turba\".",
+        "description": "Site admins only (OSO-1577). The grant is kept as revoked, with who revoked it and when, but WITHOUT its CPR hash, which is erased; the number is free to verify an account again. The person is unverified from the next request on (read-only, once verification is mandatory) unless they are verified with BankID. Their memberships are left as they are. 404 when they hold no grant.",
         "parameters": [
           {
             "schema": {
@@ -32516,8 +32550,8 @@
     },
     "/admin/users/{id}/mitid-release": {
       "post": {
-        "summary": "Frigiv en brugers MitID, så det kan bruges på en anden konto.",
-        "description": "Site admins only (drizzle/0201). A MitID never moves between accounts by itself; this is support's way to free one, when a person asks to have it on another account. The account loses its MitID verification and, with it, a confirmed name from MitID, and the identity's binding is deleted, so it may verify another account at once. `note` (optional) is kept with who did it, in the person card's `supportLog`. `404` when the account holds no MitID; `409 conflict` for an identity Theta's staff barred by suspending or deleting the person. Answers the person's verification as `GET /admin/users/lookup` shows it.",
+        "summary": "Frigiv en brugers BankID, så det kan bruges på en anden konto.",
+        "description": "Site admins only (drizzle/0201). A BankID never moves between accounts by itself; this is support's way to free one, when a person asks to have it on another account. The account loses its BankID verification and, with it, a confirmed name from BankID, and the identity's binding is deleted, so it may verify another account at once. `note` (optional) is kept with who did it, in the person card's `supportLog`. `404` when the account holds no BankID; `409 conflict` for an identity Turba's staff barred by suspending or deleting the person. Answers the person's verification as `GET /admin/users/lookup` shows it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -32682,8 +32716,8 @@
     },
     "/admin/users/{id}/verified-name": {
       "put": {
-        "summary": "Bekræft navnet på en person, Theta har verificeret.",
-        "description": "Site admins only (drizzle/0199). For a person verified by Theta in a meeting who asked for a confirmed name: `legalName` as it is on the ID shown, at least two words. Turns the confirmed name on at once, showing the first and the last word; the person can pick other words in their settings. Free: it spends none of the person's name changes. A MitID-verified person turns it on themself. Answers the person's verification as `GET /admin/users/lookup` shows it.",
+        "summary": "Bekræft navnet på en person, Turba har verificeret.",
+        "description": "Site admins only (drizzle/0199). For a person verified by Turba in a meeting who asked for a confirmed name: `legalName` as it is on the ID shown, at least two words. Turns the confirmed name on at once, showing the first and the last word; the person can pick other words in their settings. Free: it spends none of the person's name changes. A BankID-verified person turns it on themself. Answers the person's verification as `GET /admin/users/lookup` shows it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -32849,7 +32883,7 @@
     "/admin/verification/announcement": {
       "post": {
         "summary": "Send varslingsmailen til alle uverificerede.",
-        "description": "Site admins only (OSO-1577). ONE mail to every live, activated person who is not verified, in their language: the date, how to verify, the meeting for people without MitID, and a paragraph for group admins. A service mail: it goes whatever their notification settings say. Sent ONCE per `requiredFrom`: again is `409 conflict` (moving the date allows one more). `409 conflict` with no date set; `422 emailDisabled` while the mail kill switch is off, so the one send is not spent on mail that would be dropped.",
+        "description": "Site admins only (OSO-1577). ONE mail to every live, activated person who is not verified, in their language: the date, how to verify, the meeting for people without BankID, and a paragraph for group admins. A service mail: it goes whatever their notification settings say. Sent ONCE per `requiredFrom`: again is `409 conflict` (moving the date allows one more). `409 conflict` with no date set; `422 emailDisabled` while the mail kill switch is off, so the one send is not spent on mail that would be dropped.",
         "x-theta-visibility": "staff",
         "x-theta-tier": "internal",
         "x-theta-unverified": "allowed",
@@ -32992,7 +33026,7 @@
     },
     "/me/invite-links": {
       "get": {
-        "summary": "Mine invitationslinks til Theta.",
+        "summary": "Mine invitationslinks til Turba.",
         "description": "The viewer's LIVE personal links, newest first — a deactivated one is gone from the list. NO URL AND NO TOKEN (A9): ask `POST /me/invite-links/{id}/link`. `signupCount` counts activated accounts, not submitted forms.",
         "x-theta-visibility": "authenticated",
         "x-theta-tier": "stable",
@@ -33136,8 +33170,8 @@
         }
       },
       "post": {
-        "summary": "Lav et invitationslink til Theta.",
-        "description": "Every member may, as many as they like (spec §3.2), unless a Theta admin has switched their \"Kan invitere\" off — then `403`. `groupIds` are the groups it recommends, changeable later with PATCH: each must be a group the viewer is an ACTIVE member of, Skjult ones included, or the whole request is `422` on `groupIds`. Recommending grants nothing. `message` is shown to whoever opens the link; `label` to nobody else. The URL is NOT in this response; ask `POST /me/invite-links/{id}/link`.",
+        "summary": "Lav et invitationslink til Turba.",
+        "description": "Every member may, as many as they like (spec §3.2), unless a Turba admin has switched their \"Kan invitere\" off — then `403`. `groupIds` are the groups it recommends, changeable later with PATCH: each must be a group the viewer is an ACTIVE member of, Skjult ones included, or the whole request is `422` on `groupIds`. Recommending grants nothing. `message` is shown to whoever opens the link; `label` to nobody else. The URL is NOT in this response; ask `POST /me/invite-links/{id}/link`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -43308,7 +43342,7 @@
     "/invite-links/token/{token}/registrations": {
       "post": {
         "summary": "Opret konto via et åbent invitationslink.",
-        "description": "202 AND AN EMPTY BODY, always — for a new address and for one that already has an account. See this file's header: returning the `409` `POST /registrations` returns would turn a link anybody may hold into an oracle for whether any address has a Theta account. The account is created INACTIVE with an `invited` membership; the activation mail turns both on, because an open link proves no address. The password is hashed BEFORE the branches, so every outcome costs the same.",
+        "description": "202 AND AN EMPTY BODY, always — for a new address and for one that already has an account. See this file's header: returning the `409` `POST /registrations` returns would turn a link anybody may hold into an oracle for whether any address has a Turba account. The account is created INACTIVE with an `invited` membership; the activation mail turns both on, because an open link proves no address. The password is hashed BEFORE the branches, so every outcome costs the same.",
         "requestBody": {
           "required": true,
           "content": {
@@ -50151,8 +50185,8 @@
     },
     "/link-previews": {
       "get": {
-        "summary": "Et rigt kort for et link, der peger ind i Theta.",
-        "description": "Resolves an internal Theta URL to a group, post, event, open invitation, DOCUMENT or PROFILE card UNDER THE CALLER'S OWN VISIBILITY. A target the caller may not see answers 404, identically to one that does not exist. A URL that is not a Theta link answers 200 with `data: null` — fetch that one yourself.",
+        "summary": "Et rigt kort for et link, der peger ind i Turba.",
+        "description": "Resolves an internal Turba URL to a group, post, event, open invitation, DOCUMENT or PROFILE card UNDER THE CALLER'S OWN VISIBILITY. A target the caller may not see answers 404, identically to one that does not exist. A URL that is not a Turba link answers 200 with `data: null` — fetch that one yourself.",
         "parameters": [
           {
             "schema": {
@@ -60846,8 +60880,8 @@
     },
     "/conversations/{id}/reports": {
       "post": {
-        "summary": "Anmeld en afsender til administratorerne i én fælles gruppe, eller til Theta.",
-        "description": "WITHOUT A `groupId` THE REPORT GOES TO THETA'S STAFF (OSO-1341), which is accepted only when you share no group with the person (`ReportTargets.toStaff`; with one it is 422) and emails every site admin, without the message text. WITH A `category` IT IS REPORTED AS ILLEGAL CONTENT (OSO-1594): Theta's staff whatever groups you share, never a group's admins, no `groupId` (422), a `reason` required for `other` (422), and the operator's next morning mail lists the category without the text. ONE REPORT PER ROUTE per `(conversation, reporter, reported)`: one without a category and one with, each with its own snapshot taken when it is filed; a second on the same route is `409 conflict`. MERGES THE STANDALONE BLOCK VERB: `{block: true}` also blocks the person. Requires an `Idempotency-Key` (D13). RATE LIMITED at 10 a day (quirk D6) — the conversation is part of the dedupe key and opening one is free, so the cap is what stops a report flood. Five guards are preserved: the chosen group is RE-VALIDATED as shared (403 — without it a reporter routes a third party's private message text into an arbitrary group's admin area); a duplicate `(conversation, reporter, reported)` on the same route is refused; an evidence-free report from a conversation the reporter opened themselves is refused; an already-open case is recorded but not fanned out twice (quirk D8); and `messagesSnapshot` is FROZEN here — the reported user's own messages only, at most ten, each truncated to 1000 characters, with no message id ever written (quirk D7/Q11).",
+        "summary": "Anmeld en afsender til administratorerne i én fælles gruppe, eller til Turba.",
+        "description": "WITHOUT A `groupId` THE REPORT GOES TO THETA'S STAFF (OSO-1341), which is accepted only when you share no group with the person (`ReportTargets.toStaff`; with one it is 422) and emails every site admin, without the message text. WITH A `category` IT IS REPORTED AS ILLEGAL CONTENT (OSO-1594): Turba's staff whatever groups you share, never a group's admins, no `groupId` (422), a `reason` required for `other` (422), and the operator's next morning mail lists the category without the text. ONE REPORT PER ROUTE per `(conversation, reporter, reported)`: one without a category and one with, each with its own snapshot taken when it is filed; a second on the same route is `409 conflict`. MERGES THE STANDALONE BLOCK VERB: `{block: true}` also blocks the person. Requires an `Idempotency-Key` (D13). RATE LIMITED at 10 a day (quirk D6) — the conversation is part of the dedupe key and opening one is free, so the cap is what stops a report flood. Five guards are preserved: the chosen group is RE-VALIDATED as shared (403 — without it a reporter routes a third party's private message text into an arbitrary group's admin area); a duplicate `(conversation, reporter, reported)` on the same route is refused; an evidence-free report from a conversation the reporter opened themselves is refused; an already-open case is recorded but not fanned out twice (quirk D8); and `messagesSnapshot` is FROZEN here — the reported user's own messages only, at most ten, each truncated to 1000 characters, with no message id ever written (quirk D7/Q11).",
         "requestBody": {
           "required": true,
           "content": {
@@ -62349,7 +62383,7 @@
     },
     "/admin/dm-reports": {
       "get": {
-        "summary": "Thetas kø af anmeldte beskeder fra folk uden fælles gruppe.",
+        "summary": "Turbas kø af anmeldte beskeder fra folk uden fælles gruppe.",
         "description": "Site admins only (OSO-1341). Reports filed where the two share no group, and every report filed as illegal content (`category`, OSO-1594). The FROZEN snapshot only, as on `GET /groups/{ref}/dm-reports`; `?status=` defaults to `pending`. Each carries `reportedUserStrangersRevoked`, the state of the switch `PUT /admin/users/{id}/dm-strangers-revoked` flips.",
         "parameters": [
           {
@@ -62533,7 +62567,7 @@
     },
     "/admin/dm-reports/counts": {
       "get": {
-        "summary": "Hvor mange anmeldelser venter i Thetas kø.",
+        "summary": "Hvor mange anmeldelser venter i Turbas kø.",
         "description": "Site admins only (OSO-1341). The number beside the queue in the admin menu: a resource of its own, as `/admin/feedbacks/counts` is, because §1.3 forbids a total on a collection.",
         "x-theta-visibility": "staff",
         "x-theta-tier": "internal",
@@ -62676,7 +62710,7 @@
     },
     "/admin/dm-reports/{id}": {
       "patch": {
-        "summary": "Afslut en anmeldelse i Thetas kø: behandlet eller afvist.",
+        "summary": "Afslut en anmeldelse i Turbas kø: behandlet eller afvist.",
         "description": "Site admins only (OSO-1341). The group queue's PATCH for the staff queue: `pending` is not accepted, a closed report is `409 conflict`, and an id that is not in this queue is 404.",
         "requestBody": {
           "required": true,
@@ -62841,8 +62875,8 @@
     },
     "/groups/{ref}/reports": {
       "post": {
-        "summary": "Anmeld en gruppe til Thetas team.",
-        "description": "OSO-1527. Goes to Theta's site admins (`GET /admin/group-reports`), never to the group's admins, who are told nothing. Anybody signed in who can open the group's page. One OPEN report per person per group: a second while the first is pending is `409 conflict`; once it is handled or dismissed they may report again.",
+        "summary": "Anmeld en gruppe til Turbas team.",
+        "description": "OSO-1527. Goes to Turba's site admins (`GET /admin/group-reports`), never to the group's admins, who are told nothing. Anybody signed in who can open the group's page. One OPEN report per person per group: a second while the first is pending is `409 conflict`; once it is handled or dismissed they may report again.",
         "requestBody": {
           "required": true,
           "content": {
@@ -63007,7 +63041,7 @@
     },
     "/admin/group-reports": {
       "get": {
-        "summary": "Thetas kø af anmeldte grupper.",
+        "summary": "Turbas kø af anmeldte grupper.",
         "description": "Site admins only (OSO-1527). `?status=` defaults to `pending`; cursor-paged on `(createdAt DESC, id DESC)`.",
         "parameters": [
           {
@@ -63191,7 +63225,7 @@
     },
     "/admin/group-reports/counts": {
       "get": {
-        "summary": "Hvor mange anmeldte grupper venter i Thetas kø.",
+        "summary": "Hvor mange anmeldte grupper venter i Turbas kø.",
         "description": "Site admins only (OSO-1527). The number beside the queue in the admin menu, as `/admin/dm-reports/counts`.",
         "x-theta-visibility": "staff",
         "x-theta-tier": "internal",
@@ -63499,8 +63533,8 @@
     },
     "/posts/{id}/reports": {
       "post": {
-        "summary": "Anmeld et opslag eller en kommentar til Theta som ulovligt indhold.",
-        "description": "OSO-1594. Goes to Theta's site admins (`GET /admin/content-reports`), never to the group's admins or moderators, who are told nothing, and the operator's next morning mail lists the category without the content. Anybody signed in who can READ the post or comment may file one, a member or not, a moderator too; an unreadable one is the 404 of a missing one, and your own is 403. `category: other` needs a `text` (422). One per person per post or comment: a second is `409 conflict`. It is separate from `POST /posts/{id}/flags`, so the same person may file both. Capped at 20 a day. Requires an `Idempotency-Key`, as a rule report: a retried request gets the stored receipt, not the 409.",
+        "summary": "Anmeld et opslag eller en kommentar til Turba som ulovligt indhold.",
+        "description": "OSO-1594. Goes to Turba's site admins (`GET /admin/content-reports`), never to the group's admins or moderators, who are told nothing, and the operator's next morning mail lists the category without the content. Anybody signed in who can READ the post or comment may file one, a member or not, a moderator too; an unreadable one is the 404 of a missing one, and your own is 403. `category: other` needs a `text` (422). One per person per post or comment: a second is `409 conflict`. It is separate from `POST /posts/{id}/flags`, so the same person may file both. Capped at 20 a day. Requires an `Idempotency-Key`, as a rule report: a retried request gets the stored receipt, not the 409.",
         "requestBody": {
           "required": true,
           "content": {
@@ -63665,7 +63699,7 @@
     },
     "/admin/content-reports": {
       "get": {
-        "summary": "Thetas kø af opslag og kommentarer anmeldt som ulovligt indhold.",
+        "summary": "Turbas kø af opslag og kommentarer anmeldt som ulovligt indhold.",
         "description": "Site admins only (OSO-1594). One item per reported post or comment, with every report on it newest first, filtered by `state` (`open` by default: any report pending; else what closed the last one; `all`), cursor-paged on `(lastReportedAt DESC, postId DESC)`. Each item has its author, the copy of what was reported, the content's state now and its pictures as they are now, signed (none once it is gone). A report about the reader's own content is never listed to them. A report stays listed after its group, its post or its reporter's account is deleted.",
         "parameters": [
           {
@@ -63854,8 +63888,8 @@
     },
     "/admin/content-reports/{id}/hide": {
       "post": {
-        "summary": "Skjul anmeldt indhold som Theta.",
-        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Theta's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Theta's hide is undone, nobody is told. `409` when the content is already in that state.",
+        "summary": "Skjul anmeldt indhold som Turba.",
+        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Turba's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Turba's hide is undone, nobody is told. `409` when the content is already in that state.",
         "requestBody": {
           "required": true,
           "content": {
@@ -64019,8 +64053,8 @@
     },
     "/admin/content-reports/{id}/delete": {
       "post": {
-        "summary": "Slet anmeldt indhold som Theta.",
-        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Theta's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Theta's hide is undone, nobody is told. `409` when the content is already in that state.",
+        "summary": "Slet anmeldt indhold som Turba.",
+        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Turba's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Turba's hide is undone, nobody is told. `409` when the content is already in that state.",
         "requestBody": {
           "required": true,
           "content": {
@@ -64185,7 +64219,7 @@
     "/admin/content-reports/{id}/dismiss": {
       "post": {
         "summary": "Afvis en anmeldelse af ulovligt indhold.",
-        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Theta's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Theta's hide is undone, nobody is told. `409` when the content is already in that state.",
+        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Turba's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Turba's hide is undone, nobody is told. `409` when the content is already in that state.",
         "requestBody": {
           "required": true,
           "content": {
@@ -64349,8 +64383,8 @@
     },
     "/admin/content-reports/{id}/unhide": {
       "post": {
-        "summary": "Vis indhold, Theta har skjult, igen.",
-        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Theta's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Theta's hide is undone, nobody is told. `409` when the content is already in that state.",
+        "summary": "Vis indhold, Turba har skjult, igen.",
+        "description": "Site admins only (OSO-1595). `hide`/`delete`: the content is removed as Turba's (the group's moderators can neither read nor restore it), every pending report it covers is closed (a root's covers its thread), the group's own pending flags on it are closed, and the author, the group's admins and moderators and each reporter are told. The note goes to the author and the group, never to a reporter. `dismiss`: the reports of that content are closed and the reporters told. `unhide`: Turba's hide is undone, nobody is told. `409` when the content is already in that state.",
         "requestBody": {
           "required": true,
           "content": {
@@ -65303,7 +65337,7 @@
     "/groups/{ref}/hidden-posts": {
       "get": {
         "summary": "Gruppens skjulte opslag og kommentarer.",
-        "description": "Everything the group's moderators have hidden, posts and comments, however it was hidden: a verdict in the queue or the post's own menu. Newest hide first, cursor-paged on `(hiddenAt DESC, id DESC)`, no `total` (D4). Each row says who hid it, when and why, embeds the content as the queue does, and carries `can.unhide` for `POST /posts/{id}/unhide`. A post held by approval mode, one hidden by Theta's staff and a deleted one are not listed. A non-moderator gets a 404 byte-identical to the queue's.",
+        "description": "Everything the group's moderators have hidden, posts and comments, however it was hidden: a verdict in the queue or the post's own menu. Newest hide first, cursor-paged on `(hiddenAt DESC, id DESC)`, no `total` (D4). Each row says who hid it, when and why, embeds the content as the queue does, and carries `can.unhide` for `POST /posts/{id}/unhide`. A post held by approval mode, one hidden by Turba's staff and a deleted one are not listed. A non-moderator gets a 404 byte-identical to the queue's.",
         "parameters": [
           {
             "schema": {
@@ -78665,7 +78699,7 @@
     "/me/verifications/{slug}/start": {
       "get": {
         "summary": "Gå til udbyderen og bekræft et medlemskab (302).",
-        "description": "A browser navigation. Signed in: `302` to the provider's authorize endpoint (code + PKCE S256; `login_hint` is the person's e-mail; `signup=1` adds `screen_hint=signup`). Signed out: `302` to `/login?redirect=<returnTo>`. `returnTo` must be a path on this Theta; anything else is `/`. A provider switched off by the operator: `302` to `returnTo?verificeringsfejl=mislykkedes`.",
+        "description": "A browser navigation. Signed in: `302` to the provider's authorize endpoint (code + PKCE S256; `login_hint` is the person's e-mail; `signup=1` adds `screen_hint=signup`). Signed out: `302` to `/login?redirect=<returnTo>`. `returnTo` must be a path on this Turba; anything else is `/`. A provider switched off by the operator: `302` to `returnTo?verificeringsfejl=mislykkedes`.",
         "parameters": [
           {
             "schema": {
@@ -79324,7 +79358,7 @@
     },
     "/me/connected-apps": {
       "get": {
-        "summary": "De apps, jeg har givet adgang til min Theta-konto.",
+        "summary": "De apps, jeg har givet adgang til min Turba-konto.",
         "description": "The viewer's live consents, newest first. Revoked ones are not listed; an app the operator switched off is, with `app.disabled`, so the consent can still be removed.",
         "x-theta-visibility": "authenticated",
         "x-theta-tier": "stable",
@@ -79470,7 +79504,7 @@
     },
     "/me/connected-apps/{slug}": {
       "delete": {
-        "summary": "Fjern en apps adgang til min Theta-konto.",
+        "summary": "Fjern en apps adgang til min Turba-konto.",
         "description": "Revokes the viewer's consent. `404` when there is none to revoke.",
         "parameters": [
           {
@@ -79616,7 +79650,7 @@
       "description": "Same-origin (web)"
     },
     {
-      "url": "https://api.theta.dk/v1",
+      "url": "https://api.turba.no/v1",
       "description": "Expo / native"
     }
   ],

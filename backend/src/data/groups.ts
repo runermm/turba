@@ -111,6 +111,8 @@ export interface GroupRow {
   applicationQuestions: string[];
   sidebarCards: GroupSidebarCard[];
   coverImageId: number | null;
+  /** TURBA: the person whose profile wall this is (drizzle/0205); null for a real group. */
+  profileUserId?: number | null;
   parentId: number | null;
   parentName: string | null;
   /** OSO-1452 (D12): the ancestors LISTED to the viewer, root first, each with its own depth. */
@@ -391,6 +393,7 @@ function columnsFor(ctx: DataContext) {
     applicationQuestions: groups.applicationQuestions,
     sidebarCards: groups.sidebarCards,
     coverImageId: groups.coverImageId,
+    profileUserId: groups.profileUserId,
     parentId: groups.parentId,
     // Only a parent LISTED to the viewer is named (OSO-932). A public
     // sub-group of a Skjult parent must not hand every reader of the explore

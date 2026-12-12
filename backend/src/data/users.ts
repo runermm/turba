@@ -420,6 +420,8 @@ export async function findUserSummaryById(
  */
 export interface UserProfileRow {
   id: number;
+  /** TURBA: the person's profile wall (`groups.profile_user_id`); null if it is missing. */
+  profileGroupId: number | null;
   name: string | null;
   /** The stored halves `name` is generated from (OSO-430). */
   firstName: string | null;
@@ -480,6 +482,8 @@ export async function findUserProfileById(
       nameVerified: users.nameVerified,
       verifiedLegalName: verifiedNames.legalName,
       verifiedNameSource: verifiedNames.source,
+      // TURBA: the group behind the person's own profile wall (drizzle/0205).
+      profileGroupId: sql<number | null>`(SELECT pg.id FROM groups pg WHERE pg.profile_user_id = ${users.id} AND pg.deleted_at IS NULL)`.mapWith(Number),
     })
     .from(users)
     .leftJoin(userProfiles, eq(userProfiles.userId, users.id))

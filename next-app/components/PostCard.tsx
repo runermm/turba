@@ -1072,7 +1072,8 @@ function PostCardBody({
    * group (a step back when the group is the page behind), so the page has no
    * "‹ Haven" chip pointing the other way at the same place.
    */
-  const groupTab = !!showGroup;
+  // TURBA: a post on its author's own profile has no group to name.
+  const groupTab = !!showGroup && !post.onProfile;
 
   // The height of the first line on the left, which the dots centre on.
   const dotsRowHeight = post.broadcast?.parent
