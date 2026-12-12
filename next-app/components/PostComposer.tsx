@@ -106,6 +106,7 @@ export function PostComposer({
   renderTrigger,
   prefillPath,
   prompt,
+  placeholder,
 }: ComposerTarget & {
   groupId: number | undefined;
   allowAnonymous?: boolean;
@@ -145,6 +146,8 @@ export function PostComposer({
   prefillPath?: string;
   /** TURBA: the closed box's text, in place of "Lav et nyt opslag i gruppen" (a profile wall's own). */
   prompt?: string;
+  /** TURBA: the open box's placeholder, in place of "Hvad vil du dele med gruppen?" (a profile wall's own). */
+  placeholder?: string;
 }) {
   const t = useT(m);
   const [open, setOpen] = useState(page);
@@ -517,7 +520,7 @@ export function PostComposer({
           ariaLabel={t.writePost}
           value={body}
           onChange={setBody}
-          placeholder={event ? t.writePost : t.whatToShare}
+          placeholder={event ? t.writePost : (placeholder ?? t.whatToShare)}
           kind="post"
           // The purple ring every field has when it is the one you type in (WCAG 2.4.7); its gap keeps it off the words.
           className="w-full rounded-sm text-foreground bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface text-content leading-relaxed"

@@ -56,7 +56,7 @@ export function ProfileWall({
         {t.heading}
       </h2>
       {isOwn && group.can.createPost && (
-        <PostComposer groupId={group.id} groupSlug={ref} prompt={t.ownPrompt} />
+        <PostComposer groupId={group.id} groupSlug={ref} prompt={t.ownPrompt} placeholder={t.ownPlaceholder} />
       )}
       {isLoading ? (
         <Loader fill={false} className="py-6" />
