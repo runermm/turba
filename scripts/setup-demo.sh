@@ -14,7 +14,7 @@
 # Norwegian demo data (backend/tools/seed-local). Demo logins:
 # ingrid@turba.test (and kari@, lars@, ole@, sindre@, marit@) / turba-test-1234.
 #
-# It is a DEMO: made-up people, no e-mail sending, BankID not connected.
+# It is a DEMO: made-up people, no e-mail until scripts/demo-email.sh, BankID not connected.
 # Re-runnable. Add --reset-data to wipe and re-seed the demo data.
 set -euo pipefail
 
