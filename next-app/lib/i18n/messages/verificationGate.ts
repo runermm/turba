@@ -234,4 +234,65 @@ export default defineMessages({
   },
   // Greenlandic not yet reviewed: shown in Danish (OSO-1646).
   klPending: ["consentLabel", "mitidPromise"],
+  nb: {
+    sheetTitle: "Bekreft at du er deg",
+    sheetWhyAnnounced: (date: string) =>
+      `På Turba møter du ekte mennesker. Fra ${date} må du være verifisert for å skrive innlegg, kommentere, reagere, bli medlem av grupper og sende meldinger.`,
+    noMitid: "Har du ikke BankID?",
+    whyLink: "Hvorfor må jeg verifisere meg?",
+    mitidPromise:
+      "Vi bruker BankID til å sjekke at du er en ekte person, og at samme person ikke oppretter flere kontoer. Vi lagrer ikke fødselsnummeret ditt, og navnet ditt fra BankID lagrer vi bare hvis du velger å verifisere med navn.",
+    heldTitle: "Ønsket ditt om å bli medlem er lagret",
+    heldBody:
+      "Vi husker det for deg. Så snart du er verifisert, blir du medlem, eller forespørselen din sendes til gruppens administratorer.",
+    requestTitle: "Bli verifisert av Turba",
+    requestIntro:
+      "Kan du ikke bruke BankID, kan vi verifisere deg i et kort videomøte. Du viser et pass eller førerkort med fødselsnummeret ditt til kameraet. Du sender oss ikke noe. Det kan ta opptil 7 dager før vi svarer, men vi prøver å komme gjennom forespørslene så raskt som mulig.",
+    reasonLabel: "Hvorfor kan du ikke bruke BankID?",
+    consentLabel:
+      "Jeg samtykker i at Turba ser fødselsnummeret mitt i møtet og bare lagrer en enveiskode av det, så samme nummer ikke kan verifisere to kontoer.",
+    send: "Send forespørsel",
+    sending: "Sender…",
+    back: "Tilbake til BankID",
+    requestFailed: "Forespørselen ble ikke sendt. Prøv igjen.",
+    sentTitle: "Forespørsel sendt",
+    sentBody: "Vi skriver til deg for å avtale et tidspunkt for videomøtet. Det kan ta opptil 7 dager, men vi prøver å svare så raskt som mulig.",
+    sentOn: (date: string) => `Sendt ${date}`,
+    announcedTitle: (date: string) => `Bli verifisert før ${date}`,
+    announcedBody: (date: string) =>
+      `Fra ${date} må du være verifisert for å skrive innlegg, kommentere, reagere, bli medlem av grupper og sende meldinger. Det tar under ett minutt med BankID.`,
+    enforcedTitle: "Du kan lese, men ikke delta ennå",
+    enforcedBody:
+      "Du må være verifisert for å skrive innlegg, kommentere, reagere, bli medlem av grupper og sende meldinger. Det tar under ett minutt med BankID.",
+    verifiedByTheta: "Verifisert av Turba",
+    confirmedByTheta: (date: string) => `Bekreftet av Turba ${date}`,
+    byThetaExplained: "Turba har bekreftet identiteten din. Du kan også legge til BankID; da står det BankID på merket ditt.",
+    heldHeading: "Venter på at du blir verifisert",
+    heldJoinsIntro: "Du blir medlem av disse gruppene, eller forespørselen din sendes, så snart du er verifisert:",
+    heldGroupsIntro: "Disse fellesskapene blir opprettet så snart du er verifisert:",
+    meetingHeading: "Verifisering uten BankID",
+    withdraw: "Angre",
+    withdrawJoin: (group: string) => `Angre ønsket om å bli medlem av ${group}`,
+    withdrawGroup: (name: string) => `Angre opprettelsen av ${name}`,
+    withdrawFailed: "Det kunne ikke angres. Prøv igjen.",
+    joinedGroups: "Du er nå medlem av:",
+    requestedGroups: "Forespørselen din er sendt til:",
+    createdGroups: "Fellesskapet ditt er opprettet:",
+    signupTitle: "Bekreft at du er deg",
+    lookAroundFirst: "Se deg rundt først",
+    signupKept: (groups: string) => `${groups} venter på deg. Du blir medlem, eller forespørselen din sendes, så snart du er verifisert.`,
+    recipientReadOnly: (name: string) => `${name} er ikke verifisert ennå og kan først svare når det har skjedd.`,
+    launchTitle: "Ett steg mangler: bekreft at du er deg",
+    launchBody: (name: string) =>
+      `Vi har lagret ${name}. Fellesskapet blir opprettet så snart du er verifisert. Det tar under ett minutt med BankID.`,
+    launchMeeting:
+      "Kan du ikke bruke BankID, kan vi verifisere deg i et kort videomøte. Fellesskapet ditt blir opprettet så snart Turba har verifisert deg.",
+    launchHint: "Før fellesskapet blir opprettet, må du bekrefte at du er deg, med BankID.",
+    launchCreated: (name: string) => `Du er verifisert, og ${name} er opprettet.`,
+    launchCreating: (name: string) => `Du er verifisert. ${name} blir opprettet…`,
+    launchSeeGroups: "Se gruppene dine",
+    guestSignupHint: "Du er ikke verifisert ennå, så du melder deg på som gjest.",
+    dmReadOnly: "Du må være verifisert før du kan svare.",
+    dmVerify: "Bli verifisert",
+  },
 });

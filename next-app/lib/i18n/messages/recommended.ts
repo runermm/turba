@@ -4,6 +4,20 @@ import { defineMessages, klCase } from "../core";
 /** The tuneable factors `/meta` publishes (`policy.groupRank.weights`), one name each. */
 export type GroupRankWeight = keyof components["schemas"]["GroupRankPolicy"]["weights"];
 
+const WEIGHTS_NB: Record<GroupRankWeight, string> = {
+  sizeWeight: "Vekt for antall medlemmer",
+  activePeopleWeight: "Vekt for folk som har skrevet",
+  joinsWeight: "Vekt for nye medlemmer",
+  windowDays: "Dager som telles med for aktivitet og nye medlemmer",
+  dormantDays: "Dager uten innlegg og kommentarer før en gruppe regnes som stille",
+  dormantMultiplier: "Ganges med for en stille gruppe",
+  subgroupMultiplier: "Ganges med for en undergruppe",
+  nearPostnummer: "Tillegg for samme postnummer",
+  nearKommune: "Tillegg for samme kommune",
+  nearRegion: "Tillegg for samme fylke",
+  peopleYouKnowWeight: "Vekt for folk du kjenner",
+  knownGroupMaxMembers: "Største gruppe der man regnes for å kjenne hverandre",
+};
 const WEIGHTS_DA: Record<GroupRankWeight, string> = {
   sizeWeight: "Vægt for antal medlemmer",
   activePeopleWeight: "Vægt for folk, der har skrevet",
@@ -232,4 +246,58 @@ export default defineMessages({
     "weight", "privateSame",
     "liftKnown",
   ],
+  nb: {
+    title: "Slik virker Anbefalt",
+    intro:
+      "Anbefalt er rekkefølgen gruppene står i når du åpner Utforsk grupper. Den skal hjelpe deg å finne grupper der det skjer noe. Den gjetter ikke på hva du er interessert i. Den ser på hvor mange som er med og skriver, om gruppen er nær deg, og om folk du kjenner, er med.",
+    liftsHeading: "Dette gjør at en gruppe står høyere",
+    liftActive: (days: string) =>
+      `Mange forskjellige mennesker har skrevet innlegg eller kommentarer i den de siste ${days} dagene. Det er antall mennesker som teller, ikke hvor mye én person skriver.`,
+    liftJoins: (days: string) => `Den har fått nye medlemmer de siste ${days} dagene.`,
+    liftNear:
+      "Den hører til nær deg: i postnummeret, kommunen eller fylket ditt. Det regnes ut fra området du har valgt på profilen din.",
+    liftKnown: (max: string) =>
+      `Folk du kjenner, er med i den. Det er folk du deler en gruppe med som har under ${max} medlemmer. Det teller bare i offentlige grupper, så ingen kan regne ut hvem som er med i en privat gruppe.`,
+    lowersHeading: "Dette gjør at en gruppe står lavere",
+    lowerFew: "Den har svært få medlemmer.",
+    lowerSubgroup: "Den er en undergruppe av en gruppe du ikke selv er medlem av.",
+    lowerDormant: (days: string) => `Ingen har skrevet et innlegg eller en kommentar i den på ${days} dager.`,
+    goodToKnowHeading: "Greit å vite",
+    neverHidden: "Ingen grupper skjules. Anbefalt bestemmer bare rekkefølgen.",
+    privateSame:
+      "En privat gruppe får poeng for medlemmer, aktivitet og nærhet på samme måte som en offentlig. Bare folk du kjenner, teller ikke med i private grupper.",
+    ownLast: "Dine egne grupper står til slutt, så du først ser de du ikke kjenner ennå.",
+    search:
+      "Når du søker, står gruppene først der navnet begynner med det du skrev. Så kommer de der et ord i navnet begynner med det, eller der det står et annet sted i navnet. Til slutt kommer de der det bare står i beskrivelsen eller stedet. Innenfor hver av de tre bestemmer poengene rekkefølgen. Dine egne grupper står fortsatt til slutt, også når du søker.",
+    signedOut: "Er du ikke logget inn, teller bare det som handler om selve gruppen.",
+    formulaSummary: "Se formelen",
+    formulaGroupHeading: "Gruppens poeng",
+    formulaYouHeading: "Gruppens plass på listen din",
+    formulaWhere: "Tegnene betyr",
+    condDormant: "hvis stille",
+    condSubgroup: "hvis undergruppe",
+    condPostnummer: "samme postnummer",
+    condKommune: "samme kommune",
+    condRegion: "samme fylke",
+    condOtherwise: "ellers",
+    legendP: "gruppens poeng",
+    legendS: "gruppens plass på listen din",
+    legendM: "antall medlemmer",
+    legendA: (days: string) =>
+      `antall forskjellige folk som har skrevet et innlegg eller en kommentar de siste ${days} dagene`,
+    legendJ: (days: string) => `antall nye medlemmer de siste ${days} dagene`,
+    legendK: (max: string) =>
+      `antall folk du kjenner i gruppen: folk du deler en gruppe under ${max} medlemmer med. Alltid 0 i en privat gruppe`,
+    legendDormant: (days: string) => `«Stille» betyr at ingen har skrevet et innlegg eller en kommentar på ${days} dager.`,
+    legendSubgroup: "«Undergruppe» betyr en undergruppe av en gruppe du ikke er medlem av.",
+    formulaLog:
+      "log₂(1 + antall) vokser sakte: 1 gir 1, 3 gir 2, 7 gir 3 og 15 gir 4. Hver dobling gir ett poeng til, så en svært stor gruppe ikke skyver alle andre vekk.",
+    formulaEnd: "Flest poeng står først.",
+    factorsHeading: "Tallene i formelen",
+    factorsIntro: "Tallene kan justeres. Her er de som gjelder akkurat nå.",
+    factor: "Hva",
+    value: "Verdi",
+    weight: (key: string) => nameOf(WEIGHTS_NB, key),
+    loadFailed: "Siden kunne ikke lastes.",
+  },
 });
