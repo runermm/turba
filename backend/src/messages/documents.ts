@@ -54,4 +54,20 @@ export default defineMessages({
   klPending: [
     "alreadyFiled",
   ],
+  nb: {
+    folderIdFormat: "folderId må være en id eller tom.",
+    folderNotInGroup: "Mappen finnes ikke i denne gruppen.",
+    unknownFolder: "Ukjent mappe.",
+    uploadedElsewhere: "Filen ble lastet opp et annet sted og kan ikke brukes her.",
+    onlyModeratorsFolders: "Bare gruppens moderatorer og administratorer kan endre mappene.",
+    folderNameTakenNamed: (name: string) => `Gruppen har allerede en mappe som heter «${name}».`,
+    folderNameTaken: "Gruppen har allerede en mappe med det navnet.",
+    memberToUpload: "Du må være medlem av gruppen for å laste opp filer.",
+    onlyModeratorsUpload:
+      "I denne gruppen er det bare moderatorer og administratorer som kan laste opp filer.",
+    cannotChangeFile: "Du kan ikke endre denne filen.",
+    cannotRemoveFile: "Du kan ikke fjerne denne filen.",
+    nothingToChange: "Oppgi minst ett felt å endre.",
+    alreadyFiled: "Filen ligger allerede i gruppens dokumenter.",
+  },
 });

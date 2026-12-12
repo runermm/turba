@@ -141,4 +141,46 @@ export default defineMessages({
   klPending: [
     "nameIsVerified", "verifiedNameNotOn", "verifiedNameBadPick", "verifiedNameOneWord", "verifiedNameExpired", "verifiedNameOtherMitid", "verifiedNameNotMitidVerified", "verifiedNameNoName", "verifiedNameNotThetaVerified", "verifiedNameLegalNameInvalid",
     "nameChangeUsed", "soleGroupAdmin", "soleAdminGroupHasSubGroups", "nameUndoGone", "nameUndoNotConfirmedWords"],
+  nb: {
+    inGroupOrMessageable: "Oppgi enten inGroup eller messageableBy.",
+    cannotBlockSelf: "Du kan ikke blokkere deg selv.",
+    soleGroupAdmin: (names: string) =>
+      `Du er eneste administrator av ${names}. Gjør noen andre til ` +
+      "administrator, eller bekreft at gruppene skal slettes sammen med kontoen din.",
+    soleAdminGroupHasSubGroups: (names: string) =>
+      `Undergruppene av ${names} blir ikke slettet med kontoen din. Slett eller flytt ` +
+      "dem, eller gjør noen andre til administrator, før du sletter kontoen din.",
+    lastSiteAdmin:
+      "Du er den siste administratoren av Turba. Gjør noen andre til " +
+      "administrator før du sletter kontoen din.",
+    invalidLocation: "Ugyldig stedsangivelse.",
+    invalidLink: "Skriv en nettadresse, f.eks. eksempel.no.",
+    linkTooLong: (n: number) => `Adressen er for lang (høyst ${n} tegn).`,
+    tooManyLinks: (n: number) => `Du kan ha høyst ${n} lenker.`,
+    exportAlreadyOrdered: "Du har allerede bestilt en eksport. Du får en e-post når den er klar.",
+    exportNotStarted: "Eksporten kunne ikke startes. Prøv igjen om litt.",
+    exportGone: "Eksporten er ikke lenger tilgjengelig. Bestill en ny.",
+    unknownTimezone: "Ukjent tidssone.",
+    timezoneHint: "Bruk et IANA-tidssonenavn serveren kjenner, f.eks. Europe/Oslo.",
+    notGroupMember: "Du er ikke medlem av gruppen.",
+    searchTypesEmpty: "Oppgi minst én type, eller utelat parameteren.",
+    searchUnknownType: (type: string) => `Ukjent type: ${type}.`,
+    searchPerTypeNoCursor: "perType gir én side og kan ikke blas med cursor.",
+    nameChangeUsed:
+      "Du har brukt det gratis navnebyttet ditt. Skriv til support@turba.no hvis du trenger å bytte navn igjen.",
+    nameIsVerified:
+      "Navnet ditt er bekreftet. Du endrer det ved å velge andre deler av navnet ditt under Innstillinger › Verifisering, eller ved å slå av Bekreftet navn.",
+    verifiedNameNotOn: "Bekreftet navn er ikke slått på.",
+    verifiedNameBadPick: "Behold minst to ord av navnet ditt, i den rekkefølgen de står.",
+    verifiedNameOneWord: "Navnet ditt har bare ett ord. Det må være minst to å velge mellom.",
+    verifiedNameExpired: "Det tok for lang tid. Bekreft med BankID igjen.",
+    verifiedNameOtherMitid: "Bruk den BankID-en kontoen din er verifisert med.",
+    verifiedNameNotMitidVerified: "Kontoen din må være verifisert med BankID først.",
+    verifiedNameNoName: "BankID sendte ikke navnet ditt. Prøv igjen om litt.",
+    verifiedNameNotThetaVerified: "Kontoen er ikke verifisert av Turba. Et navn fra BankID slår personen på selv.",
+    verifiedNameLegalNameInvalid: "Skriv det fulle navnet slik det står i legitimasjonen, med minst to ord.",
+    nameUndoGone: "Lenken er brukt eller utløpt.",
+    nameUndoNotConfirmedWords:
+      "Det gamle navnet ditt kan ikke settes tilbake mens Bekreftet navn er slått på, for det er ikke en del av det bekreftede navnet ditt. Du kan velge andre deler av navnet ditt under Innstillinger › Verifisering.",
+  },
 });

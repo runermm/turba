@@ -148,4 +148,48 @@ export default defineMessages({
   klPending: [
     "squareAtInvalid",
   ],
+  nb: {
+    sha1Format: "sha1 må være 40 hex-tegn",
+    videoGoesElsewhere: "Videoer lastes opp et annet sted. Prøv igjen fra redigeringsverktøyet.",
+    fileTooLarge: (mb: number) => `Filen er for stor. Grensen er ${mb} MB.`,
+    expectedFile: "Forventet en fil (multipart/form-data).",
+    noFileSent: "Ingen fil ble sendt.",
+    onlyVideos: "Bare videofiler kan lastes opp her.",
+    videoTooLarge: (mb: number) => `Videoen er for stor. Grensen er ${mb} MB.`,
+    videoInFlight: "Videoen er allerede i ferd med å bli opprettet. Prøv igjen.",
+    noSmallerRendition: "Denne filen har ingen mindre utgave.",
+    onlyFullRendition:
+      "Bare `full` finnes for filer som ikke er bilder. " +
+      "`renditions` på ressursen er `null` for akkurat disse.",
+    scopeRefused: "Du kan ikke laste opp filer hit.",
+    scopeMissing: "Feltet `scope` mangler.",
+    scopeHint: 'Oppgi hva filen skal brukes til, f.eks. {"type":"group","id":1487}.',
+    scopeNotJson: "Feltet `scope` er ikke gyldig JSON.",
+    invalidJson: "Ugyldig JSON.",
+    scopeInvalid: "Feltet `scope` er ikke gyldig.",
+    squareAtInvalid: "Feltet `squareAt` må være et heltall fra 0 til 100.",
+    noExtension: "Filen mangler filtype og kan ikke lastes opp.",
+    extensionNotAllowed: (extension: string) => `Filtypen .${extension} er ikke tillatt.`,
+    fileEmpty: "Filen er tom.",
+    imageUnreadable: "Bildet kunne ikke leses.",
+    imageTooManyPixels: (megapixels: string, max: number) =>
+      `Bildet er for stort (${megapixels} megapiksler). ` +
+      `Grensen er ${max} megapiksler.`,
+    imageUnprocessable: "Bildet kunne ikke behandles.",
+    notUploadedAsAvatar: "Filen er ikke lastet opp som profilbilde.",
+    cannotAddEmoji: "Du kan ikke legge til emojier i denne gruppen.",
+    shortcodeReserved: "Denne kortkoden er reservert for en standard-emoji",
+    shortcodeFormat:
+      "Kortkoden kan bare inneholde små bokstaver, tall, bindestrek og understrek (2–50 tegn)",
+    shortcodeExists: "Denne kortkoden finnes allerede i gruppen",
+    cannotRemoveEmoji:
+      "Bare et aktivt medlem som selv la til emojien, eller en gruppeadministrator, kan fjerne den.",
+    cannotUseFilesInGroup: "Du kan ikke bruke filer i denne gruppen.",
+    emojiUploadNotOwned: "uploadId finnes ikke, eller filen tilhører en annen bruker.",
+    emojiFileNotOwned: "Filen finnes ikke, eller den tilhører en annen bruker.",
+    notUploadedAsEmoji: "Filen er ikke lastet opp som emoji i denne gruppen.",
+    emojiSourceNotFound: "Emojien finnes ikke, eller den er ikke din.",
+    emojiMustBeImage: "En emoji må være et bilde (PNG, JPG, GIF, WebP).",
+    emojiTooLarge: "Bildet er for stort til en emoji. Maks 2 MB.",
+  },
 });

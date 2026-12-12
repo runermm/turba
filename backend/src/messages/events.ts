@@ -187,4 +187,63 @@ export default defineMessages({
     "cannotRemoveAttendees", "cannotRemoveAuthor", "editorNotAttendee", "grouplessShape",
     "groupsRequired", "listedNeedsGroupless", "removedFromEvent",
   ],
+  nb: {
+    toAfterFrom: "`to` må ligge etter `from`.",
+    seriesUntil: "Velg en sluttdato etter første dato og høyst ett år fram.",
+    discussionHasFiles:
+      "Diskusjonen inneholder filer. Endringen ville gjøre dem synlige for flere enn arrangementet selv. Fjern filene først.",
+    memberToSignUp: "Du må være medlem av en av arrangementets grupper for å melde deg på.",
+    memberToDiscuss:
+      "Du må være medlem av gruppen arrangementets diskusjon ligger i, for å skrive her.",
+    noFilesInPublicDiscussion:
+      "Arrangementet er privat, men diskusjonen ligger i en offentlig gruppe. Filer kan ikke legges ved her.",
+    noFilesInPublicDiscussionField:
+      "Filer kan ikke legges ved diskusjonen til et privat arrangement i en offentlig gruppe.",
+    attachmentIsData: "Et vedlegg er data, ikke tekst.",
+    imageAsFile: "Et bilde må legges ved som fil, ikke skrives inn i teksten.",
+    mentionedFileNotAttached:
+      "En fil som bare er nevnt i teksten, legges ikke ved. " +
+      "Send den i feltet `attachments`.",
+    externalImage:
+      "Adressen peker utenfor Turba. Last opp bildet som " +
+      "en fil, og send `uploadId` i feltet `attachments`.",
+    cannotEdit: "Du kan ikke redigere dette arrangementet.",
+    groupsNotFound: "En eller flere grupper finnes ikke.",
+    activeMemberOfAll: "Du må være aktivt medlem av alle gruppene arrangementet legges i.",
+    notIsoDate: "må være en ISO 8601-dato",
+    publicAndPrivate: "Et arrangement kan ikke være både offentlig og privat.",
+    groupsRequired: "Velg minst én gruppe, eller opprett arrangementet uten gruppe.",
+    grouplessShape:
+      "Et arrangement uten gruppe er åpent for alle med lenken. Det kan ikke være privat, gjentas eller ha en arrangerende gruppe eller en påmeldingsgruppe.",
+    listedNeedsGroupless: "Bare et arrangement uten gruppe kan vises på Turba.",
+    cannotRemoveAttendees: "Du kan ikke fjerne deltakere fra dette arrangementet.",
+    cannotRemoveAuthor: "Den som opprettet arrangementet, kan ikke fjernes.",
+    removedFromEvent: "Arrangørene har fjernet deg fra arrangementet.",
+    openSignupNeedsPublic:
+      "Åpen påmelding krever et offentlig arrangement i en gruppe som tillater offentlige innlegg og arrangementer.",
+    signupGroupNeedsOpenSignup: "Påmeldte kan bare bli medlem av en gruppe når påmeldingen er åpen.",
+    signupGroupNotHost: "Gruppen må være en av arrangementets grupper.",
+    pinOutsideDenmark: "Nålen må stå innenfor kartets område.",
+    locationUrlInvalid: "Lenken til stedet må være en nettadresse, f.eks. eksempel.no eller https://maps.app.goo.gl/…",
+    faqTooMany: (n: number) => `Et arrangement kan ha høyst ${n} spørsmål.`,
+    faqQuestionRequired: "Hvert spørsmål må ha en tekst.",
+    faqAnswerRequired: "Hvert spørsmål må ha et svar.",
+    cannotDelete: "Du kan ikke avlyse dette arrangementet.",
+    cannotManageEditors: "Du kan ikke legge til eller fjerne redaktører på dette arrangementet.",
+    cannotChangeGroups: "Bare arrangøren kan endre hvilke grupper arrangementet er i.",
+    editorNotMember: "Redaktøren må være medlem av en av arrangementets grupper.",
+    editorNotAttendee: "En medarrangør må ha svart at de deltar eller er interessert.",
+    hostGroupNotAdmin: "Bare gruppens administratorer kan endre hvem som arrangerer arrangementet.",
+    hostGroupLeaving: "Gruppen arrangerer arrangementet. Bytt arrangør før du fjerner gruppen.",
+    approvalRequired:
+      "Arrangementet er etter invitasjon. Send en forespørsel om å delta, så tar arrangørene stilling.",
+    requestDeclined: "Arrangørene har avslått forespørselen din om å delta.",
+    requestNotNeeded: "Du er invitert og kan melde deg på direkte.",
+    requestNotOpen: "Du kan ikke be om å delta på dette arrangementet.",
+    cannotManageAttendance: "Du kan ikke styre påmeldingene til dette arrangementet.",
+    notInviteOnly: "Arrangementet er ikke etter invitasjon.",
+    messageOnlyOnDecline: "En melding kan bare sendes med et avslag.",
+    inviteeEmailInvalid: "Ugyldig e-postadresse.",
+    tooManyInvitees: (n: number) => `Listen kan ha høyst ${n} e-postadresser.`,
+  },
 });
