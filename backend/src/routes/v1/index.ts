@@ -9,6 +9,7 @@ import { dmReportRoutes } from "./dm-reports.ts";
 import { contentReportRoutes } from "./content-reports.ts";
 import { groupReportRoutes } from "./group-reports.ts";
 import { groupFollowRoutes } from "./group-follows.ts";
+import { friendRoutes } from "./friends.ts";
 import { documentRoutes } from "./documents.ts";
 import { emailPreferencesRoutes } from "./email-preferences.ts";
 import { emojiRoutes } from "./emojis.ts";
@@ -196,6 +197,7 @@ export async function apiV1Routes(app: FastifyInstance): Promise<void> {
   await app.register(groupReportRoutes);
   await app.register(contentReportRoutes);
   await app.register(groupFollowRoutes);
+  await app.register(friendRoutes);
   /**
    * Moderation (§2.11) — the queue, the three named verdicts and the
    * wordlist. Registered after the group and post domains because every one of

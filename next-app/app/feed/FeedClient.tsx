@@ -16,6 +16,7 @@ import { NewsPanel } from "@/experiments/news/NewsTab";
 import { SideMenu } from "@/components/SideMenu";
 import { FeedAside } from "@/components/FeedAside";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { FriendRequestsCard } from "@/components/turba/Friends";
 import { FEED_AD_EVERY } from "@/lib/ads";
 import { Button } from "@/components/ui";
 import { SignInToSee } from "@/components/SignInToSee";
@@ -355,6 +356,9 @@ export default function FeedClient({ recentDays }: { recentDays: DayCounts[] }) 
           ) : dismissedThisLoad || emptySlot ? null : (
             <ProfileCompletionNudge />
           )}
+
+          {/* TURBA: friend requests waiting for an answer (backend drizzle/0206). */}
+          <FriendRequestsCard />
 
           {!gate.show && <Loader />}
 

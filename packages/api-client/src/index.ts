@@ -78,6 +78,10 @@ export type PostReactions = Schemas["PostReactions"];
 export type MarkPostsReadResult = Schemas["MarkPostsReadResult"];
 export type CreatePostInput = Schemas["CreatePostInput"];
 export type UserSummary = Schemas["UserSummary"];
+/** TURBA: friends (backend drizzle/0206). */
+export type FriendState = Schemas["FriendState"];
+export type FriendList = Schemas["FriendList"];
+export type FriendRequests = Schemas["FriendRequests"];
 export type GroupBot = Schemas["GroupBot"];
 export type GroupBotTrace = Schemas["GroupBotTrace"];
 

@@ -46,6 +46,7 @@ import { linkDrafts, linkProblem, linksBody, linksDiffer, type ProfileLinkDraft 
 import { NOTICE_MS } from "@/lib/notice";
 import { CoverButton } from "@/components/CoverButton";
 import { ProfileFollowButton, ProfileWall } from "@/components/turba/ProfileWall";
+import { FriendButton, FriendRequestsCard, FriendsSection } from "@/components/turba/Friends";
 
 /**
  * THE PROFILE PAGE, ON /api/v1 AND ADDRESSED BY ID
@@ -801,6 +802,7 @@ export default function ProfileClient({
           {/* TURBA: follow this person's profile posts (other people's profiles only). */}
           {!isOwn && !editing && profile.profileGroupId != null && (
             <div className="flex flex-wrap gap-2 mt-4">
+              <FriendButton userId={profile.id} />
               <ProfileFollowButton groupId={profile.profileGroupId} name={profile.name ?? ""} />
             </div>
           )}
@@ -896,6 +898,10 @@ export default function ProfileClient({
       )}
 
       {/* TURBA: the person's own posts, outside any group. */}
+      {/* TURBA: friends (backend drizzle/0206). */}
+      {!editing && isOwn && <FriendRequestsCard />}
+      {!editing && <FriendsSection userId={profile.id} isOwn={isOwn} name={profile.name ?? ""} />}
+
       {!editing && profile.profileGroupId != null && (
         <ProfileWall groupId={profile.profileGroupId} isOwn={isOwn} name={profile.name ?? ""} />
       )}

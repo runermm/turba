@@ -66,6 +66,7 @@ import {
   UpdateMembershipBodySchema,
 } from "../../schemas/memberships.ts";
 import { t } from "../../lib/i18n.ts";
+import friendMessages from "../../messages/friends.ts";
 import groupMessages from "../../messages/groups.ts";
 import interopMessages from "../../messages/interop.ts";
 import { joinRequirementsFor } from "../../modules/interop/verification/rules.ts";
@@ -503,6 +504,10 @@ export async function membershipRoutes(app: FastifyInstance): Promise<void> {
       if (!user) throw new Problem("unauthenticated");
       const { access } = requireGroupScope(request);
       const body = request.body;
+      // TURBA: a profile wall's members are its owner's friends (drizzle/0206).
+      if (access.profileUserId != null && access.profileUserId !== user.id) {
+        throw new Problem("forbidden", { message: t(friendMessages).wallMembersAreFriends });
+      }
 
       /**
        * OSO-1577: an unverified person's join is KEPT, not made. Committed
@@ -647,6 +652,10 @@ export async function membershipRoutes(app: FastifyInstance): Promise<void> {
       if (!user) throw new Problem("unauthenticated");
       const { access } = requireGroupScope(request);
       const body = request.body;
+      // TURBA: a profile wall's members are its owner's friends (drizzle/0206).
+      if (access.profileUserId != null && access.profileUserId !== user.id) {
+        throw new Problem("forbidden", { message: t(friendMessages).wallMembersAreFriends });
+      }
 
       /**
        * The moderation mailbox is a moderator's. A denied WRITE on a group
