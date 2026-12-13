@@ -23421,6 +23421,147 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/feed/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Nytt siden sist: usette innlegg fra venner, grupper og arrangementer.
+         * @description Counts of the viewer's unseen posts from the last 7 days in their own circle: from friends (with up to three names), from groups, and events.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: components["schemas"]["FeedSummary"];
+                            meta: components["schemas"]["ResponseMeta"];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/feed": {
         parameters: {
             query?: never;
@@ -23435,7 +23576,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    sort?: "newest" | "recent_comments" | "popular";
+                    sort?: "for_you" | "newest" | "recent_comments" | "popular";
                     cursor?: string;
                     limit?: number;
                     ifChanged?: string;
@@ -53886,10 +54027,24 @@ export interface components {
             can: components["schemas"]["PostCapabilities"];
             permalink: string;
         };
+        FeedReason: {
+            /** @enum {string} */
+            source: "own" | "friend" | "followed_person" | "group" | "followed_group" | "fof" | "friends_group" | "discover";
+            degree: number | null;
+            byFriend: boolean;
+            boosted: boolean;
+        };
         FeedEntry: {
             /** Format: date-time */
             sortedAt: string;
             post: components["schemas"]["PostCard"];
+            reason?: components["schemas"]["FeedReason"];
+        };
+        FeedSummary: {
+            friends: number;
+            friendNames: string[];
+            groups: number;
+            events: number;
         };
         GroupAttachment: {
             id: EntityId<"attachment">;

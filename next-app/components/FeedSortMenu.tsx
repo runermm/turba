@@ -1,7 +1,8 @@
 "use client";
 
 import { SortMenu } from "./SortMenu";
-import { FEED_SORTS, feedSortLabel, type FeedSort } from "@/lib/feedSort";
+import { FEED_SORTS, HOME_FEED_SORTS, feedSortLabel, homeFeedSortLabel, type FeedSort, type HomeFeedSort } from "@/lib/feedSort";
+import fy from "@/lib/i18n/messages/forYou";
 import { useT } from "@/lib/i18n/client";
 import m from "@/lib/i18n/messages/groups";
 
@@ -24,6 +25,27 @@ export function FeedSortMenu({
       label={t.sortPostsBy}
       align="right"
       boxOnPhone={boxOnPhone}
+    />
+  );
+}
+
+/** TURBA: the home feed's menu, with "For deg" first (`HOME_FEED_SORTS`). */
+export function HomeFeedSortMenu({
+  sort,
+  onChange,
+}: {
+  sort: HomeFeedSort;
+  onChange: (sort: HomeFeedSort) => void;
+}) {
+  const t = useT(m);
+  const tf = useT(fy);
+  return (
+    <SortMenu
+      sort={sort}
+      options={HOME_FEED_SORTS.map((value) => ({ value, label: homeFeedSortLabel(t, tf.sortForYou, value) }))}
+      onChange={onChange}
+      label={t.sortPostsBy}
+      align="right"
     />
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useRef } from "react";
-import { type FeedEntry, type Page } from "@theta/api-client";
-import { thetaApi, pollablePageOf } from "@/lib/api/theta";
+import { type FeedEntry, type FeedSummary, type Page } from "@theta/api-client";
+import { thetaApi, pollablePageOf, unwrapV1 } from "@/lib/api/theta";
 import { retryUnlessRefused } from "./queryRetry";
-import type { FeedSort } from "@/lib/feedSort";
+import type { HomeFeedSort } from "@/lib/feedSort";
 
 /**
  * THE HOME FEED, ON /api/v1 — `GET /feed`
@@ -32,7 +32,7 @@ import type { FeedSort } from "@/lib/feedSort";
  */
 const FALLBACK_POLL_MS = 10_000;
 
-export function useHomeFeed(sort: FeedSort = "newest") {
+export function useHomeFeed(sort: HomeFeedSort = "newest") {
   const seen = useRef(new Map<string, { state: string; page: Page<FeedEntry> }>());
   const pollAfterMs = useRef<number | null>(null);
 
@@ -89,3 +89,21 @@ export function useHomeFeed(sort: FeedSort = "newest") {
 
 /** The query key a write invalidates. */
 export const homeFeedKey = ["v1", "home-feed"];
+
+/**
+ * TURBA: "Nytt siden sist" over "For deg" — unseen posts from the last week,
+ * by kind (`GET /feed/summary`). Read once per visit: it summarises what was
+ * waiting when the reader arrived, and must not shrink while they read.
+ */
+export function useFeedSummary(enabled: boolean) {
+  return useQuery({
+    queryKey: ["v1", "home-feed-summary"],
+    enabled,
+    queryFn: async (): Promise<FeedSummary> => {
+      return unwrapV1<FeedSummary>(await thetaApi.http.GET("/feed/summary")).data;
+    },
+    retry: retryUnlessRefused,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+  });
+}

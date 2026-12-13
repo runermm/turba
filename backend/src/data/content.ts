@@ -100,6 +100,34 @@ export const QUEUE_HIDE_REASON = "Skjult efter en anmeldelse";
 
 export type FeedSort = "newest" | "recent_comments" | "popular";
 
+/**
+ * TURBA: the home feed takes one order more than a group's, `for_you`
+ * ("For deg"): a ranked feed of closeness, the viewer's own reactions,
+ * friends of friends and a little serendipity (`forYouPageQuery`).
+ */
+export type HomeFeedSort = FeedSort | "for_you";
+
+/** Why a post is in the viewer's "For deg" feed (`turba_feed_sources`, drizzle/0208). */
+export type ForYouSource =
+  | "own"
+  | "friend"
+  | "followed_person"
+  | "group"
+  | "followed_group"
+  | "fof"
+  | "friends_group"
+  | "discover";
+
+export interface ForYouReason {
+  source: ForYouSource;
+  /** `fof`: 2 or 3 (friend of a friend, or one step further). `friends_group`: how many friends are in it. */
+  degree: number | null;
+  /** The author is the viewer's friend (also when the post is in a group). */
+  byFriend: boolean;
+  /** The viewer has reacted to or commented on this author or group lately. */
+  boosted: boolean;
+}
+
 export interface FeedPostRow {
   id: number;
   groupId: number;
@@ -721,6 +749,8 @@ export interface HomeFeedEntry {
   unpinned: boolean;
   /** The sort key at that row, as text. `feedSortKeyCast` casts it back. */
   key: string;
+  /** `for_you` only: why the row is there. */
+  reason?: ForYouReason;
 }
 
 export interface HomeFeedPage {
@@ -743,12 +773,13 @@ export interface HomeFeedPage {
  */
 export async function homeFeedPage(
   ctx: DataContext,
-  opts: { sort: FeedSort; limit: number; after: HomeFeedKeyset | null },
+  opts: { sort: HomeFeedSort; limit: number; after: HomeFeedKeyset | null },
 ): Promise<HomeFeedPage> {
   const viewerId = ctx.viewer.id;
   if (viewerId == null) return { entries: [], hasMore: false };
 
   const want = opts.limit + 1;
+  if (opts.sort === "for_you") return forYouPage(ctx, viewerId, { limit: opts.limit, after: opts.after });
 
   const raw = [
     // nosemgrep: theta-drizzle-execute-dynamic -- homeFeedRankedPageQuery returns a SQL object, a sql`...` template; not a string
@@ -779,6 +810,257 @@ export async function homeFeedPage(
       return { row, unpinned: at?.unpinned ?? true, key: at?.key ?? "" };
     }),
     hasMore,
+  };
+}
+
+/* "For deg" — Turba's ranked home feed */
+
+/**
+ * HOW "FOR DEG" RANKS. Every number is here, in one place, so the order can be
+ * read and argued about (Turba's code is open). A post's score is
+ *
+ *     closeness × feedback × engagement × freshness
+ *
+ *  - CLOSENESS (0.15–1): who it is from. A friend's post 1.0; somebody you
+ *    follow 0.75; your own 0.5; a group you are in 0.4–0.9, small groups
+ *    higher than large ones; a public group you follow 0.35; a friend of a
+ *    friend 0.35, one step further 0.15; a group several friends are in
+ *    0.3–0.4; a random public group (serendipity) 0.25. A post by a friend
+ *    counts as a friend's wherever it is.
+ *  - FEEDBACK (1–1.65): the viewer's own reactions and comments over the last
+ *    90 days, on this author (up to +40%) and in this group (up to +25%). It
+ *    lifts, but it is capped, so it can never decide alone: a stranger you
+ *    react to a lot still ranks below a friend.
+ *  - ENGAGEMENT (≥1, slowly): 1 + 0.15·ln(1 + 2·comments + reactors).
+ *  - FRESHNESS: (age in days + 1)^-1.2, at the start of the current hour, so
+ *    a page keeps its order for the hour and a cursor never skips a row.
+ *
+ * WHAT IT DRAWS FROM: `turba_feed_sources()` (drizzle/0208) — everything the
+ * time-ordered feed shows, plus walls of friends' friends (2nd and 3rd
+ * degree), groups friends are in, and three random public groups a day. Your
+ * own circle is read 21 days back, the rest 7 days; at most two posts per
+ * page from a friend's friend and one from a random group, so serendipity
+ * stays a seasoning. When it runs out, the feed says "Du er à jour".
+ */
+const FOR_YOU = {
+  ownDays: 21,
+  wideDays: 7,
+  feedbackDays: 90,
+} as const;
+
+function forYouClosenessSql(): SQL {
+  return sql`GREATEST(
+    CASE s.source
+      WHEN 'friend' THEN 1.0
+      WHEN 'followed_person' THEN 0.75
+      WHEN 'own' THEN 0.5
+      WHEN 'group' THEN 0.4 + 0.5 / (1 + s.members / 30.0)
+      WHEN 'followed_group' THEN 0.35
+      WHEN 'fof' THEN CASE WHEN s.degree = 2 THEN 0.35 ELSE 0.15 END
+      WHEN 'friends_group' THEN 0.25 + 0.05 * LEAST(coalesce(s.degree, 1), 3)
+      ELSE 0.25
+    END,
+    CASE WHEN fr.uid IS NOT NULL THEN 1.0 ELSE 0 END)`;
+}
+
+function forYouScoreSql(): SQL {
+  return sql`ROUND((
+    ${forYouClosenessSql()}
+    * (1 + 0.4 * coalesce(aa.aff, 0) + 0.25 * coalesce(ga.aff, 0))
+    * (1 + 0.15 * LN(1 + p.reply_count * 2.0 + (
+        SELECT count(DISTINCT rk.user_id) FROM reactions rk WHERE rk.post_id = p.id)))
+    * POWER(GREATEST(EXTRACT(EPOCH FROM (date_trunc('hour', NOW()) - p.created_at)), 0) / 86400.0 + 1, -1.2)
+  )::numeric, 12)`;
+}
+
+/**
+ * One page of "For deg". Keyset on (score, id) like `popular`; the score is
+ * fixed within the hour (see FOR_YOU), so paging is exact within it.
+ */
+export function forYouPageQuery(
+  ctx: DataContext,
+  viewerId: number,
+  opts: { after: HomeFeedKeyset | null; limit: number },
+): SQL {
+  void ctx;
+  const score = forYouScoreSql();
+  const after = opts.after;
+  const cursorPredicate =
+    after == null ? sql`TRUE` : sql`(${score}, p.id) < (${after.key}::numeric, ${after.id})`;
+  return sql`
+    WITH sources AS MATERIALIZED (
+      SELECT * FROM turba_feed_sources()
+    ),
+    viewer_groups AS MATERIALIZED (
+      SELECT group_id FROM sources
+       WHERE source IN ('own', 'friend', 'followed_person', 'group', 'followed_group')
+    ),
+    friends AS MATERIALIZED (
+      SELECT CASE WHEN f.requester_id = ${viewerId} THEN f.addressee_id ELSE f.requester_id END AS uid
+        FROM friendships f
+       WHERE f.status = 'accepted'
+         AND (f.requester_id = ${viewerId} OR f.addressee_id = ${viewerId})
+    ),
+    touched AS MATERIALIZED (
+      SELECT x.post_id, sum(x.w) AS w FROM (
+        SELECT r.post_id, 1.0 AS w FROM reactions r
+         WHERE r.user_id = ${viewerId}
+           AND r.created_at > NOW() - make_interval(days => ${FOR_YOU.feedbackDays}::int)
+        UNION ALL
+        SELECT c.parent_id, 2.0 FROM posts c
+         WHERE c.author_id = ${viewerId}
+           AND c.parent_id IS NOT NULL
+           AND c.deleted_at IS NULL
+           AND c.created_at > NOW() - make_interval(days => ${FOR_YOU.feedbackDays}::int)
+      ) x GROUP BY x.post_id
+    ),
+    author_aff AS MATERIALIZED (
+      SELECT tp.author_id, LEAST(1.0, sum(t.w) / 10.0) AS aff
+        FROM touched t JOIN posts tp ON tp.id = t.post_id
+       WHERE tp.author_id <> ${viewerId}
+       GROUP BY tp.author_id
+    ),
+    group_aff AS MATERIALIZED (
+      SELECT tp.group_id, LEAST(1.0, sum(t.w) / 15.0) AS aff
+        FROM touched t JOIN posts tp ON tp.id = t.post_id
+       WHERE tp.group_id IS NOT NULL
+       GROUP BY tp.group_id
+    )
+    SELECT c.id, c.sort_key::text AS sort_key, c.source, c.degree, c.by_friend, c.boosted
+      FROM sources s
+      CROSS JOIN LATERAL (
+        SELECT p.id, ${score} AS sort_key, s.source, s.degree,
+               (fr.uid IS NOT NULL) AS by_friend,
+               (coalesce(aa.aff, 0) > 0) AS boosted
+          FROM posts p
+          LEFT JOIN friends fr ON fr.uid = p.author_id
+          LEFT JOIN author_aff aa ON aa.author_id = p.author_id
+          LEFT JOIN group_aff ga ON ga.group_id = p.group_id
+         WHERE p.group_id = s.group_id
+           AND ${feedItemPredicateSql("p", viewerId)}
+           AND ${publishedSql("p", viewerId)}
+           AND p.created_at > NOW() - make_interval(days => CASE
+                 WHEN s.source IN ('fof', 'friends_group', 'discover') THEN ${FOR_YOU.wideDays}::int
+                 ELSE ${FOR_YOU.ownDays}::int END)
+           AND (s.source IN ('own', 'friend', 'followed_person', 'group', 'followed_group')
+                OR NOT EXISTS (
+                  SELECT 1 FROM dm_blocks b
+                   WHERE (b.user_id = ${viewerId} AND b.blocked_user_id = p.author_id)
+                      OR (b.user_id = p.author_id AND b.blocked_user_id = ${viewerId})))
+           AND ${cursorPredicate}
+           AND ${eventCardOnceSql(sql`p.id`)}
+         ORDER BY sort_key DESC, p.id DESC
+         LIMIT CASE s.source WHEN 'discover' THEN 1 WHEN 'fof' THEN 2 WHEN 'friends_group' THEN 2
+                ELSE ${opts.limit}::int END
+      ) c
+     ORDER BY c.sort_key DESC, c.id DESC
+     LIMIT ${opts.limit}
+  `;
+}
+
+async function forYouPage(
+  ctx: DataContext,
+  viewerId: number,
+  opts: { limit: number; after: HomeFeedKeyset | null },
+): Promise<HomeFeedPage> {
+  const raw = [
+    // nosemgrep: theta-drizzle-execute-dynamic -- forYouPageQuery returns a SQL object, a sql`...` template; not a string
+    ...(await ctx.tx.execute<{
+      id: string | number;
+      sort_key: string;
+      source: ForYouSource;
+      degree: number | null;
+      by_friend: boolean;
+      boosted: boolean;
+    }>(forYouPageQuery(ctx, viewerId, { after: opts.after, limit: opts.limit + 1 }))),
+  ].map((r) => ({
+    id: num(r.id),
+    key: timestampKey(r.sort_key),
+    reason: {
+      source: r.source,
+      degree: r.degree == null ? null : Number(r.degree),
+      byFriend: !!r.by_friend,
+      boosted: !!r.boosted,
+    } satisfies ForYouReason,
+  }));
+  const hasMore = raw.length > opts.limit;
+  const page = hasMore ? raw.slice(0, opts.limit) : raw;
+  const hydrated = await hydrateFeed(
+    ctx,
+    page.map((r) => r.id),
+  );
+  const at = new Map(page.map((r) => [r.id, r]));
+  return {
+    entries: hydrated.map((row) => {
+      const position = at.get(row.id);
+      return { row, unpinned: true, key: position?.key ?? "", ...(position ? { reason: position.reason } : {}) };
+    }),
+    hasMore,
+  };
+}
+
+/**
+ * "NYTT SIDEN SIST" — what the viewer has not seen yet (no `post_reads` mark)
+ * from the last 7 days in their own circle, counted by kind, with up to three
+ * names of the friends it came from. Drives the summary card on top of
+ * "For deg".
+ */
+export interface FeedSummary {
+  friends: number;
+  friendNames: string[];
+  groups: number;
+  events: number;
+}
+
+export async function feedSummary(ctx: DataContext): Promise<FeedSummary> {
+  const viewerId = ctx.viewer.id;
+  if (viewerId == null) return { friends: 0, friendNames: [], groups: 0, events: 0 };
+  const rows = [
+    // nosemgrep: theta-drizzle-execute-dynamic -- a sql`...` template; not a string
+    ...(await ctx.tx.execute<{ kind: string; n: string | number; names: string[] | null }>(sql`
+      WITH sources AS MATERIALIZED (SELECT * FROM turba_feed_sources()),
+      viewer_groups AS MATERIALIZED (
+        SELECT group_id FROM sources
+         WHERE source IN ('own', 'friend', 'followed_person', 'group', 'followed_group')
+      ),
+      friends AS MATERIALIZED (
+        SELECT CASE WHEN f.requester_id = ${viewerId} THEN f.addressee_id ELSE f.requester_id END AS uid
+          FROM friendships f
+         WHERE f.status = 'accepted'
+           AND (f.requester_id = ${viewerId} OR f.addressee_id = ${viewerId})
+      ),
+      fresh AS (
+        SELECT p.id, p.author_id, p.event_id, s.source,
+               (fr.uid IS NOT NULL OR s.source IN ('friend', 'followed_person')) AS from_friend
+          FROM sources s
+          JOIN posts p ON p.group_id = s.group_id
+          LEFT JOIN friends fr ON fr.uid = p.author_id
+         WHERE s.source IN ('friend', 'followed_person', 'group', 'followed_group')
+           AND p.author_id <> ${viewerId}
+           AND p.created_at > NOW() - interval '7 days'
+           AND ${feedItemPredicateSql("p", viewerId)}
+           AND p.published_at IS NOT NULL
+           AND ${eventCardOnceSql(sql`p.id`)}
+           AND NOT EXISTS (SELECT 1 FROM post_reads pr WHERE pr.user_id = ${viewerId} AND pr.post_id = p.id)
+      )
+      SELECT 'friends' AS kind, count(*) AS n,
+             (SELECT array_agg(x.name) FROM (
+                SELECT u.name FROM fresh f2 JOIN users u ON u.id = f2.author_id
+                 WHERE f2.from_friend AND f2.event_id IS NULL AND u.name IS NOT NULL
+                 GROUP BY u.name ORDER BY max(f2.id) DESC LIMIT 3) x) AS names
+        FROM fresh WHERE from_friend AND event_id IS NULL
+      UNION ALL
+      SELECT 'groups', count(*), NULL FROM fresh WHERE NOT from_friend AND event_id IS NULL
+      UNION ALL
+      SELECT 'events', count(*), NULL FROM fresh WHERE event_id IS NOT NULL
+    `)),
+  ];
+  const by = new Map(rows.map((r) => [r.kind, r]));
+  return {
+    friends: Number(by.get("friends")?.n ?? 0),
+    friendNames: by.get("friends")?.names ?? [],
+    groups: Number(by.get("groups")?.n ?? 0),
+    events: Number(by.get("events")?.n ?? 0),
   };
 }
 

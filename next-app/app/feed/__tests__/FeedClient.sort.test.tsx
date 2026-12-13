@@ -20,6 +20,7 @@ const EMPTY = "Der er ingen opslag at vise endnu";
 const sorts: string[] = [];
 let fetchedAfterMount = true;
 vi.mock("@/lib/hooks/useHomeFeed", () => ({
+  useFeedSummary: () => ({ data: undefined }),
   useHomeFeed: (sort: string) => {
     sorts.push(sort);
     return {

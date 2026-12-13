@@ -41,11 +41,44 @@ import { PostCardSchema } from "./posts.ts";
  * It used to be `feedAt` under every sort, which made a correctly DESCENDING
  * `recent_comments` list carry timestamps that ASCENDED.
  */
+/**
+ * TURBA: WHY A POST IS IN "FOR DEG" (`sort=for_you` only), for the
+ * "Hvorfor ser jeg dette?" line under the card. See `forYouPageQuery`.
+ */
+export const FeedReasonSchema = z
+  .object({
+    source: z.enum([
+      "own",
+      "friend",
+      "followed_person",
+      "group",
+      "followed_group",
+      "fof",
+      "friends_group",
+      "discover",
+    ]),
+    degree: z.number().int().nullable(),
+    byFriend: z.boolean(),
+    boosted: z.boolean(),
+  })
+  .meta({ id: "FeedReason" });
+
 export const FeedEntrySchema = z
   .object({
     sortedAt: timestamp(),
     post: PostCardSchema,
+    reason: FeedReasonSchema.optional(),
   })
   .meta({ id: "FeedEntry" });
+
+/** TURBA: "Nytt siden sist" — `GET /feed/summary`. */
+export const FeedSummarySchema = z
+  .object({
+    friends: z.number().int(),
+    friendNames: z.array(z.string()),
+    groups: z.number().int(),
+    events: z.number().int(),
+  })
+  .meta({ id: "FeedSummary" });
 
 export type FeedEntry = z.infer<typeof FeedEntrySchema>;

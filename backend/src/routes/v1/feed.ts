@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { contentRepo, groupsRepo, notificationsRepo } from "../../data/index.ts";
-import type { FeedSort } from "../../data/content.ts";
+import type { HomeFeedSort } from "../../data/content.ts";
 import {
   cursorFingerprint,
   decodeCursor,
@@ -11,11 +11,11 @@ import {
   type CursorPosition,
 } from "../../http/cursor.ts";
 import { AUTHENTICATED, defineRoute } from "../../http/define-route.ts";
-import { okPage, unchanged } from "../../http/envelope.ts";
+import { ok, okPage, unchanged } from "../../http/envelope.ts";
 import { Problem } from "../../http/problems.ts";
 import { stateHit, stateOfParts, stateWithMedia } from "../../http/state.ts";
 import { assembleCards, viewersForGroups } from "../../modules/content/assemble.ts";
-import { FeedEntrySchema } from "../../schemas/feed.ts";
+import { FeedEntrySchema, FeedSummarySchema } from "../../schemas/feed.ts";
 import type { FeedEntry } from "../../schemas/feed.ts";
 
 /**
@@ -55,7 +55,8 @@ import type { FeedEntry } from "../../schemas/feed.ts";
  */
 const FEED_POLL_AFTER_MS = 10_000;
 
-const FEED_SORTS = ["newest", "recent_comments", "popular"] as const;
+// TURBA: `for_you` is "For deg", the ranked feed (`forYouPageQuery`).
+const FEED_SORTS = ["for_you", "newest", "recent_comments", "popular"] as const;
 
 const FeedQuery = z.strictObject({
   sort: z.enum(FEED_SORTS).optional(),
@@ -65,6 +66,25 @@ const FeedQuery = z.strictObject({
 });
 
 export async function feedRoutes(app: FastifyInstance): Promise<void> {
+  /**
+   * TURBA: "Nytt siden sist" on top of the "For deg" feed — what the viewer
+   * has not seen yet from the last week, by kind (`contentRepo.feedSummary`).
+   */
+  defineRoute(app, {
+    method: "GET",
+    url: "/feed/summary",
+    visibility: AUTHENTICATED,
+    summary: "Nytt siden sist: usette innlegg fra venner, grupper og arrangementer.",
+    description:
+      "Counts of the viewer's unseen posts from the last 7 days in their own " +
+      "circle: from friends (with up to three names), from groups, and events.",
+    response: { data: FeedSummarySchema },
+    handler: async (request) => {
+      if (!request.optionalUser()) throw new Problem("unauthenticated");
+      return ok(await request.data((ctx) => contentRepo.feedSummary(ctx)));
+    },
+  });
+
   defineRoute(app, {
     method: "GET",
     url: "/feed",
@@ -87,7 +107,7 @@ export async function feedRoutes(app: FastifyInstance): Promise<void> {
       const user = request.optionalUser();
       if (!user) throw new Problem("unauthenticated");
 
-      const sort: FeedSort = request.query.sort ?? "newest";
+      const sort: HomeFeedSort = request.query.sort ?? "newest";
       const limit = limitOf(request.query);
 
       const result = await request.data(async (ctx) => {
@@ -249,6 +269,7 @@ export async function feedRoutes(app: FastifyInstance): Promise<void> {
         const entries: FeedEntry[] = posts.entries.map((entry, index) => ({
           sortedAt: sortedAtFor(sort, entry.key, entry.row.feedAt),
           post: cards[index]!,
+          ...(entry.reason ? { reason: entry.reason } : {}),
         }));
 
         const tail = posts.entries[posts.entries.length - 1];
@@ -314,8 +335,9 @@ export async function feedRoutes(app: FastifyInstance): Promise<void> {
  * own instant, and the schema says so — a rendered timestamp on a
  * popularity-ordered list is a fact about the post, not about the ordering.
  */
-function sortedAtFor(sort: FeedSort, key: string, feedAt: Date): string {
-  if (sort === "popular" || key === "") return feedAt.toISOString();
+function sortedAtFor(sort: HomeFeedSort, key: string, feedAt: Date): string {
+  // `for_you` is a score too, like `popular`.
+  if (sort === "popular" || sort === "for_you" || key === "") return feedAt.toISOString();
   const at = new Date(key);
   return Number.isNaN(at.getTime()) ? feedAt.toISOString() : at.toISOString();
 }
