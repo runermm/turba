@@ -19,6 +19,8 @@ import { TimeAgo, EditedLabel } from "./TimeAgo";
 import { EmojiReactionPicker } from "./EmojiReactionPicker";
 import { PHONE_ICON_ONLY, ReplyIcon, SmilePlusIcon } from "./PostActionRow";
 import { ActionMenu, ActionMenuItem, ActionMenuNote } from "@/components/ui/ActionMenu";
+import { StaffRemoveDialog, useIsSiteAdmin } from "@/components/StaffRemoveDialog";
+import staffRemoval from "@/lib/i18n/messages/staffRemoval";
 import { Notice } from "./Notice";
 import { CommentComposer } from "./CommentComposer";
 import { useContentReport } from "./ContentReport";
@@ -224,7 +226,6 @@ export function CommentItem({
   const filable = documents ? filableFiles(comment.attachments, filed) : [];
   // Anmeld by either route (OSO-1594). `=== true`: a server from before the field (a rolling deploy).
   const canReport = canFlag || comment.can.reportIllegal === true;
-  const hasMenu = canEdit || canDelete || canHide || canUnhide || canReport || filable.length > 0;
   /**
    * A comment the viewer just wrote (still optimistic, negative id) has no
    * `can` yet — D11, nothing is offered on a row no route can answer for —
@@ -232,6 +233,12 @@ export function CommentItem({
    * menu.
    */
   const isOptimistic = (comment.id as number) < 0;
+  // TURBA: a site admin can remove any comment as Turba's, from its menu.
+  const isSiteAdmin = useIsSiteAdmin();
+  const ts = useT(staffRemoval);
+  const [staffRemoving, setStaffRemoving] = useState(false);
+  const hasMenu =
+    canEdit || canDelete || canHide || canUnhide || canReport || filable.length > 0 || (isSiteAdmin && !isOptimistic);
 
   /**
    * THE PROFILE ADDRESS IS THE ID (ruling O-21a): `/profil/{id}`, never
@@ -782,6 +789,17 @@ export function CommentItem({
                     {tc.delete}
                   </ActionMenuItem>
                 )}
+                {isSiteAdmin && !isOptimistic && (
+                  <ActionMenuItem
+                    onSelect={() => {
+                      setShowMenu(false);
+                      setStaffRemoving(true);
+                    }}
+                    destructive
+                  >
+                    {ts.menuItem}
+                  </ActionMenuItem>
+                )}
               </ActionMenu>
             )}
             <RemoveContentDialog
@@ -796,6 +814,16 @@ export function CommentItem({
               error={actionError}
               onConfirm={() => void confirmRemoval()}
               onCancel={cancelRemoval}
+            />
+            <StaffRemoveDialog
+              open={staffRemoving}
+              postId={comment.id}
+              isComment
+              onClose={() => setStaffRemoving(false)}
+              onRemoved={() => {
+                afterDelete();
+                queryClient.invalidateQueries({ queryKey: commentsKey(postId) });
+              }}
             />
           </div>
           {/* While the removal dialog is open, IT shows the error. */}

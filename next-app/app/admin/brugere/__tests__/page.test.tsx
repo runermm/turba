@@ -190,7 +190,7 @@ describe("/admin/brugere", () => {
 
   it("renders in English", async () => {
     renderPage("en");
-    lookUp("42", /Person \(email or id\)/, "Look up");
+    lookUp("42", /Person \(name, email or id\)/, "Look up");
     expect(await screen.findByText("Active")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Suspend" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Delete account …" })).toBeInTheDocument();

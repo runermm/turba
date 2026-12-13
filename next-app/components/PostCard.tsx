@@ -53,6 +53,7 @@ import { PollDisplay } from "./PollDisplay";
 import { PostJoinPrompt } from "./PostJoinPrompt";
 import { ProfilePostFriendPrompt } from "./turba/Friends";
 import { PostActionMenu } from "./PostActionMenu";
+import { StaffRemoveDialog, useIsSiteAdmin } from "./StaffRemoveDialog";
 import { AddToDocuments, filableFiles } from "./AddToDocuments";
 import { useNativeLongPress, type NativeMenuAction } from "@/lib/nativeMenu";
 import { REACTION_EMOJI } from "@/lib/reactions";
@@ -528,7 +529,11 @@ function PostCardBody({
   const canMuteNotifications = !!currentUser && post.publishedAt !== null;
   // OSO-1634, a ⋮ row. `=== true`: a server from before the field (a rolling deploy).
   const canShareInChat = can.shareInChat === true;
+  // TURBA: a site admin can remove any post as Turba's, from its menu.
+  const isSiteAdmin = useIsSiteAdmin();
+  const [staffRemoving, setStaffRemoving] = useState(false);
   const showMenu =
+    isSiteAdmin ||
     (!!currentUser && variant !== "detail") ||
     canMuteNotifications ||
     canMessageParticipants ||
@@ -1345,6 +1350,18 @@ function PostCardBody({
               onConfirm={() => void confirmRemoval()}
               onCancel={cancelRemoval}
             />
+            <StaffRemoveDialog
+              open={staffRemoving}
+              postId={post.id}
+              isComment={false}
+              onClose={() => setStaffRemoving(false)}
+              onRemoved={() => {
+                setDeleted(true);
+                queryClient.invalidateQueries({ queryKey: groupPostsKey(groupSlug) });
+                queryClient.invalidateQueries({ queryKey: homeFeedKey });
+                queryClient.invalidateQueries({ queryKey: postKey(post.id) });
+              }}
+            />
           </div>
         </div>
         </div>
@@ -1380,6 +1397,14 @@ function PostCardBody({
               onToggleNotifications={toggleNotifications}
               canDelete={can.delete}
               onDelete={handleDelete}
+              onStaffRemove={
+                isSiteAdmin
+                  ? () => {
+                      setShowPostMenu(false);
+                      setStaffRemoving(true);
+                    }
+                  : null
+              }
               canFlag={report.offered}
               flagDone={flagDone}
               onFlag={report.start}

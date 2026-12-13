@@ -1988,6 +1988,40 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
     };
   }
 
+  /** Turba: one row of `/admin/users/search`. */
+  const AdminUserSearchHitSchema = z
+    .strictObject({
+      id: z.number().int(),
+      name: z.string(),
+      email: z.string(),
+      /** `false`: signed up but never confirmed, or deactivated. */
+      active: z.boolean(),
+    })
+    .meta({ id: "AdminUserSearchHit" });
+
+  defineRoute(app, {
+    method: "GET",
+    url: "/admin/users/search",
+    visibility: STAFF,
+    tier: "internal",
+    summary: "Søk etter brukere på navn eller e-post.",
+    description:
+      "Site admins only (Turba). `q` is part of a name or an email address, " +
+      "matched case-insensitively. At most 25 accounts, name-prefix matches " +
+      "first; deleted accounts never match.",
+    schema: {
+      querystring: z.strictObject({
+        q: z.string().trim().min(2).max(200).meta({ description: "Part of a name or email" }),
+      }),
+    },
+    response: { data: z.array(AdminUserSearchHitSchema) },
+    handler: async (request) => {
+      requireSiteAdmin(request);
+      const hits = await request.data((ctx) => usersRepo.searchUsersForStaff(ctx, request.query.q, 25));
+      return ok(hits);
+    },
+  });
+
   defineRoute(app, {
     method: "GET",
     url: "/admin/users/lookup",

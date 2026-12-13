@@ -369,6 +369,16 @@ export async function staffUnhidePost(ctx: DataContext, postId: number): Promise
   return [...rows][0]?.changed === true;
 }
 
+/**
+ * The name a staff removal straight from a post's menu gives its group, as
+ * the site admin reads it (they have the post in front of them). `null` when
+ * it cannot be read or is empty.
+ */
+export async function staffGroupName(ctx: DataContext, groupId: number): Promise<string | null> {
+  const rows = await ctx.tx.select({ name: groups.name }).from(groups).where(eq(groups.id, groupId)).limit(1);
+  return rows[0]?.name || null;
+}
+
 /** The group's admins and moderators, parent-group admins included, read past RLS for a site admin. */
 export async function staffGroupModeratorIds(ctx: DataContext, groupId: number): Promise<number[]> {
   const rows = (await ctx.tx.execute(

@@ -107,6 +107,7 @@ export default defineMessages({
         intimate_images: "Deling af intime billeder uden samtykke",
         fraud: "Svindel",
         other: "Andet ulovligt",
+        rules: "Brud på Turbas regler",
       })[category] ?? category,
     /** drizzle/0194: the seat the opt-in cleanup took. */
     groupChatOptIn: (group: string | null) =>
@@ -305,6 +306,7 @@ export default defineMessages({
         intimate_images: "Sharing intimate images without consent",
         fraud: "Fraud",
         other: "Other illegal content",
+        rules: "Breaking Turba's rules",
       })[category] ?? category,
     groupChatOptIn: (group) =>
       `The chat in ${group ?? "the group"} is now optional. Join again whenever you like`,
@@ -466,6 +468,7 @@ export default defineMessages({
         intimate_images: "Akuerineqarnani assinik qaninngoornermut tunngasunik siammarterineq",
         fraud: "Peqquserlunneq",
         other: "Inerteqqutaasut allat",
+        rules: "Turbap malittarisassaanik unioqqutitsineq",
       })[category] ?? category,
     // drizzle/0194: unreviewed draft, shown in Danish (klPending) until a speaker has read it.
     groupChatOptIn: (group) =>
@@ -713,6 +716,7 @@ export default defineMessages({
         intimate_images: "Deling av intime bilder uten samtykke",
         fraud: "Svindel",
         other: "Annet ulovlig",
+        rules: "Brudd på Turbas regler",
       })[category] ?? category,
     groupChatOptIn: (group: string | null) =>
       `Chatten i ${group ?? "gruppen"} er nå frivillig. Bli med igjen når du vil`,

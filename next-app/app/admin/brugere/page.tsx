@@ -11,7 +11,7 @@ import { LoadGate, Loader } from "@/components/ui/Loading";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Select } from "@/components/ui/Select";
-import { useUserLookup, type AdminUserLookup } from "@/experiments/useUserFeatures";
+import { useUserLookup, useUserSearch, type AdminUserLookup } from "@/experiments/useUserFeatures";
 import {
   useDeleteUser,
   useLiftSuspension,
@@ -58,7 +58,11 @@ function UserAccount({ myId }: { myId: number }) {
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [deletedName, setDeletedName] = useState<string | null>(null);
-  const lookup = useUserLookup(query);
+  // TURBA: an email or an id is looked up at once; anything else is a search
+  // on name or email, and picking a hit looks that person up by id.
+  const direct = /^\d+$/.test(query) || /^[^\s@]+@[^\s@]+$/.test(query);
+  const lookup = useUserLookup(direct ? query : "");
+  const search = useUserSearch(direct ? "" : query);
   const user = lookup.data;
 
   return (
@@ -93,7 +97,47 @@ function UserAccount({ myId }: { myId: number }) {
         </Notice>
       )}
 
-      {query && deletedName == null && (
+      {query && !direct && deletedName == null && (
+        <LoadGate ready={!search.isLoading} fill={false}>
+          {() => (
+            <>
+              {query.length < 2 && <p className="text-sm text-muted-foreground mt-4">{t.searchTooShort}</p>}
+              {search.isLoadingError && (
+                <p className="text-sm text-destructive mt-4" role="alert">
+                  {tc.somethingWentWrong}
+                </p>
+              )}
+              {search.data && search.data.length === 0 && (
+                <p className="text-sm text-muted-foreground mt-4">{t.searchNoHits}</p>
+              )}
+              {search.data && search.data.length > 0 && (
+                <ul className="mt-4 divide-y divide-border rounded-control border border-border">
+                  {search.data.map((hit) => (
+                    <li key={hit.id}>
+                      <button
+                        type="button"
+                        className="w-full text-left px-3 py-2 hover:bg-muted focus-visible:bg-muted"
+                        onClick={() => {
+                          setInput(String(hit.id));
+                          setQuery(String(hit.id));
+                        }}
+                      >
+                        <span className="font-medium text-foreground">{hit.name || "—"}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {hit.email} · id {hit.id}
+                          {hit.active ? "" : ` · ${t.searchInactive}`}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </LoadGate>
+      )}
+
+      {query && direct && deletedName == null && (
         <LoadGate ready={!lookup.isLoading} fill={false}>
           {() => (
             <>

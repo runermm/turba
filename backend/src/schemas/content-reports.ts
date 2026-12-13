@@ -128,3 +128,11 @@ export const StaffVerdictBodySchema = z
   .meta({ id: "StaffContentReportVerdict" });
 
 export type AdminContentReport = z.infer<typeof AdminContentReportSchema>;
+
+/** Turba: what `POST /admin/posts/{id}/hide|delete` answers. */
+export const StaffRemovalResultSchema = z
+  .strictObject({
+    postId: z.number().int(),
+    removal: z.enum(["hidden", "deleted"]),
+  })
+  .meta({ id: "StaffRemovalResult" });
