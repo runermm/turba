@@ -1,5 +1,5 @@
 import type { DataContext } from "../../data/context.ts";
-import type { ContentReportRow } from "../../data/content-reports.ts";
+import type { ContentReportRow, StaffPostState } from "../../data/content-reports.ts";
 import { contentReportsRepo, producersRepo, usersRepo } from "../../data/index.ts";
 import { Problem } from "../../http/problems.ts";
 import { t, withLocale } from "../../lib/i18n.ts";
@@ -67,31 +67,96 @@ export async function removeReportedContent(
     throw new Problem("conflict", { message: "Indholdet er allerede skjult af Turba." });
   }
 
-  const isComment = report.kind === "comment";
-  const categoryDa = withLocale("da", () => m().illegalCategory(report.category));
+  await removeAsStaff(ctx, log, {
+    postId: report.postId,
+    groupId: report.groupId,
+    groupName: report.groupName || null,
+    isComment: report.kind === "comment",
+    category: report.category,
+    action: input.action,
+    note: input.note,
+    state,
+  });
+}
+
+/**
+ * The category a site admin's removal straight from a post's menu gives (no
+ * report behind it): the content broke Turba's rules, which is not a claim
+ * that it was illegal. `illegalCategory` names it in every locale.
+ */
+export const STAFF_RULES_CATEGORY = "rules";
+
+/**
+ * Hide or delete a post or comment straight from its menu, as Turba's, with
+ * no report filed first (Turba). The same removal as a report's verdict: the
+ * author and the group's moderators are told, and any pending report on it
+ * closes with it.
+ */
+export async function removeContentAsStaff(
+  ctx: DataContext,
+  log: MailLogger | undefined,
+  input: { postId: number; action: StaffVerdict; note: string | null },
+): Promise<void> {
+  const state = (await contentReportsRepo.staffPostStates(ctx, [input.postId])).get(input.postId);
+  if (!state || state.deletedAt) throw new Problem("notFound");
+  if (input.action === "hidden" && state.staffHiddenAt) {
+    throw new Problem("conflict", { message: "Innholdet er allerede skjult av Turba." });
+  }
+  await removeAsStaff(ctx, log, {
+    postId: input.postId,
+    groupId: state.groupId,
+    groupName: await contentReportsRepo.staffGroupName(ctx, state.groupId),
+    isComment: state.parentId != null,
+    category: STAFF_RULES_CATEGORY,
+    action: input.action,
+    note: input.note,
+    state,
+  });
+}
+
+/** Tell the author and the group, remove the content, close the reports it covers. */
+async function removeAsStaff(
+  ctx: DataContext,
+  log: MailLogger | undefined,
+  input: {
+    postId: number;
+    groupId: number;
+    groupName: string | null;
+    isComment: boolean;
+    category: string;
+    action: StaffVerdict;
+    note: string | null;
+    state: StaffPostState;
+  },
+): Promise<void> {
+  const { state, isComment } = input;
+  const categoryDa = withLocale("da", () => m().illegalCategory(input.category));
 
   // The author first, while the text is still the text that was acted on.
   if (state.authorId != null && state.authorId !== ctx.viewer.id) {
     const row = await notifyContentRemovedByTheta(ctx, {
       authorId: state.authorId,
-      groupId: report.groupId,
-      groupName: report.groupName || null,
-      postId: report.postId,
+      groupId: input.groupId,
+      groupName: input.groupName,
+      postId: input.postId,
       isComment,
       removal: input.action,
-      category: report.category,
+      category: input.category,
       note: input.note,
       bodyRaw: state.bodyRaw,
     });
-    const author = await usersRepo.findUserById(ctx, state.authorId);
+    // The email's words say "reported as illegal content": a removal straight
+    // from the menu is told on the bell and the decision page only.
+    const author =
+      input.category === STAFF_RULES_CATEGORY ? null : await usersRepo.findUserById(ctx, state.authorId);
     if (author?.email) {
       const message = withLocale(author.locale, () =>
         buildContentRemovedEmail({
           to: author.email,
           isComment,
           removal: input.action,
-          group: report.groupName || null,
-          category: m().illegalCategory(report.category),
+          group: input.groupName,
+          category: m().illegalCategory(input.category),
           note: input.note,
           excerpt: state.bodyRaw ? excerpt(state.bodyRaw, NOTIFICATION_EXCERPT_LENGTH) : null,
           decisionPath: row ? `/afgoerelser/${row.id}` : null,
@@ -102,7 +167,7 @@ export async function removeReportedContent(
   }
 
   // The group's admins and moderators, minus the author.
-  const moderators = (await contentReportsRepo.staffGroupModeratorIds(ctx, report.groupId)).filter(
+  const moderators = (await contentReportsRepo.staffGroupModeratorIds(ctx, input.groupId)).filter(
     (id) => id !== state.authorId && id !== ctx.viewer.id,
   );
   if (moderators.length > 0) {
@@ -111,19 +176,19 @@ export async function removeReportedContent(
       state.authorId == null || state.isAnonymous ? null : await producersRepo.actorRef(ctx, state.authorId);
     await notifyGroupContentRemovedByTheta(ctx, {
       recipientIds: moderators,
-      groupId: report.groupId,
-      groupName: report.groupName || null,
+      groupId: input.groupId,
+      groupName: input.groupName,
       authorName: state.isAnonymous ? ANONYMOUS_DISPLAY_NAME : author ? displayName(author) : null,
       isComment,
       removal: input.action,
-      category: report.category,
+      category: input.category,
       note: input.note,
     });
   }
 
   const changed = await contentReportsRepo.staffRemovePost(
     ctx,
-    report.postId,
+    input.postId,
     input.action,
     `Skjult af Turba: ${categoryDa}`,
   );
@@ -131,7 +196,7 @@ export async function removeReportedContent(
 
   const closed = await contentReportsRepo.closePendingReports(
     ctx,
-    isComment ? { postId: report.postId } : { rootPostId: report.postId },
+    isComment ? { postId: input.postId } : { rootPostId: input.postId },
     { status: "handled", outcome: input.action, note: input.note },
   );
   await tellReporters(ctx, closed, true);

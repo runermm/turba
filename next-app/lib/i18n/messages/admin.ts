@@ -68,8 +68,11 @@ export default defineMessages({
     userExperimentsTitle: "Personer",
     userExperimentsIntro:
       "Slå én person op: hvem der inviterede dem, deres invitationslinks, og adgang til funktioner under udvikling, som de ser under Indstillinger → Eksperimentelt og selv slår til.",
-    userRefLabel: "Person (e-mail eller id)",
-    userRefPlaceholder: "fx navn@eksempel.dk eller 4711",
+    userRefLabel: "Person (navn, e-mail eller id)",
+    userRefPlaceholder: "fx Kari, navn@eksempel.dk eller 4711",
+    searchTooShort: "Skriv mindst to tegn.",
+    searchNoHits: "Ingen personer passer.",
+    searchInactive: "ikke aktiveret",
     noSuchUser: "Ingen person med den e-mail eller det id.",
     // /admin/brugere: suspend or delete a person's account.
     navUsers: "Brugere",
@@ -195,8 +198,11 @@ export default defineMessages({
     userExperimentsTitle: "People",
     userExperimentsIntro:
       "Look one person up: who invited them, their invitation links, and access to features still being built, which they find under Settings → Experimental and turn on themselves.",
-    userRefLabel: "Person (email or id)",
-    userRefPlaceholder: "e.g. name@example.com or 4711",
+    userRefLabel: "Person (name, email or id)",
+    userRefPlaceholder: "e.g. Kari, name@example.com or 4711",
+    searchTooShort: "Type at least two characters.",
+    searchNoHits: "No one matches.",
+    searchInactive: "not activated",
     noSuchUser: "No one with that email or id.",
     navUsers: "Users",
     usersPageTitle: "Users – Admin",
@@ -324,6 +330,9 @@ export default defineMessages({
       "Inuk ataaseq ujaruk: kia qaaqqusimaneraa, qaaqqusissutaasa linkii, periarfissallu suli ineriartortinneqartut, Inissiffissat → Misiliutit ataani takusinnaasai namminerlu ikissinnaasai.",
     userRefLabel: "Inuk (e-mail imaluunniit id)",
     userRefPlaceholder: "ass. ateq@assersuut.dk imaluunniit 4711",
+    searchTooShort: "Type at least two characters.",
+    searchNoHits: "No one matches.",
+    searchInactive: "not activated",
     noSuchUser: "E-mailimik id-imilluunniit taassuminnga inoqanngilaq.",
     // /admin/brugere: Danish until translated (klPending).
     navUsers: "Brugere",
@@ -387,6 +396,7 @@ export default defineMessages({
   },
   // OSO-1655: drafts, shown in Danish until the translator approves them.
   klPending: [
+    "searchTooShort", "searchNoHits", "searchInactive",
     "callsFeature", "callsFeatureIntro", "navCalls", "dmMessages",
     // /admin: the cumulative charts
     "activityIntro", "perDay", "total", "addedThatDay",
@@ -484,13 +494,16 @@ export default defineMessages({
     userExperimentsTitle: "Personer",
     userExperimentsIntro:
       "Slå opp én person: hvem som inviterte dem, invitasjonslenkene deres, og tilgang til funksjoner under utvikling, som de ser under Innstillinger → Eksperimentelt og slår på selv.",
-    userRefLabel: "Person (e-post eller id)",
-    userRefPlaceholder: "f.eks. navn@eksempel.no eller 4711",
+    userRefLabel: "Person (navn, e-post eller id)",
+    userRefPlaceholder: "f.eks. Kari, navn@eksempel.no eller 4711",
+    searchTooShort: "Skriv minst to tegn.",
+    searchNoHits: "Ingen personer passer.",
+    searchInactive: "ikke aktivert",
     noSuchUser: "Ingen person med den e-posten eller id-en.",
     navUsers: "Brukere",
     usersPageTitle: "Brukere – Admin",
     usersTitle: "Suspender eller slett en konto",
-    usersIntro: "Finn personen på e-post eller id. En plattformadministrator kan verken suspenderes eller slettes herfra.",
+    usersIntro: "Finn personen på navn, e-post eller id. En plattformadministrator kan verken suspenderes eller slettes herfra.",
     userStatus: "Status",
     userActive: "Aktiv",
     userSuspendedUntil: (date: string) => `Suspendert til ${date}`,

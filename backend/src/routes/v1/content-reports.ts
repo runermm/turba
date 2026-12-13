@@ -28,6 +28,7 @@ import {
   ContentReportReceiptSchema,
   CreateContentReportBodySchema,
   StaffVerdictBodySchema,
+  StaffRemovalResultSchema,
   ReportedContentStateSchema,
   type AdminContentReport,
   type AdminReportedContent,
@@ -36,6 +37,7 @@ import { serializeAttachment } from "../../modules/content/serialize.ts";
 import type { ReportedContentItem } from "../../data/content-reports.ts";
 import {
   dismissReport,
+  removeContentAsStaff,
   removeReportedContent,
   unhideReportedContent,
 } from "../../modules/moderation/staff-removal.ts";
@@ -252,6 +254,44 @@ export async function contentReportRoutes(app: FastifyInstance): Promise<void> {
           return (await serialize(ctx, [row]))[0]!;
         });
         return ok(item);
+      },
+    });
+  }
+  /**
+   * TURBA: A SITE ADMIN REMOVES A POST OR COMMENT STRAIGHT FROM ITS MENU, with
+   * no report filed first. The same removal as a report's verdict
+   * (`removeContentAsStaff`): Turba's, closes any pending report it covers,
+   * and tells the author (bell) and the group's admins and moderators, with
+   * "breaking Turba's rules" as the reason.
+   */
+  for (const verdict of [
+    { path: "hide", summary: "Skjul et innlegg eller en kommentar som Turba." },
+    { path: "delete", summary: "Slett et innlegg eller en kommentar som Turba." },
+  ] as const) {
+    defineRoute(app, {
+      method: "POST",
+      url: `/admin/posts/:id/${verdict.path}`,
+      visibility: STAFF,
+      tier: "internal",
+      summary: verdict.summary,
+      description:
+        "Site admins only (Turba). Removes the post or comment as Turba's, as a " +
+        "report's verdict does, without a report: pending reports on it close, " +
+        "the author and the group's admins and moderators are told on the bell. " +
+        "`404` when it is gone, `409` when already removed.",
+      schema: { params: ReportIdParams, body: StaffVerdictBodySchema },
+      response: { data: StaffRemovalResultSchema },
+      handler: async (request) => {
+        requireSiteAdmin(request);
+        const note = (request.body?.note ?? "").trim() || null;
+        await request.data((ctx) =>
+          removeContentAsStaff(ctx, request.log, {
+            postId: request.params.id,
+            action: verdict.path === "hide" ? "hidden" : "deleted",
+            note,
+          }),
+        );
+        return ok({ postId: request.params.id, removal: verdict.path === "hide" ? "hidden" : "deleted" });
       },
     });
   }

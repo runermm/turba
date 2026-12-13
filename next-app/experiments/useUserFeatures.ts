@@ -9,6 +9,7 @@ import { retryUnlessRefused } from "@/lib/hooks/queryRetry";
 type Schemas = components["schemas"];
 export type AdminUserLookup = Schemas["AdminUserLookup"];
 export type AdminUserFeatures = Schemas["AdminUserFeatures"];
+export type AdminUserSearchHit = Schemas["AdminUserSearchHit"];
 export type UserFeature = Schemas["UserFeature"];
 
 /**
@@ -29,6 +30,21 @@ export function useUserLookup(q: string) {
         await thetaApi.http.GET("/admin/users/lookup", { params: { query: { q } } }),
       ),
     enabled: q.length > 0 && me?.can.administerSite === true,
+    retry: retryUnlessRefused,
+  });
+}
+
+/** TURBA: people whose name or email contains `q` (two characters or more), for /admin/brugere. */
+export function useUserSearch(q: string) {
+  const { data: me } = useMe();
+
+  return useQuery({
+    queryKey: ["v1", "admin", "user-search", q] as const,
+    queryFn: async () =>
+      dataOf<AdminUserSearchHit[]>(
+        await thetaApi.http.GET("/admin/users/search", { params: { query: { q } } }),
+      ),
+    enabled: q.length >= 2 && me?.can.administerSite === true,
     retry: retryUnlessRefused,
   });
 }

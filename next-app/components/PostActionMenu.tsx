@@ -3,6 +3,7 @@ import { useT } from "@/lib/i18n/client";
 import m from "@/lib/i18n/messages/cPost";
 import common from "@/lib/i18n/messages/common";
 import documents from "@/lib/i18n/messages/groupDocuments";
+import staffRemoval from "@/lib/i18n/messages/staffRemoval";
 
 /**
  * The ⋮ menu on a post: open the post, write to its participants (OSO-1047),
@@ -45,6 +46,7 @@ export function PostActionMenu({
   onToggleNotifications,
   canDelete,
   onDelete,
+  onStaffRemove = null,
   canFlag,
   flagDone,
   onFlag,
@@ -90,6 +92,8 @@ export function PostActionMenu({
   onToggleNotifications?: () => void;
   canDelete: boolean;
   onDelete: () => void;
+  /** TURBA: a site admin's "Fjern som Turba-admin" (`StaffRemoveDialog`). */
+  onStaffRemove?: (() => void) | null;
   canFlag: boolean;
   flagDone: boolean;
   /** Opens Anmeld. */
@@ -98,6 +102,7 @@ export function PostActionMenu({
   const t = useT(m);
   const tc = useT(common);
   const td = useT(documents);
+  const ts = useT(staffRemoval);
   return (
     <ActionMenu
       label={t.postActions(authorName)}
@@ -140,6 +145,11 @@ export function PostActionMenu({
       {canDelete && (
         <ActionMenuItem onSelect={onDelete} destructive>
           {tc.delete}
+        </ActionMenuItem>
+      )}
+      {onStaffRemove && (
+        <ActionMenuItem onSelect={onStaffRemove} destructive>
+          {ts.menuItem}
         </ActionMenuItem>
       )}
       {canFlag &&

@@ -251,6 +251,37 @@ export async function findUserByEmail(
 }
 
 /**
+ * Turba: a site admin's search on /admin/brugere — a part of a name or an
+ * email, any account not deleted (unconfirmed ones too, since those are the
+ * ones staff often look for). Name-prefix matches first, then by name.
+ */
+export async function searchUsersForStaff(
+  ctx: DataContext,
+  term: string,
+  limit: number,
+): Promise<{ id: number; name: string; email: string; active: boolean }[]> {
+  const needle = term.trim();
+  if (needle === "") return [];
+  const contains = `%${escapeLike(needle)}%`;
+  const rows = await ctx.tx
+    .select({ id: users.id, name: users.name, email: users.email, active: users.active })
+    .from(users)
+    .where(
+      and(
+        isNull(users.deletedAt),
+        or(sql`${users.name} ILIKE ${contains}`, sql`${users.email} ILIKE ${contains}`),
+      ),
+    )
+    .orderBy(
+      sql`CASE WHEN ${users.name} ILIKE ${`${escapeLike(needle)}%`} THEN 0 ELSE 1 END`,
+      sql`lower(${users.name})`,
+      asc(users.id),
+    )
+    .limit(limit);
+  return rows.map((r) => ({ id: Number(r.id), name: r.name ?? "", email: r.email, active: r.active }));
+}
+
+/**
  * Promote a legacy PBKDF2 credential to argon2id after a successful login and
  * drop the legacy columns, so the account never takes the old path again.
  * The `users_password_algorithm_shape` CHECK constraint enforces that the

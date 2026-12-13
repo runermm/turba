@@ -144,7 +144,7 @@ export default function DecisionClient({ id }: { id: string }) {
           {byTheta ? (
             <div>
               <p className="text-xs font-medium text-subtle-foreground mb-1">{t.reason}</p>
-              <p className="text-sm font-medium text-foreground">{t.thetaReason(category)}</p>
+              <p className="text-sm font-medium text-foreground">{rawCategory === ("rules" as string) ? t.thetaRulesReason : t.thetaReason(category)}</p>
               {reviewNote && <p className="text-sm text-muted-foreground mt-1">{t.thetaNote(reviewNote)}</p>}
             </div>
           ) : (

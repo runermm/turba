@@ -77,3 +77,21 @@ export async function decideContentReport(
           : await thetaApi.http.POST("/admin/content-reports/{id}/unhide", init);
   return dataOf<AdminContentReport>(res);
 }
+
+/**
+ * TURBA: a site admin hides or deletes a post or comment straight from its
+ * menu, as Turba's, with no report behind it. The author and the group's
+ * admins are told it broke Turba's rules.
+ */
+export async function staffRemovePost(
+  postId: number,
+  action: "hide" | "delete",
+  note?: string | null,
+): Promise<void> {
+  const init = { params: { path: { id: postId } }, body: note ? { note } : {} };
+  const res =
+    action === "hide"
+      ? await thetaApi.http.POST("/admin/posts/{id}/hide", init)
+      : await thetaApi.http.POST("/admin/posts/{id}/delete", init);
+  dataOf(res);
+}

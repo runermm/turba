@@ -38,6 +38,7 @@ export default defineMessages({
     thetaHeading: (isComment: boolean, deleted: boolean) =>
       `Turba har ${deleted ? "slettet" : "skjult"} ${isComment ? "din kommentar" : "dit opslag"}`,
     thetaReason: (category: string) => `Anmeldt til Turba som ulovligt indhold: ${category}`,
+    thetaRulesReason: "Fjernet af Turba, fordi det bryder Turbas regler",
     thetaNote: (note: string) => `Note fra Turba: ${note}`,
     thetaWayForward: "Er det en fejl, så svar på mailen, du fik fra Turba. Vi fortæller aldrig, hvem der har anmeldt.",
   },
@@ -71,6 +72,7 @@ export default defineMessages({
       `The ${isComment ? "comment" : "post"} ${deleted ? "has been deleted and can no longer be seen." : "can no longer be opened."}`,
     thetaHeading: (isComment, deleted) => `Turba has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
     thetaReason: (category) => `Reported to Turba as illegal content: ${category}`,
+    thetaRulesReason: "Removed by Turba for breaking Turba's rules",
     thetaNote: (note) => `Note from Turba: ${note}`,
     thetaWayForward: "If this is a mistake, reply to the email Turba sent you. We never say who reported it.",
   },
@@ -104,11 +106,12 @@ export default defineMessages({
       `${isComment ? "Oqaaseqaat" : "Allagarsiussaq"} ${deleted ? "peerneqarpoq takuneqarsinnaajunnaarlunilu." : "ammarneqarsinnaajunnaarpoq."}`,
     thetaHeading: (isComment, deleted) => `Turba has ${deleted ? "deleted" : "hidden"} ${isComment ? "your comment" : "your post"}`,
     thetaReason: (category) => `Reported to Turba as illegal content: ${category}`,
+    thetaRulesReason: "Removed by Turba for breaking Turba's rules",
     thetaNote: (note) => `Note from Turba: ${note}`,
     thetaWayForward: "If this is a mistake, reply to the email Turba sent you. We never say who reported it.",
   },
   // OSO-1595's lines are not translated yet: Danish to Greenlandic readers.
-  klPending: ["thetaHeading", "thetaNote", "thetaReason", "thetaWayForward"],
+  klPending: ["thetaHeading", "thetaNote", "thetaReason", "thetaRulesReason", "thetaWayForward"],
   nb: {
     title: "Avgjørelse",
     heading: (isComment: boolean, removal: Removal) => {
@@ -140,6 +143,7 @@ export default defineMessages({
     thetaHeading: (isComment: boolean, deleted: boolean) =>
       `Turba har ${deleted ? "slettet" : "skjult"} ${isComment ? "kommentaren din" : "innlegget ditt"}`,
     thetaReason: (category: string) => `Rapportert til Turba som ulovlig innhold: ${category}`,
+    thetaRulesReason: "Fjernet av Turba fordi det bryter Turbas regler",
     thetaNote: (note: string) => `Notat fra Turba: ${note}`,
     thetaWayForward: "Er det en feil, svar på e-posten du fikk fra Turba. Vi forteller aldri hvem som har rapportert.",
   },
